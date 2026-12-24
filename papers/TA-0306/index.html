@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphon Games | The Analogist</title>
+<meta name="description" content="A program works better when it takes account of who influences whom. But a full map of a large network is slow and costly to draw. This paper shows that a rough picture is often enough: which kinds of people tend to meet, and how often.">
+<meta property="og:title" content="Graphon Games | The Analogist">
+<meta property="og:description" content="A program works better when it takes account of who influences whom. But a full map of a large network is slow and costly to draw. This paper shows that a rough picture is often enough: which kinds of people tend to meet, and how often.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model, tried on 80 made-up villages</p><h1>Graphon Games: A Statistical Framework for Network Games and Interventions</h1><p>Francesca Parise and Asuman Ozdaglar. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17564" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0306</p></div></section>
+<section class="line1">In one line: a program works better when it takes account of who influences whom. But a full map of a large network is slow and costly to draw. This paper shows that a rough picture is often enough: which kinds of people tend to meet, and how often.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Portuguese lessons</h2>
+<p>The harbor town had money for a hundred Portuguese lessons. More and more ships came from Porto, and the evening school wanted as many people as possible to speak a little.</p>
+<p>Learning was catching. If your friends practiced, you practiced. So the head, Mrs. Quist, wanted to know who was friends with whom.</p>
+<p>Her assistant went from door to door with a large sheet of paper. After three weeks he had done two streets. “And at number nine they said it was none of my business who they eat with.”</p>
+<p>The caretaker leaned on his broom. “Just ask every tenth person how many friends they have in each quarter,” he said. “They needn’t give names.”</p>
+<p>“But then we don’t know anything about anybody.”</p>
+<p>“We know about the quarters.”</p>
+<p>It took four days. On the hill, people had friends all over the hill. So they did down by the slip. In the two quarters between, they kept more to themselves.</p>
+<p>Mrs. Quist worked out a number of lessons for each quarter and gave everyone in it the same chance. The assistant thought of all the names they had missed.</p>
+<p>In spring the first crew from Porto was greeted on the slip by eleven people at once, all with the same mistake.</p>
+<p>“They learned it from each other,” said the caretaker.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The large sheet with all friendships</td><td>The full network</td></tr>
+<tr><td>Friends per quarter, no names</td><td>Summary data about links between groups</td></tr>
+<tr><td>The four quarters</td><td>Communities that are likely to meet or not</td></tr>
+<tr><td>The same number of lessons within a quarter</td><td>The plan built on the rough picture</td></tr>
+<tr><td>The same mistake</td><td>Peer effects: people’s effort feeds the effort of their friends</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the town the quarters are easy to see. In real life one has to know which groups matter for who meets whom. If friendships follow something else, such as work or faith, the survey asks the wrong question.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many choices depend on what others around us do. A planner who knows the network can aim help where it spreads. For a large network that is hard in two ways: the data are costly, and the calculation is too big.</p>
+<h3>What they did</h3><p>The authors describe the network by a rule that says how likely two kinds of people are to be linked. They call it a graphon. They study a game with endlessly many players who follow this rule and prove that it is close to the game in a real, large network drawn from the same rule. The larger the network, the smaller the difference. Then they use the rule to plan help.</p>
+<h3>What they found</h3><p>In 80 made-up villages of 300 people, the plan based on the full map does 25.6% better than sharing the money equally. The plan based on the rough picture does 22.8% better, although only a tenth of the people are asked.</p>
+<h3>Why it matters</h3><p>A planner may not need to know everybody’s friends. This saves money and protects privacy.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is theory with proofs, plus a computer simulation. There are no data from real villages.</p>
+<p>In the simulation there are four groups. Two are closely knit and two are looser. People put in more effort when their contacts do.</p>
+<p>The planner knows each person’s group and asks 10% of people how many contacts they have in each group.</p>
+<p>The authors compare three plans with an equal split: one that uses the full map, a short cut that uses its main pattern, and the one that uses groups only.</p>
+<p>The key assumptions are that the network really follows the rule, that people have enough links, and that effects between people are not too strong.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">s<sub>h</sub> = θ<sub>h</sub> + α Σ<sub>k</sub> q<sub>hk</sub> π<sub>k</sub> s<sub>k</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">The effort of group h is its own interest plus what it catches from every group k. We wrote out the version with groups.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s<sub>h</sub></td><td>The effort of a person in group h</td><td>the result</td></tr>
+<tr><td>θ<sub>h</sub></td><td>Interest that does not depend on others</td><td>0.1 or 0.25; the planner can raise it</td></tr>
+<tr><td>α</td><td>How catching effort is</td><td>2.65 in the simulation</td></tr>
+<tr><td>q<sub>hk</sub></td><td>How likely people of groups h and k are to be linked</td><td>estimated from the short survey</td></tr>
+<tr><td>π<sub>k</sub></td><td>The share of people in group k</td><td>about one quarter each</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the size of the problem. With the full map there is one unknown for each person, 1,200 in the largest villages. Here there are four, one for each group.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much better than sharing equally?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average gain in well-being, 80 made-up villages with 300 people each.</p>
+<div class="dbar"><span style="flex:0 0 9em">Plan with the full map</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>25.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plan with groups only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89%"></i><span>22.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Short cut with the full map</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:49%"></i><span>12.6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: what happens in a large network comes ever closer to what the simple rule predicts. The authors prove how large the gap can be.</li>
+<li>With 600 people per village, the plan with groups gains 20.8%, and the one with the full map 23.0%.</li>
+<li>With 1,200 people, the best plan with the full map could no longer be computed. The plan with groups still gains 20.6%.</li>
+<li>The short cut gets worse in larger villages. Its gain falls from 12.6% to 2.8%, and in some villages it does worse than an equal split.</li>
+<li>The authors quote an earlier study of 120 Indian villages: mapping the networks in full would cost about $190,000 and take over eight months.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs cover cases where the game has a single stable outcome. Other cases are left for later work.</li>
+<li>The case study has no noise in the data. That is the best case for the plan with the full map.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The villages come from the very rule that the method assumes, so the test is a friendly one.</li>
+<li>We read the June 2020 version on arXiv, without the proofs and the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Graphon</dt><dd style="margin:0 0 18px">A rule that gives the chance of a link between any two kinds of people.</dd>
+<dt style="font-weight:600">Network game</dt><dd style="margin:0 0 18px">A situation in which each person’s best choice depends on that of the contacts.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody can do better by changing alone.</dd>
+<dt style="font-weight:600">Community structure</dt><dd style="margin:0 0 18px">Groups in which people are more often linked to each other.</dd>
+<dt style="font-weight:600">Peer effect</dt><dd style="margin:0 0 18px">The influence of friends or neighbors on what someone does.</dd>
+<dt style="font-weight:600">Aggregated relational data</dt><dd style="margin:0 0 18px">Answers of the type “how many people do you know who…?”</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">An experiment on a computer with made-up data.</dd>
+<dt style="font-weight:600">Intervention</dt><dd style="margin:0 0 18px">A step that a planner takes to change what people do.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Parise, F., & Ozdaglar, A. (2023). Graphon games: A statistical framework for network games and interventions. Econometrica, 91(1), 191–225. https://doi.org/10.3982/ecta17564</div>
+<div class="cite" data-cite="bib">@article{parise2023graphon,
+  author  = {Parise, Francesca and Ozdaglar, Asuman},
+  title   = {Graphon Games: A Statistical Framework for Network Games and Interventions},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {1},
+  pages   = {191--225},
+  year    = {2023},
+  doi     = {10.3982/ecta17564}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17564" style="overflow-wrap:anywhere">10.3982/ecta17564</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom to help first in a network</p><a href="../TA-0304/"><b>Targeting Interventions in Networks</b></a><p style="font-size:17px;margin-top:4px">The paper that this one builds on, with the full map in hand. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Choosing the first farmers to teach</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">What happened when such ideas were tried in real villages. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
