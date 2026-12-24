@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constrained Pseudo-Market Equilibrium | The Analogist</title>
+<meta name="description" content="Some things may not be sold for money, such as school places or hospital posts. One can still hand out play money and let people buy chances with it. The authors show how such a market can also respect rules, for example that every region gets enough doctors.">
+<meta property="og:title" content="Constrained Pseudo-Market Equilibrium | The Analogist">
+<meta property="og:description" content="Some things may not be sold for money, such as school places or hospital posts. One can still hand out play money and let people buy chances with it. The authors show how such a market can also respect rules, for example that every region gets enough doctors.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model</p><h1>Constrained Pseudo-Market Equilibrium</h1><p>Federico Echenique, Antonio Miralles and Jun Zhang. <i>American Economic Review</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20201769" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0252</p></div></section>
+<section class="line1">In one line: some things may not be sold for money, such as school places or hospital posts. One can still hand out play money and let people buy chances with it. The authors show how such a market can also respect rules, for example that every region gets enough doctors.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A hundred buttons</h2>
+<p>Six people read aloud on Saturdays. All six wanted to read in the big hall in the valley. Nobody wanted to go up to the school on the hill, where two readers were needed.</p>
+<p>“We draw lots,” said Henrike.</p>
+<p>“Lots don’t know how much I want something,” said Osman.</p>
+<p>So Henrike gave everyone 100 buttons. “With these you buy chances. The hill costs nothing.”</p>
+<p>“And the hall?”</p>
+<p>“There is room for six in the hall. So it costs nothing too.”</p>
+<p>All six wrote down the hall. Henrike crossed it out again.</p>
+<p>“If two have to go up, only four can stay down,” she said slowly. “So there are only four places in the hall. Even if there are more chairs.”</p>
+<p>Now the hall had a price. At 100 buttons all six could still buy a whole place. At 150 buttons the money was enough for two thirds of a place each. Six times two thirds is four.</p>
+<p>“So I am in the hall in two weeks out of three,” Osman worked out. “And on the hill in the third.”</p>
+<p>“Like everyone else.”</p>
+<p>“And what if someone likes the hill?”</p>
+<p>“Then they keep their buttons. And the hall gets cheaper for you.”</p>
+<p>Osman counted his buttons again. “Has anyone asked the children on the hill whom they would like?”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The buttons</td><td>Play money that is worth nothing outside</td></tr>
+<tr><td>Buying chances</td><td>Shares of probability instead of whole places</td></tr>
+<tr><td>Two readers on the hill</td><td>A lower limit, for example for doctors in a region</td></tr>
+<tr><td>Only four in the hall</td><td>The same rule written as an upper limit</td></tr>
+<tr><td>150 buttons for the hall</td><td>The price of the rule, not the price of the chairs</td></tr>
+<tr><td>Everyone has the same chances</td><td>No envy among people who are treated the same by the rules</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there is one rule and one price. In the paper there can be very many rules at once, and each can have its own price. Osman’s last question also leads out of the model: hospitals and schools have no wishes of their own in it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Work places, school places and courses are often allocated without money. Hylland and Zeckhauser proposed a market with play money in 1979. Everyone gets the same amount and buys chances. That is fair, because everyone could have bought what the others have.</p>
+<h3>What they did</h3><p>But real allocation comes with rules. Rural regions need a minimum number of doctors. Schools should be mixed. If A shares a room with B, B must share with A.</p>
+<h3>What they found</h3><p>The authors put a price on the rules themselves. Whoever buys something that makes a shared limit tighter for others pays for it. Rules that affect only one person get no price.</p>
+<h3>Why it matters</h3><p>They prove that such a market always has a balance of supply and demand, under common assumptions. There is one in which nobody can be made better off without harming someone else or breaking a rule.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is the set of all allowed allocations. Also allowed is any lottery between them. So every lottery can really be carried out.</p>
+<p>Then the authors look only at the upper edge of this set. Lower limits turn into upper limits there: if at least two must go up the hill, at most four may stay down.</p>
+<p>Each limit that concerns several people gets a price. A price is above zero only if the limit is fully used.</p>
+<p>A standard mathematical theorem about fixed points shows that suitable prices exist. The key assumption is that people prefer every item to getting nothing. If a buyer has several equally good bundles, they take the cheapest.</p>
+<p>The authors go through hospital posts, mixed schools, roommates, courses and unpleasant tasks. There are no data in the paper.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">price for you = sum over shared limits of [ how much it counts there × price of the limit ]</p>
+<p style="max-width:66ch;margin-bottom:24px">You add up what your purchase costs others. If a purchase touches no scarce limit, it is free.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>how much it counts there</td><td>How strongly your purchase uses up a limit</td><td>1 per place in the hall</td></tr>
+<tr><td>price of the limit</td><td>How scarce the limit is; zero if there is room left</td><td>150 buttons</td></tr>
+<tr><td>budget</td><td>The play money of each person</td><td>100 buttons</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 100 / 150 = 2/3. That is the chance each reader can buy. Six times 2/3 gives exactly 4, the most that may stay in the valley. The numbers are from our story, not from the paper. There the budget is set to 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What a rule does to the price</h2>
+<p style="max-width:66ch;margin-bottom:18px">From our story: how many places in the hall the six readers can buy together</p>
+<div class="dbar"><span style="flex:0 0 9em">Demand at 100 buttons</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>6 places</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Demand at 120 buttons</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>5 places</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Demand at 150 buttons</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>4 places</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Allowed by the rule</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>4 places</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a market with play money can respect almost any set of rules. Suitable prices always exist under the assumptions made, and one resulting allocation wastes nothing.</li>
+<li>Nobody envies a person who is treated the same by the rules. If the rules do not distinguish between people, there is no envy at all.</li>
+<li>For regions with a minimum number of doctors, all doctors face the same prices. The popular regions simply cost more.</li>
+<li>The method also works for roommates. In the authors’ example with 3 people there is no stable set of pairs. Yet there is a market balance: each of the three outcomes, alone or with one of the two others, has a chance of 1/3.</li>
+<li>If people already own something, the market can break down when income comes only from that. A small extra amount of play money for all solves this. Then everyone ends up at least almost as well off as before.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not work if people must be given something they like less than nothing. For unpleasant tasks the authors use a detour: one buys the right not to do a task.</li>
+<li>Not every market balance is free of waste. The authors prove only that at least one good balance exists.</li>
+<li>They expect that in large markets it does not pay to misreport one’s wishes, but they do not prove it here.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows that the prices exist, not how a school office would find them. It mentions work according to which the calculation is hard.</li>
+<li>People must be able to weigh chances against each other. Whether they do this well with play money is not tested.</li>
+<li>We read the version of November 2020 on arXiv, not the printed article. We did not verify the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Pseudo-market</dt><dd style="margin:0 0 18px">A market with play money that has value only there.</dd>
+<dt style="font-weight:600">Constraint</dt><dd style="margin:0 0 18px">A rule that an allocation must follow.</dd>
+<dt style="font-weight:600">Floor</dt><dd style="margin:0 0 18px">A lower limit, for example at least two doctors.</dd>
+<dt style="font-weight:600">Ceiling</dt><dd style="margin:0 0 18px">An upper limit, for example at most four doctors.</dd>
+<dt style="font-weight:600">Pecuniary externality</dt><dd style="margin:0 0 18px">An effect on others that comes about because something becomes scarcer or dearer for them.</dd>
+<dt style="font-weight:600">Pareto efficient</dt><dd style="margin:0 0 18px">Nobody can be made better off without making someone else worse off.</dd>
+<dt style="font-weight:600">Envy-free</dt><dd style="margin:0 0 18px">Nobody would rather have what another person got.</dd>
+<dt style="font-weight:600">Endowment</dt><dd style="margin:0 0 18px">What a person already owns before the exchange.</dd>
+<dt style="font-weight:600">Individually rational</dt><dd style="margin:0 0 18px">Nobody ends up worse off than without taking part.</dd>
+<dt style="font-weight:600">Stable matching</dt><dd style="margin:0 0 18px">Pairs in which no two people would rather leave their partners for each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Echenique, F., Miralles, A., & Zhang, J. (2021). Constrained pseudo-market equilibrium. American Economic Review, 111(11), 3699–3732. https://doi.org/10.1257/aer.20201769</div>
+<div class="cite" data-cite="bib">@article{echenique2021constrained,
+  author  = {Echenique, Federico and Miralles, Antonio and Zhang, Jun},
+  title   = {Constrained Pseudo-Market Equilibrium},
+  journal = {American Economic Review},
+  volume  = {111},
+  number  = {11},
+  pages   = {3699--3732},
+  year    = {2021},
+  doi     = {10.1257/aer.20201769}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20201769" style="overflow-wrap:anywhere">10.1257/aer.20201769</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Repairing rough rules</p><a href="../TA-0251/"><b>Non-Optimal Mechanism Design</b></a><p style="font-size:17px;margin-top:4px">When the best allocation is too hard to calculate. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who finds whom</p><a href="../TA-0247/"><b>The Econometrics and Some Properties of Separable Matching Models</b></a><p style="font-size:17px;margin-top:4px">How to read a market of pairs. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
