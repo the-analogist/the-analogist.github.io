@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring for Waste | The Analogist</title>
+<meta name="description" content="Does it pay to check how public money is spent? In a large US program, every dollar spent on checking hospital bills saved the state 24 to 29 dollars. Most of this came from hospital stays that never took place. The author finds no sign that patients were harmed.">
+<meta property="og:title" content="Monitoring for Waste | The Analogist">
+<meta property="og:description" content="Does it pay to check how public money is spent? In a large US program, every dollar spent on checking hospital bills saved the state 24 to 29 dollars. Most of this came from hospital stays that never took place. The author finds no sign that patients were harmed.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public economics</a>, Records of 4.5 million checks of hospital stays paid by Medicare, a comparison of neighboring hospitals under different auditors, and emergency visits around midnight in Florida</p><h1>Monitoring for Waste: Evidence from Medicare Audits</h1><p>Maggie Shi. <i>The Quarterly Journal of Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/qje/qjad049" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0166</p></div></section>
+<section class="line1">In one line: does it pay to check how public money is spent? In a large US program, every dollar spent on checking hospital bills saved the state 24 to 29 dollars. Most of this came from hospital stays that never took place. The author finds no sign that patients were harmed.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The glazier’s lamp</h2>
+<p>The town of Rosen paid the glaziers for every window they replaced. So when a pane had a scratch, they put in a new one. Nobody meant to cheat. It was simply quicker than looking closely.</p>
+<p>Then the council hired Mr. Finch. He checked a few bills, and for each pane that had been sound, the glazier had to give the money back. Finch kept a tenth.</p>
+<p>After a year the treasurer looked into Finch’s tin. “Is that all?” she asked. “We could have saved ourselves the trouble.”</p>
+<p>“Look at the other book,” said Finch.</p>
+<p>In the other book were the bills for new windows. They had shrunk by far more than was in the tin.</p>
+<p>The treasurer went to the oldest glazier. “Are you leaving broken windows in the houses now?”</p>
+<p>“Come and see,” said the glazier. On his bench stood a lamp with a strong lens. “It cost me a week’s money. Now I can see whether a crack goes through or not.”</p>
+<p>“And do people come back with broken panes?”</p>
+<p>“No more often than before.”</p>
+<p>She let Finch go home early that winter. The lamp stayed on the bench, and the bills stayed small.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The council that pays for every pane</td><td>Medicare, the public insurance that pays hospitals for each stay</td></tr>
+<tr><td>Mr. Finch and his tenth</td><td>Private audit firms, paid a share of the money they bring back</td></tr>
+<tr><td>The coins in the tin</td><td>Payments taken back for past stays</td></tr>
+<tr><td>The smaller bills for windows</td><td>Stays that hospitals no longer started</td></tr>
+<tr><td>The lamp with the lens</td><td>Software that helps to judge if a stay is needed</td></tr>
+<tr><td>People coming back with broken panes</td><td>Patients who return to a hospital within 30 days</td></tr>
+<tr><td>Finch goes home, bills stay small</td><td>Fewer stays even after checks were cut back</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A broken window is easy to see the next day. Harm to a patient is not. The author can only see if people come back to a hospital, and for most of the study not whether they feel worse at home.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>States lose money on things that nobody needs. One answer is to check the bills. But checks can also do harm. Doctors may send away people who need care, and hospitals may drown in paperwork. There is little evidence on which side weighs more.</p>
+<h3>What they did</h3><p>Maggie Shi studies the largest checking program of Medicare, the US insurance for older people. From 2011, private firms went through hospital bills and took back money for stays that were not needed. Each firm had its own part of the country, and some were much stricter than others. So the author compares hospitals near a border between two firms.</p>
+<h3>What they found</h3><p>Where checks were stricter, hospitals took in fewer patients. One more percentage point of bills checked meant about 2% fewer stays by 2012. Hospitals cut mostly short stays. About nine tenths of the savings came from stays that did not happen, and only one tenth from money paid back. Office costs rose by 1.5%, but only for about a year. Hospitals also bought software that shows whether a stay is needed.</p>
+<h3>Why it matters</h3><p>Were patients harmed? A new rule in 2013 helps to answer this. It made checks more likely for people who came to the emergency room just after midnight. They were then taken in a little less often than people who came just before. But they did not return to a hospital more often.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first comparison uses 510 hospitals within 100 miles of a border between audit firms. Neighbors on both sides are followed from 2007 to 2015.</p>
+<p>A firm may check a hospital more because that hospital is wasteful. So the author does not use the hospital’s own rate. Instead, the paper uses the rate of all other hospitals in the same state, which shows how strict the firm is.</p>
+<p>The second comparison uses emergency visits in Florida between 9 in the evening and 3 in the morning. Stays over two midnights were safe from checks. People who came after midnight were less likely to reach two midnights.</p>
+<p>The key assumption is that both groups would have moved in the same way without the checks. As support, they show no different trends before the change. The author also finds no sign that hospitals changed the hour of arrival in their records. Patients with other insurance, for whom the rule did not count, show no effect.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Y<sub>v</sub> = β · 1[y ≥ 2013Q3] · 1[t ≥ 00:00] + W<sub>v</sub>′γ + λ<sub>hq</sub> + φ<sub>ht</sub> + ε<sub>v</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">What happens at an emergency visit depends on whether the patient came after midnight under the new rule, on the patient, on the hospital and season, and on the usual pattern of each hour in that hospital.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>v</sub></td><td>What happens at visit v, for example whether the patient is taken in</td><td>42% were taken in before the rule</td></tr>
+<tr><td>1[y ≥ 2013Q3]</td><td>Equals 1 once the rule holds, from the third quarter of 2013</td><td></td></tr>
+<tr><td>1[t ≥ 00:00]</td><td>Equals 1 if the patient came after midnight</td><td></td></tr>
+<tr><td>β</td><td>The extra change for patients after midnight</td><td>−0.007 for stays (standard error 0.001)</td></tr>
+<tr><td>W<sub>v</sub></td><td>Age, sex, earlier visits, number of long illnesses and so on</td><td></td></tr>
+<tr><td>λ<sub>hq</sub>, φ<sub>ht</sub></td><td>What is common to a hospital in a quarter, and to an hour in a hospital</td><td></td></tr>
+<tr><td>ε<sub>v</sub></td><td>Everything else</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β. It is −0.007 for being taken in, which is 0.7 percentage points or 1.7% less. For coming back within 30 days it is 0.001 with a standard error of 0.002, so no change can be seen.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Where the savings came from</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the money saved by the checks:</p>
+<div class="dbar"><span style="flex:0 0 9em">Stays that did not take place</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>89%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Payments taken back</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>11%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: each dollar spent on the checks saved 24 to 29 dollars of public money.</li>
+<li>By a rough count for the whole country, the program saved more than 9 billion dollars from 2011 to 2015.</li>
+<li>Short stays of up to two days fell by 4.6% by 2012 for each extra point of checks. Longer stays hardly changed.</li>
+<li>Hospitals spent 178 to 218 dollars on office work for every 1,000 dollars that Medicare saved.</li>
+<li>The software was put in more often, by 2.2 percentage points in 2012. In 2010, 59% of hospitals already had it.</li>
+<li>Patients of middle severity were most affected. In that group, stays fell by up to 25%, and still people did not come back more often.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>In the Florida data deaths cannot be seen. The author uses returns to a hospital as a sign of health.</li>
+<li>The patient results are for emergency visits near midnight in one state. The hospital results cover all kinds of stays.</li>
+<li>The total for the country rests on strong assumptions.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>After 2013 the drop in stays is less precise, and in 2014 and 2015 it can no longer be told apart from zero.</li>
+<li>The return per dollar depends on how much money hospitals got back in a later deal. If they got nothing back, savings from missing stays are 72% of the total, not 89%.</li>
+<li>For patients kept for observation, the text reports a rise of 14%, while the table gives 16.67%.</li>
+<li>We read the free author manuscript. The online appendix is a separate file that we have not read.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Audit</dt><dd style="margin:0 0 18px">A check of bills and records by someone from outside.</dd>
+<dt style="font-weight:600">Deterrence</dt><dd style="margin:0 0 18px">When people change what they do because they may be checked.</dd>
+<dt style="font-weight:600">Medicare</dt><dd style="margin:0 0 18px">Public health insurance in the US, mainly for older people.</dd>
+<dt style="font-weight:600">Compliance cost</dt><dd style="margin:0 0 18px">What it costs a firm to follow the rules and prove it.</dd>
+<dt style="font-weight:600">Contingency fee</dt><dd style="margin:0 0 18px">Pay that is a share of the money brought back.</dd>
+<dt style="font-weight:600">Difference-in-differences</dt><dd style="margin:0 0 18px">A comparison of how two groups change over time, when only one of them is affected.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that changes the cause, but has no other path to the result.</dd>
+<dt style="font-weight:600">Inpatient stay</dt><dd style="margin:0 0 18px">When a patient is formally taken into the hospital.</dd>
+<dt style="font-weight:600">Observation</dt><dd style="margin:0 0 18px">Watching a patient in the hospital without a formal stay.</dd>
+<dt style="font-weight:600">Marginal patient</dt><dd style="margin:0 0 18px">A patient for whom the decision could go either way.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Shi, M. (2024). Monitoring for waste: Evidence from Medicare audits. The Quarterly Journal of Economics, 139(2), 993–1049. https://doi.org/10.1093/qje/qjad049</div>
+<div class="cite" data-cite="bib">@article{shi2024monitoring,
+  author  = {Shi, Maggie},
+  title   = {Monitoring for Waste: Evidence from Medicare Audits},
+  journal = {The Quarterly Journal of Economics},
+  volume  = {139},
+  number  = {2},
+  pages   = {993--1049},
+  year    = {2024},
+  doi     = {10.1093/qje/qjad049}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/qje/qjad049" style="overflow-wrap:anywhere">10.1093/qje/qjad049</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do better hospitals get more patients?</p><a href="../TA-0164/"><b>Health Care Exceptionalism? Performance and Allocation in the US Health Care Sector</b></a><p style="font-size:17px;margin-top:4px">Quality and growth in 306 hospital markets. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a paper form change a crisis?</p><a href="../TA-0142/"><b>Origins of the Opioid Crisis and Its Enduring Impacts</b></a><p style="font-size:17px;margin-top:4px">States with stricter forms for doctors, and what followed. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
