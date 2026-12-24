@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Aversion and Insurance Propensity | The Analogist</title>
+<meta name="description" content="What does it mean to dislike risk? Textbooks answer with averages. The authors answer with insurance. Someone dislikes risk exactly when they prefer the payment that arrives on their own bad days to an equally large, equally likely payment on other days.">
+<meta property="og:title" content="Risk Aversion and Insurance Propensity | The Analogist">
+<meta property="og:description" content="What does it mean to dislike risk? Textbooks answer with averages. The authors answer with insurance. Someone dislikes risk exactly when they prefer the payment that arrives on their own bad days to an equally large, equally likely payment on other days.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Microeconomics</a>, A mathematical model</p><h1>Risk Aversion and Insurance Propensity</h1><p>Fabio Maccheroni, Massimo Marinacci, Ruodu Wang and Qinyu Wu. <i>American Economic Review</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20231529" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0253</p></div></section>
+<section class="line1">In one line: what does it mean to dislike risk? Textbooks answer with averages. The authors answer with insurance. Someone dislikes risk exactly when they prefer the payment that arrives on their own bad days to an equally large, equally likely payment on other days.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rain ticket</h2>
+<p>On the square stood a man with two kinds of tickets. Each cost 15. The blue one paid 40 if it rained on Saturday. The red one paid 40 if it was hotter than thirty degrees.</p>
+<p>“Both happen equally often,” he said. “One Saturday in four.”</p>
+<p>Ingeborg ran the bowling lawn. On a good Saturday she took in 100, in the rain 60. Heat did not bother her guests.</p>
+<p>“Blue,” she said.</p>
+<p>Her brother Mats laughed. “On average the blue one brings you 10. And you pay 15 for it?”</p>
+<p>“Yes, it is too expensive. Maybe I won’t take any. But if I have to choose one, then blue.”</p>
+<p>“Why? The red one pays the same.”</p>
+<p>“But when?” She drew it on a beer mat. With blue she had 85 left every Saturday. With red she had 45 in the rain and 125 in the heat.</p>
+<p>Mats sold smoked trout. In the heat nobody came to him. He looked at the beer mat for a long time.</p>
+<p>“Then I would take red,” he said.</p>
+<p>“Although it pays the same?”</p>
+<p>“Because it pays the same.”</p>
+<p>The man with the tickets had been listening. “So you are both cautious,” he said. “I would never have seen that from the price.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rain in Ingeborg’s case</td><td>The risk a person already carries</td></tr>
+<tr><td>The blue ticket</td><td>Full insurance: it pays exactly when the loss occurs</td></tr>
+<tr><td>The red ticket</td><td>A payment with the same chances that comes at the wrong time</td></tr>
+<tr><td>The price of 15 for both</td><td>The premium, which may also be too high</td></tr>
+<tr><td>Mats takes red</td><td>The same payment is insurance for one person and not for another</td></tr>
+<tr><td>“From the price”</td><td>The old test only works at a fair price</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there is one choice between two tickets. The proof needs such choices for all risks and all prices. A single choice does not yet show what a person is like.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A person is called risk averse if they prefer the average amount for certain to a gamble. In insurance terms: they buy full cover if it costs exactly the expected loss. But real insurance costs more. If someone refuses it, one learns little about them.</p>
+<h3>What they did</h3><p>The authors therefore compare two contracts at the same price. Both pay the same amounts with the same chances. One pays when the person has a loss. The other pays independently of that or at other times.</p>
+<h3>What they found</h3><p>They prove two equivalences. Whoever always prefers the full insurance is risk averse in the usual sense. Whoever also always prefers a partial insurance is risk averse in a stricter sense that is also well known.</p>
+<h3>Why it matters</h3><p>So risk aversion can be described without the word average. And the description covers many models of behavior, including some that contradict the classic theory.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is pure theory. A preference is a ranking of uncertain payments. It must be consistent. Whoever ranks A above B and B above C must also rank A above C.</p>
+<p>The key assumption is that only amounts and chances count. Two payments with the same chances are equally good to someone who carries no other risk.</p>
+<p>The central building block is a new result on chance. Every uncertain amount with average zero can be written as the difference of two amounts that have the same chances.</p>
+<p>For the stricter version, the authors break a big difference in risk into many small steps. For each step they build a fitting insurance.</p>
+<p>They also compare two people. Whoever pays more for the insurance instead of the other contract is the more risk averse one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">own income + insurance is at least as good as own income + equal payment at another time</p>
+<p style="max-width:66ch;margin-bottom:24px">On both sides stand the same income and the same price. Only the moment of the payment differs.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>own income</td><td>What the person has without a contract</td><td>100, but 60 in the rain</td></tr>
+<tr><td>insurance</td><td>A payment that balances the loss, minus the price</td><td>40 in the rain, minus 15</td></tr>
+<tr><td>equal payment at another time</td><td>Same amount, same chance, same price</td><td>40 in the heat, minus 15</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the average of 85 on both sides. Insured, Ingeborg always has 85. With the red ticket she has 45, 125, 85 and 85 in four typical Saturdays, which is also 85 on average. So the difference is only in the ups and downs. The numbers are from our story; the paper has a similar example with wine and rice.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Same payment, different moment</h2>
+<p style="max-width:66ch;margin-bottom:18px">From our story: what Ingeborg has left on a Saturday</p>
+<div class="dbar"><span style="flex:0 0 9em">Blue ticket, any weather</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>85</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Red ticket, rain</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>45</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Red ticket, normal weather</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>85</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Red ticket, heat</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>125</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: risk aversion in the usual sense and a liking for full insurance are the same thing. Each follows from the other.</li>
+<li>The stricter kind of risk aversion equals a liking for partial insurance. It does not matter whether this covers a share of the loss or only the part above a fixed amount.</li>
+<li>So whoever always likes one common type of partial insurance also always likes the other. The authors note that this fits people who hold both types of contract.</li>
+<li>The same holds in comparisons. One person is more risk averse than another exactly when they would pay more for the insurance.</li>
+<li>If the moment of the payment never matters to a person, and more money is always better, then they look only at the average.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results are proofs, not observations. The authors say that common contracts may support their view, not that they prove it.</li>
+<li>For some extremely uncertain amounts there is no average. The insurance view could work there too, but the authors leave that for later.</li>
+<li>To test the idea with real people, one would need many prices. The authors show that one fixed rule for prices is enough in theory.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real people may not know how likely a loss is. In the paper all chances are known.</li>
+<li>Real contracts differ in more than timing: trust, paperwork, small print. The paper leaves this out.</li>
+<li>We read the version of February 2025 on arXiv, not the printed article. We did not verify the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Risk averse</dt><dd style="margin:0 0 18px">Preferring a certain amount to a gamble with the same average.</dd>
+<dt style="font-weight:600">Premium</dt><dd style="margin:0 0 18px">The price of an insurance.</dd>
+<dt style="font-weight:600">Actuarially fair</dt><dd style="margin:0 0 18px">A premium that is exactly as high as the expected loss.</dd>
+<dt style="font-weight:600">Full insurance</dt><dd style="margin:0 0 18px">It covers the whole loss.</dd>
+<dt style="font-weight:600">Partial insurance</dt><dd style="margin:0 0 18px">It covers only a part of the loss.</dd>
+<dt style="font-weight:600">Deductible</dt><dd style="margin:0 0 18px">The first part of a loss, which one bears oneself.</dd>
+<dt style="font-weight:600">Equally distributed</dt><dd style="margin:0 0 18px">Two payments with the same amounts and the same chances.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How strongly two things move together. Here: payment and loss.</dd>
+<dt style="font-weight:600">Hedge</dt><dd style="margin:0 0 18px">A contract that pays when other things go badly.</dd>
+<dt style="font-weight:600">Law invariance</dt><dd style="margin:0 0 18px">Only amounts and chances count for the ranking, not the event behind them.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Maccheroni, F., Marinacci, M., Wang, R., & Wu, Q. (2025). Risk aversion and insurance propensity. American Economic Review, 115(5), 1597–1649. https://doi.org/10.1257/aer.20231529</div>
+<div class="cite" data-cite="bib">@article{maccheroni2025risk,
+  author  = {Maccheroni, Fabio and Marinacci, Massimo and Wang, Ruodu and Wu, Qinyu},
+  title   = {Risk Aversion and Insurance Propensity},
+  journal = {American Economic Review},
+  volume  = {115},
+  number  = {5},
+  pages   = {1597--1649},
+  year    = {2025},
+  doi     = {10.1257/aer.20231529}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20231529" style="overflow-wrap:anywhere">10.1257/aer.20231529</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is caution the same everywhere?</p><a href="../TA-0157/"><b>How General Are Risk Preferences? Choices under Uncertainty in Different Domains</b></a><p style="font-size:17px;margin-top:4px">Risk in different areas of life. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Risk in a big survey</p><a href="../TA-0195/"><b>Risk Preferences in the PSID: Individual Imputations and Family Covariation</b></a><p style="font-size:17px;margin-top:4px">How one measures willingness to take risks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
