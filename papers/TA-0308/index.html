@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanism Design With Limited Commitment | The Analogist</title>
+<meta name="description" content="If I cannot promise what I will do next year, then everything I learn about you today can be used against you, and you know it. So good rules must settle two things: who gets what, and how much is found out. The paper shows how to work out both together.">
+<meta property="og:title" content="Mechanism Design With Limited Commitment | The Analogist">
+<meta property="og:description" content="If I cannot promise what I will do next year, then everything I learn about you today can be used against you, and you know it. So good rules must settle two things: who gets what, and how much is found out. The paper shows how to work out both together.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical proof about rules that can be changed tomorrow</p><h1>Mechanism Design With Limited Commitment</h1><p>Laura Doval and Vasiliki Skreta. <i>Econometrica</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16846" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0308</p></div></section>
+<section class="line1">In one line: if I cannot promise what I will do next year, then everything I learn about you today can be used against you, and you know it. So good rules must settle two things: who gets what, and how much is found out. The paper shows how to work out both together.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The carved sleigh</h2>
+<p>Mrs. Dahl had a carved sleigh to sell. In December she asked a high price. If nobody bought it, she always came down in February, and the whole town knew it.</p>
+<p>“What would you give for it?” she asked every visitor.</p>
+<p>“Oh, I hardly want it,” said every visitor, and looked at the runners a little too long.</p>
+<p>She complained to the postmaster, Mr. Berg. “They lie to me.”</p>
+<p>“What would you do with the truth?”</p>
+<p>“I’d know whom to ask for more.”</p>
+<p>“There you are,” said Mr. Berg.</p>
+<p>He offered to stand in between. People could tell him, and only him, how much they wanted the sleigh. The very keen would get it at the full price. For those a little less keen he would roll a die, and only sometimes would they be allowed to buy. The rest would get nothing.</p>
+<p>“And what will you tell me?” asked Mrs. Dahl.</p>
+<p>“Whether it is sold. Nothing more.”</p>
+<p>She did not like it. But when the sleigh was still there at New Year, she noticed something. She could not tell if the people who came by were lukewarm or had just been unlucky with the die. So she saw no reason to come down much in February.</p>
+<p>And since the town understood this too, more people went to Mr. Berg in December.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Mrs. Dahl</td><td>A seller who can set the rules today but not promise those of tomorrow</td></tr>
+<tr><td>“I hardly want it”</td><td>Hiding the truth, since it would be used later</td></tr>
+<tr><td>Mr. Berg</td><td>The mechanism: it hears everything and passes on only part</td></tr>
+<tr><td>The die</td><td>Selling only sometimes to buyers in the middle</td></tr>
+<tr><td>Lukewarm or unlucky?</td><td>The seller’s belief about buyers, which the rules have shaped</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper there is no postmaster with a will of his own. The seller sets up the arrangement and can see how it works, but not what a buyer told it. Whether real sellers can tie their own hands in this way is another matter.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists like to assume that the maker of rules can bind himself for good. Then the best rules are found with a well-known tool: let people tell the truth and make it worth their while. But a seller, a state or an employer can often change the terms later. In that case the tool breaks down, since nobody wants to reveal what may be used against them.</p>
+<h3>What they did</h3><p>The authors build a new tool for this case. They prove that one simple type of rule is enough. People report the truth. The rule then gives out two things: a result, and a belief, which is just what the rule maker may learn. Whatever could be reached with complicated rules can be reached with these.</p>
+<h3>What they found</h3><p>They use it on a seller with one lasting good and two periods. Fixed prices, long thought best, can be beaten if the seller is patient. Selling only sometimes to buyers in the middle is better, as it keeps the seller from learning too much.</p>
+<h3>Why it matters</h3><p>The tool can help to study taxes, insurance or environmental rules where promises do not last.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is pure theory. The result is a theorem with proof, first for a list of possible types and then for a whole range.</p>
+<p>One side sets the rules in each period and is bound by them for that period only. The other side knows something private that never changes.</p>
+<p>Both sides look ahead and draw the right conclusions from what they see.</p>
+<p>A key assumption is that both sides see what the rule gives out, while the report itself stays hidden.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">μ<sub>1</sub> = Σ (chance of each outcome) × (belief after it)</p>
+<p style="max-width:66ch;margin-bottom:24px">Averaged over all outcomes, what the seller comes to believe must equal what was believed at the start.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>μ<sub>1</sub></td><td>The belief before anything happens</td><td>6 of 12 buyers are keen: 0.5</td></tr>
+<tr><td>chance of each outcome</td><td>How often the rule leads there</td><td>sold: 2/12; not sold: 10/12</td></tr>
+<tr><td>belief after it</td><td>Share of keen buyers, given that outcome</td><td>sold: 1; not sold: 4/10</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers are our own example. Six buyers would pay 10 and six would pay 4. If all keen buyers are served in December, only the others are left, and the price falls to 4. If two of the six are served, four of the ten left are keen. The number that matters is 0.4: asking 10 from four buyers now brings as much as asking 4 from all ten. The seller no longer gains by cutting the price.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does “not sold” tell the seller?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example: share of keen buyers among those left over.</p>
+<div class="dbar"><span style="flex:0 0 9em">Before anything happens</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">A third of the keen were served</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>40%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All of the keen were served</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the search for the best rules can be limited to one simple type. In it people take part and tell the truth, and the rule states what its maker now believes.</li>
+<li>How much is learned becomes part of the design. It is chosen openly, along with who gets what.</li>
+<li>When there are only finitely many types of people, a finite number of different messages is enough.</li>
+<li>A patient seller with two periods can do better than with fixed prices, under standard conditions on what buyers would pay. The better plan serves keen buyers for sure and those in the middle only sometimes.</li>
+<li>The authors do not claim that this plan is the very best one. Finding that is left open.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof needs both sides to see the message that the rule gives out. What happens if only the seller sees it is an open question.</li>
+<li>With more than two periods it is not clear whether the seller gains, since there are also more ways to break away from the plan.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There are no data. The paper does not show how often real sellers use such rules.</li>
+<li>We read the December 2021 version on arXiv and left out the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A set of rules that turns what people say into who gets what.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">Being bound by a promise about the future.</dd>
+<dt style="font-weight:600">Limited commitment</dt><dd style="margin:0 0 18px">Being bound only for now.</dd>
+<dt style="font-weight:600">Private information</dt><dd style="margin:0 0 18px">Something that only one side knows.</dd>
+<dt style="font-weight:600">Revelation principle</dt><dd style="margin:0 0 18px">The result that one can limit the search to rules under which people tell the truth.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What one thinks after seeing new evidence.</dd>
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">The right way to update a belief with new evidence.</dd>
+<dt style="font-weight:600">Rationing</dt><dd style="margin:0 0 18px">Not serving everybody who would buy at the price.</dd>
+<dt style="font-weight:600">Durable good</dt><dd style="margin:0 0 18px">Something that lasts, so that one can wait to buy it.</dd>
+<dt style="font-weight:600">Incentive compatible</dt><dd style="margin:0 0 18px">A rule under which telling the truth pays.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Doval, L., & Skreta, V. (2022). Mechanism design with limited commitment. Econometrica, 90(4), 1463–1500. https://doi.org/10.3982/ecta16846</div>
+<div class="cite" data-cite="bib">@article{doval2022mechanism,
+  author  = {Doval, Laura and Skreta, Vasiliki},
+  title   = {Mechanism Design With Limited Commitment},
+  journal = {Econometrica},
+  volume  = {90},
+  number  = {4},
+  pages   = {1463--1500},
+  year    = {2022},
+  doi     = {10.3982/ecta16846}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16846" style="overflow-wrap:anywhere">10.3982/ecta16846</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How to sell what you know</p><a href="../TA-0296/"><b>How to Sell Hard Information</b></a><p style="font-size:17px;margin-top:4px">Another seller who has to decide what a test should reveal. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Rules that are good enough</p><a href="../TA-0251/"><b>Non-Optimal Mechanism Design</b></a><p style="font-size:17px;margin-top:4px">What to do when the best rules are too hard to use. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

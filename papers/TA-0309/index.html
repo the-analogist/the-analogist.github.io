@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invidious Comparisons | The Analogist</title>
+<meta name="description" content="Top lists of schools, hospitals and teachers mix real quality with luck. When luck is as large as the real differences, about half of the names in the top tenth do not belong there. Better methods help a little. The most honest step is often to print a shorter list.">
+<meta property="og:title" content="Invidious Comparisons | The Analogist">
+<meta property="og:description" content="Top lists of schools, hospitals and teachers mix real quality with luck. When luck is as large as the real differences, about half of the names in the top tenth do not belong there. Better methods help a little. The most honest step is often to print a shorter list.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health</a>, New rules for making top lists, tried on 3,230 kidney centers in the United States</p><h1>Invidious Comparisons: Ranking and Selection as Compound Decisions</h1><p>Jiaying Gu and Roger Koenker. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta19304" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0309</p></div></section>
+<section class="line1">In one line: top lists of schools, hospitals and teachers mix real quality with luck. When luck is as large as the real differences, about half of the names in the top tenth do not belong there. Better methods help a little. The most honest step is often to print a shorter list.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The ten best fishing guides</h2>
+<p>Every spring the Fjord Post printed a list of the ten best fishing guides, ranked by the average catch of their guests.</p>
+<p>Last year a certain Mr. Moe came first. He had taken out three trips. On one of them a school of cod had more or less jumped aboard. Old Mrs. Rasch, with two hundred trips behind her, was number twelve, as always.</p>
+<p>This spring Mr. Moe was number forty.</p>
+<p>“What did he do wrong?” asked the new editor.</p>
+<p>“Nothing,” said the woman who made the list. “Last year he did nothing right, either.”</p>
+<p>She had begun to write a second number after each name: how sure she was that the guide truly belonged among the best. After Mr. Moe she had put a small number. After Mrs. Rasch it was a big one, though her average was lower.</p>
+<p>“Then let’s rank by that,” said the editor.</p>
+<p>“You can. But look at number five and down. I’d be guessing. Every other name would be wrong.”</p>
+<p>“We have always had ten.”</p>
+<p>“We have always been wrong, too,” she said. “People just didn’t write in about it.”</p>
+<p>That spring the list had four names. Below it there was white space, and the editor got more letters than ever before.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Mr. Moe’s three trips</td><td>A result based on few cases, so with much luck in it</td></tr>
+<tr><td>Mrs. Rasch’s two hundred trips</td><td>A result one can trust more</td></tr>
+<tr><td>The number after each name</td><td>The chance that someone truly belongs to the best group</td></tr>
+<tr><td>Every other name wrong</td><td>The false discovery rate</td></tr>
+<tr><td>Four names instead of ten</td><td>A list limited by how many errors one accepts</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nobody is hurt by a wrong guide. A wrong grade for a kidney center can turn patients away or hide a danger. The paper does not say which error is worse. Its rules let the user set the limit.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People love rankings, and officials use them to reward or to close things. But each score holds some luck, and small units have more of it. Whoever picks the highest scores also picks the luckiest.</p>
+<h3>What they did</h3><p>The authors treat all the units together. From the whole set of scores they estimate how true quality is spread. Then they work out for each unit the chance that it belongs to, say, the best tenth, and they choose by this chance. They can also set a limit on the share of wrong names. They test the rules on made-up data and on 3,230 centers for kidney dialysis, ranked by deaths compared with what was expected.</p>
+<h3>What they found</h3><p>In the data for 2004 to 2006, 22% of centers would get the top grade. About 43% of them would probably not deserve it. If at most 20% wrong names are allowed, the list shrinks from 711 centers to 230.</p>
+<h3>Why it matters</h3><p>The better rules lower the error rate only slightly. Much of the uncertainty cannot be removed, and rankings should say so.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each center the authors take the number of deaths and the number expected, given how ill its patients were. They use three years at a time.</p>
+<p>A center with few patients has a less precise score. The method takes this into account.</p>
+<p>How true quality is spread is read from the data, without assuming a bell curve.</p>
+<p>The new rules are compared with simple ones: raw scores, p-values, and scores pulled toward the average.</p>
+<p>The key assumptions are that quality stays the same for three years and that the expected number of deaths is right.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">v = P(true quality in the top group | score)</p>
+<p style="max-width:66ch;margin-bottom:24px">The chance that a unit really belongs to the best, given what we saw. Units are ranked by v.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v</td><td>How sure we can be about this unit</td><td>between 0 and 1</td></tr>
+<tr><td>top group</td><td>The share one wants to pick</td><td>for example the best 22%</td></tr>
+<tr><td>score</td><td>The measured result and its precision</td><td>deaths compared with expected deaths</td></tr>
+<tr><td>1 − v</td><td>The chance that naming this unit is a mistake</td><td>its average over the list is the error rate</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the average of 1 − v over all names on the list. For the kidney centers with the top grade it is about 0.43. To bring it down to 0.20, one has to drop two thirds of the names.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Where are the top centers three years later?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Centers with grade A, by their grade in the next three-year period.</p>
+<div class="dbar"><span style="flex:0 0 9em">A again</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>44.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">B</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:74%"></i><span>32.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">C</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>20.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">D</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>2.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">F</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: choosing by the chance of belonging to the top works better than the usual rules when some scores are less precise than others. The gain is real but often small.</li>
+<li>If luck and true differences are equally large, slightly more than half of a “top 10%” list is wrong. Even a perfect rule could not do much better.</li>
+<li>Among the kidney centers named as the worst 4%, about 52% to 55% would be named wrongly, whatever the rule.</li>
+<li>Grades do not last. Only 44% of centers with an A keep it in the next period, and 33% of those with an F stay there.</li>
+<li>The gain from the new method is larger when true quality is not spread like a bell curve, for example when a few units are far better than the rest.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors looked at one number per center, although quality has many sides.</li>
+<li>They did not let the precision of the scores be unknown in the kidney data, because they did not want to assume that centers stay the same for long.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The error rates are themselves estimates. They depend on the estimated spread of true quality.</li>
+<li>We read the September 2021 version on arXiv and left out the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ranking</dt><dd style="margin:0 0 18px">Putting things in order from best to worst.</dd>
+<dt style="font-weight:600">Selection</dt><dd style="margin:0 0 18px">Picking a group, such as the best tenth.</dd>
+<dt style="font-weight:600">False discovery rate</dt><dd style="margin:0 0 18px">The share of picked names that do not belong there.</dd>
+<dt style="font-weight:600">Noise</dt><dd style="margin:0 0 18px">The part of a score that comes from luck.</dd>
+<dt style="font-weight:600">Empirical Bayes</dt><dd style="margin:0 0 18px">Using all units together to judge each one better.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling uncertain scores toward the average.</dd>
+<dt style="font-weight:600">Posterior probability</dt><dd style="margin:0 0 18px">The chance of something after seeing the data.</dd>
+<dt style="font-weight:600">Dialysis</dt><dd style="margin:0 0 18px">Cleaning the blood by machine when the kidneys fail.</dd>
+<dt style="font-weight:600">Standardized mortality rate</dt><dd style="margin:0 0 18px">Deaths divided by the number expected for such patients.</dd>
+<dt style="font-weight:600">Bell curve</dt><dd style="margin:0 0 18px">The normal distribution: most values near the middle, few far away.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gu, J., & Koenker, R. (2023). Invidious comparisons: Ranking and selection as compound decisions. Econometrica, 91(1), 1–41. https://doi.org/10.3982/ecta19304</div>
+<div class="cite" data-cite="bib">@article{gu2023invidious,
+  author  = {Gu, Jiaying and Koenker, Roger},
+  title   = {Invidious Comparisons: Ranking and Selection as Compound Decisions},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {1},
+  pages   = {1--41},
+  year    = {2023},
+  doi     = {10.3982/ecta19304}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta19304" style="overflow-wrap:anywhere">10.3982/ecta19304</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Judging health plans by who survives</p><a href="../TA-0290/"><b>Mortality Effects and Choice Across Private Health Insurance Plans</b></a><p style="font-size:17px;margin-top:4px">A ranking problem where the authors find a way to test the scores. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why hospitals differ so much</p><a href="../TA-0291/"><b>Identifying Sources of Inefficiency in Healthcare</b></a><p style="font-size:17px;margin-top:4px">Another look at whether measured differences are real. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
