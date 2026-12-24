@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring as Exploration | The Analogist</title>
+<meta name="description" content="Many firms use a computer program to pick which applicants to interview. A program that also gives a chance to unusual applicants did about as well as one that only trusts past data. Both beat human recruiters. But only the curious program picked more Black and Hispanic applicants.">
+<meta property="og:title" content="Hiring as Exploration | The Analogist">
+<meta property="og:description" content="Many firms use a computer program to pick which applicants to interview. A program that also gives a chance to unusual applicants did about as well as one that only trusts past data. Both beat human recruiters. But only the curious program picked more Black and Hispanic applicants.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor economics</a>, Job applications to one large firm in the United States, 2016 to 2019</p><h1>Hiring as Exploration</h1><p>Danielle Li, Lindsey Raymond and Peter Bergman. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdaf040" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0041</p></div></section>
+<section class="line1">In one line: many firms use a computer program to pick which applicants to interview. A program that also gives a chance to unusual applicants did about as well as one that only trusts past data. Both beat human recruiters. But only the curious program picked more Black and Hispanic applicants.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The tea buyer</h2>
+<p>A tea buyer visits the market each week and may take home only a few boxes. For years this buyer has bought from the same three villages. Their tea is good, and the notebook is full of notes about it.</p>
+<p>Tea from other villages is there too. The notebook says little about it: one box, years ago, and it was fair. A careful buyer looks at the notebook and goes back to the three villages. The notebook gets thicker, but only on the pages that were already full.</p>
+<p>Another buyer uses the notebook too, but adds one rule. The less I know about a tea, the more I let it surprise me. So a few boxes each week come from places that are nearly unknown.</p>
+<p>Some of them are poor, and the buyer notes that as well. Others are very good, and nobody else has found them yet.</p>
+<p>After a year, both buyers have good tea at home. But only one of them knows the whole market.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Boxes of tea</td><td>Applicants for a job</td></tr>
+<tr><td>Taking a box home</td><td>Inviting someone to an interview</td></tr>
+<tr><td>The notebook</td><td>Data on past applicants and who was hired</td></tr>
+<tr><td>The careful buyer</td><td>A program that picks the highest predicted chance (supervised learning)</td></tr>
+<tr><td>The buyer who adds a rule</td><td>A program that gives a bonus for being less known (upper confidence bound)</td></tr>
+<tr><td>A good tea</td><td>An applicant who gets an offer and accepts it</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tea does not mind being tested. For a person, an interview is a chance at a career. And “good” here means what this firm decided, so it may carry the firm’s own mistakes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Firms get many applications for each job. At the firm in this study it is about 200, and 95% are turned down after one look at the resume. More and more firms leave this first step to an algorithm.</p>
+<p>A normal algorithm learns from the past. If few people from a group were interviewed before, it knows little about them and may keep passing them over.</p>
+<h3>What they did</h3><p>The authors use 88,666 applications for jobs in business and data analysis. They train two algorithms on the years 2016 and 2017. Then they let them choose among applicants from 2018 and early 2019.</p>
+<p>The first one picks people with the best predicted chance to be hired. The second one adds a bonus for people who differ from those seen before. Nobody was really hired by these programs. It is a test on past data.</p>
+<h3>What they found</h3><p>Of those picked by human recruiters, 10% were hired after the interviews. For the normal algorithm the estimate is 32%. For the one with the bonus it is 27%.</p>
+<p>The big difference is in who gets a chance. Black and Hispanic applicants were 9.4% of those chosen by people, 4.2% with the normal algorithm, and 24.3% with the bonus.</p>
+<h3>Why it matters</h3><p>The human recruiters did not simply give up some quality for more diversity. They missed good people from every group. That leaves room to do better on both sides.</p>
+<p>A bonus for the unknown also pays off when the world changes. In a simulation, the curious algorithm noticed sooner when a group of applicants got better.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There is a difficulty. We only know who would be hired if that person had an interview. For applicants whom the algorithm wants but the recruiters turned down, the answer is missing.</p>
+<p>The authors get around this in three ways. First, they look only at people who had an interview. There, a high score from the algorithm goes with more hires. A high score from a model of human choices does not.</p>
+<p>Second, they use people who look alike on paper. If a similar applicant had an interview, that result stands in for the missing one. The key assumption is that recruiters did not know more than the data show. This is plausible, because recruiters saw only the online form and never met the applicant.</p>
+<p>Third, they use luck. Applicants were assigned to recruiters by chance, and some recruiters are more generous. So the authors can study people who got an interview only thanks to a generous recruiter. Among them, those with a high score were hired more often.</p>
+<p>The strict recruiters did not end up with better hires than the generous ones. This supports the key assumption.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">s(X) = Ê[Y | X; D] + α B(X; D)</p>
+<p style="max-width:66ch;margin-bottom:24px">The score of an applicant is the best guess of the chance to be hired, plus a bonus for how little is known about people like this.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td><i>s(X)</i></td><td>Score of an applicant with the facts X</td><td>The highest scores get an interview</td></tr>
+<tr><td><i>X</i></td><td>What the application says</td><td>Schooling, work, type of job, race, gender and more</td></tr>
+<tr><td><i>Y</i></td><td>Hired or not after an interview</td><td>1 for yes, 0 for no</td></tr>
+<tr><td><i>D</i></td><td>The data collected so far</td><td>Grows after every 100 applicants</td></tr>
+<tr><td><i>Ê[Y | X; D]</i></td><td>The best guess from past data</td><td>The normal algorithm uses only this part</td></tr>
+<tr><td><i>B(X; D)</i></td><td>The bonus for exploring</td><td>High if X is rare in the data</td></tr>
+<tr><td><i>α</i></td><td>The weight of the bonus</td><td>Set to 1.96</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is α. With α = 0 this is the normal algorithm. With 1.96, the score is close to the top end of a 95% confidence interval: the best that is still likely for this person.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Similar quality, very different people</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of applicants chosen for an interview who are Black or Hispanic:</p>
+<div class="dbar"><span style="flex:0 0 9em">Human recruiters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39%"></i><span>9.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Normal algorithm</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>4.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Algorithm with a bonus</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>24.3%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the bonus, 27% of the chosen applicants would be hired, compared with 10% for human recruiters and 32% for the normal algorithm.</li>
+<li>The share of Black and Hispanic applicants rose from 9.4% to 24.3% with the bonus, and fell to 4.2% without it.</li>
+<li>Both algorithms chose more women: 41% (normal) and 38% (with bonus), compared with 34%.</li>
+<li>If the algorithm with the bonus does not see race and gender, the share of Black and Hispanic applicants is 14%. That is still more than with people.</li>
+<li>A fixed quota did worse. Only about 10% of those chosen would be hired.</li>
+<li>For the few workers with a rating on the job, a high score from recruiters did not go with better ratings.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Being hired is not the same as being good at the job. Job ratings exist for only a small number of workers.</li>
+<li>The programs could learn only from applicants whom the recruiters had also interviewed.</li>
+<li>The test covers less than a year and a half, so learning over a long time is seen only in simulations.</li>
+<li>If all firms used such a program, the results could change, because they would compete for the same people.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>This is one firm that hires people with a degree for well-paid jobs. Other jobs may be different.</li>
+<li>“Hired” depends on managers in this firm. If they judge unfairly, the algorithm learns from that.</li>
+<li>In some countries it is not allowed to use race or gender in such a score.</li>
+<li>We read the November 2024 version on arXiv, without most of its appendix. The published text may differ in small ways.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">A fixed set of steps that a computer follows to solve a task.</dd>
+<dt style="font-weight:600">Supervised learning</dt><dd style="margin:0 0 18px">A program that learns from past examples where the answer is known.</dd>
+<dt style="font-weight:600">Exploitation</dt><dd style="margin:0 0 18px">Using what you already know works.</dd>
+<dt style="font-weight:600">Exploration</dt><dd style="margin:0 0 18px">Trying something less known in order to learn.</dd>
+<dt style="font-weight:600">Bandit problem</dt><dd style="margin:0 0 18px">A choice that comes again and again, where you must weigh earning now and learning for later.</dd>
+<dt style="font-weight:600">Upper confidence bound</dt><dd style="margin:0 0 18px">The highest value that is still plausible given the data. Choosing by it favors the unknown.</dd>
+<dt style="font-weight:600">Hiring yield</dt><dd style="margin:0 0 18px">The share of people interviewed who are hired in the end.</dd>
+<dt style="font-weight:600">Selection on unobservables</dt><dd style="margin:0 0 18px">When a decision rests on facts that the data do not show.</dd>
+<dt style="font-weight:600">Instrumental variable</dt><dd style="margin:0 0 18px">An outside event, here a generous recruiter, that changes a decision but nothing else.</dd>
+<dt style="font-weight:600">Quota</dt><dd style="margin:0 0 18px">A fixed share that must go to a group.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Li, D., Raymond, L., & Bergman, P. (2026). Hiring as exploration. Review of Economic Studies, 93(2), 1200–1240. https://doi.org/10.1093/restud/rdaf040</div>
+<div class="cite" data-cite="bib">@article{li2026hiring,
+  author  = {Li, Danielle and Raymond, Lindsey and Bergman, Peter},
+  title   = {Hiring as Exploration},
+  journal = {Review of Economic Studies},
+  volume  = {93},
+  number  = {2},
+  pages   = {1200--1240},
+  year    = {2026},
+  doi     = {10.1093/restud/rdaf040}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdaf040" style="overflow-wrap:anywhere">10.1093/restud/rdaf040</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Computers at work</p><a href="../TA-0009/"><b>Generative AI at Work</b></a><p style="font-size:17px;margin-top:4px">What happens when an AI assistant helps people who answer customers? Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Fair decisions about people</p><a href="../TA-0024/"><b>Measuring Racial Discrimination in Bail Decisions</b></a><p style="font-size:17px;margin-top:4px">How can we tell if a judge treats groups differently? Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
