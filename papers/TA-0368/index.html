@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Neural Networks for Estimation and Inference | The Analogist</title>
+<meta name="description" content="Deep neural networks make good predictions, but can one also state honestly how sure a result is? The paper proves that one can, if the network is used as a first step and a correction follows. The authors test it with a retailer that mailed catalogs to customers chosen at random.">
+<meta property="og:title" content="Deep Neural Networks for Estimation and Inference | The Analogist">
+<meta property="og:description" content="Deep neural networks make good predictions, but can one also state honestly how sure a result is? The paper proves that one can, if the network is used as a first step and a correction follows. The authors test it with a retailer that mailed catalogs to customers chosen at random.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, computer simulations and an experiment with 292,657 customers</p><h1>Deep Neural Networks for Estimation and Inference</h1><p>Max H. Farrell, Tengyuan Liang and Sanjog Misra. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16901" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0368</p></div></section>
+<section class="line1">In one line: deep neural networks make good predictions, but can one also state honestly how sure a result is? The paper proves that one can, if the network is used as a first step and a correction follows. The authors test it with a retailer that mailed catalogs to customers chosen at random.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three rows of chairs</h2>
+<p>In Vinterby nobody knew how many chairs to put out for the concerts. So the caretaker, Asta, tried something with the school class.</p>
+<p>She put the children in three rows. The front row got the notes: rain, weekday, which band, poster in the window or not. Each child counted some notes more and some less, and added them up. If the result was below zero, the child said nothing. If not, the child passed it back. The second row did the same with what it heard, and so did the third. The last child called out a number.</p>
+<p>The first evening it was thirty chairs off.</p>
+<p>Asta told them. Then everyone changed their sums a little, the last row first. After forty concerts they were mostly close.</p>
+<p>“Why do you count rain double?” she asked a girl in the second row.</p>
+<p>“I don’t count rain. I count what Jonas says.”</p>
+<p>“And the poster? Does it bring people?” the mayor wanted to know.</p>
+<p>Asta did not ask the children that. She took the book in which she had written every miss. “Two or three more,” she said after a while. “I can’t say why. But I can say how far I might be off.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The children in rows</td><td>The units of the network, in layers</td></tr>
+<tr><td>Saying nothing below zero</td><td>The usual rule in modern networks (ReLU)</td></tr>
+<tr><td>Changing the sums, last row first</td><td>Training the network</td></tr>
+<tr><td>“I count what Jonas says”</td><td>The single steps cannot be explained easily</td></tr>
+<tr><td>The poster</td><td>A treatment, such as mailing a catalog</td></tr>
+<tr><td>The book with the misses</td><td>The correction that makes honest margins possible</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Three rows of children learn from forty concerts. Real networks need far more data, and the proof holds only when the sample is large.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Neural networks are good at finding patterns. In economics one usually wants more: the effect of a measure, and a margin of error that can be trusted. For deep networks such a proof was missing, the authors say.</p>
+<h3>What they did</h3><p>They first show how quickly the error of a common kind of deep network shrinks as the data grow. This is fast enough for a second step. There the predictions are corrected with the actual misses, and the average effect is calculated.</p>
+<h3>What they found</h3><p>They try it with 292,657 customers of a US retailer. Two thirds, chosen at random, received a catalog. Eight different networks put the extra spending at $2.37 to $2.61 per customer. The simple comparison of the groups gives $2.56.</p>
+<h3>Why it matters</h3><p>The networks also help to choose who should get a catalog. Mailing only to those who bought in the year before would bring more profit than mailing to all.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A network passes numbers through several layers of simple units. Each unit forms a weighted sum and passes it on only if it is above zero. The weights are learned from the data.</p>
+<p>The paper limits the error in terms of sample size, number of variables and how smooth the true relationship is. The number of layers grows slowly with the data.</p>
+<p>The effect is then calculated with a formula that is right on average if either the prediction of spending or the prediction of who gets the treatment is right. Small errors in both hardly matter.</p>
+<p>The key assumption is that all important differences between treated and untreated people are in the data. In an experiment, chance takes care of this. The true relationship must also be smooth enough for the number of variables.</p>
+<p>As a check, the authors gave customers without a catalog an invented one. The networks found an effect close to zero (−$0.024), as they should.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">corrected value = prediction + (actual spending − prediction) ÷ chance of getting the catalog</p>
+<p style="max-width:66ch;margin-bottom:24px">ψ = μ(x) + (y − μ(x)) / p(x), for customers with a catalog. For all others the value is just the prediction μ(x).</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>μ(x)</td><td>Predicted spending with a catalog for a customer with traits x</td><td>$8</td></tr>
+<tr><td>y</td><td>What the customer really spent</td><td>$14</td></tr>
+<tr><td>p(x)</td><td>Chance that such a customer gets a catalog</td><td>2/3 in the experiment</td></tr>
+<tr><td>ψ</td><td>The corrected value; its average is used for the effect</td><td>8 + 6 ÷ 2/3 = $17</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The dollar amounts are our example. The number that matters is the miss of $6. It counts for more than one customer, because one third of similar customers got no catalog and so cannot show their miss.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who should get a catalog?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated profit per customer, network 3 of 8. The size of the profit margin and of the mailing cost is secret.</p>
+<div class="dbar"><span style="flex:0 0 9em">Nobody</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>$2.03</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Everybody</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94.3%"></i><span>$2.22</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Buyers of the year before</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$2.36</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: after a first step with deep networks, the usual margins of error are valid in large samples, under the stated conditions.</li>
+<li>A catalog raises spending by about $2.4 to $2.6 per customer over three months. For all eight networks the 95% margin lies between about $2.0 and $2.9.</li>
+<li>All eight networks rank the three mailing plans in the same way: nobody, everybody, buyers of the year before.</li>
+<li>In a finer comparison the best plan was to mail to customers who had spent more than $400 in the year before.</li>
+<li>In simulations with 10,000 cases the 95% margins contained the true effect in about 90% to 96% of the runs. No network design was clearly best.</li>
+<li>Dropout, a common trick against learning by heart, sometimes made the simulation results worse.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For the most common kind of network the proven speed is not the best possible one, though it is fast enough.</li>
+<li>There is no clear rule yet for how many layers and units to choose.</li>
+<li>The proof demands a very smooth relationship when there are many variables. Weaker conditions may be possible.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The catalog study is an experiment. There a simple comparison already gives almost the same average effect, so the network’s gain lies mainly in choosing customers.</li>
+<li>In simulations with 100 variables and a complicated relationship, the margins were often a little too narrow.</li>
+<li>We read the main text of the arXiv version of September 2019, not the proofs. It may differ in places from the published article.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Deep neural network</dt><dd style="margin:0 0 18px">A calculation in many layers whose weights are learned from data.</dd>
+<dt style="font-weight:600">Layer</dt><dd style="margin:0 0 18px">A row of units that receive numbers from the row before.</dd>
+<dt style="font-weight:600">ReLU</dt><dd style="margin:0 0 18px">The rule “pass on the number if it is above zero, otherwise pass on zero”.</dd>
+<dt style="font-weight:600">Inference</dt><dd style="margin:0 0 18px">Statements about how sure an estimate is.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean difference a measure makes for one person.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Right on average if one of two predictions is right.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of being treated, given a person’s traits.</dd>
+<dt style="font-weight:600">Dropout</dt><dd style="margin:0 0 18px">Switching off units at random during training.</dd>
+<dt style="font-weight:600">Placebo test</dt><dd style="margin:0 0 18px">Looking for an effect where there can be none.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Farrell, M. H., Liang, T., & Misra, S. (2021). Deep neural networks for estimation and inference. Econometrica, 89(1), 181–213. https://doi.org/10.3982/ecta16901</div>
+<div class="cite" data-cite="bib">@article{farrell2021deep,
+  author  = {Farrell, Max H. and Liang, Tengyuan and Misra, Sanjog},
+  title   = {Deep Neural Networks for Estimation and Inference},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {1},
+  pages   = {181--213},
+  year    = {2021},
+  doi     = {10.3982/ecta16901}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16901" style="overflow-wrap:anywhere">10.3982/ecta16901</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can machine learning measure an effect?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">The two-step idea behind this paper, for other learning methods. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should get a treatment?</p><a href="../TA-0342/"><b>Policy Learning With Observational Data</b></a><p style="font-size:17px;margin-top:4px">How to learn a good rule from data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
