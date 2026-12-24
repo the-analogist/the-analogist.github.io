@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Learning Equilibria | The Analogist</title>
+<meta name="description" content="People learn from what others do. Does a large crowd that agrees also get it right? This paper finds an answer that hardly depends on who acts first or who sees whom. If very strong private evidence can occur, a large crowd of rational people that settles on one choice settles on the right one.">
+<meta property="og:title" content="Social Learning Equilibria | The Analogist">
+<meta property="og:description" content="People learn from what others do. Does a large crowd that agrees also get it right? This paper finds an answer that hardly depends on who acts first or who sees whom. If very strong private evidence can occur, a large crowd of rational people that settles on one choice settles on the right one.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical model and proof</p><h1>Social Learning Equilibria</h1><p>Elchanan Mossel, Manuel Mueller-Frank, Allan Sly and Omer Tamuz. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16465" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0359</p></div></section>
+<section class="line1">In one line: people learn from what others do. Does a large crowd that agrees also get it right? This paper finds an answer that hardly depends on who acts first or who sees whom. If very strong private evidence can occur, a large crowd of rational people that settles on one choice settles on the right one.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two buses without a sign</h2>
+<p>Two buses stood on the square, and neither had a sign. One went to the beach. Nobody knew where the other one went.</p>
+<p>Lida had heard at the kiosk that it was probably the left one. In the left one sat nearly everybody.</p>
+<p>“They are all just following each other,” said her uncle Marek. “The first three got in by chance, and the rest behind them.”</p>
+<p>“That can happen,” said Lida. “With ten people I would worry too.” She looked along the rows. Every seat was taken, and more people were standing. “But in a crowd like this somebody has a sister who drives the bus. Somebody saw it at the beach yesterday. If this were the wrong one, they would get out.”</p>
+<p>“Perhaps they are shy.”</p>
+<p>“Then it doesn’t work.”</p>
+<p>A man with a rubber ring got up, looked out of the window for a long time, and sat down again.</p>
+<p>“And if nobody here knows more than you and I?” asked Marek. “A little gossip from the kiosk each?”</p>
+<p>Lida thought about it. “Then we may all be sitting wrong.”</p>
+<p>The doors closed. Marek took off his hat. At the corner the bus turned, and it was still too early to say.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bus that goes to the beach</td><td>The true state of the world</td></tr>
+<tr><td>The rumor from the kiosk</td><td>A weak private signal</td></tr>
+<tr><td>The sister who drives the bus</td><td>A very strong private signal</td></tr>
+<tr><td>Nearly everybody in the left bus</td><td>Herding</td></tr>
+<tr><td>Nobody gets out</td><td>The equilibrium: given what they know, each is content with the choice</td></tr>
+<tr><td>Only gossip in the whole bus</td><td>Bounded signals, where the crowd can be wrong</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the square there are perhaps a hundred people, and some are shy. The paper studies infinitely many rational people, each of whom cares only about being right.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People often copy each other: which restaurant, which phone, which investment. A classic result says that such a herd can be wrong. Another says that it is right if some people may have very strong evidence of their own. Both were shown for people who decide in a line, one after the other.</p>
+<h3>What they did</h3><p>The authors leave out the order. They look only at the end, when nobody wants to change any more, and ask what must be true there. They call this a social learning equilibrium.</p>
+<h3>What they found</h3><p>When private evidence can be as strong as you like, every herd in a large group is right. When people see the final choices of all others, they all agree. When each person sees those with a smaller number, all but finitely many choose the same.</p>
+<h3>Why it matters</h3><p>The reason is that a shared choice can lean on only a few people’s evidence. Nearly everybody else holds evidence that is almost unconnected with it. If the herd could be wrong, one of them would do better by leaving it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are two possible states, for example “left” and “right”, and two choices. Each person gets a private hint. Given the truth, the hints are drawn independently and in the same way for all.</p>
+<p>In addition, each person learns something about the others. The model leaves open what and how. It asks only that the final choice is the best one, given everything that the person knows.</p>
+<p>The main tool is a fact from probability theory. An event that depends on many independent hints is almost unconnected with nearly every single one of them.</p>
+<p>A second step links this to real sequences of events: the long-run outcome of every game in their large class is such an equilibrium. Here the authors build on earlier work by others.</p>
+<p>The key assumptions are that people reason perfectly, all want the same thing and gain nothing from being in company. Later sections loosen some of this, for instance with a large but finite group.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that everybody agrees ≥ 1 − C ÷ √n</p>
+<p style="max-width:66ch;margin-bottom:24px">For a finite group in which each person sees the final choices of all others.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n</td><td>The number of people</td><td>Large</td></tr>
+<tr><td>C</td><td>A fixed number that depends only on how good the hints are</td><td>Smaller when the hints say more</td></tr>
+<tr><td>√n</td><td>The square root of the number of people</td><td>A group 100 times as large has a square root 10 times as large</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the root of n. If the group is 100 times as large, the bound on the chance of disagreement is 10 times smaller. The comparison is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>When a herd can be wrong</h2>
+<p style="max-width:66ch;margin-bottom:18px">The authors’ example: each hint is right with probability 60%. Five people share their hints, and everybody else follows them. The 68% is our calculation from their numbers.</p>
+<div class="dbar"><span style="flex:0 0 9em">One hint alone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>60%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The herd behind five hints</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68.3%"></i><span>68%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All hints together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if private evidence can be arbitrarily strong, every herd in the model’s large group makes the right choice, whatever the order of moves.</li>
+<li>If everybody sees the final choices of all others, all agree. Earlier work had to leave open the case in which people are indifferent. In a large group this case cannot occur.</li>
+<li>Herding does not need a queue. It is enough that people can be numbered so that each one sees the final choices of all with a smaller number.</li>
+<li>If each choice is hidden from only finitely many people, a slightly weaker form of herding still holds.</li>
+<li>If evidence is limited in strength, the herd can be wrong. But it is right at least as often as the strongest single hint could make a person sure.</li>
+<li>In a network in which everybody is linked to everybody through some chain of people, all come to the same choice in the long run.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The conditions are sufficient and not necessary. For a given game, a detailed study of the steps can show more.</li>
+<li>People’s payoffs do not depend on what others do. The authors leave cases with such ties to later work.</li>
+<li>The results concern rational people. What happens to others who follow simple rules depends on the rule.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The results describe the end. They say nothing about how long it takes to get there.</li>
+<li>We read the main text of the arXiv version of October 2019 and not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social learning</dt><dd style="margin:0 0 18px">Learning from what other people choose.</dd>
+<dt style="font-weight:600">Herding</dt><dd style="margin:0 0 18px">All people except finitely many make the same choice.</dd>
+<dt style="font-weight:600">Private signal</dt><dd style="margin:0 0 18px">A hint that only one person has.</dd>
+<dt style="font-weight:600">Unbounded signals</dt><dd style="margin:0 0 18px">Hints that can be so strong that they make a person almost certain.</dd>
+<dt style="font-weight:600">Information aggregation</dt><dd style="margin:0 0 18px">The many small hints add up to the right choice.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A situation in which nobody wants to change their own choice.</dd>
+<dt style="font-weight:600">Indifferent</dt><dd style="margin:0 0 18px">Equally content with either choice.</dd>
+<dt style="font-weight:600">Independent</dt><dd style="margin:0 0 18px">Knowing one thing tells you nothing about the other.</dd>
+<dt style="font-weight:600">State of the world</dt><dd style="margin:0 0 18px">The fact that people would like to know.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mossel, E., Mueller-Frank, M., Sly, A., & Tamuz, O. (2020). Social learning equilibria. Econometrica, 88(3), 1235–1267. https://doi.org/10.3982/ecta16465</div>
+<div class="cite" data-cite="bib">@article{mossel2020social,
+  author  = {Mossel, Elchanan and Mueller-Frank, Manuel and Sly, Allan and Tamuz, Omer},
+  title   = {Social Learning Equilibria},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {3},
+  pages   = {1235--1267},
+  year    = {2020},
+  doi     = {10.3982/ecta16465}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16465" style="overflow-wrap:anywhere">10.3982/ecta16465</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can groups be stubbornly wrong?</p><a href="../TA-0295/"><b>Rational Groupthink</b></a><p style="font-size:17px;margin-top:4px">What happens when a small group watches each other again and again. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How fast do crowds learn?</p><a href="../TA-0323/"><b>The Social Learning Barrier</b></a><p style="font-size:17px;margin-top:4px">A limit on how quickly people learn from each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
