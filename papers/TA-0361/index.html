@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategic Learning and the Topology of Social Networks | The Analogist</title>
+<meta name="description" content="Each person in a large group knows a little and watches what a few others do. Will the group find the right answer in the end? It depends on who watches whom. If nobody watches too many others, and those who are watched also look back, then yes. If everybody stares at the same few people, the group can stay wrong.">
+<meta property="og:title" content="Strategic Learning and the Topology of Social Networks | The Analogist">
+<meta property="og:description" content="Each person in a large group knows a little and watches what a few others do. Will the group find the right answer in the end? It depends on who watches whom. If nobody watches too many others, and those who are watched also look back, then yes. If everybody stares at the same few people, the group can stay wrong.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical model and proof</p><h1>Strategic Learning and the Topology of Social Networks</h1><p>Elchanan Mossel, Allan Sly and Omer Tamuz. <i>Econometrica</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12058" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0361</p></div></section>
+<section class="line1">In one line: each person in a large group knows a little and watches what a few others do. Will the group find the right answer in the end? It depends on who watches whom. If nobody watches too many others, and those who are watched also look back, then yes. If everybody stares at the same few people, the group can stay wrong.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The windows on Mill Street</h2>
+<p>On Mill Street nobody knew whether one sleeps better in winter with the window open or closed. You only notice it after years, if at all.</p>
+<p>Agathe had a feeling that open was right. But at the doctor’s house all the windows were closed. So she closed hers.</p>
+<p>“Everybody on this street has closed them since Monday,” said her lodger Jonas. “So it must be right. A hundred and forty windows.”</p>
+<p>“How many people live at the doctor’s?”</p>
+<p>“Four.”</p>
+<p>“Then it’s four windows,” said Agathe. “The rest of us only looked.”</p>
+<p>Jonas thought about it on the stairs. “And whom do they look at?”</p>
+<p>“At each other, across the dinner table. And one of them sometimes sees old Mrs. Hahn’s window from the bathroom.”</p>
+<p>“And Mrs. Hahn has closed hers because of the doctor.”</p>
+<p>“Of course.”</p>
+<p>In Quarry Lane, where Jonas had lived before, there was no doctor. One looked at the neighbor on the left and the neighbor on the right. For weeks some windows had been open and others closed, a mess. Then, slowly, it had settled.</p>
+<p>“Which way?” asked Agathe.</p>
+<p>He tried to remember. She already had her hand on the latch.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Open or closed</td><td>The two choices, one of which is right</td></tr>
+<tr><td>Agathe’s feeling</td><td>A weak private signal</td></tr>
+<tr><td>The doctor’s house</td><td>The “royal family”: a few people whom everybody watches</td></tr>
+<tr><td>A hundred and forty windows</td><td>The public, whose own hints are lost</td></tr>
+<tr><td>Quarry Lane</td><td>An egalitarian network</td></tr>
+<tr><td>One notices it only after years</td><td>Nobody sees whether the choice was right</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Agathe simply copies. In the paper people are perfectly rational, plan ahead and know the whole network. The authors call their result a benchmark and not a prediction.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People learn from neighbors and friends which way of living is healthy or which product is good. Often they never see directly whether they were right. Then everything depends on how small pieces of knowledge travel through the network.</p>
+<h3>What they did</h3><p>Earlier studies mostly assumed simple rules of thumb. Here people are fully rational and think of the future: they may even choose something today in order to learn more tomorrow.</p>
+<h3>What they found</h3><p>The authors define an egalitarian network. Nobody watches more than a certain number of others. And if you watch somebody, there is a short chain from that person back to you. In large networks of this kind people almost certainly end up with the right choice, even if every single hint is weak.</p>
+<h3>Why it matters</h3><p>Two examples show what can go wrong otherwise. In one, everybody watches a small “royal family”. In the other, a “mad king” threatens to share nothing with people who follow their own hint.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are two choices, and one is right. Both are equally likely at first. Each person gets a hint, again and again makes a choice, and sees the earlier choices of those they watch.</p>
+<p>A person earns a point in every round in which the choice is right, but does not see the points. Points later on count a little less.</p>
+<p>The authors first show that all people in a connected network end up doing the same. Then they use distance: people far apart in the network have learned from different sources. If they still agree, this can hardly be chance.</p>
+<p>For general networks this needs a new tool. In an egalitarian network there are, roughly speaking, only finitely many different points of view. So the argument works for all of them at once.</p>
+<p>The key assumptions are that hints are independent of each other, and that they are fine enough for nobody to be exactly undecided.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that the royal family starts out wrong = (chance that one hint is wrong)<sup>R</sup></p>
+<p style="max-width:66ch;margin-bottom:24px">For the first example. All R members follow their own hints in the first round.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>R</td><td>The number of people whom everybody watches</td><td>Fixed, however large the public is</td></tr>
+<tr><td>chance that one hint is wrong</td><td>How often a single hint points the wrong way</td><td>Below one half</td></tr>
+<tr><td>n</td><td>The number of people in the public</td><td>Does not appear in the formula</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the one that is missing. The size of the public has no influence. With hints that are wrong 40% of the time and four members, all four are wrong in about 2.6% of cases. The numbers are our example.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>When everybody watches the same few</h2>
+<p style="max-width:66ch;margin-bottom:18px">Chance that all members of the royal family start with the wrong choice, if each hint is wrong 40% of the time. Our calculation from the authors’ example. A larger public does not lower it.</p>
+<div class="dbar"><span style="flex:0 0 9em">1 member</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>40%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2 members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>16%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4 members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6.4%"></i><span>2.6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in very large egalitarian networks all people settle on the right choice with a probability close to 1. In infinite ones it is certain.</li>
+<li>This also holds for weak hints. When people decide only once, one after the other, weak hints are not enough.</li>
+<li>It holds for every equilibrium, that is, for every pattern of behavior in which nobody can gain by acting differently alone.</li>
+<li>In the royal family example, people drop their own hints after one look at the family. However many people there are, a fixed chance of error remains.</li>
+<li>In the example of the mad king, thinking ahead does harm. The people keep their hints to themselves so that the king goes on showing what he knows. Short-sighted people would learn better there.</li>
+<li>In any connected network all come to the same choice in the end, right or wrong.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not know how fast learning is. Their method says only what happens when the network becomes very large.</li>
+<li>Not every unequal network fails. An exact description of those that do is missing.</li>
+<li>They could not settle whether the king’s threat would be believable. It seems likely to them that it would not.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We read the main text of the arXiv version of June 2015, but not the long proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social network</dt><dd style="margin:0 0 18px">Who watches whom.</dd>
+<dt style="font-weight:600">Private signal</dt><dd style="margin:0 0 18px">A hint that only one person has.</dd>
+<dt style="font-weight:600">Egalitarian network</dt><dd style="margin:0 0 18px">Nobody watches too many others, and those who are watched are never far from looking back.</dd>
+<dt style="font-weight:600">Strategic</dt><dd style="margin:0 0 18px">Thinking about how one’s own action changes what others do.</dd>
+<dt style="font-weight:600">Myopic</dt><dd style="margin:0 0 18px">Thinking only of the present round.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">Nobody can gain by changing only their own behavior.</dd>
+<dt style="font-weight:600">Information aggregation</dt><dd style="margin:0 0 18px">Many small hints add up to the right answer.</dd>
+<dt style="font-weight:600">Discounting</dt><dd style="margin:0 0 18px">Giving less weight to what happens later.</dd>
+<dt style="font-weight:600">Benchmark</dt><dd style="margin:0 0 18px">A clear reference case with which reality can be compared.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mossel, E., Sly, A., & Tamuz, O. (2015). Strategic learning and the topology of social networks. Econometrica, 83(5), 1755–1794. https://doi.org/10.3982/ecta12058</div>
+<div class="cite" data-cite="bib">@article{mossel2015strategic,
+  author  = {Mossel, Elchanan and Sly, Allan and Tamuz, Omer},
+  title   = {Strategic Learning and the Topology of Social Networks},
+  journal = {Econometrica},
+  volume  = {83},
+  number  = {5},
+  pages   = {1755--1794},
+  year    = {2015},
+  doi     = {10.3982/ecta12058}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12058" style="overflow-wrap:anywhere">10.3982/ecta12058</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is a large crowd right?</p><a href="../TA-0359/"><b>Social Learning Equilibria</b></a><p style="font-size:17px;margin-top:4px">The same authors, with a fourth, on what must be true when nobody wants to change any more. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should one tell first?</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">An experiment with farmers on where new knowledge should enter a network. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequential Veto Bargaining With Incomplete Information | The Analogist</title>
+<meta name="description" content="One side makes proposals, the other can only say yes or no. If the first side may try again after a no, it seems to be in a weak position: the other side just waits for a better offer. This paper shows a way out. Start with a modest proposal, and only then ask for a lot.">
+<meta property="og:title" content="Sequential Veto Bargaining With Incomplete Information | The Analogist">
+<meta property="og:description" content="One side makes proposals, the other can only say yes or no. If the first side may try again after a no, it seems to be in a weak position: the other side just waits for a better offer. This paper shows a way out. Start with a modest proposal, and only then ask for a lot.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical model and proof</p><h1>Sequential Veto Bargaining With Incomplete Information</h1><p>S. Nageeb Ali, Navin Kartik and Andreas Kleiner. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta20658" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0363</p></div></section>
+<section class="line1">In one line: one side makes proposals, the other can only say yes or no. If the first side may try again after a no, it seems to be in a weak position: the other side just waits for a better offer. This paper shows a way out. Start with a modest proposal, and only then ask for a lot.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The midsummer bonfire</h2>
+<p>The bonfire was to stand on Holm’s meadow, and Holm could say no. Then there would be no fire at all.</p>
+<p>The village youth wanted ten meters. Tilda, who was to do the talking, had asked around. “Either he likes four meters, or he likes seven. Nobody knows.”</p>
+<p>“Then ask for ten,” said her cousin Per.</p>
+<p>“He says no and waits. Next week we come with eight. He knows us.”</p>
+<p>“So eight straight away?”</p>
+<p>Tilda drew a line in the sand with a stick. “We ask for four first.”</p>
+<p>“Four? That’s a campfire.”</p>
+<p>“If he likes four, he’ll take it at once. If he doesn’t, he is a man for seven. To him, four is as bad as ten: three meters off, one way or the other.” She drew two marks. “And then he knows that we know. After that there’s no reason for us ever to go below ten.”</p>
+<p>Per looked at the marks for a while. “And if he says yes to four?”</p>
+<p>“Then we have a small fire.”</p>
+<p>Holm came out on the steps in his socks and listened to the end. “Four meters,” he repeated slowly. Behind the barn somebody was already unloading wood, far too much of it.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The village youth</td><td>The proposer</td></tr>
+<tr><td>Holm, who can say no</td><td>The veto player</td></tr>
+<tr><td>No fire at all</td><td>The status quo</td></tr>
+<tr><td>Likes four or likes seven</td><td>The veto player’s private type</td></tr>
+<tr><td>Next week we come with eight</td><td>Coasian dynamics: the fear of one’s own later concessions</td></tr>
+<tr><td>Four first, then ten</td><td>Leapfrogging</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tilda’s plan works only if the first side is patient and thinks the seven-meter man likely enough. In the paper there are also outcomes in which everybody expects concessions, and then they happen.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A parliament sends a bill, and the president can block it. A board makes a proposal, and the shareholders can refuse. If the answer is no, one can try again. What does the right to try again bring?</p>
+<h3>What they did</h3><p>From sales we know a gloomy answer. A seller who can lower the price again and again loses all power, because buyers wait. Does this also hold when the other side has a favorite point in the middle, so that too little is as bad as too much?</p>
+<h3>What they found</h3><p>It need not be. The proposer can begin with an offer that only people with modest wishes accept. A no then shows that the other side wants more. From there on the proposer can stand firm.</p>
+<h3>Why it matters</h3><p>Under certain conditions and with patient players, this brings almost as much as if one could bind oneself to a plan from the start. But there are also outcomes with step-by-step concessions. Which one occurs is a matter of expectations.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Two sides bargain about one number, for example the size of a budget. The proposer has a favorite point, and the veto player has another, which is secret. In every round there is one offer and a yes or no.</p>
+<p>Later agreement is worth a little less. The paper studies what happens when this loss becomes very small.</p>
+<p>First the authors find the most that the proposer could get by fixing a plan for all time. They translate the long game into a simple one with a single menu of choices.</p>
+<p>Then they show that there is an equilibrium that comes as close to this value as one likes. The proof uses the option of leapfrogging. A second proof builds such an equilibrium step by step.</p>
+<p>The key assumption is that the best menu is a simple interval: the veto player may choose anything between a lower limit and the proposer’s favorite. This holds for many common cases. The loss from a wrong choice also has to follow a certain formula.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">low offer = 2 × h − 1</p>
+<p style="max-width:66ch;margin-bottom:24px">For the example with two types. The proposer’s favorite point is 1, and doing nothing is 0. It holds for very patient players.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>h</td><td>The favorite point of the veto player with larger wishes</td><td>Our example: 0.7</td></tr>
+<tr><td>1</td><td>The proposer’s favorite point</td><td>Ten meters in the story</td></tr>
+<tr><td>low offer</td><td>As far below h as 1 is above it</td><td>0.4</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.4. A player with the favorite 0.7 finds 0.4 and 1 equally good. So this player can turn down 0.4 and accept 1 afterward, while one with the favorite 0.4 says yes at once. The values are ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What the proposer gets on average</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our example with the paper’s two-type formula: favorites 0.4 or 0.7, the second with a chance of 90%. Very patient players. 100% is the proposer’s dream result.</p>
+<div class="dbar"><span style="flex:0 0 9em">One offer that both accept</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>80%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First low, then high</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">If the type were known</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with patient players there is an outcome in which the proposer loses almost nothing by being unable to commit to a plan.</li>
+<li>The way there is leapfrogging: first an offer that only the modest types accept, then higher ones. In simple sales this is impossible, because every buyer prefers the lower price.</li>
+<li>If both sides expect concessions, another equilibrium exists under mild conditions. The proposer starts high and gives way quickly. Then the veto player gets roughly what they want, unless their wish is extreme.</li>
+<li>Being allowed to try again can therefore help or harm the proposer, compared with a single final offer. It depends on which behavior people expect.</li>
+<li>If giving way step by step is not already the best plan, some form of leapfrogging is needed to come close to the best result.</li>
+<li>The same holds for a committee that votes by majority, if the proposer learns only whether the proposal passed.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>An agreement is final. The paper does not study what happens if it becomes the starting point of new talks.</li>
+<li>There are no side payments and only one topic. Politics often has both.</li>
+<li>For cases in which the best menu is not an interval, the authors do not know whether the proof carries over.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The theory shows what is possible. Whether real parliaments leapfrog is an open question, which the authors also raise.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Veto</dt><dd style="margin:0 0 18px">The right to block a proposal.</dd>
+<dt style="font-weight:600">Status quo</dt><dd style="margin:0 0 18px">What remains if nothing is decided.</dd>
+<dt style="font-weight:600">Single-peaked preferences</dt><dd style="margin:0 0 18px">There is one favorite point, and the further away, the worse.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">Being able to bind oneself to a plan.</dd>
+<dt style="font-weight:600">Private information</dt><dd style="margin:0 0 18px">Something that only one side knows.</dd>
+<dt style="font-weight:600">Leapfrogging</dt><dd style="margin:0 0 18px">First making an offer to those with modest wishes and jumping over the rest.</dd>
+<dt style="font-weight:600">Skimming</dt><dd style="margin:0 0 18px">Starting high and giving way step by step.</dd>
+<dt style="font-weight:600">Coase conjecture</dt><dd style="margin:0 0 18px">A seller who can always lower the price loses the power over it.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">Nobody can gain by changing only their own behavior.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ali, S. N., Kartik, N., & Kleiner, A. (2023). Sequential veto bargaining with incomplete information. Econometrica, 91(4), 1527–1562. https://doi.org/10.3982/ecta20658</div>
+<div class="cite" data-cite="bib">@article{ali2023sequential,
+  author  = {Ali, S. Nageeb and Kartik, Navin and Kleiner, Andreas},
+  title   = {Sequential Veto Bargaining With Incomplete Information},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {4},
+  pages   = {1527--1562},
+  year    = {2023},
+  doi     = {10.3982/ecta20658}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta20658" style="overflow-wrap:anywhere">10.3982/ecta20658</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What is the best menu?</p><a href="../TA-0256/"><b>Delegation in Veto Bargaining</b></a><p style="font-size:17px;margin-top:4px">The simpler problem behind this paper: which choices to offer someone who can say no. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who sets the agenda?</p><a href="../TA-0234/"><b>Who Controls the Agenda Controls the Legislature</b></a><p style="font-size:17px;margin-top:4px">How much power the person has who decides what is voted on. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
