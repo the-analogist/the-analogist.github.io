@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantile and Probability Curves Without Crossing | The Analogist</title>
+<meta name="description" content="When researchers estimate the lowest, middle and highest wages one by one, the results sometimes contradict each other: the “middle” wage comes out above a higher one. The paper shows that simply sorting the numbers repairs this. The sorted curve is never further from the truth than the original.">
+<meta property="og:title" content="Quantile and Probability Curves Without Crossing | The Analogist">
+<meta property="og:description" content="When researchers estimate the lowest, middle and highest wages one by one, the results sometimes contradict each other: the “middle” wage comes out above a higher one. The paper shows that simply sorting the numbers repairs this. The sorted curve is never further from the truth than the original.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, computer simulations and earnings of 11,637 US men</p><h1>Quantile and Probability Curves Without Crossing</h1><p>Victor Chernozhukov, Iván Fernández-Val and Alfred Galichon. <i>Econometrica</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta7880" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0373</p></div></section>
+<section class="line1">In one line: when researchers estimate the lowest, middle and highest wages one by one, the results sometimes contradict each other: the “middle” wage comes out above a higher one. The paper shows that simply sorting the numbers repairs this. The sorted curve is never further from the truth than the original.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three marks on the harbor wall</h2>
+<p>Oddvar was to paint three lines on the harbor wall in Skarvik. The lowest for the water that comes every second year, the middle one for every fifth year, and the top one for every twentieth.</p>
+<p>He worked them out from the old logbooks, each line by itself, on three separate evenings. Then he took the bucket and the brush.</p>
+<p>“That can’t be right,” said a boy who was watching.</p>
+<p>Oddvar stepped back. The line for every fifth year was above the one for every twentieth. By the width of a hand.</p>
+<p>“I did the sums twice,” he said.</p>
+<p>“But if the water gets up there every fifth year, then it must …”</p>
+<p>“Yes, yes.”</p>
+<p>The harbor master came. She thought they should paint both lines halfway between, at the same height. The schoolteacher wanted to go through the logbooks again from the start.</p>
+<p>Oddvar looked at the wall for a while. Then he painted over the little signs and swapped them. The heights he left as they were.</p>
+<p>“Is that allowed?” asked the boy.</p>
+<p>“The numbers aren’t bad,” said Oddvar. “They were only standing in the wrong order.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The three lines</td><td>Quantiles: a low, a middle and a high value</td></tr>
+<tr><td>Each line worked out by itself</td><td>Quantile regression, one position at a time</td></tr>
+<tr><td>The fifth-year line above the twentieth-year line</td><td>Crossing: an order that is logically impossible</td></tr>
+<tr><td>Swapping the signs</td><td>Rearrangement: sorting the estimated values</td></tr>
+<tr><td>Both lines halfway between</td><td>The usual repair, which makes the curve flat</td></tr>
+<tr><td>Going through the logbooks again</td><td>Models that force the right order from the start</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With three lines one sees the mistake at once. The paper treats whole curves with hundreds of points, and it also works out how large the margins of error are after sorting. Oddvar’s wall says nothing about that.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To see how a policy affects low and high incomes, researchers estimate many positions in the ranking, each by itself. Then the results may cross. Someone at the 30th place would earn more than someone at the 40th, which cannot be.</p>
+<h3>What they did</h3><p>The authors take the estimated values and sort them by size. They prove two things. The sorted curve is at least as close to the truth, whatever the data and the method. And margins of error can be calculated for it as well.</p>
+<h3>What they found</h3><p>They apply it to the earnings of US men with and without service in the Vietnam War. The curves had clear kinks downward, and sorting removed them. In a simulation built on this example, the largest error fell by up to 14%.</p>
+<h3>Why it matters</h3><p>The repair is simple and does not depend on how the numbers were found. It also suits other curves that may only rise or only fall, such as demand curves.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>First any usual method gives a curve: for every position in the ranking an estimated value. Then all these values are sorted from small to large. Where the curve already rises, nothing changes.</p>
+<p>The proof that sorting never hurts needs no large sample. The true curve must only be rising, and that is always so for a ranking.</p>
+<p>For the margins of error the original method must behave normally in large samples, and the true curve must be smooth. Then resampling also gives correct margins for the sorted curve.</p>
+<p>In the example, being a veteran is not chance. So the authors use the draft lottery, which decided by birth date who could be called up. The data cover white men born from 1950 to 1953, and 2,461 of the 11,637 had served.</p>
+<p>The simulation has 5,000 rounds and compares sorting with the usual repair, which replaces a falling piece by a flat one. Sorting did as well or better in every case shown.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">sorted value at position u = the value below which a share u of all estimated values lie</p>
+<p style="max-width:66ch;margin-bottom:24px">Q*(u) = inf{ y : ∫<sub>0</sub><sup>1</sup> 1{Q(v) ≤ y} dv ≥ u }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u, v</td><td>Positions in the ranking, from 0 to 1</td><td>0.2, 0.4, 0.6, 0.8</td></tr>
+<tr><td>Q(v)</td><td>The first estimate at position v</td><td>9, 14, 12, 20 (thousand dollars)</td></tr>
+<tr><td>1{Q(v) ≤ y}</td><td>Counts 1 if the estimate is at most y</td><td>For y = 12 it counts 9 and 12</td></tr>
+<tr><td>Q*(u)</td><td>The sorted estimate</td><td>9, 12, 14, 20</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The dollar amounts are our example. The formula looks heavy but only says: sort. The numbers that matter are 14 and 12. They trade places. Suppose the truth is 11 and 15. Before, the estimates were off by 3 and 3. Afterward they are off by 1 and 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much error is left?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Largest error of the estimated earnings curve in the simulation. The original estimate is 100.</p>
+<div class="dbar"><span style="flex:0 0 9em">Veterans, original</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Veterans, usual repair</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>87</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Veterans, sorted</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>86</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Non-veterans, usual repair</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>99</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Non-veterans, sorted</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the sorted curve is never further from the true curve than the original one. If the original falls somewhere, the sorted one is strictly closer by the usual measures of average error.</li>
+<li>In large samples, resampling gives valid margins of error for the sorted curve.</li>
+<li>The gain is largest where data are few. For the largest error in the veterans’ earnings curve it is 14%, for non-veterans 2%.</li>
+<li>Compared with the usual repair, sorting removed up to 4% more error.</li>
+<li>In the example, service in Vietnam clearly lowered the earnings of men with low earnings. After sorting, this can be shown for a wider range of positions.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The margins need a smooth true curve and a large sample.</li>
+<li>If the model itself is so wrong that its true curve falls, the theory becomes harder. The authors advise a more flexible model in that case.</li>
+<li>For curves that are nearly flat, the usual repair may be the better choice.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Sorting repairs the order. It does not repair a wrong model or poor data.</li>
+<li>In the simulation the average error often fell by only 1% to 4%. The large gains concern the biggest single error.</li>
+<li>The paper gives the earnings effects in a graph, so we do not quote a dollar amount.</li>
+<li>We read the main text of the arXiv version of July 2014, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A position in the ranking, such as the lowest tenth or the middle.</dd>
+<dt style="font-weight:600">Quantile regression</dt><dd style="margin:0 0 18px">A method that estimates such positions depending on people’s traits.</dd>
+<dt style="font-weight:600">Quantile crossing</dt><dd style="margin:0 0 18px">When a higher position gets a lower value.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Only rising or only falling.</dd>
+<dt style="font-weight:600">Rearrangement</dt><dd style="margin:0 0 18px">Sorting the values of a curve.</dd>
+<dt style="font-weight:600">Isotonization</dt><dd style="margin:0 0 18px">The usual repair: a falling piece is replaced by its average.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing the data again and again to see how much a result moves.</dd>
+<dt style="font-weight:600">Draft lottery</dt><dd style="margin:0 0 18px">Drawing birth dates to decide who could be called up for the army.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Fernández-Val, I., & Galichon, A. (2010). Quantile and probability curves without crossing. Econometrica, 78(3), 1093–1125. https://doi.org/10.3982/ecta7880</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2010quantile,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Galichon, Alfred},
+  title   = {Quantile and Probability Curves Without Crossing},
+  journal = {Econometrica},
+  volume  = {78},
+  number  = {3},
+  pages   = {1093--1125},
+  year    = {2010},
+  doi     = {10.3982/ecta7880}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta7880" style="overflow-wrap:anywhere">10.3982/ecta7880</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can one do with whole wage curves?</p><a href="../TA-0369/"><b>Inference on Counterfactual Distributions</b></a><p style="font-size:17px;margin-top:4px">“What if” pictures of all wages, by two of the same authors. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who is affected most by an effect?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">Sorting effects from person to person. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

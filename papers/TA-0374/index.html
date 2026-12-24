@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Enhancement in High-Dimensional Cross-Sectional Tests | The Analogist</title>
+<meta name="description" content="Suppose a theory should hold for 600 stocks and fails for five of them. The usual test adds up all deviations, and the five get lost in the noise. The paper adds a second part to the test that reacts only to large single deviations. It raises almost no extra false alarms.">
+<meta property="og:title" content="Power Enhancement in High-Dimensional Cross-Sectional Tests | The Analogist">
+<meta property="og:description" content="Suppose a theory should hold for 600 stocks and fails for five of them. The usual test adds up all deviations, and the five get lost in the noise. The paper adds a second part to the test that reacts only to large single deviations. It raises almost no extra false alarms.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, simulations and monthly returns of US stocks, 1980 to 2012</p><h1>Power Enhancement in High-Dimensional Cross-Sectional Tests</h1><p>Jianqing Fan, Yuan Liao and Jiawei Yao. <i>Econometrica</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12749" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0374</p></div></section>
+<section class="line1">In one line: suppose a theory should hold for 600 stocks and fails for five of them. The usual test adds up all deviations, and the five get lost in the noise. The paper adds a second part to the test that reacts only to large single deviations. It raises almost no extra false alarms.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Six hundred thermometers</h2>
+<p>The dairy cooperative had ordered six hundred thermometers, and Marit had to say whether the delivery was any good.</p>
+<p>She hung them in the cellar beside the old brass one and wrote down how far each was off. None was exactly right. That was normal, a tenth here, two tenths there. She added up all the misses and looked in the table that came with the order. For six hundred thermometers the sum was allowed to be this large.</p>
+<p>“Then they’re fine,” said the driver, and held out the slip.</p>
+<p>Marit was still looking at the shelf. “That one over there says nine degrees,” she said. “It’s four in here.”</p>
+<p>“One in six hundred.”</p>
+<p>“It doesn’t show in the sum. That’s what bothers me.”</p>
+<p>She fetched a milk crate and made a second rule. Any thermometer that was off by more than three degrees went into the crate. A sound one would practically never be that wrong, not even among six hundred.</p>
+<p>At noon there were five in the crate. She signed the slip and wrote “not in order” on it.</p>
+<p>“And which ones?” asked the office on the phone.</p>
+<p>“The ones in the crate,” said Marit.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The six hundred thermometers</td><td>Six hundred stocks, or any long list of numbers that should be zero</td></tr>
+<tr><td>Small misses everywhere</td><td>Chance errors in every estimate</td></tr>
+<tr><td>The sum of all misses</td><td>The usual test (Wald test)</td></tr>
+<tr><td>The crate</td><td>The new part of the test, which counts only large deviations</td></tr>
+<tr><td>Three degrees</td><td>A threshold just above what chance can do</td></tr>
+<tr><td>An empty crate</td><td>The new part is zero, and the test works as before</td></tr>
+<tr><td>The five in the crate</td><td>The items for which the theory fails</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Marit chooses three degrees by feeling. The paper derives the threshold from the number of items and the amount of data. It also adds both parts to one number, while Marit uses two separate rules.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many theories say that a long list of numbers should be zero. In finance, for example, no stock should earn more on average than its risk explains. If the theory fails, it often fails for a few cases only.</p>
+<h3>What they did</h3><p>Usual tests add up the squares of all deviations. With hundreds of stocks the many small errors add up too, and they cover the few real ones. The authors add a part that is zero unless a single deviation is very large.</p>
+<h3>What they found</h3><p>In simulations the usual test found a few real deviations in 34% to 67% of the cases, the new one in 98% or more. False alarms stayed near 5%. For US stocks the usual test rejects the theory in 43% of the months, the new one in 66%.</p>
+<h3>Why it matters</h3><p>The new part also names the cases that do not fit. On average these are only about five out of 618 stocks. So the market as a whole looks fairly priced, with a few exceptions.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For every item one estimates the deviation and its margin of error. The usual test turns all of them into one number. When the items are many, this number is large even without any real deviation, so the bar for an alarm must be high.</p>
+<p>The new part looks only at deviations above a threshold, about 3.5 margins of error in the stock example. The threshold is set so that pure chance almost never gets over it.</p>
+<p>If nothing gets over it, the new part is zero and the old test decides alone. That is why false alarms hardly increase. If something does, the new part becomes very large and the test gives an alarm.</p>
+<p>The proof covers cases with more items than points in time. For stocks it assumes that the chance errors follow a bell curve, do not depend on the past and are linked only between a few stocks.</p>
+<p>The stock data are monthly returns of companies in the S&P 500 index. For each month the authors use the 60 months before. Four known risk factors are taken into account.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new test = usual test + an extra part that adds up only the deviations above the threshold</p>
+<p style="max-width:66ch;margin-bottom:24px">J = J<sub>1</sub> + J<sub>0</sub>, with J<sub>0</sub> = √N · Σ θ<sub>j</sub><sup>2</sup> / v<sub>j</sub>, summed over all j with |θ<sub>j</sub>| > δ · √v<sub>j</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>N</td><td>Number of items</td><td>600 stocks</td></tr>
+<tr><td>θ<sub>j</sub> / √v<sub>j</sub></td><td>Deviation of item j, in margins of error</td><td>5 for one stock</td></tr>
+<tr><td>δ</td><td>The threshold</td><td>About 3.5</td></tr>
+<tr><td>J<sub>1</sub></td><td>The usual test; above about 1.6 it gives an alarm</td><td>One such stock adds only 0.7</td></tr>
+<tr><td>J<sub>0</sub></td><td>The extra part</td><td>√600 × 25 = 612</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The stock with a deviation of 5 is our example. The number that matters is the 25, which is 5 squared. In the usual test it is divided by the noise of all 600 stocks and shrinks to 0.7. In the extra part it is multiplied by √600.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the test notice a few real deviations?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation with 500 months and 800 stocks, and with 500 months and 500 stocks. Best possible value: 100%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual test, 500 stocks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33.8%"></i><span>33.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test, 500 stocks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99.2%"></i><span>99.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual test, 800 stocks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67.4%"></i><span>67.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test, 800 stocks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100.0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in large samples the new test gives no more false alarms than the old one and notices every deviation the old one notices, and also a few large ones.</li>
+<li>The usual test can be blind. If the list is long and the deviations few, it finds them no more often than by chance.</li>
+<li>In the simulations false alarms were between 4.7% and 5.4% for the new test. The target was 5%.</li>
+<li>If there are many deviations and all are small, the gain is modest: for example 76.4% instead of 69.0%.</li>
+<li>Among S&P 500 stocks 5.2 of 618 stood out on average, and never more than 20. Of these, 87% had returns above what the theory allows.</li>
+<li>The new test reacts in almost all months of large financial crises, such as 1992, 1997 and 2008.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof for stocks assumes that errors have the same spread at all times. The authors say that a changing spread would be very hard to handle.</li>
+<li>Items close to the threshold are hard to sort. The clear naming of exceptions holds only if there are none.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A stock that stands out is wrongly priced only if the four risk factors are the right ones. Otherwise a missing factor may be the reason.</li>
+<li>Only stocks with full data for five years are used, so companies that failed or were bought drop out.</li>
+<li>We read the main text of the arXiv version of August 2014, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Statistical test</dt><dd style="margin:0 0 18px">A rule that says whether data fit a claim.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test notices a real deviation.</dd>
+<dt style="font-weight:600">Size</dt><dd style="margin:0 0 18px">How often a test gives a false alarm.</dd>
+<dt style="font-weight:600">Wald test</dt><dd style="margin:0 0 18px">A test that adds up the squares of all deviations.</dd>
+<dt style="font-weight:600">Sparse</dt><dd style="margin:0 0 18px">With only a few entries that are not zero.</dd>
+<dt style="font-weight:600">Threshold</dt><dd style="margin:0 0 18px">A limit below which a value is ignored.</dd>
+<dt style="font-weight:600">Alpha</dt><dd style="margin:0 0 18px">The part of a stock’s average return that its risk does not explain.</dd>
+<dt style="font-weight:600">Risk factor</dt><dd style="margin:0 0 18px">Something that moves many stocks at once, such as the whole market.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fan, J., Liao, Y., & Yao, J. (2015). Power enhancement in high-dimensional cross-sectional tests. Econometrica, 83(4), 1497–1541. https://doi.org/10.3982/ecta12749</div>
+<div class="cite" data-cite="bib">@article{fan2015power,
+  author  = {Fan, Jianqing and Liao, Yuan and Yao, Jiawei},
+  title   = {Power Enhancement in High-Dimensional Cross-Sectional Tests},
+  journal = {Econometrica},
+  volume  = {83},
+  number  = {4},
+  pages   = {1497--1541},
+  year    = {2015},
+  doi     = {10.3982/ecta12749}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12749" style="overflow-wrap:anywhere">10.3982/ecta12749</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one choose from hundreds of variables?</p><a href="../TA-0372/"><b>Program Evaluation and Causal Inference With High-Dimensional Data</b></a><p style="font-size:17px;margin-top:4px">Another problem with long lists: which entries matter? Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one notice that results were made to look good?</p><a href="../TA-0343/"><b>Detecting p-Hacking</b></a><p style="font-size:17px;margin-top:4px">Tests for p-hacking. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
