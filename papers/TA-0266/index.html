@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Dynamic Allocation of Attention | The Analogist</title>
+<meta name="description" content="You must choose, and you can first listen to two sources with opposite leanings. This model says when to stop, and whom to hear. If you are fairly sure, follow the source that agrees with you. If you are torn, follow the other one.">
+<meta property="og:title" content="Optimal Dynamic Allocation of Attention | The Analogist">
+<meta property="og:description" content="You must choose, and you can first listen to two sources with opposite leanings. This model says when to stop, and whom to hear. If you are fairly sure, follow the source that agrees with you. If you are torn, follow the other one.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of a person who must decide and has two biased sources</p><h1>Optimal Dynamic Allocation of Attention</h1><p>Yeon-Koo Che and Konrad Mierendorff. <i>American Economic Review</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20171000" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0266</p></div></section>
+<section class="line1">In one line: you must choose, and you can first listen to two sources with opposite leanings. This model says when to stop, and whom to hear. If you are fairly sure, follow the source that agrees with you. If you are torn, follow the other one.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two uncles and a motorcycle</h2>
+<p>The motorcycle had stood in the neighbor’s shed for nine years. Ines wanted it, more or less.</p>
+<p>She had two uncles who knew engines. Uncle Raúl had never met a machine he disliked. Uncle Teo had never met one he would ride.</p>
+<p>“Ask Teo,” said her mother. “He’ll tell you the truth.”</p>
+<p>“He’ll say no. He always says no.”</p>
+<p>She was nearly sure she would buy it, so on Saturday she brought Raúl. He walked around it, humming. “Lovely,” he said. “Lovely.” She waited. He bent down to the frame, and she held her breath, but he only wiped off some dust.</p>
+<p>“That’s good enough for me,” she said.</p>
+<p>Her cousin had his eye on the sidecar and could not make up his mind at all. He took Teo. Teo grumbled about the paint, the tires, the seat. Each time the cousin wanted it a little less. Then Teo lay down on his back, looked up for a long while, and was silent.</p>
+<p>“Well,” said Teo from the floor. “This one’s sound.”</p>
+<p>The cousin already had his wallet out.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Ines and her cousin</td><td>People who must decide under doubt</td></tr>
+<tr><td>Uncle Raúl</td><td>A source that leans toward yes</td></tr>
+<tr><td>Uncle Teo</td><td>A source that leans toward no</td></tr>
+<tr><td>A bad word from Raúl, a good one from Teo</td><td>Rare news that settles the matter</td></tr>
+<tr><td>Ines’s visit with Raúl</td><td>Own-biased learning</td></tr>
+<tr><td>The cousin’s visit with Teo</td><td>Opposite-biased learning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Uncle Teo could be wrong. In the main model the rare surprising report is always true, so it ends the search at once.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Before a decision, people collect information. Time and attention are limited, and many sources lean one way. A reader must choose when to stop and which source to follow.</p>
+<h3>What they did</h3><p>The authors study a person who must pick one of two actions. The person can listen to two sources with opposite leanings, divide attention between them, or stop. Listening costs time.</p>
+<h3>What they found</h3><p>The best plan has only three forms. A very sure person acts at once. A fairly sure person follows the source that agrees with them. An undecided person follows the source that disagrees.</p>
+<h3>Why it matters</h3><p>This gives a reason for “echo chambers” even among people who think clearly. It also predicts that undecided people take longer and make fewer mistakes.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The truth is one of two states, right or left. One action is best in each state. The person starts with a belief, which is a probability that the state is right.</p>
+<p>A source that leans right normally sends news that fits right. Now and then it sends proof of left, but only if left is true. A source that leans left does the reverse.</p>
+<p>So silence is news too. If a right-leaning source sends no proof of left, the person becomes a bit more sure of right.</p>
+<p>The person can shift attention at any moment. The authors solve this as a problem in continuous time and prove which plan is best.</p>
+<p>The key assumption is that the rare proof is never false. The authors show that such sources are best within a class of simple sources with two kinds of reports. They also discuss a version with noisy evidence. The paper has no data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new belief = old belief ÷ (old belief + (1 − old belief) × chance of missing the proof)</p>
+<p style="max-width:66ch;margin-bottom:24px">This is Bayes’ rule for one period in which you follow the source that agrees with you and hear nothing surprising. We wrote it for the authors’ two-period example.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>old belief</td><td>How likely you think “right” is before you listen</td><td>0.80 (our example)</td></tr>
+<tr><td>chance of missing the proof</td><td>The chance of hearing nothing even though “left” is true</td><td>0.15</td></tr>
+<tr><td>new belief</td><td>How likely “right” is after hearing nothing surprising</td><td>0.96</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.15. In the example a source finds the proof with a chance of 0.85 per period, if there is one. Start at 80% and hear nothing surprising. Your belief rises to 0.80 ÷ (0.80 + 0.20 × 0.15) = 0.96. In the example that is sure enough to act. The starting belief of 80% is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What people should do depends on how sure they are</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of all possible starting beliefs, from 0% to 100%, for which each plan is best in the authors’ two-period example. Shares calculated by us.</p>
+<div class="dbar"><span style="flex:0 0 9em">Act at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>14%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Hear the source that agrees</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>40%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Hear the source that disagrees</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>46%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the best plan is always one of three. Act at once, follow the source that agrees with you, or follow the source that disagrees. A person never changes from one of the last two to the other.</li>
+<li>In the two-period example, people who give “right” a chance between 27% and 73% should hear the source that disagrees. From 7% to 27% and from 73% to 93% they should hear the one that agrees. Beyond that they should act.</li>
+<li>Following the agreeing source is fast but can end in a mistake. Without a surprise the person grows surer and stops.</li>
+<li>Following the disagreeing source is slow and, in the main model, never ends in a mistake. If no proof comes, doubt grows until the person splits attention equally and waits for proof.</li>
+<li>If listening is very costly, nobody should listen. At a medium cost people should only use the source that agrees. Only at a low cost does the disagreeing source become useful.</li>
+<li>Applied to news, voters with strong views choose outlets that share them, and their views grow more extreme. Moderate voters choose outlets from the other side and in time learn the truth.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The main model has no deadline. The authors expect that a coming election would push more people toward sources that agree with them, but they do not prove it.</li>
+<li>There are two states and two actions. The authors only sketch what changes with more.</li>
+<li>The proof in the main model is never false. Real evidence is often weak or mixed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The model assumes that people know how each source leans and correct for it perfectly. Many readers do not.</li>
+<li>The paper gives a reason why people might choose like-minded news. It does not show that this is their real reason.</li>
+<li>We read the version of December 2018 on arXiv, not the printed article. Details may differ. We did not verify the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Belief</dt><dd style="margin:0 0 18px">Here: the probability a person gives to one of the two states.</dd>
+<dt style="font-weight:600">Biased source</dt><dd style="margin:0 0 18px">Here: a source that usually reports news favoring one side and only rarely proof of the other.</dd>
+<dt style="font-weight:600">Own-biased learning</dt><dd style="margin:0 0 18px">Following the source that leans the way you already lean.</dd>
+<dt style="font-weight:600">Opposite-biased learning</dt><dd style="margin:0 0 18px">Following the source that leans against you.</dd>
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">The formula for changing a belief when new information arrives.</dd>
+<dt style="font-weight:600">Conclusive evidence</dt><dd style="margin:0 0 18px">News that proves one state and could not appear in the other.</dd>
+<dt style="font-weight:600">Echo chamber</dt><dd style="margin:0 0 18px">A situation in which people hear mostly views like their own.</dd>
+<dt style="font-weight:600">Rational</dt><dd style="margin:0 0 18px">Here: using all information correctly and choosing the best plan.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Che, Y.-K., & Mierendorff, K. (2019). Optimal dynamic allocation of attention. American Economic Review, 109(8), 2993–3029. https://doi.org/10.1257/aer.20171000</div>
+<div class="cite" data-cite="bib">@article{che2019optimal,
+  author  = {Che, Yeon-Koo and Mierendorff, Konrad},
+  title   = {Optimal Dynamic Allocation of Attention},
+  journal = {American Economic Review},
+  volume  = {109},
+  number  = {8},
+  pages   = {2993--3029},
+  year    = {2019},
+  doi     = {10.1257/aer.20171000}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20171000" style="overflow-wrap:anywhere">10.1257/aer.20171000</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does it cost to learn?</p><a href="../TA-0241/"><b>The Cost of Information: The Case of Constant Marginal Costs</b></a><p style="font-size:17px;margin-top:4px">A way to put a price on information. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Stories that compete</p><a href="../TA-0232/"><b>A Model of Competing Narratives</b></a><p style="font-size:17px;margin-top:4px">Why people can believe different accounts of the same facts. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
