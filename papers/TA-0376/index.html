@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantile Factor Models | The Analogist</title>
+<meta name="description" content="A few hidden causes often move hundreds of series at once, such as prices, temperatures or stock returns. The usual methods find causes that move the average. This paper also finds causes that only show in the very low or very high values.">
+<meta property="og:title" content="Quantile Factor Models | The Analogist">
+<meta property="og:description" content="A few hidden causes often move hundreds of series at once, such as prices, temperatures or stock returns. The usual methods find causes that move the average. This paper also finds causes that only show in the very low or very high values.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, simulations and three large data sets on climate, the US economy and stocks</p><h1>Quantile Factor Models</h1><p>Liang Chen, Juan J. Dolado and Jesús Gonzalo. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta15746" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0376</p></div></section>
+<section class="line1">In one line: a few hidden causes often move hundreds of series at once, such as prices, temperatures or stock returns. The usual methods find causes that move the average. This paper also finds causes that only show in the very low or very high values.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The coldest rooms</h2>
+<p>The old school in Hallstad had forty rooms and one furnace in the basement. Every morning Runa went around with a thermometer and wrote down forty numbers. At the bottom of the page she put the average.</p>
+<p>The average went up and down with the furnace. If the caretaker shoveled more, it rose. That explained nearly everything, and the headmaster was content.</p>
+<p>“But not the children in room nine,” said Runa.</p>
+<p>She started a second line on the page. This time she did not write the average. She wrote how cold it was in the coldest rooms. And this line did what it wanted. There were days with a hot furnace on which it dropped, and lukewarm days on which it didn’t.</p>
+<p>She laid both lines side by side for a month and tried this and that. The furnace had little to do with the second one. Neither had the snow.</p>
+<p>Then she happened to come by at six in the morning. The kitchen was getting its milk, and the yard door stood open with a crate in it.</p>
+<p>“How long is that open?” she asked.</p>
+<p>“Depends on the milkman,” said the cook.</p>
+<p>The milkman was not on the page. But in the coldest rooms you could see on which days he had been in a hurry.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Forty rooms, every morning</td><td>Many series over time</td></tr>
+<tr><td>The furnace</td><td>A hidden cause that moves the average</td></tr>
+<tr><td>The average at the bottom</td><td>What the usual method (principal components) follows</td></tr>
+<tr><td>The line of the coldest rooms</td><td>A low quantile</td></tr>
+<tr><td>The yard door</td><td>A hidden cause that only shows in the extreme values</td></tr>
+<tr><td>Rooms near the door and far from it</td><td>Loadings: how strongly each series reacts</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Runa finds the door by chance. The method finds a line that moves with it, but it does not say that it is a door. What a hidden cause means, researchers must find out themselves.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers who follow hundreds of series sum them up in a few common factors. The usual method looks only at averages. It overlooks causes that make the extremes more extreme, and it can fail when single values are very far off.</p>
+<h3>What they did</h3><p>The authors look for common factors at every position: among low, middle and high values. They prove that these can be estimated as fast as with the usual method. They also give a rule for how many factors there are at each position.</p>
+<h3>What they found</h3><p>In temperatures from 441 stations, US economic data and 429 stocks, the factors in the middle are almost the same as the usual ones. At the extremes they are different. With them the authors predict US growth slightly better.</p>
+<h3>Why it matters</h3><p>For risks the extremes matter more than the average. The method shows whether they have causes of their own.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A factor model says: each series is a hidden common movement times a sensitivity of its own, plus chance. Here movement and sensitivity may differ for low, middle and high values.</p>
+<p>The computer guesses the common movements first. Then it calculates the best sensitivities, then better movements, and so on until nothing changes. Each step is an ordinary quantile regression.</p>
+<p>This way of searching could stop at a wrong solution. In all the authors’ simulations it reached the right one, but there is no proof of this.</p>
+<p>The key assumption is that the chance parts are independent of one another. In simulations with mild links between them the method still worked well. Extreme outliers do no harm, while the usual method breaks down with them.</p>
+<p>The economic data are 211 US series per quarter from 1960 to 2019. To test the forecasts, the authors always use the last 120 quarters to predict the next one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value at position τ in the ranking = sensitivity of the series at τ × common movement at τ</p>
+<p style="max-width:66ch;margin-bottom:24px">Q<sub>it</sub>(τ) = λ<sub>i</sub>(τ) · f<sub>t</sub>(τ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>i, t</td><td>Series and point in time</td><td>Room 9, Tuesday</td></tr>
+<tr><td>τ</td><td>Position in the ranking of possible values</td><td>0.05, a very cold day for this room</td></tr>
+<tr><td>f<sub>t</sub>(τ)</td><td>Common movement at this position on day t</td><td>−2, the door was open long</td></tr>
+<tr><td>λ<sub>i</sub>(τ)</td><td>How strongly series i reacts</td><td>1.5 near the door, 0.1 far away</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers are our example. For the room near the door the low values fall by 3 degrees, for the distant one by 0.2. The number that matters is λ. At τ = 0.5 it can be zero for the same cause. Then the average shows nothing.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Do the extra factors help to forecast US growth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average squared error for the next quarter, 1990 to 2019. The simple forecast from past growth is 100.</p>
+<div class="dbar"><span style="flex:0 0 9em">Past growth only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plus usual factors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:96.4%"></i><span>96.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plus factor for high values</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94.5%"></i><span>94.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the hidden factors at each position can be estimated just as fast as with the usual method, and without conditions on outliers.</li>
+<li>In the climate data the usual factors explain over 95% of the middle factors, but only about 60% of those at the extremes.</li>
+<li>Growth in CO<sub>2</sub> emissions helps to predict the factors for the lowest temperature changes. For the highest ones it does not.</li>
+<li>Growth forecasts for the US improve by about 5% against past growth alone, and by about 2% against the usual factors. For inflation there is hardly any gain.</li>
+<li>In stock returns, the distance between the highest and the lowest factor follows the general nervousness of the market. The correlation is 0.87. The middle factors have almost none.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof needs independent chance parts. The authors want to relax this.</li>
+<li>A method that is certain to find the best solution is missing.</li>
+<li>The authors say themselves that the gains in the growth forecast are not large.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Helps to predict” does not mean “causes”. The CO<sub>2</sub> test only asks whether past emissions improve a forecast.</li>
+<li>The extra factors have no names. In the climate and economic data it stays open what lies behind them.</li>
+<li>We read the main text of the arXiv version of 2020, not the proofs. It may differ in places from the published article.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Factor</dt><dd style="margin:0 0 18px">A hidden common movement behind many series.</dd>
+<dt style="font-weight:600">Loading</dt><dd style="margin:0 0 18px">How strongly one series reacts to a factor.</dd>
+<dt style="font-weight:600">Principal components</dt><dd style="margin:0 0 18px">The usual method for finding factors. It follows averages.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A position in the ranking, such as the lowest 5%.</dd>
+<dt style="font-weight:600">Tail</dt><dd style="margin:0 0 18px">The very low or very high values.</dd>
+<dt style="font-weight:600">Outlier</dt><dd style="margin:0 0 18px">A single value far away from the others.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Many units observed over time.</dd>
+<dt style="font-weight:600">Granger causality</dt><dd style="margin:0 0 18px">Past values of one series help to predict another.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, L., Dolado, J. J., & Gonzalo, J. (2021). Quantile factor models. Econometrica, 89(2), 875–910. https://doi.org/10.3982/ecta15746</div>
+<div class="cite" data-cite="bib">@article{chen2021quantile,
+  author  = {Chen, Liang and Dolado, Juan J. and Gonzalo, Jes{\'u}s},
+  title   = {Quantile Factor Models},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {2},
+  pages   = {875--910},
+  year    = {2021},
+  doi     = {10.3982/ecta15746}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta15746" style="overflow-wrap:anywhere">10.3982/ecta15746</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How are such positions estimated one by one?</p><a href="../TA-0373/"><b>Quantile and Probability Curves Without Crossing</b></a><p style="font-size:17px;margin-top:4px">What to do when the results contradict each other. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one see the path of a shock?</p><a href="../TA-0330/"><b>Double Robustness of Local Projections and Some Unpleasant VARithmetic</b></a><p style="font-size:17px;margin-top:4px">Two ways to follow an effect through time. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
