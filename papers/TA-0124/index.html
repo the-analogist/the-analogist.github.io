@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregating Local Preferences to Guide Marginal Policy Adjustments | The Analogist</title>
+<meta name="description" content="How can a government turn many different wishes into one small step? This short paper proposes a rule. Everybody gets a push of the same strength and chooses only its direction. The sum of all pushes is the change. The rule treats everyone alike, and lying brings almost no gain.">
+<meta property="og:title" content="Aggregating Local Preferences to Guide Marginal Policy Adjustments | The Analogist">
+<meta property="og:description" content="How can a government turn many different wishes into one small step? This short paper proposes a rule. Everybody gets a push of the same strength and chooses only its direction. The sum of all pushes is the change. The rule treats everyone alike, and lying brings almost no gain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical rule that turns survey answers into small changes of policy</p><h1>Aggregating Local Preferences to Guide Marginal Policy Adjustments</h1><p>Daniel J. Benjamin, Ori Heffetz, Miles S. Kimball, Nichole Szembrot. <i>American Economic Review</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.103.3.605" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0124</p></div></section>
+<section class="line1">In one line: how can a government turn many different wishes into one small step? This short paper proposes a rule. Everybody gets a push of the same strength and chooses only its direction. The sum of all pushes is the change. The rule treats everyone alike, and lying brings almost no gain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The raft with many ropes</h2>
+<p>The bathing raft lay in the middle of the lake, and nobody was content with it. It was too near the reeds, or too far from the jetty, or in the shade after four.</p>
+<p>“Whoever shouts loudest gets it,” said Mrs. Holm. That was how it had been until now.</p>
+<p>Her niece tied a rope to the raft for every house. Each rope had a spring in it. You could pull until the spring was stretched, and then no further, whether you were the smith or a child of six. But you could walk around the shore and pull from wherever you wanted.</p>
+<p>On Sunday they all pulled at once. The raft trembled. The families from the north wanted sun, the old people wanted the jetty. It slid a little way, half toward one and half toward the other, and lay still.</p>
+<p>“That’s not very far,” said the smith.</p>
+<p>“You don’t agree very much,” said the niece. “If you all stood on one side, it would go the length of a whole rope.”</p>
+<p>Mrs. Holm had been thinking. “If I stand further left than I really want, so as to balance the Petersens?”</p>
+<p>“Try it. Then the raft goes further left than you want. That’s all.”</p>
+<p>Mrs. Holm walked along the shore, there and back. In the end she stood where she had stood before.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The raft</td><td>The present state of policy</td></tr>
+<tr><td>The shore on all sides</td><td>The possible directions of change</td></tr>
+<tr><td>A rope with a spring for each house</td><td>A push of equal strength for everyone</td></tr>
+<tr><td>Where one stands</td><td>The direction that would help this person most</td></tr>
+<tr><td>A short way when people disagree</td><td>Conflicting wishes cancel out in part</td></tr>
+<tr><td>Standing where one really wants to pull</td><td>Honest answers are the best choice</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the shore, people pull themselves. In the paper nobody pulls. An agency works out from survey answers which direction would help each group. That step can go wrong. And the raft moves on a flat lake, where one meter is one meter. For policies, someone must first decide how much tax change equals how much park spending.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Governments must choose, even where markets give no guidance, such as for parks or clean air. Surveys can show what people would prefer. But how should different answers be combined? People use rating scales differently, and a group may exaggerate to get its way.</p>
+<h3>What they did</h3><p>Daniel Benjamin, Ori Heffetz, Miles Kimball and Nichole Szembrot design a rule for small steps. From a survey, an agency estimates which mix of small changes would help each group most. It turns every group’s wish into an arrow of length 1. Then it adds the arrows, each weighted by the size of the group.</p>
+<h3>What they found</h3><p>The authors show several useful properties. All people count equally. No one has to compare the happiness of two people. If one direction would help everybody, the rule moves that way.</p>
+<p>For small steps, honesty is the best answer. The price is that policy moves less when people disagree.</p>
+<h3>Why it matters</h3><p>The rule is meant as an aid beside other information, not as a machine that governs. It also has a weak spot. Someone must decide what counts as a step of equal size in different policies, and this choice can change the result.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is theory. There are no data. The authors write down the rule and derive what follows from it.</p>
+<p>Why does lying not pay? Whatever the others do, my arrow is added at the end. If my preferred direction is the same everywhere nearby, the best arrow is always the true one.</p>
+<p>The key assumption is that steps are small. Then each person’s wishes can be treated as a straight line. With larger steps the preferred direction may change on the way, and small gains from lying are possible.</p>
+<p>The authors also compare their rule with the choice of an ideal planner. The two agree, except that the planner would always take a full step.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">M<sup>−1</sup>Δp = Σ<sub>θ</sub> φ<sub>θ</sub> · r<sub>θ</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">The change in policy, measured in comparable steps, is the sum of all groups’ arrows. Each arrow has length 1 and is weighted by the group’s share of the people.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Δp</td><td>The change in each policy</td><td>For example a tax and spending on parks</td></tr>
+<tr><td>M</td><td>What counts as one step in each policy</td><td>$1.25 of tax, $125 million for parks</td></tr>
+<tr><td>φ<sub>θ</sub></td><td>The share of group θ in the population</td><td>2/5 and 3/5 in the example</td></tr>
+<tr><td>r<sub>θ</sub></td><td>The group’s arrow: its best direction, with length 1</td><td>(0.83, −0.55) for the older group</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">What matters is the length 1. A group that cares very strongly gets no longer arrow than any other. It can only choose where it points. So a group has most influence on the policies that matter most to it. We write r for the arrow that the paper marks with a longer symbol.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Disagreement makes the step smaller</h2>
+<p style="max-width:66ch;margin-bottom:18px">Length of the step in the paper’s example, where 1 is the longest possible:</p>
+<div class="dbar"><span style="flex:0 0 9em">If everyone wanted the same direction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older and younger people disagree</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>0.22</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the sum of equal arrows gives a rule under which honest answers are the best choice, as long as steps are small.</li>
+<li>In the example, 2/5 of the people are old and want a higher tax on spirits. The other 3/5 are young and want more money for parks. The rule cuts the tax by $0.11 per gallon and adds $25.3 million for parks.</li>
+<li>If one change would make all groups better off, the rule goes in that direction.</li>
+<li>The rule can stop a policy that helps a few people a lot and hurts almost all others a little.</li>
+<li>If the step always had full length, people would have a reason to misstate their wishes.</li>
+<li>Adding a second policy to the survey can reverse the result for the first one.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Choosing the step sizes is the weakest point. The authors say an independent office should do it.</li>
+<li>Used again and again, the rule may go around in circles without reaching a rest.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Equal arrows mean that strong needs do not count more. People for whom a policy is a matter of survival get the same push as people with a mild wish.</li>
+<li>The rule depends on good estimates of what a policy does to people. The paper takes these as given.</li>
+<li>The example prints 0.22 for the parks step, but its own dollar figure of $25.3 million fits 0.20. We recalculated it.</li>
+<li>This is a short paper from the journal’s conference issue. We read the author manuscript.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social choice</dt><dd style="margin:0 0 18px">The study of how many wishes can be combined into one decision.</dd>
+<dt style="font-weight:600">Preference</dt><dd style="margin:0 0 18px">What a person would rather have.</dd>
+<dt style="font-weight:600">Marginal rate of substitution</dt><dd style="margin:0 0 18px">How much of one thing a person would give up for a little more of another.</dd>
+<dt style="font-weight:600">Ordinal</dt><dd style="margin:0 0 18px">Showing only the order of better and worse, not by how much.</dd>
+<dt style="font-weight:600">Gradient</dt><dd style="margin:0 0 18px">The direction in which something rises fastest.</dd>
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Built so that nobody gains by lying.</dd>
+<dt style="font-weight:600">Status quo</dt><dd style="margin:0 0 18px">The state of things now.</dd>
+<dt style="font-weight:600">Social welfare function</dt><dd style="margin:0 0 18px">A formula that joins the well-being of all people into one number.</dd>
+<dt style="font-weight:600">Contingent valuation</dt><dd style="margin:0 0 18px">Asking people in a survey how much something would be worth to them.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Benjamin, D. J., Heffetz, O., Kimball, M. S., & Szembrot, N. (2013). Aggregating local preferences to guide marginal policy adjustments. American Economic Review, 103(3), 605–610. https://doi.org/10.1257/aer.103.3.605</div>
+<div class="cite" data-cite="bib">@article{benjamin2013aggregating,
+  author  = {Benjamin, Daniel J. and Heffetz, Ori and Kimball, Miles S. and Szembrot, Nichole},
+  title   = {Aggregating Local Preferences to Guide Marginal Policy Adjustments},
+  journal = {American Economic Review},
+  volume  = {103},
+  number  = {3},
+  pages   = {605--610},
+  year    = {2013},
+  doi     = {10.1257/aer.103.3.605}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.103.3.605" style="overflow-wrap:anywhere">10.1257/aer.103.3.605</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do people want?</p><a href="../TA-0108/"><b>What Do You Think Would Make You Happier? What Do You Think You Would Choose?</b></a><p style="font-size:17px;margin-top:4px">Do people choose what they think will make them happier? Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do the answers mean?</p><a href="../TA-0122/"><b>Two Happiness Puzzles</b></a><p style="font-size:17px;margin-top:4px">Two riddles in surveys about happiness. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

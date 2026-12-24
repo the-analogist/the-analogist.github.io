@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Machine Learning Automate Moral Hazard and Error? | The Analogist</title>
+<meta name="description" content="Computers can learn from hospital records who is at risk of a stroke. But the records do not show strokes. They show strokes that somebody noticed, reported and wrote down. This short paper warns that such a program partly learns who goes to the doctor often. Care may then flow to those who already get the most.">
+<meta property="og:title" content="Does Machine Learning Automate Moral Hazard and Error? | The Analogist">
+<meta property="og:description" content="Computers can learn from hospital records who is at risk of a stroke. But the records do not show strokes. They show strokes that somebody noticed, reported and wrote down. This short paper warns that such a program partly learns who goes to the doctor often. Care may then flow to those who already get the most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health economics</a>, Records of 177,825 visits to the emergency department of one large US hospital, and a simple framework for errors in data</p><h1>Does Machine Learning Automate Moral Hazard and Error?</h1><p>Sendhil Mullainathan, Ziad Obermeyer. <i>American Economic Review</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.p20171084" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0126</p></div></section>
+<section class="line1">In one line: computers can learn from hospital records who is at risk of a stroke. But the records do not show strokes. They show strokes that somebody noticed, reported and wrote down. This short paper warns that such a program partly learns who goes to the doctor often. Care may then flow to those who already get the most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The book of the fox</h2>
+<p>Whenever the fox came, people were to report it to the gamekeeper, and he wrote it in the book.</p>
+<p>His nephew was good with numbers. He read the whole book in one winter and drew a map of where the fox would come next. “It’s surprisingly easy,” he said. “Look for people who’ve reported a loose gate. Or a lost glove. Then you know.”</p>
+<p>“What does the fox want with a lost glove?” asked the gamekeeper.</p>
+<p>“I don’t know. But it works. I’ve checked it against the book.”</p>
+<p>So the watchmen stood at the houses on the map, at the Bergs’, who reported a lost glove, a strange cloud and a cough. The Bergs were pleased. They gave the watchmen tea.</p>
+<p>In spring the gamekeeper did something he had never done before. He went to every yard, and he didn’t ask about the fox. He counted hens.</p>
+<p>The Bergs had all of theirs. At the far end, where the path is bad in winter, there was a yard with three hens and a great many feathers.</p>
+<p>“You never said a word,” said the gamekeeper.</p>
+<p>The old man looked at him in surprise. “To whom?” he said. “It’s two hours to your door.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The fox</td><td>A stroke</td></tr>
+<tr><td>The book</td><td>Hospital records</td></tr>
+<tr><td>The nephew’s map</td><td>A computer prediction learned from the records</td></tr>
+<tr><td>The Bergs, who report everything</td><td>Patients who see a doctor often</td></tr>
+<tr><td>The lost glove</td><td>A small injury that seems to predict a stroke</td></tr>
+<tr><td>Watchmen drinking tea at the Bergs’</td><td>Extra care for people who already get much</td></tr>
+<tr><td>Counting hens</td><td>A result that needs no report, such as death</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the map is simply wrong. The program in the paper is not. An earlier stroke really does point to a new one, and the program sees that too. The trouble is that right and wrong signals are mixed, and nobody can tell from the records how much of each there is. Counting hens is also easier than finding a true measure of illness.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Computer programs learn to predict illness from hospital data. For such uses one needs no cause, only a good forecast. But a forecast of what? Economists know that mismeasured data can mislead. In this field the problem gets less attention.</p>
+<h3>What they did</h3><p>Sendhil Mullainathan and Ziad Obermeyer predict which patients will be diagnosed with a stroke within a week of coming to an emergency department. They use what the patients were treated for in the year before. Then they repeat the exercise with a result that is hard to get wrong: death within 30 days.</p>
+<h3>What they found</h3><p>Earlier strokes predict new ones, as expected. But so do accidental injuries and a harmless breast lump. This makes no medical sense.</p>
+<p>For death, these two signals disappear. A test for colon cancer even goes with a lower risk of dying. The likely reason is that people who seek care often are also diagnosed more often.</p>
+<h3>Why it matters</h3><p>A program can therefore look accurate and still learn the wrong thing. It may repeat the errors of doctors or give more to those who ask most. The authors want such programs tested like any new medical test, against a careful measure of the real illness.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors use a simple statistical model on purpose. It shows which earlier diagnoses go with a later stroke.</p>
+<p>The same model with another result is the test. If an injury truly raised the risk of a serious stroke, one would expect some trace of it in deaths.</p>
+<p>A short framework explains the finding. What is recorded is the true illness plus an error. If the error can be predicted as well, the program will predict it too.</p>
+<p>The key assumption is that deaths are recorded without such an error. The authors use official data on deaths, not only those that happened in a hospital.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">ŷ ≈ E[y* | x] + E[Δ | x]</p>
+<p style="max-width:66ch;margin-bottom:24px">What the program predicts is the true risk plus the predictable part of the error in the records.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ŷ</td><td>The program’s prediction</td><td></td></tr>
+<tr><td>y*</td><td>The true result</td><td>Whether the person really has a stroke</td></tr>
+<tr><td>Δ</td><td>The error in the records</td><td>For example, more diagnoses for people who often see a doctor</td></tr>
+<tr><td>x</td><td>What is known about the patient before</td><td>Earlier diagnoses, age and so on</td></tr>
+<tr><td>E[ · | x]</td><td>What to expect on average for people with these facts</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The part that matters is E[Δ | x]. If the error is pure chance, it is zero and does no harm. If it follows a pattern, it goes into the prediction. The authors think that in health data this pattern may be easier to predict than the illness itself.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The signal from injuries disappears</h2>
+<p style="max-width:66ch;margin-bottom:18px">How strongly earlier problems go with each result (size of the coefficient):</p>
+<div class="dbar"><span style="flex:0 0 9em">Earlier stroke, for a stroke diagnosis</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.302</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier stroke, for death</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>0.041</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier injury, for a stroke diagnosis</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>0.285</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier injury, for death</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.007</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in hospital records, a small injury predicts a stroke diagnosis almost as strongly as an earlier stroke does. The values are 0.285 and 0.302.</li>
+<li>For death within 30 days, the injury has no predictive value: 0.007, with a standard error of 0.101.</li>
+<li>A screening test for colon cancer goes with a clearly lower risk of death, at −0.475.</li>
+<li>By the usual standard, the program looks good. It scores 0.84, where 0.5 is guessing and 1 is perfect.</li>
+<li>The authors see three sources of error in health data. A diagnosis is an opinion. Tests are done only on some people. And records exist only when something happens.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model is a simple example. The authors expect that better programs would find more patterns, but not that the problem would go away.</li>
+<li>There is no single remedy. Good measures of true illness are expensive, so they may exist only for small samples.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Death is not a stroke. A signal can fade because most strokes do not kill within 30 days, and not only because of errors in the records.</li>
+<li>A history of heart disease also has no link with death here (−0.017), although it is a known risk for stroke. So the comparison is not a clean test.</li>
+<li>The data come from one hospital.</li>
+<li>This is a short paper from the journal’s conference issue. We read the author manuscript.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Computer methods that find patterns in data and use them to predict.</dd>
+<dt style="font-weight:600">Moral hazard</dt><dd style="margin:0 0 18px">Here: using more care because somebody else pays for it.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The difference between what is recorded and what is true.</dd>
+<dt style="font-weight:600">Electronic health record</dt><dd style="margin:0 0 18px">A patient’s file kept in a computer.</dd>
+<dt style="font-weight:600">Utilization</dt><dd style="margin:0 0 18px">How much medical care a person uses.</dd>
+<dt style="font-weight:600">Logistic regression</dt><dd style="margin:0 0 18px">A standard method for predicting a yes or no result.</dd>
+<dt style="font-weight:600">Coefficient</dt><dd style="margin:0 0 18px">A number that says how strongly one thing goes with another.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">How far an estimate may be off by chance.</dd>
+<dt style="font-weight:600">Gold standard</dt><dd style="margin:0 0 18px">The best available measure, used to check others.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mullainathan, S., & Obermeyer, Z. (2017). Does machine learning automate moral hazard and error? American Economic Review, 107(5), 476–480. https://doi.org/10.1257/aer.p20171084</div>
+<div class="cite" data-cite="bib">@article{mullainathan2017does,
+  author  = {Mullainathan, Sendhil and Obermeyer, Ziad},
+  title   = {Does Machine Learning Automate Moral Hazard and Error?},
+  journal = {American Economic Review},
+  volume  = {107},
+  number  = {5},
+  pages   = {476--480},
+  year    = {2017},
+  doi     = {10.1257/aer.p20171084}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.p20171084" style="overflow-wrap:anywhere">10.1257/aer.p20171084</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When prediction is enough</p><a href="../TA-0098/"><b>Prediction Policy Problems</b></a><p style="font-size:17px;margin-top:4px">Some decisions need a forecast, not a cause. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Bias that builds up</p><a href="../TA-0112/"><b>Discrimination in Multi-Phase Systems: Evidence from Child Protection</b></a><p style="font-size:17px;margin-top:4px">Unequal treatment over several steps. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
