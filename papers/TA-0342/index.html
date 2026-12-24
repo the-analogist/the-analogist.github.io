@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Learning With Observational Data | The Analogist</title>
+<meta name="description" content="Help is often scarce, and it does not help everyone equally. So who should get it? This paper shows how to learn a simple rule from old records, even if nobody drew lots at the time. The rule may be kept short and fair on purpose, and it still comes close to the best rule of its kind.">
+<meta property="og:title" content="Policy Learning With Observational Data | The Analogist">
+<meta property="og:description" content="Help is often scarce, and it does not help everyone equally. So who should get it? This paper shows how to learn a simple rule from old records, even if nobody drew lots at the time. The rule may be kept short and fair on purpose, and it still comes close to the best rule of its kind.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, an example with a job program in California, and simulations</p><h1>Policy Learning With Observational Data</h1><p>Susan Athey and Stefan Wager. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta15732" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0342</p></div></section>
+<section class="line1">In one line: help is often scarce, and it does not help everyone equally. So who should get it? This paper shows how to learn a simple rule from old records, even if nobody drew lots at the time. The rule may be kept short and fair on purpose, and it still comes close to the best rule of its kind.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ginger for the crossing</h2>
+<p>On the small ferry they gave out ginger against seasickness. There was never enough for everyone.</p>
+<p>“Whom do I give it to?” asked Runa on her first day.</p>
+<p>The mate took down the logbook. Eleven summers were in it: who had been given ginger, what the passengers had been like, and how they had looked on arrival.</p>
+<p>“Those with ginger were sicker,” said Runa after a while. “So it is no good.”</p>
+<p>“I gave it to the pale ones,” said the mate. “They would have been sick anyway. You must compare pale with pale.”</p>
+<p>They worked at it until the lamp was lit. Runa found seven signs that counted, and she wrote them all on a card.</p>
+<p>“You have four seconds for each at the gangway,” said the mate. “Two questions. No more.”</p>
+<p>So they tried pairs of questions on the logbook, one after the other. The best was: Have you had breakfast? And if not: Is this your first boat?</p>
+<p>“Age counted too,” said Runa.</p>
+<p>“For our sum, yes,” said the mate. “But we do not ask a lady her age to see if she gets ginger.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Ginger</td><td>A treatment or program that not everyone can get</td></tr>
+<tr><td>The logbook</td><td>Observational data, with no lottery</td></tr>
+<tr><td>Compare pale with pale</td><td>Correct for the way in which the treatment was given out</td></tr>
+<tr><td>Two questions at the gangway</td><td>A simple decision tree</td></tr>
+<tr><td>Age in the sum, but not at the gangway</td><td>Use sensitive facts to correct the data, but not to decide</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The mate knows why people got ginger, because the choice was made by looking at them. With real data one must assume that everything that mattered was written down, or have something else that works like a lottery. The paper takes this as given.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Programs, medicines and discounts cost money and help some people more than others. A rule for who gets them must often be simple. It may also be forbidden to use certain facts, such as ethnicity.</p>
+<h3>What they did</h3><p>Such rules can be learned from old data. Earlier methods had strong guarantees when it was known how the treatment had been given out, as in an experiment. The authors want the same guarantee when this is not known.</p>
+<h3>What they found</h3><p>Their method has three steps. First, estimate what each kind of person can expect with and without help, and who tended to get it. Second, give each person a score that combines both. Third, search among all allowed rules for the one with the highest total score.</p>
+<h3>Why it matters</h3><p>They prove that the rule gets close to the best allowed rule as fast as possible when the data grow. In data from a job program in California, a rule with only two questions did as well as one without any limits.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The score is called doubly robust. If one of the two estimates in it is somewhat wrong, a good second one makes up for much of it. They may come from machine learning.</p>
+<p>Each person’s score uses estimates made without that person’s own data. This keeps chance from looking like success.</p>
+<p>The authors measure regret: how much worse the learned rule is than the best rule that is allowed.</p>
+<p>The key assumption is that the effect can be found from the data at all. Either everything that decided who got help was recorded, or there is an instrument. Everyone must also have had some chance of either.</p>
+<p>The example uses 19,170 people from four counties. Each county had its own lottery, with different shares. The authors mix the counties and pretend not to know this, so that they can check the method against the truth.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">regret of the learned rule ≤ a constant × √(complexity of the rules allowed ÷ number of people)</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the main result in short form, for large data sets. How noisy the scores are is part of the constant.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>regret</td><td>What is lost compared with the best allowed rule</td><td>Goes to zero as the data grow</td></tr>
+<tr><td>complexity of the rules allowed</td><td>How many different patterns the rules can make</td><td>Low for a tree with two questions</td></tr>
+<tr><td>number of people</td><td>How many are in the data</td><td>19,170 in the example</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the square root. With four times as many people, the limit on the regret is cut in half. The authors prove that, apart from the constant, no method can promise more.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How good are the rules for the job program?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated gain compared with giving places at random, in the authors’ units (thousand dollars per quarter, after a cost of 0.14 per place). Each number can be off by about 0.026.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method, two questions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.091</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No limits on the rule</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>0.077</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, one question</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>0.068</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier method, one question</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>0.065</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier method, two questions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>0.043</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the learned rule comes as close to the best allowed rule as data of that size permit, even if it must first be estimated who tended to get the treatment.</li>
+<li>This also works with an instrument, and for small changes of something continuous, such as a price.</li>
+<li>In the job program the correction matters. A simple comparison gives an effect of 0.208 thousand dollars per quarter. The new scores give 0.141, close to the 0.146 found with the true lottery shares.</li>
+<li>The best rule with two questions first asks whether someone was paid three quarters earlier. Those who were get a place if they finished high school. The others get one if they have children.</li>
+<li>This rule scored 0.091. Checked with the true lottery shares it was 0.080, so the first number was a little too good.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The guarantee holds for large data sets. For small ones the paper gives no exact limit.</li>
+<li>If something important was not recorded, the rule can be wrong.</li>
+<li>The paper does not say how sure one can be that a certain rule is the best one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The differences between the rules in the example are about as large as their margins of error.</li>
+<li>A rule that is best on average can still be unfair to some. The method follows the limits that people set, but it does not choose them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Policy</dt><dd style="margin:0 0 18px">Here, a rule that says who gets a treatment.</dd>
+<dt style="font-weight:600">Observational data</dt><dd style="margin:0 0 18px">Data in which nobody assigned the treatment by lot.</dd>
+<dt style="font-weight:600">Decision tree</dt><dd style="margin:0 0 18px">A rule made of a few yes-or-no questions, one after the other.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">A way of estimating that has two chances to correct an error.</dd>
+<dt style="font-weight:600">Propensity</dt><dd style="margin:0 0 18px">The chance that a certain person gets the treatment.</dd>
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">The loss compared with the best possible choice.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that changes who gets the treatment, but has no other effect on the result.</dd>
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Computer methods that find patterns in data by themselves.</dd>
+<dt style="font-weight:600">Cross-fitting</dt><dd style="margin:0 0 18px">Making estimates for one part of the data with the other parts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Athey, S., & Wager, S. (2021). Policy learning with observational data. Econometrica, 89(1), 133–161. https://doi.org/10.3982/ecta15732</div>
+<div class="cite" data-cite="bib">@article{athey2021policy,
+  author  = {Athey, Susan and Wager, Stefan},
+  title   = {Policy Learning With Observational Data},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {1},
+  pages   = {133--161},
+  year    = {2021},
+  doi     = {10.3982/ecta15732}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta15732" style="overflow-wrap:anywhere">10.3982/ecta15732</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Find out who gains most</p><a href="../TA-0305/"><b>Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India</b></a><p style="font-size:17px;margin-top:4px">Machine learning finds the villages where reminders for vaccines work best. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should get help first?</p><a href="../TA-0062/"><b>Targeting the Poor: Evidence from a Field Experiment in Indonesia</b></a><p style="font-size:17px;margin-top:4px">Different ways to pick poor households, tested in the field. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling-Based versus Design-Based Uncertainty in Regression Analysis | The Analogist</title>
+<meta name="description" content="If you have data on all 50 American states, what are you still unsure about? The usual answer speaks of a sample from a larger population, but there is none. This paper gives a better answer: you never see what each state would have done under the other policy. It also shows that the usual margin of error is often too large.">
+<meta property="og:title" content="Sampling-Based versus Design-Based Uncertainty in Regression Analysis | The Analogist">
+<meta property="og:description" content="If you have data on all 50 American states, what are you still unsure about? The usual answer speaks of a sample from a larger population, but there is none. This paper gives a better answer: you never see what each state would have done under the other policy. It also shows that the usual margin of error is often too large.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, checked with computer simulations</p><h1>Sampling-Based versus Design-Based Uncertainty in Regression Analysis</h1><p>Alberto Abadie, Susan Athey, Guido W. Imbens and Jeffrey M. Wooldridge. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12675" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0341</p></div></section>
+<section class="line1">In one line: if you have data on all 50 American states, what are you still unsure about? The usual answer speaks of a sample from a larger population, but there is none. This paper gives a better answer: you never see what each state would have done under the other policy. It also shows that the usual margin of error is often too large.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Every sheep on the island</h2>
+<p>There were twenty flocks on the island. In spring ten of them, drawn from a hat, had been put on the new clover. In July Marit weighed the wool.</p>
+<p>“Two kilos more per flock on the clover,” she said at the meeting. “Give or take one.”</p>
+<p>Old Tobias put up his hand. “Give or take what? Did you leave out some sheep?”</p>
+<p>“No. All of them.”</p>
+<p>“And the scales?”</p>
+<p>“The scales are fine.”</p>
+<p>“Then you know it exactly,” said Tobias. “Two kilos.”</p>
+<p>Marit looked through the window at the slope where his flock stood, in the old grass. “How much wool would yours have given on clover?” she asked.</p>
+<p>Tobias opened his mouth and shut it again.</p>
+<p>“You see. That I have not weighed,” said Marit. “If the hat had given us ten other flocks, I would be standing here with another number.”</p>
+<p>“And how big is that part?”</p>
+<p>“It would be smaller if I knew which flocks like clover best,” said Marit. “The young ones, I think. But I would have to look into it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>All twenty flocks on the island</td><td>Data on a whole population, such as all states</td></tr>
+<tr><td>The hat</td><td>The way in which the policy was given to some and not to others</td></tr>
+<tr><td>Wool that Tobias’s flock would have given on clover</td><td>A potential outcome that nobody can observe</td></tr>
+<tr><td>Give or take one</td><td>The standard error</td></tr>
+<tr><td>Which flocks like clover best</td><td>Known traits that explain why the effect differs</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story a hat decides who gets the clover. With real policies nobody draws lots, and one must assume that the choice was as good as random once known traits are taken into account. The paper does not prove that this is so.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Every estimate comes with a standard error, which says how far off it may be. Textbooks explain it like this: we see only a few people out of very many. But often researchers have all states, all counties or all visits to a website.</p>
+<h3>What they did</h3><p>The authors separate two reasons for being unsure. One is that we have not seen everyone. The other is that we see each unit only with the policy or only without it. The second stays even with complete data.</p>
+<h3>What they found</h3><p>They work out the correct standard error when both reasons play a part. The usual one is never too small in large samples. It is too large if the sample is a good part of the population and the effect differs between units.</p>
+<h3>Why it matters</h3><p>With information about the units, the standard error can be made smaller. In a simulation with complete data, the usual one is 0.121. The true spread is 0.100, and the new formula gives 0.104.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors imagine a population of fixed size. Two things are random: who gets into the sample, and who gets the policy.</p>
+<p>They distinguish two questions. One is descriptive: how do the groups differ? The other is causal: what does the policy do?</p>
+<p>With complete data the descriptive question has no uncertainty at all. The causal question still does.</p>
+<p>The key assumptions are that units are assigned independently of each other, and that the average assignment depends in a simple, linear way on known traits. The number of units must be large.</p>
+<p>They test the formulas with seven kinds of made-up data, 50,000 rounds each.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true variance = variance in the policy group ÷ its size + variance in the other group ÷ its size − variance of the effect ÷ size of the population</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the simple case with a policy that one either has or does not have. The first two parts are what the usual formula gives.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>variance in a group ÷ its size</td><td>The usual uncertainty of an average</td><td>Can be calculated from the data</td></tr>
+<tr><td>variance of the effect</td><td>How much the effect differs from unit to unit</td><td>Cannot be seen, because nobody is observed both ways</td></tr>
+<tr><td>size of the population</td><td>All units there are, for example 50 states</td><td>If it is very large, the last part disappears</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the last part. It is never negative, so the usual formula is too careful or exactly right. It is exactly right if the effect is the same for all, or if the population is huge.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>When everyone is in the data</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation with all 1,000 units observed. Standard error for the effect of the policy.</p>
+<div class="dbar"><span style="flex:0 0 9em">True spread of the estimate</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>0.100</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual robust formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.121</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New formula with known traits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>0.104</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: also with data on the whole population a causal estimate has a standard error, because half of the possible outcomes are never seen.</li>
+<li>The usual robust standard error is on the safe side in large samples. It is correct if the sample is a tiny part of the population, or if the effect is the same for everyone.</li>
+<li>For a purely descriptive question the uncertainty shrinks with the share of the population one has seen. With complete data it is zero.</li>
+<li>If known traits explain why effects differ, the standard error can safely be made smaller.</li>
+<li>In the simulation with complete data, intervals from the usual formula contain the true effect in 98.2% of rounds instead of 95%. With the new formula it is 95.7%.</li>
+<li>The same distinction makes two other ideas clear. Random assignment is needed to trust the result for the units in the data. Random sampling is needed to carry it over to others.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper treats only linear regression. Other methods would have to be worked out.</li>
+<li>The true variance cannot be estimated exactly. The new formula is still on the safe side.</li>
+<li>Units are assigned independently here. If whole groups get a policy together, other formulas are needed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gain is small when only a small part of the population is in the data. That is so in most surveys.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">A measure of how far an estimate may be from the truth.</dd>
+<dt style="font-weight:600">Population</dt><dd style="margin:0 0 18px">All units that one wants to say something about.</dd>
+<dt style="font-weight:600">Sample</dt><dd style="margin:0 0 18px">The units that one has data on.</dd>
+<dt style="font-weight:600">Sampling-based uncertainty</dt><dd style="margin:0 0 18px">Being unsure because not all units were seen.</dd>
+<dt style="font-weight:600">Design-based uncertainty</dt><dd style="margin:0 0 18px">Being unsure because each unit was seen under one policy only.</dd>
+<dt style="font-weight:600">Potential outcome</dt><dd style="margin:0 0 18px">What would happen to a unit with or without the policy.</dd>
+<dt style="font-weight:600">Robust standard error</dt><dd style="margin:0 0 18px">The usual formula, which allows the spread to differ between units.</dd>
+<dt style="font-weight:600">Conservative</dt><dd style="margin:0 0 18px">On the safe side: rather too large than too small.</dd>
+<dt style="font-weight:600">Internal validity</dt><dd style="margin:0 0 18px">The result is right for the units that were studied.</dd>
+<dt style="font-weight:600">External validity</dt><dd style="margin:0 0 18px">The result also holds for others.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abadie, A., Athey, S., Imbens, G. W., & Wooldridge, J. M. (2020). Sampling-based versus design-based uncertainty in regression analysis. Econometrica, 88(1), 265–296. https://doi.org/10.3982/ecta12675</div>
+<div class="cite" data-cite="bib">@article{abadie2020sampling,
+  author  = {Abadie, Alberto and Athey, Susan and Imbens, Guido W. and Wooldridge, Jeffrey M.},
+  title   = {Sampling-Based versus Design-Based Uncertainty in Regression Analysis},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {1},
+  pages   = {265--296},
+  year    = {2020},
+  doi     = {10.3982/ecta12675}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12675" style="overflow-wrap:anywhere">10.3982/ecta12675</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">And if whole groups get the policy?</p><a href="../TA-0272/"><b>When Should You Adjust Standard Errors for Clustering?</b></a><p style="font-size:17px;margin-top:4px">The same way of thinking, used for clustered standard errors. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How to get a good estimate first</p><a href="../TA-0246/"><b>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</b></a><p style="font-size:17px;margin-top:4px">Ways to estimate an average effect when known traits matter. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
