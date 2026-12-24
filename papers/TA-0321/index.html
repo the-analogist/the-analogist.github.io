@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap-and-Trade and Carbon Tax Meet Arrow–Debreu | The Analogist</title>
+<meta name="description" content="To cut emissions, a government can fix the amount and let the price move, or fix the price and let the amount move. Many textbooks treat the two as equal. This model of a whole economy shows where that is right, and where a tax can leave the amount open.">
+<meta property="og:title" content="Cap-and-Trade and Carbon Tax Meet Arrow–Debreu | The Analogist">
+<meta property="og:description" content="To cut emissions, a government can fix the amount and let the price move, or fix the price and let the amount move. Many textbooks treat the two as equal. This model of a whole economy shows where that is right, and where a tax can leave the amount open.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Environment" style="color:var(--mute)">Environment</a>, A mathematical model of a whole economy with limits or taxes on emissions</p><h1>Cap-and-Trade and Carbon Tax Meet Arrow–Debreu</h1><p>Robert M. Anderson and Haosui Duanmu. <i>Econometrica</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta22923" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0321</p></div></section>
+<section class="line1">In one line: to cut emissions, a government can fix the amount and let the price move, or fix the price and let the amount move. Many textbooks treat the two as equal. This model of a whole economy shows where that is right, and where a tax can leave the amount open.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Forty hours on the lake</h2>
+<p>In July nobody on Lake Vemm could hear the birds. So the village decided: forty hours of motorboats a week, and no more. It had forty wooden tokens cut, one for each hour.</p>
+<p>In the first summer the tokens went to Rolf, who rented out the boats. Whoever wanted to drive paid Rolf for the boat and for the token. By August he had a new jetty.</p>
+<p>In the second summer the village sold the tokens itself and shared out the money. The price was the same as before, and just as many boats were on the water. But now every house got an envelope in September.</p>
+<p>“Why the tokens at all?” asked Rolf in the third summer. “Take four crowns an hour for the noise, and it comes to the same.”</p>
+<p>They tried it. In the first week the boats ran for thirty-eight hours. In the second it was seventy, in the third eleven. Four crowns happened to be the point at which people did not care whether they drove or rowed.</p>
+<p>“Five, then,” said Rolf.</p>
+<p>At five no motor started at all, and the man at the fuel pump closed his shop.</p>
+<p>In the fourth spring the teacher found the box with the tokens. She counted them on the table of the town hall. There were still forty.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Motorboat hours</td><td>Emissions</td></tr>
+<tr><td>Forty tokens</td><td>A cap on the total</td></tr>
+<tr><td>Rolf gets them, or every house</td><td>Who owns the right to emit</td></tr>
+<tr><td>Four crowns an hour</td><td>An emission tax</td></tr>
+<tr><td>Thirty-eight, seventy, eleven</td><td>One tax rate, many possible amounts</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On Lake Vemm the amount jumps from week to week. The model has no weeks. It only says that several amounts fit the same tax rate, so a government cannot be sure which one it will get. And if the tax is too high, the model finds no balance at all, where the lake simply falls silent.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists have studied carbon taxes and tradable permits for decades, but mostly one market at a time. A tax on emissions changes prices everywhere, also in places that seem to have nothing to do with it.</p>
+<h3>What they did</h3><p>The authors build limits and taxes into the standard model of a whole economy, named after Kenneth Arrow and Gérard Debreu. The government sets a limit or a tax and says who gets the money. Then markets do the rest.</p>
+<h3>What they found</h3><p>With a limit, there is always a state in which all markets clear, under mild conditions. Emissions are then exactly at the limit, and nobody can be made better off without harming others or changing emissions. With a tax, such a state may not exist, or several may exist with very different emissions. Who receives the permits hardly matters for efficiency in the model, but a lot for who gains.</p>
+<h3>Why it matters</h3><p>The choice between the two tools is a choice about which side is left open.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is mathematical. There are no data.</p>
+<p>There are many people, firms and goods. People care about what they consume and about total emissions. Permits can go to firms, to the government or to both. If the government sells them, it hands the money back to people.</p>
+<p>The authors prove when a balance of all markets exists. Then they show with small made-up economies of coal, electricity and carbon dioxide what can go wrong.</p>
+<p>The key assumption for the result on efficiency is that total emissions are the only harm that markets do not count. This fits greenhouse gases better than local smoke.</p>
+<p>The model describes a single moment. Investment over many years is left for later work.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">well-being = electricity used − (total emissions)² ÷ 2</p>
+<p style="max-width:66ch;margin-bottom:24px">In the authors’ first example each person likes electricity and suffers from total emissions.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>electricity used</td><td>What one person gets</td><td>1/4 each, or 1/2 and 0</td></tr>
+<tr><td>total emissions</td><td>All carbon dioxide in the economy</td><td>1/2</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter show what the ownership of permits does (our calculation from the example). The cap is 1/2, so the harm is 1/8 for each of two people. If the money from permits is shared, each has 1/4 − 1/8 = 1/8. If the permits go to the firm, its owner has 1/2 − 1/8 = 3/8 and the other person −1/8.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who gets the electricity?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Same cap, same price, same production. Two people, one of whom owns the firm (the authors’ first example).</p>
+<div class="dbar"><span style="flex:0 0 9em">Owner, if the firm gets the permits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1/2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Each person, if the money is shared</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>1/4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The other person, if the firm gets the permits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:0%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for any reachable limit, a balance of all markets exists, and emissions then equal the limit.</li>
+<li>If total emissions are the only uncounted harm, such a balance is efficient for that level of emissions. Whether the level itself is right is another matter.</li>
+<li>Every balance with a limit can also be reached with a tax and the right way to hand back the money, and the other way round.</li>
+<li>But setting a tax is not the same as setting a limit. In one example there is no balance if the tax is above 1/4. Exactly at 1/4, any amount from 0 to 1 can result. Below 1/4 the amount is always 1.</li>
+<li>If it gets harder and harder to capture the last emissions, this problem goes away in another example. Then each tax rate has one amount.</li>
+<li>A tax on fuel can be worse than a tax on emissions, because it also makes it dearer to capture carbon.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has only one period. Trading permits over time and long investments are left out.</li>
+<li>The authors have no general result on when a government can find the fully efficient limit.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The examples have one or two people and three goods. They show what is possible and not how likely it is.</li>
+<li>We read the October 2023 version on arXiv, which had another title. The summary of the journal article adds that one limit can also lead to different permit prices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Cap and trade</dt><dd style="margin:0 0 18px">A fixed total of permits, which firms can buy and sell.</dd>
+<dt style="font-weight:600">Emission tax</dt><dd style="margin:0 0 18px">A price per unit emitted.</dd>
+<dt style="font-weight:600">General equilibrium</dt><dd style="margin:0 0 18px">A state in which all markets clear at once.</dd>
+<dt style="font-weight:600">Partial equilibrium</dt><dd style="margin:0 0 18px">Looking at one market and holding the others fixed.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">A harm or benefit to others that prices do not count.</dd>
+<dt style="font-weight:600">Pareto optimal</dt><dd style="margin:0 0 18px">Nobody can gain without someone else losing.</dd>
+<dt style="font-weight:600">Rebate</dt><dd style="margin:0 0 18px">Money from a tax that is given back.</dd>
+<dt style="font-weight:600">Arrow–Debreu model</dt><dd style="margin:0 0 18px">The standard mathematical model of an economy with many markets.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Anderson, R. M., & Duanmu, H. (2025). Cap-and-trade and carbon tax meet Arrow–Debreu. Econometrica, 93(2), 357–393. https://doi.org/10.3982/ecta22923</div>
+<div class="cite" data-cite="bib">@article{anderson2025cap,
+  author  = {Anderson, Robert M. and Duanmu, Haosui},
+  title   = {Cap-and-Trade and Carbon Tax Meet {Arrow--Debreu}},
+  journal = {Econometrica},
+  volume  = {93},
+  number  = {2},
+  pages   = {357--393},
+  year    = {2025},
+  doi     = {10.3982/ecta22923}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta22923" style="overflow-wrap:anywhere">10.3982/ecta22923</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What clean air is worth</p><a href="../TA-0132/"><b>Happiness in the Air: How Does a Dirty Sky Affect Mental Health and Subjective Well-being?</b></a><p style="font-size:17px;margin-top:4px">How air quality shows in how happy people say they are. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What pollution does to its neighbors</p><a href="../TA-0193/"><b>Fetal Exposures to Toxic Releases and Infant Health</b></a><p style="font-size:17px;margin-top:4px">A study of toxic releases and the health of newborn babies. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
