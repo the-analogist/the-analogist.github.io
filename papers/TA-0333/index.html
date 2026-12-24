@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification and Estimation in Many-to-One Two-Sided Matching Without Transfers | The Analogist</title>
+<meta name="description" content="We can see which school a pupil goes to. We cannot see whether the pupil wanted that school or was turned away by a better one. This paper shows how to tell the two apart when only the final result is known. In a Chilean city region, giving poorer pupils priority at every school would change less than one might expect.">
+<meta property="og:title" content="Identification and Estimation in Many-to-One Two-Sided Matching Without Transfers | The Analogist">
+<meta property="og:description" content="We can see which school a pupil goes to. We cannot see whether the pupil wanted that school or was turned away by a better one. This paper shows how to tell the two apart when only the final result is known. In a Chilean city region, giving poorer pupils priority at every school would change less than one might expect.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, A mathematical proof and a model, tried on school admissions in Chile</p><h1>Identification and Estimation in Many-to-One Two-Sided Matching Without Transfers</h1><p>YingHua He, Shruti Sinha and Xiaoting Sun. <i>Econometrica</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta19636" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0333</p></div></section>
+<section class="line1">In one line: we can see which school a pupil goes to. We cannot see whether the pupil wanted that school or was turned away by a better one. This paper shows how to tell the two apart when only the final result is known. In a Chilean city region, giving poorer pupils priority at every school would change less than one might expect.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Helpers for the mountain huts</h2>
+<p>Every June the young people of the valley went up to work in the mountain huts. By July the list hung in the post office: who was working in which hut.</p>
+<p>“Look, Jonas is at the Lower Hut again,” said Berit. “He must like it there.”</p>
+<p>“Or nobody else would have him,” said her brother.</p>
+<p>The list did not say. Nobody liked to talk about being sent away, and the hut keepers were polite and said nothing.</p>
+<p>Berit took the lists of all the years and began to draw. First she looked at where people lived. The keepers did not care about that. Only the helpers did, for they had to walk up. When a farm was nearer to a hut, more of its young people went there. “So that is how much they mind the walk,” she wrote.</p>
+<p>Then she looked at who could bake. The helpers did not choose a hut for that. The keepers did. Those who could bake were found in the high huts with the good view.</p>
+<p>“So they would all go up there, if they were let in,” said her brother.</p>
+<p>“Many would,” said Berit. “But not Jonas. He can bake. He lives next to the Lower Hut.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The list in the post office</td><td>Data on who attends which school</td></tr>
+<tr><td>Helpers</td><td>Pupils</td></tr>
+<tr><td>Hut keepers</td><td>Schools that may choose their pupils</td></tr>
+<tr><td>The length of the walk</td><td>Something that matters only to pupils</td></tr>
+<tr><td>Being able to bake</td><td>Something that matters only to schools, such as test scores</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Berit draws a conclusion about one person. The method cannot do that. It finds what groups of similar pupils and schools want on average. It also needs the final list to be stable: no pupil and school would both prefer to be together instead.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many markets both sides choose and no price settles the matter. Pupils choose schools and schools choose pupils. Doctors and hospitals do the same. Researchers often see only who ended up with whom.</p>
+<h3>What they did</h3><p>The authors ask when such a list is enough to find the wishes of both sides. The answer needs two kinds of information. One must affect only the pupils’ wishes, such as distance. The other must affect only the schools’ wishes, such as a test score. When one of them changes, one sees which side moved.</p>
+<h3>What they found</h3><p>With enough such information, the wishes of both sides can be found from a single market. With less, one can still find them if one allows fewer differences between schools.</p>
+<h3>Why it matters</h3><p>The authors apply this to 9,304 pupils and 125 schools around Valparaíso. They then imagine a rule that gives pupils from poorer families priority everywhere. It helps 12% of these pupils. The others would stay where they are, often because the expensive schools cost too much.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is a proof. It shows step by step how the wishes on both sides follow from the shares of pupils in each school.</p>
+<p>The second part uses data on pupils who began secondary school in 2007 in five neighboring municipalities. There was no central office that placed them. Public schools had to take everyone; private schools could choose.</p>
+<p>Distance to the school acts only on the pupils’ side. Scores in mathematics and language act on the schools’ side.</p>
+<p>The model is estimated with a method that draws many possible wishes and keeps those that fit the data.</p>
+<p>The key assumption is that the matching is stable: no pupil could have entered a school that they liked better. The authors refer to studies in which such results also arise without a central office. They also check that the model predicts the real distribution reasonably well.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that pupil attends the school = chance that the school would accept × chance that the pupil wants it</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the case with one school. With many schools one adds up all possible lists of schools that would accept the pupil.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>chance that the school would accept</td><td>Depends on test scores and other traits</td><td>0.8</td></tr>
+<tr><td>chance that the pupil wants it</td><td>Depends on distance, fees and other traits</td><td>0.5</td></tr>
+<tr><td>chance of attending</td><td>What the data show</td><td>0.4</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers in the table are ours: 0.8 × 0.5 = 0.4. But 0.5 × 0.8 is also 0.4. This is the whole problem. Only when distance or the test score changes alone can one see which part is which.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Where pupils from poorer families go</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of these pupils by type of school, in the data and under the imagined priority rule.</p>
+<div class="dbar"><span style="flex:0 0 9em">Public, as it was</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>67.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Public, with priority</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>60.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Subsidized private, as it was</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>31.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Subsidized private, with priority</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39%"></i><span>39.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Private without subsidy, as it was</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Private without subsidy, with priority</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the wishes of both sides can be found from one large market, if some traits matter only to one side and some only to the other.</li>
+<li>If there are too few such traits, the wishes can still be found when groups of schools are assumed to have similar tastes.</li>
+<li>In the Chilean data, subsidized private schools would accept 79% of the pupils on average, and the other private schools 84%.</li>
+<li>With priority for poorer pupils, 12% of them would be better off and none worse off. On average the gain is worth 0.33 km less travel to a public school.</li>
+<li>Among the other pupils, 7.2% would be worse off and none better off.</li>
+<li>Private schools without subsidy stay almost empty of poorer pupils even with priority. High fees are the main reason.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The estimates in the Chilean example may not show causes, since fees and hidden quality of a school can go together.</li>
+<li>Some results have an unexpected sign, such as the effect of fees at public schools.</li>
+<li>The method in full needs many traits that act on one side only. In the example there were too few, so schools of one type were assumed to share the same tastes.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The imagined rule leaves fees and wishes as they are. A real reform might change both.</li>
+<li>We read the July 2023 version on arXiv and left out the online appendices with most of the technical detail.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Two-sided matching</dt><dd style="margin:0 0 18px">Both sides have wishes about whom they get.</dd>
+<dt style="font-weight:600">Many-to-one</dt><dd style="margin:0 0 18px">One school takes many pupils, but each pupil has one school.</dd>
+<dt style="font-weight:600">Stable matching</dt><dd style="margin:0 0 18px">No pupil and school would both rather be together than keep what they have.</dd>
+<dt style="font-weight:600">Feasible set</dt><dd style="margin:0 0 18px">All schools that would accept a given pupil.</dd>
+<dt style="font-weight:600">Cutoff</dt><dd style="margin:0 0 18px">The lowest level at which a school still accepts.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that something acts on one side only.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Showing that data can answer a question at all.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">A calculated world in which one rule is different.</dd>
+<dt style="font-weight:600">Transfer</dt><dd style="margin:0 0 18px">A payment that is agreed between the two sides.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">He, Y., Sinha, S., & Sun, X. (2024). Identification and estimation in many-to-one two-sided matching without transfers. Econometrica, 92(3), 749–774. https://doi.org/10.3982/ecta19636</div>
+<div class="cite" data-cite="bib">@article{he2024identification,
+  author  = {He, YingHua and Sinha, Shruti and Sun, Xiaoting},
+  title   = {Identification and Estimation in Many-to-One Two-Sided Matching Without Transfers},
+  journal = {Econometrica},
+  volume  = {92},
+  number  = {3},
+  pages   = {749--774},
+  year    = {2024},
+  doi     = {10.3982/ecta19636}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta19636" style="overflow-wrap:anywhere">10.3982/ecta19636</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Matching in another kind of market</p><a href="../TA-0247/"><b>The Econometrics and Some Properties of Separable Matching Models</b></a><p style="font-size:17px;margin-top:4px">Also asks what final pairs tell us about wishes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Priority rules in practice</p><a href="../TA-0307/"><b>Affirmative Action in India via Vertical, Horizontal, and Overlapping Reservations</b></a><p style="font-size:17px;margin-top:4px">A study of rules that reserve places for certain groups. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

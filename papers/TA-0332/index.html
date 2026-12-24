@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification at the Zero Lower Bound | The Analogist</title>
+<meta name="description" content="It is hard to measure what interest rates do, because central banks change them in answer to the economy. This paper finds help in an unexpected place. For some years the rate was stuck near zero and could not fall further. How the economy behaved in those years tells us what the rate had been doing before.">
+<meta property="og:title" content="Identification at the Zero Lower Bound | The Analogist">
+<meta property="og:description" content="It is hard to measure what interest rates do, because central banks change them in answer to the economy. This paper finds help in an unexpected place. For some years the rate was stuck near zero and could not fall further. How the economy behaved in those years tells us what the rate had been doing before.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, A new statistical method, tried on American data</p><h1>Identification at the Zero Lower Bound</h1><p>Sophocles Mavroeidis. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17388" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0332</p></div></section>
+<section class="line1">In one line: it is hard to measure what interest rates do, because central banks change them in answer to the economy. This paper finds help in an unexpected place. For some years the rate was stuck near zero and could not fall further. How the economy behaved in those years tells us what the rate had been doing before.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The stove at its lowest mark</h2>
+<p>Old Henrik kept the reading room warm. When people came in cold, he turned the stove up. When they took off their jackets, he turned it down. The room was nearly always the same.</p>
+<p>“So the stove does nothing,” said Lotte, who had kept a list all winter. “You turn it up and down, and the room stays as it is.”</p>
+<p>“It does a great deal,” said Henrik. “That is why the room stays as it is.”</p>
+<p>“How would you show it?”</p>
+<p>He could not. Whenever the stove changed, the weather or the people had changed first.</p>
+<p>Then came a warm week in March. Henrik turned the stove down, and down again, until it stood at the lowest mark. It could not go lower. Still the sun came in, and the room grew hot. He opened a window. It helped a little.</p>
+<p>Lotte wrote it all down. At the end of the week she laid two pages side by side: the days when he could still turn the stove, and the days when he could not.</p>
+<p>“Now I see it,” she said. “I see what the stove did, because this week it did not.”</p>
+<p>“And the window?”</p>
+<p>She looked at the second page for a while. “Something,” she said. “I can only say it was not as good as the stove.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The stove</td><td>The short-term interest rate</td></tr>
+<tr><td>Henrik turning it</td><td>The central bank reacting to the economy</td></tr>
+<tr><td>The lowest mark</td><td>The zero lower bound</td></tr>
+<tr><td>The window</td><td>Unconventional policy, such as buying bonds</td></tr>
+<tr><td>Two pages side by side</td><td>Comparing how the economy reacts in the two periods</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Lotte can lay her pages side by side. A researcher cannot do this directly, since the economy itself drives the rate to zero, and those years are special. The method must correct for that. And in real data “not as good as the stove” depends on an extra assumption, as the last finding shows.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Central banks raise rates when prices rise fast and cut them when jobs are lost. So the rate and the economy move together, and it is hard to say which one moved the other. From 2008 on there was a further problem. The American rate was close to zero and could hardly be cut any more.</p>
+<h3>What they did</h3><p>The author turns this problem into a tool. If the rate is stuck, the economy should react to shocks in a different way. The size of this difference carries information about what the rate does when it is free.</p>
+<h3>What they found</h3><p>If other policies did nothing at zero, the effect of the rate can be found exactly. If they helped partly, one gets a range. If they helped fully, there is no difference and nothing can be learned from it.</p>
+<h3>Why it matters</h3><p>In American data from 1960 to 2018 the author rejects the idea that the other policies had no effect. There is also some evidence, though weaker, that they were not as strong as normal rate changes.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has three quarterly series for the United States: inflation, unemployment and the federal funds rate, from 1960 to the middle of 2018. Quarters with a rate below 0.20% count as being at the bound. There are 28 of them, or 11% of the sample.</p>
+<p>Behind the observed rate the model puts a “shadow rate”. It shows how low the central bank would have liked to go.</p>
+<p>The author estimates three versions: other policies did nothing, they replaced the rate completely, or something in between. Then the versions are compared.</p>
+<p>The key assumption is that the shocks follow a normal distribution and that the shock to policy is not related to the other shocks. The model must also have one clear solution. The author derives the condition for this. Computer tests support the method, and they show that one of the tests needs a correction, which is applied.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what the kink shows = (1 − share) × effect of the rate ÷ (1 − share × feedback)</p>
+<p style="max-width:66ch;margin-bottom:24px">“Share” says how well the other policies replace the rate. The more they replace it, the smaller the kink in the data, and the less we learn.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>what the kink shows</td><td>Change in the economy’s behavior when the rate is stuck</td><td>−1</td></tr>
+<tr><td>share</td><td>Strength of other policies compared with the rate</td><td>0.5</td></tr>
+<tr><td>effect of the rate</td><td>What we want to know</td><td>−2</td></tr>
+<tr><td>feedback</td><td>How strongly policy and economy push on each other</td><td>0</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers in the table are ours, for the simplest case without feedback: (1 − 0.5) × (−2) = −1. The kink has the right sign but is too small. So it gives a lower limit for the strength of the rate.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Tests of two extreme views</h2>
+<p style="max-width:66ch;margin-bottom:18px">p-values. A small value speaks against the view, and values below 0.05 count as a rejection. The corrected test suits small samples better.</p>
+<div class="dbar"><span style="flex:0 0 9em">“They did nothing”: simple test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>p = 0.002</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">“They did nothing”: corrected test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>p = 0.011</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">“They replaced the rate”: simple test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>p = 0.023</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">“They replaced the rate”: corrected test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>p = 0.117</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a limit on the interest rate can be used to find out what the rate does. If other policies have no immediate effect at the bound, the answer is exact.</li>
+<li>If they have some effect in the same direction, one gets a range and knows the sign of the effect.</li>
+<li>In the American data the view that other policies did nothing is rejected at the 5% level (corrected p = 0.011).</li>
+<li>The view that they fully replaced the rate is rejected in the simple test (p = 0.023) but not in the corrected one (p = 0.117). The author calls the evidence mixed.</li>
+<li>If the central bank reacted as strongly at zero as before, the other policies were at most 51% as effective as normal ones.</li>
+<li>If it reacted only half as strongly, the data also fit the view that these policies worked fully.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The three-variable model is too small to be believed fully. The author offers it as an illustration.</li>
+<li>The 51% leaves out the uncertainty that comes from the limited sample.</li>
+<li>Weak policies and careful use of strong policies look the same in these data. More information is needed to separate them.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only 28 quarters lie at the bound, and they follow one great crisis.</li>
+<li>We read the May 2021 version on arXiv and left out most of the technical appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The point near zero below which a central bank can hardly cut its rate.</dd>
+<dt style="font-weight:600">Unconventional policy</dt><dd style="margin:0 0 18px">Other tools, such as buying bonds or announcing future rates.</dd>
+<dt style="font-weight:600">Quantitative easing</dt><dd style="margin:0 0 18px">Large purchases of bonds by a central bank.</dd>
+<dt style="font-weight:600">Shadow rate</dt><dd style="margin:0 0 18px">The rate a central bank would choose if there were no lower limit.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Showing that data can answer a question at all.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data give a range and not a single value.</dd>
+<dt style="font-weight:600">Censoring</dt><dd style="margin:0 0 18px">Values beyond a limit are seen only as the limit.</dd>
+<dt style="font-weight:600">Structural VAR</dt><dd style="margin:0 0 18px">A model of several series over time that separates causes from reactions.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">The path of a variable after a sudden shock.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mavroeidis, S. (2021). Identification at the zero lower bound. Econometrica, 89(6), 2855–2885. https://doi.org/10.3982/ecta17388</div>
+<div class="cite" data-cite="bib">@article{mavroeidis2021identification,
+  author  = {Mavroeidis, Sophocles},
+  title   = {Identification at the Zero Lower Bound},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {6},
+  pages   = {2855--2885},
+  year    = {2021},
+  doi     = {10.3982/ecta17388}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17388" style="overflow-wrap:anywhere">10.3982/ecta17388</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How to follow a shock through time</p><a href="../TA-0330/"><b>Double Robustness of Local Projections and Some Unpleasant VARithmetic</b></a><p style="font-size:17px;margin-top:4px">Two ways to measure what happens after a change in policy. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When people notice inflation</p><a href="../TA-0225/"><b>The Inflation Attention Threshold and Inflation Surges</b></a><p style="font-size:17px;margin-top:4px">Another look at how prices and people react to each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
