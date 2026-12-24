@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Should You Adjust Standard Errors for Clustering? | The Analogist</title>
+<meta name="description" content="Researchers often widen their error margins because people in the same state or school resemble each other. This paper shows when that is right. What matters is how people entered the data and how the treatment was given out, not how alike they are.">
+<meta property="og:title" content="When Should You Adjust Standard Errors for Clustering? | The Analogist">
+<meta property="og:description" content="Researchers often widen their error margins because people in the same state or school resemble each other. This paper shows when that is right. What matters is how people entered the data and how the treatment was given out, not how alike they are.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Statistical theory, with a test on US census data</p><h1>When Should You Adjust Standard Errors for Clustering?</h1><p>Alberto Abadie, Susan Athey, Guido W. Imbens and Jeffrey M. Wooldridge. <i>Quarterly Journal of Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/qje/qjac038" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0272</p></div></section>
+<section class="line1">In one line: researchers often widen their error margins because people in the same state or school resemble each other. This paper shows when that is right. What matters is how people entered the data and how the treatment was given out, not how alike they are.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Seven villages and the porridge</h2>
+<p>There were seven villages on the island, and Petra asked in all of them. Salt or sugar on your porridge?</p>
+<p>She asked forty people in each. In the north they said salt, nearly to a person. In the south they said sugar, and looked at her with pity for asking.</p>
+<p>“Fifty-two in a hundred for salt,” she told her brother, when she had added it up.</p>
+<p>He taught statistics on the mainland. “Careful,” he said. “People in one village all eat alike. You haven’t really asked two hundred and eighty people. You’ve asked seven villages.”</p>
+<p>“Yes.”</p>
+<p>“So it could be far off. If you had happened to choose seven other villages, you might have got quite a different answer.”</p>
+<p>Petra put the kettle on and thought about that. Then she went to the window, from which you could see most of the coast.</p>
+<p>“Which others?” she said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The villages</td><td>Clusters, such as states or schools</td></tr>
+<tr><td>People in one village eating alike</td><td>Correlation within a cluster</td></tr>
+<tr><td>The brother’s warning</td><td>The usual advice to cluster the standard errors</td></tr>
+<tr><td>Asking in all seven</td><td>A sample that covers every cluster</td></tr>
+<tr><td>“Which others?”</td><td>Why the usual formula is too cautious here</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Petra only counts opinions. The paper mostly studies effects of a treatment, such as going to college. There it also matters whether whole clusters or single people received the treatment.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Every estimate comes with a standard error, which says how far off it may be. Many researchers use a “clustered” version if people in a group are alike. It is often many times larger.</p>
+<h3>What they did</h3><p>The authors ask what the error is supposed to measure. In their view it comes from two sources only: which people got into the sample, and who received the treatment.</p>
+<h3>What they found</h3><p>This leads to simple rules. If people were chosen at random and treated at random one by one, do not cluster. If whole groups were chosen or treated together, cluster. In between, the usual formulas are off.</p>
+<h3>Why it matters</h3><p>For the cases in between, the authors offer two new formulas. In US census data these give an error far below the clustered one and above the simple one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors picture a real, finite population, such as all workers in the United States. The goal is the average effect of a treatment in this population.</p>
+<p>Chance enters at two points. First, some clusters and some people are drawn into the sample. Second, some of them receive the treatment. The chance of treatment may differ from cluster to cluster.</p>
+<p>From this they derive the true size of the error. They compare it with the simple “robust” formula and with the clustered formula.</p>
+<p>The clustered formula is right when only a small part of all clusters is in the data. It is too large when most clusters are there and effects differ between them.</p>
+<p>The key assumption is that treatment is random within each cluster. The new formulas also need large clusters with both treated and untreated people. The authors test them on 10,000 samples made from census data on 2,632,838 people.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error variance = share of clusters seen × new variance + (1 − share of clusters seen) × clustered variance</p>
+<p style="max-width:66ch;margin-bottom:24px">The authors’ formula for data that may contain only some of the clusters. A variance is the square of a standard error.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>share of clusters seen</td><td>Clusters in the data divided by all clusters in the population</td><td>q = 52 ÷ 52 = 1</td></tr>
+<tr><td>new variance</td><td>The authors’ formula for data that contain all clusters</td><td>0.0035 squared</td></tr>
+<tr><td>clustered variance</td><td>The usual formula</td><td>0.0269 squared</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the share, here 1. The census data cover all 50 states, Washington DC and Puerto Rico. So the usual clustered part drops out completely, and the standard error is 0.0035 instead of 0.0269.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Three formulas give very different error margins for the same estimate</h2>
+<p style="max-width:66ch;margin-bottom:18px">Standard error of the link between college and earnings. The estimate itself is 0.4656.</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple (robust)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>0.0012</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>0.0035</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New resampling method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>0.0036</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual clustered</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.0269</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: you need to cluster if whole groups were sampled or treated together. Similar outcomes within a group are not a reason by themselves.</li>
+<li>If people were sampled at random and treated at random one by one, clustering can make the error margin much too wide. This holds even if clustering changes the result a lot.</li>
+<li>Data can show whether the treatment was given out in clusters. They cannot show whether clusters were sampled. That must be known from outside.</li>
+<li>In the census data the clustered standard error is about 23 times the simple one. The new ones are about 3 times the simple one.</li>
+<li>In the main test, a 95% margin should catch the truth in 95% of samples. The simple formula caught it in 46.7%, the clustered one in 100%, and the two new ones in 97.1% and 94.7%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If everyone in a cluster gets the same treatment, the first new formula gives no improvement and the second cannot be used.</li>
+<li>The new formulas can be too cautious if there is no need to cluster, or if clusters contain few treated or untreated people.</li>
+<li>The formal properties of the new formulas for simple comparisons are left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The estimate of 0.4656 is a comparison, not proof that college causes higher pay. The authors use it to compare error formulas.</li>
+<li>The approach asks about the people in the population at hand. A researcher who wants to speak about other places or later years faces more doubt than these formulas show.</li>
+<li>We read the version of September 2022 on arXiv. We did not verify the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">A measure of how far an estimate may be from the truth by chance.</dd>
+<dt style="font-weight:600">Cluster</dt><dd style="margin:0 0 18px">A group of observations that belong together, such as people in one state.</dd>
+<dt style="font-weight:600">Clustered standard error</dt><dd style="margin:0 0 18px">A standard error that allows people in a cluster to resemble each other.</dd>
+<dt style="font-weight:600">Robust standard error</dt><dd style="margin:0 0 18px">A simple standard error that treats people as separate.</dd>
+<dt style="font-weight:600">Sampling</dt><dd style="margin:0 0 18px">How people from the population come into the data.</dd>
+<dt style="font-weight:600">Treatment assignment</dt><dd style="margin:0 0 18px">How it is decided who receives the treatment.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that contains the true value with a chosen probability.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">A way to compare people only with others in the same cluster.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from the data again and again to see how much an estimate moves.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abadie, A., Athey, S., Imbens, G. W., & Wooldridge, J. M. (2022). When should you adjust standard errors for clustering? Quarterly Journal of Economics, 138(1), 1–35. https://doi.org/10.1093/qje/qjac038</div>
+<div class="cite" data-cite="bib">@article{abadie2022clustering,
+  author  = {Abadie, Alberto and Athey, Susan and Imbens, Guido W. and Wooldridge, Jeffrey M.},
+  title   = {When Should You Adjust Standard Errors for Clustering?},
+  journal = {Quarterly Journal of Economics},
+  volume  = {138},
+  number  = {1},
+  pages   = {1--35},
+  year    = {2022},
+  doi     = {10.1093/qje/qjac038}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/qje/qjac038" style="overflow-wrap:anywhere">10.1093/qje/qjac038</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Pairing people before a trial</p><a href="../TA-0265/"><b>Optimality of Matched-Pair Designs in Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">How to split people into groups so that the error is small. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is the instrument strong enough?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">Another common error formula that can mislead. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
