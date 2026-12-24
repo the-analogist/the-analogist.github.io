@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring Economic Growth from Outer Space | The Analogist</title>
+<meta name="description" content="In many poor countries, the official growth number is only a rough guess. Satellites see how bright a country is at night. This paper shows how to mix the two. For countries with the weakest statistics, light and official data deserve about the same trust.">
+<meta property="og:title" content="Measuring Economic Growth from Outer Space | The Analogist">
+<meta property="og:description" content="In many poor countries, the official growth number is only a rough guess. Satellites see how bright a country is at night. This paper shows how to mix the two. For countries with the weakest statistics, light and official data deserve about the same trust.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, A statistical model of night lights and national income in 188 countries, 1992 to 2008</p><h1>Measuring Economic Growth from Outer Space</h1><p>J. Vernon Henderson, Adam Storeygard and David N. Weil. <i>American Economic Review</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.102.2.994" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0043</p></div></section>
+<section class="line1">In one line: in many poor countries, the official growth number is only a rough guess. Satellites see how bright a country is at night. This paper shows how to mix the two. For countries with the weakest statistics, light and official data deserve about the same trust.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Smoke over the island</h2>
+<p>Across a strait lies an island. A merchant on the mainland wants to know how trade there is going, but can never visit.</p>
+<p>Once a year the island clerk sends a letter: “We grew by ten percent.” The clerk is honest, but half of the families never tell anyone what they sell. Some years the clerk simply guesses.</p>
+<p>So the merchant does something else as well. Each evening, from the same window, the merchant counts the chimneys that smoke. More cooking and more workshops mean more smoke. This count is rough too. Wind hides some chimneys, and a bakery smokes more than a school.</p>
+<p>One year the letter says ten, and the smoke says three. Whom to believe? The clerk’s mistakes have nothing to do with the wind. The two errors do not go the same way each time, so a number in between is a better guess than either one.</p>
+<p>For another island, where the clerk keeps perfect books, the merchant barely looks out of the window.</p>
+<p>And there is something no letter ever told: on which side of the island the new chimneys stand.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The island</td><td>A country with weak statistics</td></tr>
+<tr><td>The clerk’s letter</td><td>The official growth of GDP</td></tr>
+<tr><td>The smoke</td><td>The light that satellites see at night</td></tr>
+<tr><td>Wind, bakery and school</td><td>Errors in the light measure</td></tr>
+<tr><td>The number in between</td><td>The mixed estimate of growth</td></tr>
+<tr><td>The island with perfect books</td><td>A country with good statistics</td></tr>
+<tr><td>Which side has new chimneys</td><td>Growth in regions and cities</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The merchant sees one island. The authors need many countries at once to learn how light and income move together. They must also assume how good the best official data are, and the weights depend on that choice.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Gross domestic product (GDP) is the main number for the size of an economy. Yet in many countries much work is informal and statistical offices are small. For regions and cities, GDP often does not exist at all.</p>
+<p>Weather satellites pass over every place on earth each night. Since 1992 their pictures have been turned into yearly maps of light, in squares of less than one square kilometer.</p>
+<h3>What they did</h3><p>The authors compare growth in light with official growth in GDP for 188 countries over 17 years. Then they build a model with two noisy measures of one hidden number, the true growth.</p>
+<p>The model tells how much weight each measure should get. The weaker a country’s statistics, the more weight goes to light.</p>
+<h3>What they found</h3><p>Light and income move together. Over the long run, 1% more growth in light goes with about 0.3% more growth in measured GDP.</p>
+<p>For 30 countries with very weak statistics, the best estimate puts 48% of the weight on official data and 52% on light. In Myanmar, official growth was 10.0% a year. Light suggested 3.2%, and the mix gives 6.5%. In Burundi, the official number was −0.7%, and the mix gives 1.1%.</p>
+<h3>Why it matters</h3><p>Two weak measures are better than one if their errors are not linked. Nearly everything people do in the evening needs light, so light follows income.</p>
+<p>Light also shows where growth happens. In Africa south of the Sahara, inland areas grew a little faster than the coast between 1992 and 2008.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first step is a regression of GDP on light, both in logs. Each country is compared only with itself over time. So it does not matter that some countries like bright streets more than others.</p>
+<p>Each year also gets its own correction, because satellites age and new ones see light a bit differently.</p>
+<p>The second step is the model of two errors. The key assumption is that errors in official data and errors in light are not linked. The authors argue that no known source of error breaks this rule. It cannot be tested directly.</p>
+<p>One more number is needed: how good the good official data are. The authors take 90% signal as their main case and show the results for other values.</p>
+<p>They also checked other things. A straight line fits the long-run data well. Falls in light tell as much as rises. Leaving out light from burning gas at oil fields changes little. Electricity use predicts GDP about as well as light, but it is missing for many poor countries.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">ŷ<sub>j</sub> = λ z<sub>j</sub> + (1 − λ) ẑ<sub>j</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">The best guess of true growth is a mix of the official number and the number that light suggests.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td><i>ŷ<sub>j</sub></i></td><td>Best guess of true growth in country j</td><td>For Haiti, 1.27% a year</td></tr>
+<tr><td><i>z<sub>j</sub></i></td><td>Official growth of GDP</td><td>For Haiti, −0.28% a year</td></tr>
+<tr><td><i>ẑ<sub>j</sub></i></td><td>Growth predicted from light</td><td>For Haiti, 2.74% a year</td></tr>
+<tr><td><i>λ</i></td><td>Weight on the official number, from 0 to 1</td><td>0.48 with weak statistics, 0.85 with good ones</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is λ. If λ is 1, we trust only the official number. For the 30 countries with weak statistics it is 0.48, so light gets slightly more weight. For Haiti: 0.48 × (−0.28) + 0.52 × 2.74 is about 1.3.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Official growth and the mixed estimate</h2>
+<p style="max-width:66ch;margin-bottom:18px">Yearly growth, 1992/93 to 2005/06:</p>
+<div class="dbar"><span style="flex:0 0 9em">Myanmar, official</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>10.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Myanmar, mixed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:65%"></i><span>6.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Angola, official</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>7.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Angola, mixed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>5.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ivory Coast, official</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>1.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ivory Coast, mixed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>3.4%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for countries with very weak statistics, official data and light should get nearly equal weight, 0.48 and 0.52.</li>
+<li>The mixed estimate differs from the official one by up to 3.2 percentage points a year.</li>
+<li>In the long-run comparison, 1% more growth in light goes with 0.32% more growth in GDP (standard error 0.037).</li>
+<li>Light grows about as fast as true income. In the main case, 1% more income brings about 1.15% more light.</li>
+<li>In Africa south of the Sahara, total income grew about a third of a percentage point faster per year inland than on the coast.</li>
+<li>The largest cities there grew no faster than the rest of their countries. Areas with more malaria grew more slowly, by one to two thirds of a point a year.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Light seems better for long-run growth than for short crises. In Indonesia and Rwanda, light fell less than official income did.</li>
+<li>The weights depend on an assumption about how good the good data are.</li>
+<li>The results for Africa are facts about where growth happened. They do not show why.</li>
+<li>The brightest squares reach the top of the scale, and very weak light is filtered out as noise.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Light per unit of income may change when a country moves to new lamps or saves energy. A yearly correction catches only changes that are the same everywhere.</li>
+<li>The model gives one weight to all 30 countries with weak statistics, though their problems differ.</li>
+<li>The data end in 2008 and come from old satellites. Newer ones see much finer detail.</li>
+<li>We read the author manuscript on PubMed Central. Its page numbers and small details may differ from the printed paper.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Gross domestic product (GDP)</dt><dd style="margin:0 0 18px">The value of all goods and services made in a country in a year.</dd>
+<dt style="font-weight:600">Real growth</dt><dd style="margin:0 0 18px">Growth after removing the effect of rising prices.</dd>
+<dt style="font-weight:600">National accounts</dt><dd style="margin:0 0 18px">The official books that a country uses to calculate its GDP.</dd>
+<dt style="font-weight:600">Proxy</dt><dd style="margin:0 0 18px">A measure that stands in for something we cannot see well.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The gap between a measured number and the true one.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent one thing changes when another rises by 1%.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">A way to compare each country only with itself over time.</dd>
+<dt style="font-weight:600">Signal and noise</dt><dd style="margin:0 0 18px">The part of a number that tells the truth, and the part that is error.</dd>
+<dt style="font-weight:600">Weighted average</dt><dd style="margin:0 0 18px">An average in which some numbers count more than others.</dd>
+<dt style="font-weight:600">Informal sector</dt><dd style="margin:0 0 18px">Work and trade that are not registered with the state.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Henderson, J. V., Storeygard, A., & Weil, D. N. (2012). Measuring economic growth from outer space. American Economic Review, 102(2), 994–1028. https://doi.org/10.1257/aer.102.2.994</div>
+<div class="cite" data-cite="bib">@article{henderson2012measuring,
+  author  = {Henderson, J. Vernon and Storeygard, Adam and Weil, David N.},
+  title   = {Measuring Economic Growth from Outer Space},
+  journal = {American Economic Review},
+  volume  = {102},
+  number  = {2},
+  pages   = {994--1028},
+  year    = {2012},
+  doi     = {10.1257/aer.102.2.994}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.102.2.994" style="overflow-wrap:anywhere">10.1257/aer.102.2.994</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Africa in new data</p><a href="../TA-0020/"><b>Intergenerational Mobility in Africa</b></a><p style="font-size:17px;margin-top:4px">Where do children learn more than their parents? Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Fast data in a crisis</p><a href="../TA-0008/"><b>The Economic Impacts of COVID-19</b></a><p style="font-size:17px;margin-top:4px">How private data can show an economy week by week. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
