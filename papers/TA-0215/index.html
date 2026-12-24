@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rational Attention and Adaptive Coding | The Analogist</title>
+<meta name="description" content="Nerve cells that signal the value of an offer adjust their scale. The larger the usual offers, the weaker their response to the same offer. That should distort choices, but in experiments it does not. This short paper describes the puzzle and offers a solution: the links between the cells adjust as well, because they learn from rewards.">
+<meta property="og:title" content="Rational Attention and Adaptive Coding | The Analogist">
+<meta property="og:description" content="Nerve cells that signal the value of an offer adjust their scale. The larger the usual offers, the weaker their response to the same offer. That should distort choices, but in experiments it does not. This short paper describes the puzzle and offers a solution: the links between the cells adjust as well, because they learn from rewards.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A mathematical model of how brain cells choose, together with recordings of nerve cells from earlier experiments with monkeys</p><h1>Rational Attention and Adaptive Coding: A Puzzle and a Solution</h1><p>Camillo Padoa-Schioppa and Aldo Rustichini. <i>American Economic Review</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.104.5.507" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0215</p></div></section>
+<section class="line1">In one line: nerve cells that signal the value of an offer adjust their scale. The larger the usual offers, the weaker their response to the same offer. That should distort choices, but in experiments it does not. This short paper describes the puzzle and offers a solution: the links between the cells adjust as well, because they learn from rewards.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The shouts from the pier</h2>
+<p>Every morning two boys ran up from the pier at Skarvik and shouted the catch through the window of the inn. Tomas shouted for the cod, Nils for the crabs.</p>
+<p>They had only one rule. The largest catch of the season got the loudest shout. Half of it got half as loud a shout.</p>
+<p>The innkeeper, Magda, stood at the stove with her back to them and called back “cod” or “crabs.” Everybody believed she simply chose the louder one.</p>
+<p>Then the crab boats got new pots, and some days they brought in twice as many as ever before. Now Nils kept his loudest shout for those days. For twenty crabs, he shouted only half as loud as last year.</p>
+<p>“Poor Nils,” said the postman. “She’ll be buying nothing but cod now.”</p>
+<p>For a few mornings it went that way. The guests left cod on their plates. Then Magda was back to choosing as she always had: twenty crabs or six cod, it was all the same to her.</p>
+<p>“Didn’t you hear how quiet he was?” asked the postman.</p>
+<p>“Quiet?” said Magda. “From Nils, that is loud.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tomas and Nils</td><td>Nerve cells that signal the value of one good each</td></tr>
+<tr><td>The loudest shout</td><td>The highest rate at which such a cell can fire</td></tr>
+<tr><td>The new pots</td><td>A wider range of offers</td></tr>
+<tr><td>The quieter shout for twenty crabs</td><td>Adaptive coding: the same offer gives a weaker signal</td></tr>
+<tr><td>Magda’s ear for Nils</td><td>The strength of the link between nerve cells</td></tr>
+<tr><td>Cod left on the plates</td><td>A reward that is smaller than expected</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Magda knows Nils and thinks about what he means. The cells know nothing. Their links become stronger or weaker with each reward, and no one has to understand why. The story also shows the way back as a fact. In the paper it is a proposal, supported by a model and simulations, and not yet by a measurement of the links.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists speak of rational attention. People cannot take in everything, so they attend to what matters in their surroundings. Brain research knows something similar. Nerve cells adjust their response to the range of what usually occurs. A small lamp seems bright at night and pale by day.</p>
+<h3>What they did</h3><p>Camillo Padoa-Schioppa and Aldo Rustichini show what this means for choice. Suppose one group of cells signals the value of juice A and another that of juice B. If the brain simply took the stronger signal, the choice would depend on what else had been on offer that day. Yet in more than 100 sessions with monkeys, one range was doubled or halved, and the choices between the same amounts stayed the same.</p>
+<h3>What they found</h3><p>The authors first rule out two simple explanations with older recordings of 937 cell responses. Then they offer their own. The links between the cells learn. A link that led to a good reward becomes stronger. In the model, the link for juice A grows when its range grows. This works against the weaker signal.</p>
+<h3>Why it matters</h3><p>For economists this is a theory of choice whose parts can all be measured in principle. Whether human brains work this way remains open, as does the question why the brain takes this detour.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper has two parts. The first is a check of data. Do both groups of cells adjust to the same, larger range? Are more cells active for the good with the larger range? The answer to both is no (p = 0.37 and p = 0.51).</p>
+<p>The second part is a model with three steps. Cells signal how an offer ranks among the usual offers. Two groups of cells then compete until one wins, and that is the choice. After each reward the links are adjusted.</p>
+<p>The authors show that this learning always ends at the same point if offers are spread evenly within their range. They also simulate the whole system.</p>
+<p>The key assumption is that the links learn from the reward and that the reward enters in a curved, not a straight, way.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">φ = φ<sub>0</sub> + Δφ · ( V / ΔV )</p>
+<p style="max-width:66ch;margin-bottom:24px">The activity of a cell is a base level plus a part that shows how large the offer is compared with the usual range.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>φ</td><td>How often the cell fires</td><td></td></tr>
+<tr><td>φ<sub>0</sub></td><td>Base level, without an offer</td><td>Does not depend on the range</td></tr>
+<tr><td>Δφ</td><td>The whole span between weakest and strongest response</td><td>Does not depend on the range</td></tr>
+<tr><td>V</td><td>The amount offered now</td><td>For example, drops of juice A</td></tr>
+<tr><td>ΔV</td><td>The range of amounts offered in this session</td><td>Doubled or halved in the experiment</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">What matters is the fraction V/ΔV. If the range doubles, the same offer gives only half the additional signal. The solution multiplies the signal by a weight w that grows with the range. The model shows that w even grows more than in proportion if the reward enters in a straight line.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The same offer, a weaker signal</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with the formula: extra signal for an offer of 5 drops, as a share of the maximum:</p>
+<div class="dbar"><span style="flex:0 0 9em">Offers range up to 5 drops</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Offers range up to 10 drops</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Offers range up to 20 drops</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>25%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a brain can use adjusting cells and still choose steadily if the links between the cells learn from rewards.</li>
+<li>In more than 100 sessions, doubling or halving one range did not change measurably how much of juice B was worth as much as juice A.</li>
+<li>The cells do not all adjust to the larger of the two ranges. The data show no sign of this (p = 0.37).</li>
+<li>The number of active cells does not depend on the range either (p = 0.51).</li>
+<li>In the model, the weight for a good rises when its range rises. Learning always leads to the same end point.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has not yet been extended to human decisions.</li>
+<li>Links between cells have a physical limit. So learning can balance the adjustment only within bounds if rewards enter in a straight line.</li>
+<li>It is open why the brain first adjusts and then has to correct for it.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper is short, seven pages, and proofs are not given in it.</li>
+<li>The experiment that shows the stable choices was not yet published at the time. The paper describes it only briefly.</li>
+<li>No measurement of the links themselves is shown.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Rational inattention</dt><dd style="margin:0 0 18px">The idea that people choose what to pay attention to, because attention is costly.</dd>
+<dt style="font-weight:600">Adaptive coding</dt><dd style="margin:0 0 18px">When nerve cells adjust their response to what usually occurs.</dd>
+<dt style="font-weight:600">Firing rate</dt><dd style="margin:0 0 18px">How often a nerve cell sends a signal per second.</dd>
+<dt style="font-weight:600">Orbitofrontal cortex</dt><dd style="margin:0 0 18px">An area of the brain behind the forehead that is active when we judge value.</dd>
+<dt style="font-weight:600">Indifference point</dt><dd style="margin:0 0 18px">The amounts of two goods that are worth the same to someone.</dd>
+<dt style="font-weight:600">Hebbian learning</dt><dd style="margin:0 0 18px">Links between cells become stronger when they are used together successfully.</dd>
+<dt style="font-weight:600">Synapse</dt><dd style="margin:0 0 18px">The place where one nerve cell passes a signal to another.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">A state in which a system stays once it gets there.</dd>
+<dt style="font-weight:600">Reference point bias</dt><dd style="margin:0 0 18px">When a choice depends on what one is used to.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Padoa-Schioppa, C., & Rustichini, A. (2014). Rational attention and adaptive coding: A puzzle and a solution. American Economic Review, 104(5), 507–513. https://doi.org/10.1257/aer.104.5.507</div>
+<div class="cite" data-cite="bib">@article{padoaschioppa2014rational,
+  author  = {Padoa-Schioppa, Camillo and Rustichini, Aldo},
+  title   = {Rational Attention and Adaptive Coding: A Puzzle and a Solution},
+  journal = {American Economic Review},
+  volume  = {104},
+  number  = {5},
+  pages   = {507--513},
+  year    = {2014},
+  doi     = {10.1257/aer.104.5.507}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.104.5.507" style="overflow-wrap:anywhere">10.1257/aer.104.5.507</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when people overlook a better plan?</p><a href="../TA-0069/"><b>Comparison Friction: Experimental Evidence from Medicare Drug Plans</b></a><p style="font-size:17px;margin-top:4px">Limits of attention in daily life. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is the same person equally careful everywhere?</p><a href="../TA-0157/"><b>How General Are Risk Preferences? Choices under Uncertainty in Different Domains</b></a><p style="font-size:17px;margin-top:4px">How steady choices are. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
