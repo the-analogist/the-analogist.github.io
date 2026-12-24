@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does fare communication format matter? | The Analogist</title>
+<meta name="description" content="Showing a train fare cut as a percentage makes people more price sensitive on cheap trips, though on average the format made no difference.">
+<meta property="og:title" content="Does fare communication format matter? | The Analogist">
+<meta property="og:description" content="Showing a train fare cut as a percentage makes people more price sensitive on cheap trips, though on average the format made no difference.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Urban%20and%20transport" style="color:var(--mute)">Urban and transport economics</a>, survey experiment and econometrics</p><h1>Does fare communication format matter? Evidence from a randomised experiment in public transport</h1><p>Hannes Wallimann, Silvio Sticher and Christian Weibel. <i>arXiv preprint</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2611.12117" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0002</p></div></section>
+<section class="line1">In one line: showing a train fare cut as a percentage makes people more price sensitive on cheap trips, though on average the format made no difference.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three chalkboards</h2>
+<p>A tea stall near a busy office block is swamped at 1 pm and quiet at 3 pm. The owner wants some customers to come later, so she offers a lower price at 3 pm. The question is how to write it on her chalkboard.</p>
+<p>She tries three boards on three groups of regulars. The first just shows the 3 pm price. The second says how many taka cheaper it is. The third says what percentage cheaper it is.</p>
+<p>On average, the three boards move customers about the same. But a pattern appears when she looks closer. For a small cup of tea, “20% off” makes people react much more than the same saving written in taka. Two taka sounds like nothing; twenty percent sounds like a real deal.</p>
+<p>There is a twist. When the gap between the two prices gets very big, the percentage board starts to work less well than the others.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rush at 1 pm</td><td>Peak-hour crowding on trains</td></tr>
+<tr><td>The three chalkboards</td><td>The three price formats: plain amount, franc difference, percentage</td></tr>
+<tr><td>A small cup of tea</td><td>A trip at or below the median fare of CHF 11.93</td></tr>
+<tr><td>How strongly customers react</td><td>Price sensitivity in the choice model</td></tr>
+<tr><td>Where the percentage board stops helping</td><td>A discount depth of about 47%</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The tea seller watches real purchases. The paper uses a survey where people choose between options built from their own recent trips, so real ticket buying may differ.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Cheaper off-peak tickets are a common way to spread passengers out. Marketing research finds that how a price cut is written can change how people respond. No study had tested this for when people choose to travel.</p>
+<h3>What they did</h3><p>Swiss Federal Railways sent a survey to users of myRIDE, a distance-based fare trial. 1,082 people each made eight choices built from their own recent trips. A computer randomly decided whether each person saw prices as plain amounts, as franc differences or as percentages.</p>
+<h3>What they found</h3><p>On average, the format made no difference. On trips at or below the median fare (CHF 11.93), percentages made people clearly more price sensitive. The effect shrinks, then reverses, for discounts deeper than about 47%.</p>
+<h3>Why it matters</h3><p>Changing the wording of a price costs almost nothing. Railways could show off-peak discounts on short, cheap trips as percentages. The sample was app users who joined a trial, so the authors treat this as a suggestion to test.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each choice offered the person’s real trip and two alternatives that left earlier or later and cost more or less. People could also say they would not have travelled by public transport.</p>
+<p>The authors used a multinomial logit model. It gives each option a score from its features, such as price and travel time, and predicts which option a person picks. The weight on price shows how price sensitive people are.</p>
+<p>Because the format was assigned at random, any difference in that weight between groups can be read as the effect of the format.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Uᵢⱼ = (β_price + β_rel·D_rel + …)·pᵢⱼ + β_time·tᵢⱼ + εᵢⱼ</p>
+<p style="max-width:66ch;margin-bottom:24px">How attractive an option is depends on its price and travel time. The weight on price changes with the format shown, with whether the trip is cheap, and with the size of the price gap.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td><i>Uᵢⱼ</i></td><td>How attractive option j is to person i</td><td>Real trip or one of two alternatives</td></tr>
+<tr><td><i>pᵢⱼ</i></td><td>Price of the option</td><td>In Swiss francs</td></tr>
+<tr><td><i>D_rel</i></td><td>1 if the person saw percentages</td><td>Randomly assigned</td></tr>
+<tr><td><i>β_price</i></td><td>Basic price sensitivity</td><td>−0.0891 in the final model</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="part" id="findings">
+<h2>Percentages mattered on cheap trips only</h2>
+<ul style="margin-top:24px">
+<li>Across all trips, the format had no significant effect on price sensitivity.</li>
+<li>On low-fare trips, the price weight was about −0.304 with percentages against −0.214 with plain amounts. More negative means more price sensitive.</li>
+<li>On higher fares the formats were close (about −0.070 against −0.081).</li>
+<li>Writing the saving in francs (“CHF 3.50 cheaper”) made no difference compared with plain prices.</li>
+<li>People did not react more strongly to price rises than to cuts of the same size.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Respondents chose to join an app-based fare trial, so they may be more tech-savvy than most travellers.</li>
+<li>Survey choices can differ from real ticket purchases.</li>
+<li>Some randomly scaled prices may have looked unrealistic.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The split between cheap and expensive trips is at the median; other cut-offs could give different results.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Price framing</dt><dd style="margin:0 0 18px">Presenting the same price in different ways, such as “CHF 12” or “20% off”.</dd>
+<dt style="font-weight:600">Stated preference</dt><dd style="margin:0 0 18px">Data from answers about hypothetical choices, not real purchases.</dd>
+<dt style="font-weight:600">Multinomial logit</dt><dd style="margin:0 0 18px">A model that predicts which of several options a person picks, from each option’s features.</dd>
+<dt style="font-weight:600">Price coefficient</dt><dd style="margin:0 0 18px">How much one extra franc lowers an option’s score. More negative means more price sensitive.</dd>
+<dt style="font-weight:600">Loss aversion</dt><dd style="margin:0 0 18px">Reacting more strongly to losses than to gains of the same size.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Wallimann, H., Sticher, S., &amp; Weibel, C. (2026). Does fare communication format matter? Evidence from a randomised experiment in public transport (arXiv:2611.12117). arXiv. https://doi.org/10.48550/arXiv.2611.12117</div>
+<div class="cite" data-cite="bib">@misc{wallimann2026fare,
+  author = {Wallimann, Hannes and Sticher, Silvio and Weibel, Christian},
+  title  = {Does fare communication format matter? {E}vidence from a randomised experiment in public transport},
+  year   = {2026},
+  eprint = {2611.12117},
+  archivePrefix = {arXiv},
+  doi    = {10.48550/arXiv.2611.12117}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.48550/arXiv.2611.12117" style="overflow-wrap:anywhere">10.48550/arXiv.2611.12117</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Also about how people react to a price</p><a href="../TA-0001/"><b>Economies of scale and the equity-efficiency trade-off</b></a><p style="font-size:17px;margin-top:4px">Habib and Tompsett, 2026. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Percent off or amount off</p><b>Amount off versus percentage off: When does it matter?</b><p style="font-size:17px;margin-top:4px">González, Esteva, Roggeveen and Grewal, 2016. Not explained yet.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
