@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparative Statics With Adjustment Costs and the Le Chatelier Principle | The Analogist</title>
+<meta name="description" content="When prices, wages or taxes change, people and firms adjust, and changing is often costly. This paper shows how little we need to know about those costs. As long as a bigger change never costs less than a smaller one in the same direction, the first response goes the right way, and the later response goes further.">
+<meta property="og:title" content="Comparative Statics With Adjustment Costs and the Le Chatelier Principle | The Analogist">
+<meta property="og:description" content="When prices, wages or taxes change, people and firms adjust, and changing is often costly. This paper shows how little we need to know about those costs. As long as a bigger change never costs less than a smaller one in the same direction, the first response goes the right way, and the later response goes further.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of someone who must pay to change a choice</p><h1>Comparative Statics With Adjustment Costs and the Le Chatelier Principle</h1><p>Eddie Dekel, John K.-H. Quah and Ludvig Sinander. <i>Econometrica</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta22841" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0325</p></div></section>
+<section class="line1">In one line: when prices, wages or taxes change, people and firms adjust, and changing is often costly. This paper shows how little we need to know about those costs. As long as a bigger change never costs less than a smaller one in the same direction, the first response goes the right way, and the later response goes further.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Tables on the stairs</h2>
+<p>The village hall had two table-tennis tables, and that was enough until Ines won the national title.</p>
+<p>Now there were children in the doorway every evening. Mr. Falk, the caretaker, counted them. “Four tables,” he said. “Four would be right. Five, and the card players have nowhere to sit.”</p>
+<p>The spare tables were in the cellar, and the cellar stairs were steep and turned twice.</p>
+<p>“So we leave it at two?” asked the treasurer.</p>
+<p>“Why would we?”</p>
+<p>“Because of the stairs.”</p>
+<p>Mr. Falk rubbed his back and thought about it. The stairs were a reason to carry less. They were no reason to carry a table <em>down</em>. And nobody who hated those stairs would bring up a fifth table for fun.</p>
+<p>On Friday he and his nephew carried up one table, and that was all their backs would allow. The children played on three, and one evening on the floor.</p>
+<p>Two weeks later they brought up the fourth. The treasurer came to look. “You said four at the start,” she said. “I would have bet on three, or on six by summer.”</p>
+<p>“I did not know when,” said Mr. Falk. “I only knew which way, and where it stops.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>More children at the door</td><td>A shock that makes a higher choice more attractive</td></tr>
+<tr><td>Four tables</td><td>The best choice if changing were free</td></tr>
+<tr><td>The stairs</td><td>The adjustment cost</td></tr>
+<tr><td>Three tables on Friday</td><td>The short-run response</td></tr>
+<tr><td>Four tables later</td><td>The long-run response</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mr. Falk gets to four tables in two steps. The theory promises only that the choice moves up and does not go past four. If the stairs were bad enough, it could stay at two, or stop at three.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Firms change prices slowly, workers do not change their hours every week, and new machines take time. Economists explain this with adjustment costs. Most models give these costs an exact shape, and it is hard to know which results depend on the shape.</p>
+<h3>What they did</h3><p>The authors ask how little one must assume. They prove general results for a single choice, for several choices at once, and for a path of choices over many periods.</p>
+<h3>What they found</h3><p>For the direction of the response, it is enough that canceling all increases, or all decreases, never raises the cost. For the size, a slightly stronger condition is needed: any smaller change in the same direction costs no more. Then the short-run response lies between the old choice and the new long-run choice.</p>
+<h3>Why it matters</h3><p>The result replaces a much narrower one, in which some things could not be changed at all in the short run and others could be changed for free. It applies to pricing, hiring, investment, working hours and saving.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is mathematical. There are no data.</p>
+<p>Someone has made the best choice for an old situation. Then the situation changes. The person now weighs the gain from a new choice against the cost of moving.</p>
+<p>The authors assume that the change makes higher choices more attractive. With several choices, they assume that raising one does not make raising another less attractive.</p>
+<p>They extend the result to a person who plans ahead for all future periods, and to a series of people who each look only at their own period.</p>
+<p>The key assumption is about the cost: moving less never costs more. The authors show that conditions of this type are needed as well. If the cost breaks them, one can build a case in which the result fails.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new choice = the x that makes [ benefit(x) − cost of moving from the old choice to x ] as large as possible</p>
+<p style="max-width:66ch;margin-bottom:24px">A person looks for the best new choice, but pays for the distance.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>old choice</td><td>Best before the change</td><td>2 tables</td></tr>
+<tr><td>x</td><td>Any possible new choice</td><td>3, 4 or 5 tables</td></tr>
+<tr><td>benefit(x)</td><td>How good the choice is in the new situation</td><td>highest at 4</td></tr>
+<tr><td>cost of moving</td><td>Zero for staying, and no lower for a longer move</td><td>the stairs</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter are ours. Say the old best choice is 10 and the new one is 20. The loss is the squared distance to 20, and the cost of moving is the squared distance moved. The best first step then goes to 15. Someone who looks only one period ahead goes next to 17.5, and then to 18.75. With a fixed fee for any move, the choice jumps straight to 20, or stays at 10 if the fee is above 100.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A path that never turns back or goes too far</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with the old best choice at 10 and the new one at 20. Squared costs, one period at a time.</p>
+<div class="dbar"><span style="flex:0 0 9em">Before the change</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First period</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>15</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second period</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:88%"></i><span>17.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Third period</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>18.75</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best choice if moving were free</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>20</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with costs that never fall as the move gets longer, the short-run response goes in the same direction as the long-run response and is no larger.</li>
+<li>For the direction alone, an even weaker condition on costs is enough. It allows a minimum size for new investment.</li>
+<li>Costs do not need to rise smoothly. Fixed fees, limits and other irregular shapes are covered by the same proof.</li>
+<li>A person who plans ahead never needs to go past the new best choice. After a single lasting change, and under some more conditions, each step goes in the same direction.</li>
+<li>People who look only at their own period move in the same direction. If extra steps cost more and more, they move no faster than someone who plans ahead.</li>
+<li>In the pricing example, a lasting rise in costs makes a seller raise the price at once or later, and the price does not come back down.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Theory gives direction and order. The speed of adjustment depends on the shape of the costs.</li>
+<li>When the cost of a small move is higher than that of a larger one, the choice can go past the long-run level.</li>
+<li>The conditions for a path that never turns back are sufficient. The authors do not know if weaker ones would do.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>When several choices are equally good, some of the results speak about one of them and not about all.</li>
+<li>We read the October 2024 version on arXiv and left out the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Adjustment cost</dt><dd style="margin:0 0 18px">What it costs to change an earlier choice.</dd>
+<dt style="font-weight:600">Comparative statics</dt><dd style="margin:0 0 18px">Comparing the best choice before and after a change.</dd>
+<dt style="font-weight:600">Le Chatelier principle</dt><dd style="margin:0 0 18px">The idea that responses are larger in the long run than in the short run.</dd>
+<dt style="font-weight:600">Monotone cost</dt><dd style="margin:0 0 18px">A cost that never falls when a move gets longer.</dd>
+<dt style="font-weight:600">Menu cost</dt><dd style="margin:0 0 18px">The cost of changing a price.</dd>
+<dt style="font-weight:600">Complements</dt><dd style="margin:0 0 18px">Things that are worth more together.</dd>
+<dt style="font-weight:600">Convex cost</dt><dd style="margin:0 0 18px">A cost where each extra step is at least as expensive as the last.</dd>
+<dt style="font-weight:600">Wishful thinking</dt><dd style="margin:0 0 18px">Believing what is pleasant to believe.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dekel, E., Quah, J. K.-H., & Sinander, L. (2025). Comparative statics with adjustment costs and the Le Chatelier principle. Econometrica, 93(2), 661–694. https://doi.org/10.3982/ecta22841</div>
+<div class="cite" data-cite="bib">@article{dekel2025comparative,
+  author  = {Dekel, Eddie and Quah, John K.-H. and Sinander, Ludvig},
+  title   = {Comparative Statics With Adjustment Costs and the {Le Chatelier} Principle},
+  journal = {Econometrica},
+  volume  = {93},
+  number  = {2},
+  pages   = {661--694},
+  year    = {2025},
+  doi     = {10.3982/ecta22841}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta22841" style="overflow-wrap:anywhere">10.3982/ecta22841</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When people stay with what is set</p><a href="../TA-0278/"><b>Optimal Defaults and Active Decisions</b></a><p style="font-size:17px;margin-top:4px">How to choose the starting option when changing it is a burden. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Taxes and working hours</p><a href="../TA-0277/"><b>Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records</b></a><p style="font-size:17px;margin-top:4px">Data on how people respond to a tax, and what holds them back. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
