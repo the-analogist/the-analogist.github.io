@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Inference Under Approximate Neighborhood Interference | The Analogist</title>
+<meta name="description" content="In many experiments the treated people influence others: friends, friends of friends, and so on. Most methods assume that this stops after one or two steps. This paper shows that one can still measure effects if influence only becomes weaker with distance and never quite ends.">
+<meta property="og:title" content="Causal Inference Under Approximate Neighborhood Interference | The Analogist">
+<meta property="og:description" content="In many experiments the treated people influence others: friends, friends of friends, and so on. Most methods assume that this stops after one or two steps. This paper shows that one can still measure effects if influence only becomes weaker with distance and never quite ends.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, data from a school experiment and computer simulations</p><h1>Causal Inference Under Approximate Neighborhood Interference</h1><p>Michael P. Leung. <i>Econometrica</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17841" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0351</p></div></section>
+<section class="line1">In one line: in many experiments the treated people influence others: friends, friends of friends, and so on. Most methods assume that this stops after one or two steps. This paper shows that one can still measure effects if influence only becomes weaker with distance and never quite ends.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The tune in the stairwell</h2>
+<p>Frida had taught six people in the apartment house a tune. She had drawn the doors by lot. After a week she wanted to know: does somebody start whistling because the neighbor whistles?</p>
+<p>“You compare those who have a whistler next door with those who don’t,” said her brother Anton. “Finished.”</p>
+<p>“And old Mr. Berg? He has nobody next door. But he whistles. He got it from the caretaker, and the caretaker from the first floor.”</p>
+<p>“Then the walls are thin, and it doesn’t work.”</p>
+<p>“The walls are not that thin. From the first floor to the attic almost nothing arrives.” She listened. Somewhere below somebody was whistling, a little off key. “It gets weaker with every landing. That’s enough for me.”</p>
+<p>She counted. With a whistler next door it was more, without one it was less.</p>
+<p>“Twenty-three people,” said Anton. “So you are quite sure.”</p>
+<p>“No,” said Frida. “The four on the second floor all have it from the same door. That is not four witnesses. It’s one and a bit.”</p>
+<p>She wrote a larger margin next to the number. On the way down she noticed that Anton was whistling too.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Teaching the tune at doors drawn by lot</td><td>The randomized treatment</td></tr>
+<tr><td>A whistler next door</td><td>The exposure: at least one treated friend</td></tr>
+<tr><td>Mr. Berg, who has it from the caretaker</td><td>Interference from people further away</td></tr>
+<tr><td>Weaker with every landing</td><td>Approximate neighborhood interference</td></tr>
+<tr><td>The four on the second floor</td><td>Results that depend on each other</td></tr>
+<tr><td>The larger margin</td><td>The network standard error</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In an apartment house everybody is close to everybody. The paper needs large networks in which most people are far apart, and it assumes that the network is known.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An experiment gives a treatment to some people by chance and compares them with others. This becomes difficult when people influence each other. Then the result of one person depends on who else was treated, perhaps in the whole network.</p>
+<h3>What they did</h3><p>Usual methods assume that only direct friends count, or friends of friends. But in most theories of social influence, effects travel on. They only get weaker.</p>
+<h3>What they found</h3><p>The paper makes exactly this its assumption: treatments far away may matter, but the further away, the less. The author proves that two well-known models of social influence fit. Under this assumption the usual estimate comes close to the right value in large networks.</p>
+<h3>Why it matters</h3><p>The margin of error must take into account that people near each other have related results. The paper gives a formula and a rule for how far to look. In simulations it works well, while the simple formula is far too optimistic.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>One defines an exposure, for example “at least one friend was treated”. The effect is the average difference between being exposed and not being exposed, over everything else that chance could have done.</p>
+<p>People with rare exposures get more weight. This corrects for the fact that somebody with many friends more often has a treated one.</p>
+<p>For the margin of error, all pairs of people within a certain number of steps are counted together. This number depends on how long the typical path in the network is.</p>
+<p>The key assumption is that the influence of far-away treatments shrinks to zero with distance, and fast enough compared with how quickly the circle of friends of friends grows.</p>
+<p>The example uses the five largest treated schools of an experiment against conflicts among students. Chance decided who was invited to meetings. The result is whether a student wears a wristband of the program.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect = weighted average result of the exposed − weighted average result of the not exposed</p>
+<p style="max-width:66ch;margin-bottom:24px">Shortened. Each result is divided by that person’s chance of being in the group.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>exposed</td><td>For example: at least one friend was invited</td><td>Defined by the researcher</td></tr>
+<tr><td>chance</td><td>How likely this exposure was for this person</td><td>Known from the design of the lottery</td></tr>
+<tr><td>number of steps</td><td>How far related results are taken into account</td><td>2 in the school example</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.15. Among the invited students, 23.75% wear the wristband, and among those who could have been invited but were not, 8.75%. The difference is 15 percentage points, with a standard error of about 4.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Do the margins of error keep their promise?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation with data like those of the four largest schools, first model of social influence. Share of rounds in which the 95% interval contains the true effect.</p>
+<div class="dbar"><span style="flex:0 0 9em">Promised</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>95%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Method of the paper</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99.7%"></i><span>94.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:59%"></i><span>56.3%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the usual weighted estimate is reliable in large networks even if influence never quite stops, as long as it becomes weaker fast enough.</li>
+<li>The assumption holds in two standard models, one with average behavior of friends and one in which people join when enough friends have joined, if social influence is not too strong.</li>
+<li>The new margin of error is on the safe side: it tends to be too large when effects differ between people. The same is known for simple experiments.</li>
+<li>In the schools, an invitation raises the share of students with a wristband by 15 percentage points.</li>
+<li>Having an invited friend raises it by about 4 points. This is only about twice the standard error, and the author does not count it as statistically significant.</li>
+<li>In simulations with 95% intervals, the simple formula, which ignores the network, contains the truth in only 52% to 73% of rounds.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs the full network. Influence between people who are not linked in the data is not covered.</li>
+<li>Everybody studied must have a real chance of both exposures. Therefore the example includes only students with a friend who could be invited.</li>
+<li>The exposure is a summary chosen by the researcher. It does not show the way in which influence travels.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The five schools were chosen because they are large. The figures from them are an illustration and not a new evaluation of the program.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Interference</dt><dd style="margin:0 0 18px">One person’s treatment affects another person’s result.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect on people who were not treated themselves.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">Who is linked to whom.</dd>
+<dt style="font-weight:600">Exposure</dt><dd style="margin:0 0 18px">A short description of how a person was touched by the treatment.</dd>
+<dt style="font-weight:600">Path distance</dt><dd style="margin:0 0 18px">The number of steps between two people in a network.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">A measure of how much an estimate varies by chance.</dd>
+<dt style="font-weight:600">Weighting by chance</dt><dd style="margin:0 0 18px">Giving more weight to people who were unlikely to be in their group.</dd>
+<dt style="font-weight:600">Contagion</dt><dd style="margin:0 0 18px">Behavior that spreads from person to person.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should contain the true value in, say, 95% of cases.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The difference between two percentages.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Leung, M. P. (2022). Causal inference under approximate neighborhood interference. Econometrica, 90(1), 267–293. https://doi.org/10.3982/ecta17841</div>
+<div class="cite" data-cite="bib">@article{leung2022causal,
+  author  = {Leung, Michael P.},
+  title   = {Causal Inference Under Approximate Neighborhood Interference},
+  journal = {Econometrica},
+  volume  = {90},
+  number  = {1},
+  pages   = {267--293},
+  year    = {2022},
+  doi     = {10.3982/ecta17841}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17841" style="overflow-wrap:anywhere">10.3982/ecta17841</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do peers matter?</p><a href="../TA-0312/"><b>Randomization Tests for Peer Effects in Group Formation Experiments</b></a><p style="font-size:17px;margin-top:4px">How to test for the influence of peers with the lottery itself. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom to tell first?</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">Choosing the first farmers so that a new method spreads. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

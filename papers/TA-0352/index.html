@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong Duality for a Multiple-Good Monopolist | The Analogist</title>
+<meta name="description" content="A seller with one product should set one price. With several products nobody had a general way to find the best offers, or even to check them. This paper gives such a check, and shows that the best menu can contain a lottery.">
+<meta property="og:title" content="Strong Duality for a Multiple-Good Monopolist | The Analogist">
+<meta property="og:description" content="A seller with one product should set one price. With several products nobody had a general way to find the best offers, or even to check them. This paper gives such a check, and shows that the best menu can contain a lottery.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical model with proofs and worked examples; no data</p><h1>Strong Duality for a Multiple-Good Monopolist</h1><p>Constantinos Daskalakis, Alan Deckelbaum and Christos Tzamos. <i>Econometrica</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12618" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0352</p></div></section>
+<section class="line1">In one line: a seller with one product should set one price. With several products nobody had a general way to find the best offers, or even to check them. This paper gives such a check, and shows that the best menu can contain a lottery.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A coin for the balloon</h2>
+<p>On the meadow there was a price board: “Picnic basket and balloon ride, 12 crowns.” Below it stood in chalk: “Basket, and the coin decides about the ride: 8 crowns.”</p>
+<p>“The coin?” asked Lotte. “Do you have too few seats?”</p>
+<p>“No,” said the balloonist. “The basket usually flies half empty.”</p>
+<p>“Then let people ride for eight.”</p>
+<p>“Then nobody pays twelve.” The balloonist pointed at a man with binoculars. “He has been dreaming of it since spring. He won’t trust a coin.”</p>
+<p>The man paid twelve. After him came a couple who mostly wanted the cheese. A ride would be nice, but not for that much. They took the coin.</p>
+<p>“And if you left out the line with the coin?”</p>
+<p>“I tried it on paper. I tried other prices too. Then I found a way to check it without trying everything.” The balloonist showed her a notebook in which each group of guests had its own page. “If every page balances, no other board earns more.”</p>
+<p>“And does it balance?”</p>
+<p>“For this meadow. If I also sold hats, I would have to start again.”</p>
+<p>The couple’s coin came up heads. They climbed in, with the cheese.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The basket and the ride</td><td>Two different goods from one seller</td></tr>
+<tr><td>What a guest would pay for each</td><td>The buyer’s type, which the seller does not know</td></tr>
+<tr><td>Both for 12 crowns</td><td>The grand bundle</td></tr>
+<tr><td>The basket and a coin for 8 crowns</td><td>A lottery on the menu</td></tr>
+<tr><td>The man with the binoculars</td><td>A buyer who will not risk losing the good</td></tr>
+<tr><td>A page for every group that balances</td><td>The optimality conditions for each region of buyers</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The balloonist knows the guests a little. In the paper the seller knows exactly how values are spread among buyers, and each additional place costs nothing.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>With one product the best plan has long been known: name a price, take it or leave it. With two products things become surprisingly hard. The seller can offer each alone, both together, or even a chance of getting one.</p>
+<h3>What they did</h3><p>The paper studies one seller and one buyer who adds up the values of the goods. The seller knows only how likely each value is.</p>
+<h3>What they found</h3><p>The authors attach a second problem to the seller’s problem: moving weights from place to place at the lowest cost. They prove that both problems always have the same solution value. So for every best menu there is a proof that it is the best. For menus with finitely many offers this can be checked group by group.</p>
+<h3>Why it matters</h3><p>In this way they solve cases that earlier methods could not. They also show when one price for everything together is best, and that this can change with the number of goods.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A buyer is described by a value for each good. The seller offers a menu, and the buyer picks the entry that leaves the largest gain.</p>
+<p>The seller’s income can be written as a sum over all buyer types of their gain times a weight. The weight, positive or negative, follows from how values are spread.</p>
+<p>The second problem is a transport problem: positive weight must be carried to negative weight, and distance costs money. Its lowest cost equals the highest income.</p>
+<p>A seller who has a menu and a transport plan with the same value therefore knows that nothing better exists.</p>
+<p>The key assumption is that buyers add up values: having one good does not make the other more or less useful. Values must also lie in a limited range for the main theorem.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">highest possible income = lowest possible transport cost</p>
+<p style="max-width:66ch;margin-bottom:24px">Shortened. The paper states it with integrals over all buyer types.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>income</td><td>What the seller earns on average with the best menu</td><td>Left side of Theorem 2</td></tr>
+<tr><td>weight</td><td>How much income changes if a group of buyers is given more gain</td><td>A measure made from the spread of values</td></tr>
+<tr><td>transport cost</td><td>Weight times distance, after some free rearranging</td><td>Right side of Theorem 2</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example shows the numbers. If two values are spread evenly between 0 and 1, the best menu sells one good for 2/3 and both for about 0.86.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does the best menu bring?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average income from one buyer whose two values are spread evenly between 0 and 1. Our own calculation from the best menu in Example 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">Two separate prices of 0.50</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>0.500</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only both together, at 0.82</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99.1%"></i><span>0.544</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best menu</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.549</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the seller’s problem and the transport problem always have the same value, for any number of goods.</li>
+<li>A menu with finitely many offers is the best exactly when a balance condition holds for every group of buyers who choose the same offer.</li>
+<li>With values spread evenly from 4 to 16 for one good and from 4 to 7 for the other, the best menu has two offers. Both goods cost 12. For 8 the buyer gets the second good and a 50% chance of the first.</li>
+<li>If all goods have values spread evenly between c and c + 1, selling only everything together is best once c is large enough.</li>
+<li>But for any fixed c this stops being true when there are enough goods. Then some other menu earns more.</li>
+<li>In one example the best menu needs infinitely many lotteries, and no shorter menu is equally good.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There is only one buyer. With two buyers and two goods the best plan is unknown even in a simple case.</li>
+<li>With three or more goods the conditions are much harder to check.</li>
+<li>The main theorem is not proved for values without an upper limit.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We read the main text and not the proofs in the online appendix.</li>
+<li>The gains can be small. In our calculation the best menu brings about 1% more than selling only both together.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Monopolist</dt><dd style="margin:0 0 18px">The only seller of a good.</dd>
+<dt style="font-weight:600">Bundle</dt><dd style="margin:0 0 18px">Several goods sold together at one price.</dd>
+<dt style="font-weight:600">Grand bundle</dt><dd style="margin:0 0 18px">All goods together.</dd>
+<dt style="font-weight:600">Menu</dt><dd style="margin:0 0 18px">The list of offers from which a buyer can choose.</dd>
+<dt style="font-weight:600">Lottery</dt><dd style="margin:0 0 18px">An offer in which chance decides whether one gets a good.</dd>
+<dt style="font-weight:600">Buyer type</dt><dd style="margin:0 0 18px">What a buyer would pay for each good.</dd>
+<dt style="font-weight:600">Duality</dt><dd style="margin:0 0 18px">Two problems, one looking for a maximum and one for a minimum, that limit each other.</dd>
+<dt style="font-weight:600">Strong duality</dt><dd style="margin:0 0 18px">Both problems have the same value at the end.</dd>
+<dt style="font-weight:600">Optimal transport</dt><dd style="margin:0 0 18px">The cheapest way to move weight from where it is to where it is needed.</dd>
+<dt style="font-weight:600">Mechanism design</dt><dd style="margin:0 0 18px">Making rules so that people with private knowledge choose what one hopes for.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Daskalakis, C., Deckelbaum, A., & Tzamos, C. (2017). Strong duality for a multiple-good monopolist. Econometrica, 85(3), 735–767. https://doi.org/10.3982/ecta12618</div>
+<div class="cite" data-cite="bib">@article{daskalakis2017strong,
+  author  = {Daskalakis, Constantinos and Deckelbaum, Alan and Tzamos, Christos},
+  title   = {Strong Duality for a Multiple-Good Monopolist},
+  journal = {Econometrica},
+  volume  = {85},
+  number  = {3},
+  pages   = {735--767},
+  year    = {2017},
+  doi     = {10.3982/ecta12618}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12618" style="overflow-wrap:anywhere">10.3982/ecta12618</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does bundling pay?</p><a href="../TA-0336/"><b>Multidimensional Screening With Precise Seller Information</b></a><p style="font-size:17px;margin-top:4px">More on selling several goods to buyers whose wishes are unknown. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Sorting customers</p><a href="../TA-0255/"><b>Screening and Segmenting: A Consumer Surplus Perspective</b></a><p style="font-size:17px;margin-top:4px">How a seller separates customers by what they choose. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
