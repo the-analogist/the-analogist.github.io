@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targeting Interventions in Networks | The Analogist</title>
+<meta name="description" content="Whom should you encourage when everyone affects the neighbors? It depends on how neighbors react. If effort is catching, spread the encouragement around the best connected people. If one person’s effort lets the neighbors relax, pick people who are not next to each other.">
+<meta property="og:title" content="Targeting Interventions in Networks | The Analogist">
+<meta property="og:description" content="Whom should you encourage when everyone affects the neighbors? It depends on how neighbors react. If effort is catching, spread the encouragement around the best connected people. If one person’s effort lets the neighbors relax, pick people who are not next to each other.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of people linked in a network</p><h1>Targeting Interventions in Networks</h1><p>Andrea Galeotti, Benjamin Golub and Sanjeev Goyal. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16173" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0304</p></div></section>
+<section class="line1">In one line: whom should you encourage when everyone affects the neighbors? It depends on how neighbors react. If effort is catching, spread the encouragement around the best connected people. If one person’s effort lets the neighbors relax, pick people who are not next to each other.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Dance evenings and rhubarb</h2>
+<p>The parish clerk, Mr. Thorsen, had two small sums to spend on Mill Lane. One was for the dance evenings, where nobody came. The other was for rhubarb, which nobody grew.</p>
+<p>For the dance he bought twelve tickets and gave one to every second house. A few people came, stood by the wall and went home early.</p>
+<p>For the rhubarb he handed a plant to each house in the lane. In June there was hardly a stalk. “I saw Berit had some,” said one after another. “She always gives hers away, so I let mine go.”</p>
+<p>His sister kept the post office and knew who talked to whom. She looked at his list and turned it around.</p>
+<p>“People dance because their friends dance,” she said. “So give the tickets to Berit and the four who are always at her table, and then to their friends.”</p>
+<p>“And the rhubarb?”</p>
+<p>“Every second house. The ones between them will get theirs over the fence.”</p>
+<p>In the autumn the hall was so full that they opened the windows. The next summer there was a rhubarb bed at every other gate, and the whole lane had pie.</p>
+<p>“So one should always ask you who knows whom,” said Mr. Thorsen.</p>
+<p>“No,” said his sister. “First you should ask what they do when they see each other.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Mill Lane</td><td>The network of people who affect each other</td></tr>
+<tr><td>Dancing because friends dance</td><td>Strategic complements: effort is catching</td></tr>
+<tr><td>Letting the rhubarb go</td><td>Strategic substitutes: one person’s effort replaces another’s</td></tr>
+<tr><td>Berit’s table first</td><td>The network’s first component, built around the well connected</td></tr>
+<tr><td>Every second house</td><td>The last component, which sets neighbors apart</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The clerk only chose whom to help. In the model the planner chooses how much for each person, and with substitutes may even discourage some. The neat patterns also hold exactly only when the budget is large.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A program that helps one person often changes what others do. A planner with a limited budget wants to know where the money does the most good. In a network this is hard, since each effect sets off new ones.</p>
+<h3>What they did</h3><p>The authors build a model in which people choose how much effort to make. The planner can raise or lower each person’s own benefit from effort. They break every possible plan into basic patterns that come from the network itself, called principal components. Each pattern is made larger or smaller by the network in a simple way.</p>
+<h3>What they found</h3><p>If efforts strengthen each other, the best plan leans toward the pattern that covers the whole network and favors central people. If efforts replace each other, it leans toward the pattern in which neighbors get opposite treatment. With a large budget, one pattern is almost enough.</p>
+<h3>Why it matters</h3><p>It gives a rule that is easy to remember: first find out how neighbors react to each other, then decide whom to target.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is theory with proofs. There are no data, only small example networks.</p>
+<p>Each link has a strength and works the same way in both directions.</p>
+<p>The planner knows the network and wants the highest total well-being. The cost of a change rises with the square of its size.</p>
+<p>A key assumption is that the effects between neighbors are not too strong, so that the chain of reactions dies out.</p>
+<p>The authors also show that the same rules hold when the planner knows only the average benefits of people and not the exact ones.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">a<sub>ℓ</sub> = b<sub>ℓ</sub> / (1 − β λ<sub>ℓ</sub>)</p>
+<p style="max-width:66ch;margin-bottom:24px">For each pattern ℓ, the effort that results is the push divided by a number that depends on the network.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>a<sub>ℓ</sub></td><td>How strongly the pattern shows up in what people do</td><td>the result</td></tr>
+<tr><td>b<sub>ℓ</sub></td><td>How strongly the planner pushes this pattern</td><td>the choice</td></tr>
+<tr><td>β</td><td>How neighbors react to each other</td><td>above zero: catching; below zero: replacing</td></tr>
+<tr><td>λ<sub>ℓ</sub></td><td>How closely the pattern follows the links of the network</td><td>large when neighbors get the same push</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β times λ. Our example: β is 0.1, and each person has three neighbors. A push in the same direction for all has λ = 3 and grows by 1/(1 − 0.3) = 1.43. If neighbors can be split into two camps, a push in opposite directions has λ = −3 and shrinks to 1/(1 + 0.3) = 0.77. With β = −0.1 the two results change places.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which push is made larger by the network?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with three neighbors each. A value above 1 means that the network makes the push larger.</p>
+<div class="dbar"><span style="flex:0 0 9em">Effort is catching, all pushed the same way</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.43</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Effort is catching, neighbors pushed apart</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>0.77</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Effort replaces, all pushed the same way</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>0.77</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Effort replaces, neighbors pushed apart</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.43</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the best plan gives more weight to the patterns that the network makes larger. Which ones these are depends on how neighbors react.</li>
+<li>When effort is catching, the top pattern is the one that gives most to people with well-connected friends.</li>
+<li>When effort replaces effort, the bottom pattern wins. It treats neighbors differently, so that they do not crowd each other out.</li>
+<li>As the budget grows, the best plan comes closer and closer to a single pattern. People’s starting points then stop mattering.</li>
+<li>How fast this happens depends on the network. In a tightly knit network a moderate budget is enough. If there are two separate groups, it takes much more when effort is catching.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The main text assumes links that work equally in both directions and costs that rise with the square of the change. The authors relax both in an online appendix.</li>
+<li>They study changes in people’s benefits. Changing the links themselves is left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The planner has to know the whole network and the way neighbors react. In practice both are hard to measure.</li>
+<li>We read the January 2020 version on arXiv and not the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">People or firms and the links between them.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect of one person’s action on others.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">Actions that make each other more worthwhile.</dd>
+<dt style="font-weight:600">Strategic substitutes</dt><dd style="margin:0 0 18px">Actions that make each other less necessary.</dd>
+<dt style="font-weight:600">Principal component</dt><dd style="margin:0 0 18px">A basic pattern. Any plan can be written as a mix of such patterns.</dd>
+<dt style="font-weight:600">Eigenvalue</dt><dd style="margin:0 0 18px">A number that tells how strongly the network enlarges a pattern.</dd>
+<dt style="font-weight:600">Eigenvector centrality</dt><dd style="margin:0 0 18px">Being well connected to people who are themselves well connected.</dd>
+<dt style="font-weight:600">Social planner</dt><dd style="margin:0 0 18px">An imagined decision maker who wants the best for all together.</dd>
+<dt style="font-weight:600">Budget constraint</dt><dd style="margin:0 0 18px">The rule that spending cannot exceed the money available.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Galeotti, A., Golub, B., & Goyal, S. (2020). Targeting interventions in networks. Econometrica, 88(6), 2445–2471. https://doi.org/10.3982/ecta16173</div>
+<div class="cite" data-cite="bib">@article{galeotti2020targeting,
+  author  = {Galeotti, Andrea and Golub, Benjamin and Goyal, Sanjeev},
+  title   = {Targeting Interventions in Networks},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {6},
+  pages   = {2445--2471},
+  year    = {2020},
+  doi     = {10.3982/ecta16173}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16173" style="overflow-wrap:anywhere">10.3982/ecta16173</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Choosing the first farmers to teach</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">A field experiment on whom to start with in a real village network. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why supply chains can break suddenly</p><a href="../TA-0235/"><b>Supply Network Formation and Fragility</b></a><p style="font-size:17px;margin-top:4px">Another network in which small pushes can have large effects. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
