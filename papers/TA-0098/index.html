@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Policy Problems | The Analogist</title>
+<meta name="description" content="Not every decision needs to know what causes what. Sometimes it is enough to predict well. The authors show when this is so, why machine learning is good at it, and how better predictions could spare very ill patients a painful operation that comes too late to help.">
+<meta property="og:title" content="Prediction Policy Problems | The Analogist">
+<meta property="og:description" content="Not every decision needs to know what causes what. Sometimes it is enough to predict well. The authors show when this is so, why machine learning is good at it, and how better predictions could spare very ill patients a painful operation that comes too late to help.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public economics</a>, A short argument with a simple formula, and an example with 98,090 joint operations in the United States</p><h1>Prediction Policy Problems</h1><p>Jon Kleinberg, Jens Ludwig, Sendhil Mullainathan and Ziad Obermeyer. <i>American Economic Review</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.p20151023" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0098</p></div></section>
+<section class="line1">In one line: not every decision needs to know what causes what. Sometimes it is enough to predict well. The authors show when this is so, why machine learning is good at it, and how better predictions could spare very ill patients a painful operation that comes too late to help.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The creaking gate</h2>
+<p>Every evening in winter the keeper of the crossing had to decide whether the carts could go over the ice the next morning.</p>
+<p>For this there was a list. On it stood the smoke from the bakery, the geese and the creaking of the garden gate. If the gate creaked in a certain way after dark, the ice would hold.</p>
+<p>“So the gate makes the ice thick?” asked the new helper.</p>
+<p>“No.”</p>
+<p>“Then we could oil it, and nothing would happen?”</p>
+<p>“The ice would stay as it is. Only I would know less.” The keeper put an ear to the window. “If you want to have more ice, you must ask what makes ice. That is a good question, and someone should work on it. I only have to say by eight o’clock whether the carts go.”</p>
+<p>The helper read the list again. The robin had been crossed out.</p>
+<p>“It was right three times,” said the keeper. “Then I believed it too much. Since then I look at each sign first on old winters that I have not used for guessing. What does not help there comes off.”</p>
+<p>Outside, the gate creaked. The keeper listened for a while and then hung up the green lamp.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Whether the carts may go</td><td>A decision whose value depends on what will happen</td></tr>
+<tr><td>The thickness of the ice</td><td>The outcome that must be predicted</td></tr>
+<tr><td>The creaking gate</td><td>A sign that predicts but does not cause</td></tr>
+<tr><td>What makes ice</td><td>The question of cause and effect</td></tr>
+<tr><td>The robin crossed out</td><td>Dropping signs that only fit by chance</td></tr>
+<tr><td>The old winters</td><td>Testing on data that were not used before</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The keeper has a handful of signs. The authors use 3,305 facts per patient, and no person could weigh them all. And carts are not people. When a prediction decides about a patient, one must also ask whether it is fair and who answers for mistakes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Research for policy often asks about cause and effect. Does a program work? But many decisions also need something else, namely a good guess about what will happen. If you see clouds, you need not know how to make rain. You only want to know whether to take an umbrella.</p>
+<h3>What they did</h3><p>Jon Kleinberg, Jens Ludwig, Sendhil Mullainathan and Ziad Obermeyer show with one formula that decisions have these two parts. Then they explain why common methods predict poorly and how machine learning does better.</p>
+<p>As an example they take new hips and knees for older people in the United States. The operation hurts and helps only after months. It makes no sense for someone who will die soon.</p>
+<h3>What they found</h3><p>On average, only 4.2% of the patients died between one month and one year after the operation. But the computer could sort them by risk beforehand. Among the 10% with the highest risk, 24.2% died in this time. The authors estimate that such operations could go to other patients instead, worth 158 million dollars a year.</p>
+<h3>Why it matters</h3><p>Problems of this kind are everywhere, for example at courts, in schools and at health inspections. The authors ask economists to take them as seriously as questions of cause.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors split the effect of a decision into two parts. One part says what the decision is worth, given what will happen. The other says how the decision changes what will happen.</p>
+<p>For the first part a good prediction is enough. The numbers inside the method need not have a meaning of their own.</p>
+<p>Common methods fit the data at hand as closely as possible. This also learns chance patterns. Machine learning adds a penalty for complicated answers, and it finds the right size of the penalty by testing on data it has not seen.</p>
+<p>In the example, the method learned from 65,395 patients and was then tested on 32,695 others.</p>
+<p>The savings come from a simulation. The authors replace patients at high risk with others who could have had the operation but did not get it. This rests on the assumption that those others would have benefited as expected.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">dπ/dX<sub>0</sub> = ∂π/∂X<sub>0</sub> + (∂π/∂Y) × (∂Y/∂X<sub>0</sub>)</p>
+<p style="max-width:66ch;margin-bottom:24px">What a decision brings is its direct value, given what will happen, plus the value of how it changes what will happen.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π</td><td>The gain from the decision</td><td>Staying dry</td></tr>
+<tr><td>X<sub>0</sub></td><td>The decision</td><td>Taking an umbrella</td></tr>
+<tr><td>Y</td><td>What happens</td><td>Rain</td></tr>
+<tr><td>∂π/∂X<sub>0</sub></td><td>Direct value of the decision. It depends on Y, so Y must be predicted</td><td>Large if it rains</td></tr>
+<tr><td>∂Y/∂X<sub>0</sub></td><td>How the decision changes what happens. This is cause and effect</td><td>0 for an umbrella</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters for an umbrella is ∂Y/∂X<sub>0</sub> = 0. An umbrella does not change the rain. So the second part is gone, and only the prediction is left. For a rain dance it is the other way around.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The risk could be seen before</h2>
+<p style="max-width:66ch;margin-bottom:18px">Patients who died 1 to 12 months after the operation:</p>
+<div class="dbar"><span style="flex:0 0 9em">1% with highest predicted risk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>43.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5% with highest predicted risk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>35.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10% with highest predicted risk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>24.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">30% with highest predicted risk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>13.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All patients</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>4.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: many decisions need a prediction and no knowledge of causes. Methods made for causes are not the best tool for them.</li>
+<li>In the example, 24.2% of the 10% with the highest predicted risk died within the year, against 4.2% of all.</li>
+<li>Giving these operations to others would avoid 10,512 operations that come too late, by the authors’ simulation.</li>
+<li>That would move about 158 million dollars a year to patients who gain from it.</li>
+<li>The price is that 38,533 people at high risk who would have lived would wait longer.</li>
+<li>Patients at high risk did not show signs of needing the operation more. They had about as many visits for joint pain as others.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Methods made for prediction say little about causes. Their inner numbers should not be read as effects.</li>
+<li>The savings come from a simulation and not from a real change in hospitals.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The text of the manuscript says that 56% of the riskiest 1% died. Its table says 43.5%. We use the table.</li>
+<li>The paper is only five pages long. The details are in a longer version that we have not read.</li>
+<li>It hardly discusses fairness, or what a wrong prediction means for a single patient.</li>
+<li>Death within a year is only one way to judge an operation. Less pain for a few months may be worth it to some patients.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Prediction</dt><dd style="margin:0 0 18px">A statement about what will happen, without saying why.</dd>
+<dt style="font-weight:600">Causal inference</dt><dd style="margin:0 0 18px">Finding out what causes what.</dd>
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Methods by which a computer learns patterns from data in order to predict.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always goes in the same direction.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">How much a result changes from one sample to the next.</dd>
+<dt style="font-weight:600">Regularization</dt><dd style="margin:0 0 18px">A penalty for complicated answers, so that chance patterns are not learned.</dd>
+<dt style="font-weight:600">LASSO</dt><dd style="margin:0 0 18px">A method that sets many weights to zero and keeps only the useful ones.</dd>
+<dt style="font-weight:600">Cross-validation</dt><dd style="margin:0 0 18px">Testing a method again and again on parts of the data it has not seen.</dd>
+<dt style="font-weight:600">Out of sample</dt><dd style="margin:0 0 18px">On data that were not used for learning.</dd>
+<dt style="font-weight:600">Medicare</dt><dd style="margin:0 0 18px">The public health insurance for older people in the United States.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kleinberg, J., Ludwig, J., Mullainathan, S., & Obermeyer, Z. (2015). Prediction policy problems. American Economic Review, 105(5), 491–495. https://doi.org/10.1257/aer.p20151023</div>
+<div class="cite" data-cite="bib">@article{kleinberg2015prediction,
+  author  = {Kleinberg, Jon and Ludwig, Jens and Mullainathan, Sendhil and Obermeyer, Ziad},
+  title   = {Prediction Policy Problems},
+  journal = {American Economic Review},
+  volume  = {105},
+  number  = {5},
+  pages   = {491--495},
+  year    = {2015},
+  doi     = {10.1257/aer.p20151023}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.p20151023" style="overflow-wrap:anywhere">10.1257/aer.p20151023</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Predicting whom to invite</p><a href="../TA-0041/"><b>Hiring as Exploration</b></a><p style="font-size:17px;margin-top:4px">What happens when a computer helps to choose applicants. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Finding those who need help</p><a href="../TA-0062/"><b>Targeting the Poor</b></a><p style="font-size:17px;margin-top:4px">Another way to decide with incomplete knowledge. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
