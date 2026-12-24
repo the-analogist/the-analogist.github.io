@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Network Formation and Fragility | The Analogist</title>
+<meta name="description" content="Firms protect themselves against late or failed deliveries by having several suppliers. This model shows why that may not protect the whole economy. When products need many special parts from many steps, a slightly worse chance of delivery everywhere can stop nearly all production at once. And firms, each acting sensibly, can end up right at that edge.">
+<meta property="og:title" content="Supply Network Formation and Fragility | The Analogist">
+<meta property="og:description" content="Firms protect themselves against late or failed deliveries by having several suppliers. This model shows why that may not protect the whole economy. When products need many special parts from many steps, a slightly worse chance of delivery everywhere can stop nearly all production at once. And firms, each acting sensibly, can end up right at that edge.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, A mathematical model of firms that depend on each other’s deliveries</p><h1>Supply Network Formation and Fragility</h1><p>Matthew Elliott, Benjamin Golub and Matthew V. Leduc. <i>American Economic Review</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20210220" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0235</p></div></section>
+<section class="line1">In one line: firms protect themselves against late or failed deliveries by having several suppliers. This model shows why that may not protect the whole economy. When products need many special parts from many steps, a slightly worse chance of delivery everywhere can stop nearly all production at once. And firms, each acting sensibly, can end up right at that edge.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The autumn without globes</h2>
+<p>To make a globe, Marthe needed two things: a printed map and a brass stand. For each she had asked four workshops. One load of each was enough.</p>
+<p>The map printers also needed two things, copper plates and ink. For each they had asked four others. The plate makers needed two things as well. So it went back, step after step, ten steps in all.</p>
+<p>The roads were bad. Even in a good autumn only 55 loads out of 100 came in time. But with four suppliers for everything, that was enough. In a good autumn 84 out of 100 workshops could work.</p>
+<p>“We should pay the carriers for a second horse,” said her son Jannis. Marthe did the sums. The horse would cost more than it brought her. “It would mostly help the shops that buy from us,” she said. All the others had done the same sums.</p>
+<p>Then came a wet autumn. Nothing big happened. No bridge fell, and no workshop burned down. Only 45 loads out of 100 came in time.</p>
+<p>Marthe thought they would sell a few globes fewer. But no maps came, from none of the four. The printers had no plates. The plate makers were waiting too. In the last step, hardly one workshop in 100 could still work.</p>
+<p>Jannis went from door to door and asked who had made the mistake. Everybody showed him a list with four names for each part.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Marthe’s workshop</td><td>A firm that makes a complex product</td></tr>
+<tr><td>Map and brass stand</td><td>Special inputs that cannot be bought just anywhere</td></tr>
+<tr><td>Four workshops asked for each part</td><td>Having several suppliers for one input</td></tr>
+<tr><td>55 or 45 loads out of 100</td><td>The strength of each supply relationship</td></tr>
+<tr><td>The second horse</td><td>Costly investment in more reliable relationships</td></tr>
+<tr><td>The wet autumn</td><td>A small shock that hits all relationships at once</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the drop from 55 to 45 is clearly felt. With more and more steps, a tiny drop is enough. In the story the workshops never change their habits. The model allows firms to invest more after a while. So the stop may last only until they have done so.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An airplane needs thousands of special parts, and the makers of those parts need special parts too. If a delivery fails, others further down cannot work. Firms know this and keep several suppliers. The authors ask whether that makes the whole network safe.</p>
+<h3>What they did</h3><p>In their model a firm can produce only if it gets every input from at least one supplier. That supplier must be able to produce as well. Each supply link works with a certain chance. Firms can raise this chance, but it costs money. The authors look at what firms choose when each thinks of its own profit.</p>
+<h3>What they found</h3><p>When products need two or more special inputs over many steps, there is a cliff. Above a certain link strength most firms can work. Just below it almost none can. Firms with middling productivity choose a strength right at the cliff. They do this over a whole range of cases, not by rare chance.</p>
+<h3>Why it matters</h3><p>This is wasteful. A planner who cared for everybody would never stay near the edge. Each firm invests too little, because part of the gain goes to its customers and their customers. Small subsidies do not take the network away from the cliff. Large and lasting ones may. The paper is theory and does not measure real networks.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has a very large number of small firms. Each product needs m special inputs. For each input a firm has n possible suppliers. A chain has many steps, and at its start stand firms that need nothing special.</p>
+<p>First the authors fix the strength of all links and work out which share of firms can produce. They call it reliability. They follow the chain step by step and see where it settles when it is very long.</p>
+<p>Then they let firms choose the strength. In equilibrium no firm can gain by choosing differently. If there are several such outcomes, they take the one with the highest welfare.</p>
+<p>The key assumption is that parts are special. A firm cannot quickly buy a missing part from somebody else. To support this, the authors cite studies of natural disasters and of single firms.</p>
+<p>They check what changes if firms differ, if they expect the shock, or if they decide whether to enter the market. The cliff stays. If parts could be bought on an open market, or if only one special part were needed, there would be no sudden drop.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">R(r) = (1 − (1 − x · r)<sup>n</sup>)<sup>m</sup></p>
+<p style="max-width:66ch;margin-bottom:24px">This is the chance that a firm can work, given the chance r that each of its suppliers can. One delivery succeeds if the supplier can work and the link holds. One success out of n is enough for each input. But all m inputs must arrive.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>r</td><td>Chance that a supplier can produce</td><td>1 at the start of the chain</td></tr>
+<tr><td>x</td><td>Chance that a supply link works</td><td>0.55 in the good autumn</td></tr>
+<tr><td>n</td><td>Number of possible suppliers for each input</td><td>4</td></tr>
+<tr><td>m</td><td>Number of special inputs</td><td>2</td></tr>
+<tr><td>R(r)</td><td>Chance that the buyer can produce</td><td>0.92 after the first step</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.52. That is about where the cliff lies with two inputs and four suppliers each (our calculation). Put the result back in as the new r, step after step. With x = 0.55 it settles at 0.84. With x = 0.50 it keeps falling, slowly at first: 0.70 after five steps, 0.14 after 20 and practically 0 after 30.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A small step over the edge</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of firms that can work in a very long chain, with two inputs and four suppliers for each. Our calculation with the paper’s formula:</p>
+<div class="dbar"><span style="flex:0 0 9em">Links work 50% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Links work 55% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>84%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Links work 60% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>92%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Links work 65% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:96%"></i><span>96%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: networks of middling productivity end up right at the cliff when firms choose for themselves. An arbitrarily small shock to all links then stops production in them.</li>
+<li>Very productive networks stay safely above the cliff. In unproductive ones firms do not invest at all.</li>
+<li>The cliff needs at least two special inputs over many steps. With one input, output shrinks step by step and does not drop suddenly.</li>
+<li>More suppliers per input move the cliff to weaker links. More inputs move it to stronger links.</li>
+<li>Firms always invest too little in a network that works, compared with what is best for everybody.</li>
+<li>A network is as strong as its weakest link. If one product is at the edge, so is every product that uses it, directly or through others.</li>
+<li>A small subsidy is swallowed up at the cliff: firms cut their own spending by as much. Quick help after a shock, such as clearing ports, can work better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results are exact for very long chains. The authors show in an appendix that shorter chains give a similar picture.</li>
+<li>In the main model all firms are alike. Differences between firms are treated in extensions.</li>
+<li>The proof for the main result needs at least three inputs. For two inputs the authors rely on calculations by computer.</li>
+<li>The part on economic development is only a sketch.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper does not show that any real network is at the cliff. It names examples, such as a fire that stopped Ericsson’s phones, but those are single shocks.</li>
+<li>Firms in the model hold no stocks. Stocks could at least delay a stop.</li>
+<li>The text says that reliability jumps to more than 70% just above the cliff in the example with two inputs and four suppliers. We get about 61% at the edge itself and more than 70% only a little above it.</li>
+<li>We read the article, but not the online appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Supply network</dt><dd style="margin:0 0 18px">Firms linked by who delivers to whom.</dd>
+<dt style="font-weight:600">Input</dt><dd style="margin:0 0 18px">Something a firm needs in order to produce.</dd>
+<dt style="font-weight:600">Multisourcing</dt><dd style="margin:0 0 18px">Having more than one supplier for the same input.</dd>
+<dt style="font-weight:600">Reliability</dt><dd style="margin:0 0 18px">Here, the share of firms that can produce.</dd>
+<dt style="font-weight:600">Idiosyncratic shock</dt><dd style="margin:0 0 18px">Bad luck that hits one firm or link only.</dd>
+<dt style="font-weight:600">Aggregate shock</dt><dd style="margin:0 0 18px">Something that hits all firms or links at once.</dd>
+<dt style="font-weight:600">Phase transition</dt><dd style="margin:0 0 18px">A sudden change of the whole when one condition crosses a certain value, like water turning to ice.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">An effect on others that the one who decides does not count.</dd>
+<dt style="font-weight:600">Subsidy</dt><dd style="margin:0 0 18px">Money from the state that makes something cheaper.</dd>
+<dt style="font-weight:600">Social planner</dt><dd style="margin:0 0 18px">An imagined decision maker who wants the best for everybody.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Elliott, M., Golub, B., & Leduc, M. V. (2022). Supply network formation and fragility. American Economic Review, 112(8), 2701–2747. https://doi.org/10.1257/aer.20210220</div>
+<div class="cite" data-cite="bib">@article{elliott2022supply,
+  author  = {Elliott, Matthew and Golub, Benjamin and Leduc, Matthew V.},
+  title   = {Supply Network Formation and Fragility},
+  journal = {American Economic Review},
+  volume  = {112},
+  number  = {8},
+  pages   = {2701--2747},
+  year    = {2022},
+  doi     = {10.1257/aer.20210220}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20210220" style="overflow-wrap:anywhere">10.1257/aer.20210220</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when a bank branch opens nearby?</p><a href="../TA-0231/"><b>The Geographic Flow of Bank Funding and Access to Credit: Branch Networks, Synergies, and Local Competition</b></a><p style="font-size:17px;margin-top:4px">Links that carry money instead of parts. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should hear the news first?</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">Another network, in villages. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
