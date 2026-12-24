@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manipulation-Robust Prediction | The Analogist</title>
+<meta name="description" content="Computers decide more and more on loans and aid, by looking at what people do. Once people know the rule, they change what they do. The authors build rules that expect this. In a test in Kenya, such rules made smaller errors on average when everyone could see them, though the gap is not certain.">
+<meta property="og:title" content="Manipulation-Robust Prediction | The Analogist">
+<meta property="og:description" content="Computers decide more and more on loans and aid, by looking at what people do. Once people know the rule, they change what they do. The authors build rules that expect this. In a test in Kenya, such rules made smaller errors on average when everyone could see them, though the gap is not certain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Development" style="color:var(--mute)">Development</a>, A new way to build decision rules, tested with a phone app and 1,557 people in Kenya</p><h1>Manipulation-Robust Prediction</h1><p>Daniel Björkegren, Joshua E. Blumenstock and Samsun Knight. <i>American Economic Review</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20241087" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0233</p></div></section>
+<section class="line1">In one line: computers decide more and more on loans and aid, by looking at what people do. Once people know the rule, they change what they do. The authors build rules that expect this. In a test in Kenya, such rules made smaller errors on average when everyone could see them, though the gap is not certain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Wet boots</h2>
+<p>Maren’s café by the harbor opened at five, and fishermen got their breakfast at half price. But who was a fisherman? Maren did not want to ask for papers. So for a month she only watched.</p>
+<p>Wet boots were the best sign. Nearly everyone with wet boots had come off a boat. Hands hard from the ropes were a good sign too, only a little less sure.</p>
+<p>So Maren wrote on the board: “Wet boots, half price.” Three days later the whole room had wet boots. Beside the pump on the square stood a bucket, and the baker, the postman and two students had each stepped into it on the way.</p>
+<p>Maren wiped the board and tried a secret rule. It held for a week. Then she tried another, and that one got around as well.</p>
+<p>“You keep looking for the best sign,” said her aunt over the dishes. “Look for the one that is hard to borrow.”</p>
+<p>The new board said: “Hard hands, half price. Wet boots, a free roll.” Now and then a carpenter got a cheap breakfast. The bucket stayed dry, though, and Maren could leave the board hanging where everyone could read it.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Maren’s café</td><td>Whoever makes the decision, such as a lender or an aid program</td></tr>
+<tr><td>Being a fisherman</td><td>What the decision is really about, such as income</td></tr>
+<tr><td>Wet boots</td><td>A sign that predicts well but is cheap to fake</td></tr>
+<tr><td>Hard hands</td><td>A sign that predicts a little less well but is hard to fake</td></tr>
+<tr><td>The changing secret rules</td><td>What firms often do today</td></tr>
+<tr><td>The last board</td><td>A rule that already counts on people reacting to it</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the café the new rule solves the problem almost completely. In the experiment the gain was smaller, and both kinds of rules guessed badly to begin with. Maren also knows by common sense what is hard to fake. The authors had to measure it, by paying people to change what they do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A computer can guess from the way you use your phone whether you will pay back a loan. But such rules are learned from people who did not know that they were being judged. As soon as a rule counts, people adapt to it. Many firms therefore keep their rules secret. Yet more and more laws ask that decisions be explained.</p>
+<h3>What they did</h3><p>The authors turn the problem around. They ask how costly it is for people to change each habit, and put this into the search for the best rule. Then they test it. An app recorded how 1,557 people in Nairobi used their phones, and paid them if it took them for, say, a high earner.</p>
+<h3>What they found</h3><p>Changing how many texts you send costs little, changing whom you call costs more. The new rule leans less on what is easy to change. When people could see the rule, its typical error was $4.31, against $4.93 for the usual method. That is 13% less, but the groups were small and the margin of error is wide.</p>
+<h3>Why it matters</h3><p>Openness has a price, because people adapt to rules they can see. With the usual method the error rose by 23% when the rule was shown. With an open rule made by the new method it was 8% above the usual secret one. So openness may cost less than firms fear.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The app recorded calls, texts and other phone use, but not what was said or written. A survey at the start gave each person’s income, score in a reasoning test and other traits.</p>
+<p>In some weeks people were paid for one simple change, such as sending more texts. Who was paid for what was decided by chance. From how much they changed, the authors work out what each habit costs to change.</p>
+<p>The method then looks for the rule that makes the smallest error after people have reacted to it. The usual method looks for the smallest error before.</p>
+<p>In the last part people could earn up to 1,000 shillings if the app took them for a certain type. By chance they got the usual or the new rule, and either saw it in full or not.</p>
+<p>The key assumption is that the cost of a change grows steadily: the second step away from a habit costs more than the first. In computer simulations the method also did better than the usual one when the costs were guessed wrong.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">x* = x + β / c</p>
+<p style="max-width:66ch;margin-bottom:24px">What a person does once the rule is known is the old habit, plus the reward for each unit divided by how hard the habit is to change.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>The habit without a reward, such as texts per week</td><td></td></tr>
+<tr><td>x*</td><td>The same habit once the rule is known</td><td></td></tr>
+<tr><td>β</td><td>What the rule pays for one more unit</td><td>−0.395 cents per text sent, usual method</td></tr>
+<tr><td>c</td><td>How hard it is to change the habit</td><td>0.035 for a text sent, 0.591 for a call made</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is c. For a text it is 0.035. A rule that takes away 0.395 cents per text should lead to about 11 fewer texts a week (0.395 / 0.035). A call is worth 0.625 cents, but with a c of 0.591 that brings only about one more call. So the new rule cuts the weight on texts to 0.107. These sums are ours, for a person with average skill.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Errors when the rule is secret and when it is open</h2>
+<p style="max-width:66ch;margin-bottom:18px">Typical error of the decision in dollars, all three tasks together:</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual method, secret</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81%"></i><span>$4.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual method, open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$4.93</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, secret</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>$3.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>$4.31</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with an open rule the typical error was $4.31 with the new method and $4.93 with the usual one. The average payout was around $3.</li>
+<li>For guessing income alone the errors were $3.66 and $3.87.</li>
+<li>Texts were the easiest to change. A call to or from someone not in the contacts was more than 60 times as hard to change as a text sent.</li>
+<li>People differ. Someone near the top in skill at gaming finds it 2.5 times as easy as someone near the bottom.</li>
+<li>Phone habits said little about income. The full set of habits explained about 2% of the differences between people.</li>
+<li>Asked in advance, 177 experts and online workers guessed the costs too low, but got the order roughly right.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Finding out the costs with an experiment is expensive and often not possible. The authors suggest asking experts instead.</li>
+<li>To keep the rules easy to read, each used only three habits. Rules in real use are more complex.</li>
+<li>The method is not meant for cases where the changed habit is good in itself, such as a pupil who learns more for a test.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The errors for all tasks together are uncertain by about $0.50 for the usual rule and $0.41 for the new one. The gap of $0.63 is therefore not a firm result. This version does not test it directly.</li>
+<li>We used the version of April 2020 on arXiv, then called “Manipulation-Proof Machine Learning”. The article came out in 2026, so its numbers may differ. Its abstract still reports that the new rules did better.</li>
+<li>No loans were given in the experiment. For a real loan people might try harder to fool the rule.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Letting a computer find a rule from many examples.</dd>
+<dt style="font-weight:600">Decision rule</dt><dd style="margin:0 0 18px">A fixed recipe that turns what is seen into a decision.</dd>
+<dt style="font-weight:600">Manipulation</dt><dd style="margin:0 0 18px">Here, changing a habit only to get a better decision.</dd>
+<dt style="font-weight:600">Transparency</dt><dd style="margin:0 0 18px">Here, showing people the full rule.</dd>
+<dt style="font-weight:600">LASSO</dt><dd style="margin:0 0 18px">A common method that picks the few signs that predict best.</dd>
+<dt style="font-weight:600">Prediction error</dt><dd style="margin:0 0 18px">How far a guess is from the truth.</dd>
+<dt style="font-weight:600">Digital credit</dt><dd style="margin:0 0 18px">Small loans given through a phone.</dd>
+<dt style="font-weight:600">Goodhart’s law</dt><dd style="margin:0 0 18px">When a measure becomes a target, it stops being a good measure.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">A trial run on a computer with made-up people.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Björkegren, D., Blumenstock, J. E., & Knight, S. (2026). Manipulation-robust prediction. American Economic Review, 116(9), 3263–3293. https://doi.org/10.1257/aer.20241087</div>
+<div class="cite" data-cite="bib">@article{bjorkegren2026manipulation,
+  author  = {Bj{\"o}rkegren, Daniel and Blumenstock, Joshua E. and Knight, Samsun},
+  title   = {Manipulation-Robust Prediction},
+  journal = {American Economic Review},
+  volume  = {116},
+  number  = {9},
+  pages   = {3263--3293},
+  year    = {2026},
+  doi     = {10.1257/aer.20241087}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20241087" style="overflow-wrap:anywhere">10.1257/aer.20241087</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can aid reach the people who need it?</p><a href="../TA-0062/"><b>Targeting the Poor: Evidence from a Field Experiment in Indonesia</b></a><p style="font-size:17px;margin-top:4px">Finding the poor without knowing incomes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do applicants hide if they may?</p><a href="../TA-0228/"><b>Test-Optional Admissions</b></a><p style="font-size:17px;margin-top:4px">Test scores that nobody has to send. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
