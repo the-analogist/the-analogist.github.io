@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double/Debiased/Neyman Machine Learning of Treatment Effects | The Analogist</title>
+<meta name="description" content="Computers that learn from data are good at guessing. But a good guess is not yet an answer to “what caused this?”. This short paper shows how to use such guesses without being misled. The trick is to guess two things instead of one, and never to guess about people the computer has already seen.">
+<meta property="og:title" content="Double/Debiased/Neyman Machine Learning of Treatment Effects | The Analogist">
+<meta property="og:description" content="Computers that learn from data are good at guessing. But a good guess is not yet an answer to “what caused this?”. This short paper shows how to use such guesses without being misled. The trick is to guess two things instead of one, and never to guess about people the computer has already seen.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics, Labor</a>, A statistical method, shown with two known data sets</p><h1>Double/Debiased/Neyman Machine Learning of Treatment Effects</h1><p>Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian Hansen and Whitney Newey. <i>American Economic Review</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.p20171038" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0243</p></div></section>
+<section class="line1">In one line: computers that learn from data are good at guessing. But a good guess is not yet an answer to “what caused this?”. This short paper shows how to use such guesses without being misled. The trick is to guess two things instead of one, and never to guess about people the computer has already seen.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The lamps at the flea market</h2>
+<p>Stalls with a lamp sold more. Everybody at the night flea market could see it: 40 crowns more on average. “So I will rent out lamps,” said Gesine, who ran the market.</p>
+<p>“Wait,” said Anton. “The stalls with lamps are mostly at the entrance. There they would sell more anyway.”</p>
+<p>His niece Pia had a talent for guessing. She only needed to know where a stall stood, how big it was and what it sold. Then she guessed the takings, and also whether there was a lamp.</p>
+<p>She walked through all sixty stalls and learned. When Anton tested her, she got nearly everything right. “Suspicious,” he said. “You are not guessing. You remember.”</p>
+<p>So they stretched a rope across the square. Pia learned on the left side and guessed on the right. Then she learned on the right and guessed on the left. Now she was wrong more often, and Anton was happy.</p>
+<p>In the evening they compared only what she had not been able to explain. Where a lamp hung unexpectedly, how much more was in the cash box than expected?</p>
+<p>“Sixteen crowns,” said Pia.</p>
+<p>“Not 40,” said Gesine.</p>
+<p>“Still more than a lamp costs,” said Anton and began to untie the rope.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The lamp</td><td>The treatment, such as a savings plan at work</td></tr>
+<tr><td>The takings</td><td>The result one wants to explain</td></tr>
+<tr><td>Place, size and goods of a stall</td><td>Known differences between people, such as income and age</td></tr>
+<tr><td>Pia’s two guesses</td><td>Two predictions by a learning computer: of the result and of the treatment</td></tr>
+<tr><td>The rope across the square</td><td>Splitting the data: learn on one part, use the other</td></tr>
+<tr><td>16 instead of 40 crowns</td><td>The effect after differences are taken into account</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Pia knows all that matters about the stalls. In real data something important may be missing, such as how much a person likes to save. Then this method is wrong too. It handles only differences that were measured.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If people with a savings plan own more money, the plan need not be the reason. They may simply earn more. One has to take such differences into account. With many of them, it is hard to know how.</p>
+<h3>What they did</h3><p>Learning computers can help, but they make two kinds of mistakes. They simplify too much, and they learn the accidents of the data by heart. Both spoil the answer if one uses them carelessly.</p>
+<h3>What they found</h3><p>The authors use two remedies. They combine a prediction of the result with a prediction of who gets the treatment, so that small mistakes in one hardly matter. And they let the computer predict only for people from whom it did not learn.</p>
+<h3>Why it matters</h3><p>They try this on savings plans in the United States. Without corrections, people who are offered a plan own about 19,600 dollars more. With corrections it is roughly 6,300 to 9,200 dollars. Different learning methods give similar answers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is a short version of a longer one by the same authors. It proves that the estimate comes close to the truth and that the usual margins of error are valid.</p>
+<p>The data are split into 2 or 5 parts. Each part is used once for the estimate, while the computer learns from the others. The results are then averaged.</p>
+<p>A split is random, so the result depends a little on luck. The authors therefore repeat everything 100 times and add this variation to the margin of error.</p>
+<p>They use five learning methods: lasso, a single tree, random forests, boosting and a neural network. They also combine them in two ways.</p>
+<p>The first example is a survey of 1991 on savings plans called 401(k). The second is an experiment from the 1980s in Pennsylvania. Unemployed people were promised a bonus if they found a job quickly.</p>
+<p>For the savings plans one must assume that, among people with the same income, age, family and so on, it is chance who works for a firm with a plan.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect = average of [ g₁ − g₀ + D(Y − g₁)/m − (1 − D)(Y − g₀)/(1 − m) ]</p>
+<p style="max-width:66ch;margin-bottom:24px">The first part is what the computer expects a lamp to bring. The rest corrects this with its mistakes. For each stall only one of the two corrections counts: with a lamp or without.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The result</td><td>Takings of a stall</td></tr>
+<tr><td>D</td><td>1 with treatment, 0 without</td><td>Lamp or no lamp</td></tr>
+<tr><td>g₁, g₀</td><td>Predicted result with and without treatment</td><td>For example 90 and 74 crowns</td></tr>
+<tr><td>m</td><td>Predicted chance of treatment</td><td>For example 0.5</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the mistake, Y − g₁. A stall with a lamp takes 94 crowns, but 90 were expected. Its contribution is 16 + 4/0.5 = 24. If the predictions are good, such corrections cancel out on average. If one prediction is a little off, the correction repairs it. The example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What the savings plan brings</h2>
+<p style="max-width:66ch;margin-bottom:18px">Extra financial assets of people who are offered a plan, in dollars (splitting into 5 parts, averages of 100 repetitions; the first bar has no corrections):</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple comparison</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>19,559</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lasso</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>6,964</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Neural network</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>7,772</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Random forest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>8,104</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with both remedies, the estimate is nearly free of the computer’s mistakes, and the usual margins of error hold in large samples.</li>
+<li>Being offered a savings plan raises financial assets by 6,331 to 9,248 dollars, depending on method and model. The simple comparison says 19,559.</li>
+<li>For the best mix of methods the figure is 7,890 dollars, with a standard error of 1,198.</li>
+<li>The bonus for unemployed people shortened unemployment by about 7% to 8%. The standard errors are around 0.04, so the true value is quite uncertain.</li>
+<li>In both examples it hardly matters which learning method is used, or how the data happen to be split.</li>
+<li>With savings plans, splitting into 5 parts gave more exact results than 2 parts. The authors do not see this as a general rule.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>All important differences must be in the data. The method cannot check this.</li>
+<li>The predictions must be good enough. How good depends on the method and the data.</li>
+<li>Some very complex neural networks were unstable in the authors’ tests. They did not report these results.</li>
+<li>For everyone the chance of treatment must be neither 0 nor 1.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Both data sets are old and come from the United States. They show how the method works, not what is true today.</li>
+<li>Similar results from several methods do not prove that nothing is missing. All of them use the same information.</li>
+<li>For the experiment, a simple comparison would do as well. There the method can only make the result more exact.</li>
+<li>We used the arXiv version of January 2017, which includes the supplement with the examples. The journal version is shorter. We followed the proof but did not verify every step.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment effect</dt><dd style="margin:0 0 18px">How much a measure changes the result.</dd>
+<dt style="font-weight:600">Confounder</dt><dd style="margin:0 0 18px">Something that influences both the treatment and the result.</dd>
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Methods with which a computer finds patterns in data by itself.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Learning the accidents of the data by heart.</dd>
+<dt style="font-weight:600">Cross-fitting</dt><dd style="margin:0 0 18px">Learning on one part of the data, predicting on another, then swapping.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of getting the treatment, given what is known about a person.</dd>
+<dt style="font-weight:600">Orthogonal score</dt><dd style="margin:0 0 18px">A formula in which small mistakes in the predictions hardly change the answer.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that keeps only the most useful of many variables.</dd>
+<dt style="font-weight:600">Random forest</dt><dd style="margin:0 0 18px">The average of many decision trees.</dd>
+<dt style="font-weight:600">401(k)</dt><dd style="margin:0 0 18px">A savings plan for old age offered by employers in the United States.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., & Newey, W. (2017). Double/debiased/Neyman machine learning of treatment effects. American Economic Review, 107(5), 261–265. https://doi.org/10.1257/aer.p20171038</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2017double,
+  author  = {Chernozhukov, Victor and Chetverikov, Denis and Demirer, Mert and Duflo, Esther and Hansen, Christian and Newey, Whitney},
+  title   = {Double/Debiased/{Neyman} Machine Learning of Treatment Effects},
+  journal = {American Economic Review},
+  volume  = {107},
+  number  = {5},
+  pages   = {261--265},
+  year    = {2017},
+  doi     = {10.1257/aer.p20171038}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.p20171038" style="overflow-wrap:anywhere">10.1257/aer.p20171038</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people save more when the plan is offered?</p><a href="../TA-0197/"><b>Mental Accounting in Portfolio Choice: Evidence from a Flypaper Effect</b></a><p style="font-size:17px;margin-top:4px">More about 401(k) savings plans. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a hidden cause turn a result around?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">What to do about differences nobody measured. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

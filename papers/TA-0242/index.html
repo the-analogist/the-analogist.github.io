@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid t-Ratio Inference for IV | The Analogist</title>
+<meta name="description" content="Many studies use a lucky accident, called an instrument, to find out what causes what. A rule of thumb says when such an accident is strong enough. This paper shows that the rule is far too loose. It gives a table with which readers can correct old results themselves.">
+<meta property="og:title" content="Valid t-Ratio Inference for IV | The Analogist">
+<meta property="og:description" content="Many studies use a lucky accident, called an instrument, to find out what causes what. A rule of thumb says when such an accident is strong enough. This paper shows that the rule is far too loose. It gives a table with which readers can correct old results themselves.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, applied to results from published papers</p><h1>Valid t-Ratio Inference for IV</h1><p>David S. Lee, Justin McCrary, Marcelo J. Moreira and Jack Porter. <i>American Economic Review</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20211063" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0242</p></div></section>
+<section class="line1">In one line: many studies use a lucky accident, called an instrument, to find out what causes what. A rule of thumb says when such an accident is strong enough. This paper shows that the rule is far too loose. It gives a table with which readers can correct old results themselves.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The shadow of the chimney</h2>
+<p>Before the painters could climb the old brewery chimney, they had to know how much rope to bring. Hedda put a stick of exactly one meter upright on the ground and measured two shadows.</p>
+<p>It was evening. The chimney’s shadow was 30 meters long and the stick’s was 150 centimeters. “Twenty meters,” she said.</p>
+<p>“And if you misread the stick by 2 centimeters?” asked old Brodersen, who owned the ropes.</p>
+<p>“Then it is still about 20.”</p>
+<p>In June they had to do the chimney of the laundry. This time Hedda measured at noon, with the sun almost straight above. The big shadow was 3 meters 60 long, the small one 18 centimeters.</p>
+<p>“Twenty again,” she said. “One meter of rope as a reserve, as always. The rule says that is enough if the stick’s shadow is longer than a finger.”</p>
+<p>Brodersen took his pencil. “If it is really 16 centimeters, the chimney is 22 and a half meters high,” he said. “Then somebody is hanging there without rope.”</p>
+<p>Hedda looked at the little shadow, which was blurred at the edge. “So we come back in the evening?”</p>
+<p>“Or we take more reserve. The shorter the shadow, the more rope.” He wrote a small table on the lid of his toolbox. At the top it said: finger, hand, arm. Behind “finger” he put a question mark.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The height of the chimney</td><td>The effect that a study wants to know</td></tr>
+<tr><td>The big shadow divided by the small one</td><td>The estimate with an instrument, also one number divided by another</td></tr>
+<tr><td>The stick’s shadow at noon</td><td>A weak instrument: the number below the line is small and uncertain</td></tr>
+<tr><td>One meter of reserve, as always</td><td>The usual margin of error of 1.96</td></tr>
+<tr><td>“Longer than a finger”</td><td>The rule of thumb that F must be above 10</td></tr>
+<tr><td>The table on the toolbox</td><td>The paper’s table: a wider margin for a weaker instrument</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story one can come back in the evening and measure again. Researchers often have only one accident to work with. And a shadow has a true length that one can check later. The true effect in a study stays unknown.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An instrument is something that changes a cause by accident, such as a lottery for a place in a course. The estimate divides one number by another. If the instrument has little effect on the cause, the number below the line is close to zero and the result can be far off.</p>
+<h3>What they did</h3><p>Researchers check this with a number called F. If it is above 10, most of them go on as usual. The authors calculate what this means. The promised 5% risk of a false alarm can then be as high as 11.3%.</p>
+<h3>What they found</h3><p>To keep the promise with the usual margin, F would have to be above 104.7. Or, with F above 10, the margin has to grow from 1.96 to 3.43 standard errors.</p>
+<h3>Why it matters</h3><p>The authors then offer a finer solution: a margin that shrinks step by step as F grows. They look at 57 papers in a leading journal. With the strict rules about half of the results that looked reliable no longer do. With the finer solution it is about a fifth.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors study the common case with one cause and one instrument. They write the usual test value as an exact formula of three other quantities.</p>
+<p>In large samples the distribution of these quantities is known. So the risk of a false alarm can be calculated for every strength of the instrument.</p>
+<p>They look for the worst case. It is a situation in which the hidden causes are as disturbing as they can be. If a rule works there, it always works.</p>
+<p>They collect all articles with one instrument from the American Economic Review, 2013 to 2019: 57 papers with 1,310 estimates. For 859 of them F is known or can be calculated.</p>
+<p>Each paper counts the same, however many estimates it shows. The results also hold if errors are related within groups.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true 95% range = estimate ± c(F) × standard error</p>
+<p style="max-width:66ch;margin-bottom:24px">The usual range always uses c = 1.96. The authors make c depend on F, the strength of the instrument. A weak instrument gets a wide range.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c(F)</td><td>How many standard errors to go to each side</td><td>3.65 if F is 9; 2.16 if F is 49; 1.96 from 104.7</td></tr>
+<tr><td>F</td><td>Strength of the instrument</td><td>The clearer the stick’s shadow, the larger</td></tr>
+<tr><td>standard error</td><td>Usual uncertainty of the estimate</td><td>1.5 in the example</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 3.65. The paper’s example has an estimate of 3.2, a standard error of 1.5 and F = 9. The usual range is 0.26 to 6.14, so zero is excluded. The corrected range is about −2.3 to 8.7. Now zero is inside. The two ranges are our calculation.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The weaker the instrument, the wider the margin</h2>
+<p style="max-width:66ch;margin-bottom:18px">Standard errors to go to each side for a true 95% range, by F (from the table in the paper):</p>
+<div class="dbar"><span style="flex:0 0 9em">F = 9</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3.65</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">F = 16</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>2.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">F = 49</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:59%"></i><span>2.16</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">F of 104.7 or more</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>1.96</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the usual margin of 1.96, F must be above 104.7 if the risk of a false alarm is to stay at 5%.</li>
+<li>With the common rule “F above 10” the risk can reach 11.3%. To bring it back to 5%, the margin must be 3.43, which is 74% wider.</li>
+<li>Without any look at F, one would have to assume that its expected value is above 142.6. Or one assumes that hidden causes disturb only moderately (a correlation below 0.565).</li>
+<li>In the published studies half of the known F values are below 42.0. A quarter are below 12.4.</li>
+<li>Of the results that passed the common rule, 48% fail with the limit of 104.7 and 60% fail with the margin of 3.43. With the table only 21% fail.</li>
+<li>A better test has been known since 1949, the one by Anderson and Rubin. It was reported for less than 3% of the estimates.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper treats only the case with one instrument.</li>
+<li>The authors did not check which estimates were important for a paper. Some were meant to show no effect.</li>
+<li>For a level of 1% there is no limit for F at all that makes the usual margin right.</li>
+<li>The new method has not been compared fully with the test by Anderson and Rubin.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We read the first public version, of October 2020. It was changed a lot before it came out in the journal in 2022. The journal’s summary speaks of 61 papers and describes how much wider the ranges become. So the counts on this page may differ from the final ones.</li>
+<li>“Fails” does not mean that a result is wrong. It means that the evidence is weaker than it looked.</li>
+<li>The worst case may be rare in practice. Then the table is more careful than necessary.</li>
+<li>The papers all come from one journal. Others may look different.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that changes the cause by accident and affects the result only in this way.</dd>
+<dt style="font-weight:600">First stage</dt><dd style="margin:0 0 18px">The step that shows how strongly the instrument moves the cause.</dd>
+<dt style="font-weight:600">F statistic</dt><dd style="margin:0 0 18px">A number for the strength of the first stage.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">One that hardly moves the cause.</dd>
+<dt style="font-weight:600">t-ratio</dt><dd style="margin:0 0 18px">The estimate divided by its standard error.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">A measure of how much an estimate would vary from sample to sample.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The limit from which a t-ratio counts as clear evidence, usually 1.96.</dd>
+<dt style="font-weight:600">Type I error</dt><dd style="margin:0 0 18px">A false alarm: finding an effect where there is none.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should contain the true value in, for example, 95 of 100 samples.</dd>
+<dt style="font-weight:600">Anderson-Rubin test</dt><dd style="margin:0 0 18px">A test that is right even with weak instruments.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lee, D. S., McCrary, J., Moreira, M. J., & Porter, J. (2022). Valid t-ratio inference for IV. American Economic Review, 112(10), 3260–3290. https://doi.org/10.1257/aer.20211063</div>
+<div class="cite" data-cite="bib">@article{lee2022valid,
+  author  = {Lee, David S. and McCrary, Justin and Moreira, Marcelo J. and Porter, Jack},
+  title   = {Valid t-Ratio Inference for {IV}},
+  journal = {American Economic Review},
+  volume  = {112},
+  number  = {10},
+  pages   = {3260--3290},
+  year    = {2022},
+  doi     = {10.1257/aer.20211063}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20211063" style="overflow-wrap:anywhere">10.1257/aer.20211063</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a hidden cause turn a result around?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">Another rule of thumb, checked. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which studies never get printed?</p><a href="../TA-0220/"><b>Identification of and Correction for Publication Bias</b></a><p style="font-size:17px;margin-top:4px">How to correct for missing results. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

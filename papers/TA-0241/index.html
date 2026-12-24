@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Information | The Analogist</title>
+<meta name="description" content="What does it cost to find something out? This paper starts from simple rules, for example that asking 20 people costs twice as much as asking 10. From these rules only one kind of cost formula follows. It says that things which are close together are expensive to tell apart, and that full certainty can never be bought.">
+<meta property="og:title" content="The Cost of Information | The Analogist">
+<meta property="og:description" content="What does it cost to find something out? This paper starts from simple rules, for example that asking 20 people costs twice as much as asking 10. From these rules only one kind of cost formula follows. It says that things which are close together are expensive to tell apart, and that full certainty can never be bought.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical theory built from a few simple rules</p><h1>The Cost of Information: The Case of Constant Marginal Costs</h1><p>Luciano Pomatto, Philipp Strack and Omer Tamuz. <i>American Economic Review</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20190185" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0241</p></div></section>
+<section class="line1">In one line: what does it cost to find something out? This paper starts from simple rules, for example that asking 20 people costs twice as much as asking 10. From these rules only one kind of cost formula follows. It says that things which are close together are expensive to tell apart, and that full certainty can never be bought.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Lemon or pistachio</h2>
+<p>Livia had room for one more flavor in her ice cream parlor. She could not decide between lemon and pistachio, so she sent Rufus to the lake promenade with a notebook.</p>
+<p>“I take 10 cents for each person I ask,” said Rufus. “Twenty people cost twice as much as ten. If somebody walks on without an answer, you pay nothing.”</p>
+<p>He asked ten people. Eight of them wanted lemon. Livia paid 1 crown and was quite sure.</p>
+<p>The next summer she had to choose between hazelnut and walnut. Rufus asked ten people and came back with five for each. He asked forty more. Now hazelnut was ahead by two. “Is that enough?” asked Livia. “Not really,” said Rufus. “When they are this close, it takes a lot of people.”</p>
+<p>“And when can I be completely sure?”</p>
+<p>Rufus thought about it. “Never. I can always go out once more, and it always costs 10 cents.”</p>
+<p>Her brother Matteo sat at the next table with an empty cup. “I would like to know something too,” he said. “Is the number of people in town who like walnut even or odd?”</p>
+<p>Rufus closed his notebook. “For that I would have to ask every single one,” he said. “And nobody would be allowed to change their mind while I am asking.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>10 cents for each person</td><td>The cost of one more piece of information, always the same</td></tr>
+<tr><td>People who walk on without an answer</td><td>A test that sometimes brings nothing and then costs nothing</td></tr>
+<tr><td>Lemon far ahead of pistachio</td><td>Two possibilities that are easy to tell apart</td></tr>
+<tr><td>Hazelnut and walnut</td><td>Two possibilities that lie close together</td></tr>
+<tr><td>“Never”</td><td>Full certainty has no finite price</td></tr>
+<tr><td>Even or odd</td><td>A question for which neighboring numbers must be told apart</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story Rufus can only ask people one after another. In the theory one can choose any kind of test. And if questions were not independent, for example because all the people come from one family, the simple rule would not hold.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Information helps us decide, but it takes time and money. Economists know well what information is worth. What it costs is much less clear. Many papers use a formula from communication theory, although it does not always fit.</p>
+<h3>What they did</h3><p>The authors start with rules that are easy to judge. Two independent tests cost as much as both prices together. A test that works only half of the time costs half. Tests that tell the same must cost the same. They prove that only one family of formulas fits these rules.</p>
+<h3>What they found</h3><p>The formula contains a number for each pair of possibilities. It says how hard it is to tell the two apart. So it can be cheap to learn that a country’s income is above 50,000 and extremely expensive to learn whether the figure is even. In the usual formula both cost the same.</p>
+<h3>Why it matters</h3><p>The theory also predicts behavior. People should make more mistakes when two things are nearly equal, as experiments show. Higher rewards should reduce mistakes only slowly. The rules do not fit every case, for example if each further answer is harder to get.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors describe a test by the results it can give and by how likely each result is in every situation.</p>
+<p>They write down four rules for the cost. Three are described above. The fourth is technical: if two tests are nearly the same, their costs must be close.</p>
+<p>Then they prove that the rules lead to one formula, and that this formula follows the rules. Only the numbers for the difficulty of each pair remain open.</p>
+<p>For things that can be measured on a scale, such as height, they add two more rules. Then the difficulty falls with the square of the distance. Twice as far apart means four times easier.</p>
+<p>Finally they put the cost into decision problems and compare the results with those of the usual formula.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">C = 2β · (2p − 1) · ln( p / (1 − p) )</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the cost of a test that says “A” or “B” and is right with probability p. A coin toss costs nothing. The surer the test, the higher the price, and near certainty it rises without end.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>C</td><td>Cost of the test</td><td>In units that depend on β</td></tr>
+<tr><td>β</td><td>How hard A and B are to tell apart</td><td>High for hazelnut and walnut</td></tr>
+<tr><td>p</td><td>Probability that the test is right</td><td>0.8, 0.9 or 0.99</td></tr>
+<tr><td>ln</td><td>Natural logarithm</td><td>ln 4 is about 1.39</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 5.4. With β = 1, being right 80% of the time costs 2 × 0.6 × 1.39 = 1.66. For 99% it is 2 × 0.98 × 4.60 = 9.0, about 5.4 times as much. We show the simplest case, with two possibilities that are equally hard in both directions. The amounts are our own calculation.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The price of being right</h2>
+<p style="max-width:66ch;margin-bottom:18px">Cost of a test by how often it is right, compared with a test that is right 80% of the time (our calculation with the formula):</p>
+<div class="dbar"><span style="flex:0 0 9em">Right 80% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Right 90% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39%"></i><span>2.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Right 99% of the time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the simple rules leave only one family of cost formulas. It adds up, for each pair of possibilities, how clearly the test speaks for one against the other.</li>
+<li>With this formula, learning whether an income figure is even or odd costs several thousand times as much as learning whether it is above 50,000.</li>
+<li>If people choose the best amount of information, they behave alike in situations that are alike. The usual formula allows sudden jumps.</li>
+<li>Take a task in which people are wrong 20% of the time for a reward of 1 dollar. For 10 dollars the new formula predicts an error of about 1 in 60. The usual formula predicts less than one in a million.</li>
+<li>One can check the theory with observed choices. If people are right 80% of the time in one case and 60% in the other, no version of the formula fits.</li>
+<li>The formula can also show that proving a rule may cost far more than disproving it. One black swan is enough to refute “all swans are white”.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The rules do not fit when further information gets harder or easier to find.</li>
+<li>Tests that exclude a possibility completely would have an infinite price. So the theory cannot be used for them.</li>
+<li>With many possibilities there are many numbers to find.</li>
+<li>For decisions step by step, one natural rule can be kept only if the cost depends on what one believed before.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper compares its predictions with known patterns from experiments. It does not test them with new data.</li>
+<li>Working something out also takes effort, even if all facts are there. The formula leaves this out, as the authors say in a footnote.</li>
+<li>The 1 in 60 depends on the simple case with two equally likely answers.</li>
+<li>We used the version of February 2023 on arXiv. The journal version may differ. We recalculated the examples, but did not check the long proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Marginal cost</dt><dd style="margin:0 0 18px">The cost of one more unit, here one more piece of information.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A basic rule that one accepts and builds on.</dd>
+<dt style="font-weight:600">Independent</dt><dd style="margin:0 0 18px">Here, one result does not influence the other once the truth is given.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">One of the possible truths, such as “more people like lemon”.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A result that says something about the truth, but may be wrong.</dd>
+<dt style="font-weight:600">Likelihood ratio</dt><dd style="margin:0 0 18px">How many times more likely a result is under one truth than under another.</dd>
+<dt style="font-weight:600">Kullback-Leibler divergence</dt><dd style="margin:0 0 18px">A measure of how clearly a test speaks for one truth against another.</dd>
+<dt style="font-weight:600">Mutual information</dt><dd style="margin:0 0 18px">The usual measure from communication theory: how much a signal reduces uncertainty.</dd>
+<dt style="font-weight:600">Rational inattention</dt><dd style="margin:0 0 18px">The idea that people choose what to pay attention to, since attention costs effort.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one believes before the test.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Pomatto, L., Strack, P., & Tamuz, O. (2023). The cost of information: The case of constant marginal costs. American Economic Review, 113(5), 1360–1393. https://doi.org/10.1257/aer.20190185</div>
+<div class="cite" data-cite="bib">@article{pomatto2023cost,
+  author  = {Pomatto, Luciano and Strack, Philipp and Tamuz, Omer},
+  title   = {The Cost of Information: The Case of Constant Marginal Costs},
+  journal = {American Economic Review},
+  volume  = {113},
+  number  = {5},
+  pages   = {1360--1393},
+  year    = {2023},
+  doi     = {10.1257/aer.20190185}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20190185" style="overflow-wrap:anywhere">10.1257/aer.20190185</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does the brain tell close things apart?</p><a href="../TA-0215/"><b>Rational Attention and Adaptive Coding: A Puzzle and a Solution</b></a><p style="font-size:17px;margin-top:4px">Limits of attention, measured in the brain. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people compare offers when it is a little work?</p><a href="../TA-0069/"><b>Comparison Friction: Experimental Evidence from Medicare Drug Plans</b></a><p style="font-size:17px;margin-top:4px">An experiment on the price of information. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
