@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Aggregated Relational Data to Feasibly Identify Network Structure without Network Data | The Analogist</title>
+<meta name="description" content="To study how news, trust or loans move through a village, researchers want to know who is connected to whom. Asking everyone for names is slow and costly. This paper asks a few counting questions, such as “How many households do you know with a member abroad?” The answers are enough to estimate the main features of the network, at about a fifth of the cost.">
+<meta property="og:title" content="Using Aggregated Relational Data to Feasibly Identify Network Structure without Network Data | The Analogist">
+<meta property="og:description" content="To study how news, trust or loans move through a village, researchers want to know who is connected to whom. Asking everyone for names is slow and costly. This paper asks a few counting questions, such as “How many households do you know with a member abroad?” The answers are enough to estimate the main features of the network, at about a fifth of the cost.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of who knows whom, tested by repeating two field studies from India with much less information</p><h1>Using Aggregated Relational Data to Feasibly Identify Network Structure without Network Data</h1><p>Emily Breza, Arun G. Chandrasekhar, Tyler H. McCormick, Mengjie Pan. <i>American Economic Review</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20170861" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0109</p></div></section>
+<section class="line1">In one line: to study how news, trust or loans move through a village, researchers want to know who is connected to whom. Asking everyone for names is slow and costly. This paper asks a few counting questions, such as “How many households do you know with a member abroad?” The answers are enough to estimate the main features of the network, at about a fifth of the cost.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Bells, dogs and roosters</h2>
+<p>The fog had been sitting on the valley for nine days when the new nurse arrived. She needed a map of the houses. There was none, and from the doorstep she could not see the gate.</p>
+<p>“Then you must visit every house and pace out the way to every other one,” said the innkeeper. “It will take you until summer.”</p>
+<p>She visited fourteen houses. In each she asked the same three things. How many bells do you hear in the morning? How many dogs? How many roosters?</p>
+<p>At the mill they heard three bells and no rooster. At the smithy it was one bell and seven roosters. An old couple heard everything, a little of each.</p>
+<p>In the evening she moved dried beans about on the kitchen table. The mill went up here, close to the bells. The smithy went down there. The old couple had to be in the middle, there was no other place for them.</p>
+<p>“And who lives next door to whom?” asked the innkeeper.</p>
+<p>“That I can’t tell you,” she said. “But I know where to put the medicine chest.” And she laid her key beside the bean in the middle.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Pacing out every way</td><td>Asking each household for the names of all its contacts</td></tr>
+<tr><td>The three questions</td><td>“How many households do you know with this trait?”</td></tr>
+<tr><td>Bells, dogs, roosters</td><td>Groups in the village, such as families with a member abroad</td></tr>
+<tr><td>The beans on the table</td><td>An imagined space where people who are close are likely to know each other</td></tr>
+<tr><td>Fourteen houses</td><td>A sample of households, for example 30%</td></tr>
+<tr><td>The medicine chest in the middle</td><td>Finding central people, through whom news spreads widely</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The nurse draws a map of real places, and later the fog will lift. The paper’s space is imagined. Nobody can ever go and look at it. She also places each house once, while the method draws many possible networks and takes their average.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Much in economic life runs through personal ties: advice, loans, reputation. To study this, researchers usually visit every household, write down all names, and match them with a list of the village. Few teams can pay for that.</p>
+<h3>What they did</h3><p>Emily Breza, Arun G. Chandrasekhar, Tyler H. McCormick and Mengjie Pan suggest a short survey. A sample of households counts how many of their contacts have a certain trait. A model then turns the counts into a picture of the network. People who know the same kinds of households are placed close together.</p>
+<h3>What they found</h3><p>The authors repeat two earlier studies with the cheaper data. In the first, villagers saved more when a well-connected person watched their progress. Full data gave an increase of about 25%, the counting questions 18%.</p>
+<p>In the second, small loans came to parts of the city of Hyderabad. Both kinds of data say that afterwards fewer pairs of contacts had a friend in common.</p>
+<p>For 120 villages, the short survey would cost $34,512 instead of $189,164.</p>
+<h3>Why it matters</h3><p>It opens this research to teams with small budgets. But the method shows the general shape. It cannot say whether two particular people know each other.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method has five steps: ask the counting questions, collect basic facts on every household, fit the model, let it draw many possible networks, and compute from them what one wants to know.</p>
+<p>The authors prove that the counts pin down the model, if there are more than three traits and three of them have fixed places that do not lie on one line around the sphere.</p>
+<p>Then comes the practical test. They already knew the answers from richer data and checked whether the cheap data lead to the same conclusions.</p>
+<p>The key assumption is that ties depend on how sociable two people are and how close they are in the imagined space. Beyond that, one tie says nothing about another.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Pr(g<sub>ij</sub> = 1) ∝ exp(ν<sub>i</sub> + ν<sub>j</sub> + ζ z<sub>i</sub>′z<sub>j</sub>)</p>
+<p style="max-width:66ch;margin-bottom:24px">Two households are more likely to know each other if both are sociable and if they are close together in the imagined space.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g<sub>ij</sub></td><td>Is 1 if households i and j are connected, otherwise 0</td><td></td></tr>
+<tr><td>∝</td><td>“Is proportional to”</td><td></td></tr>
+<tr><td>ν<sub>i</sub>, ν<sub>j</sub></td><td>How sociable each household is</td><td>Estimated from the counts</td></tr>
+<tr><td>z<sub>i</sub>′z<sub>j</sub></td><td>How close the two are on an imagined sphere</td><td>Estimated from the counts</td></tr>
+<tr><td>ζ</td><td>How much closeness matters</td><td>Greater than 0</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The part that matters is ζ. If it were zero, only sociable people and shy people would exist, and there would be no groups. Because it is above zero, knowing which traits your contacts have reveals where you stand.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The price of a survey in 120 villages</h2>
+<p style="max-width:66ch;margin-bottom:18px">Total cost in US dollars:</p>
+<div class="dbar"><span style="flex:0 0 9em">Names of all contacts</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$189,164</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Counting questions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>$34,512</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a few counting questions lead to the same conclusions as full network data in one study, and as measured network facts in another.</li>
+<li>A better-placed observer raised savings by about 25% according to full data and 18% according to the counts. Better-placed means one usual step more.</li>
+<li>Villagers also learned more about a saver’s reliability if the observer was central: 5 points with full data, 3.4 with counts.</li>
+<li>In Hyderabad, the share of ties with a friend in common fell by 6.6 points in the data and by 9.0 points in the estimate.</li>
+<li>The short survey is about 80% cheaper if 30% of households answer. It is still over 70% cheaper if all of them do.</li>
+<li>The method works well for the number of contacts and for finding central people. It is weak on how closely the friends of one particular person are tied to each other.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method cannot tell whether one particular tie exists.</li>
+<li>If the model does not fit a network, such as a strict hierarchy, the results can be wrong.</li>
+<li>Where people have very few ties, the counts carry too little information.</li>
+<li>Full network data stay the better choice for those who can afford them.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The estimate for Hyderabad is less precise than the direct measure. Taken alone, it would not pass the usual 5% test.</li>
+<li>Both tests come from India, and the authors took part in the original studies.</li>
+<li>The paper gives slightly different sizes for the original savings result in different places. We use the table that compares the two kinds of data.</li>
+<li>We read the author manuscript without its web appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">Who is connected to whom.</dd>
+<dt style="font-weight:600">Aggregated relational data</dt><dd style="margin:0 0 18px">Counts of how many of a person’s contacts have a certain trait.</dd>
+<dt style="font-weight:600">Latent space</dt><dd style="margin:0 0 18px">An imagined space. Closeness in it makes a tie more likely.</dd>
+<dt style="font-weight:600">Degree</dt><dd style="margin:0 0 18px">The number of ties a person has.</dd>
+<dt style="font-weight:600">Centrality</dt><dd style="margin:0 0 18px">How well placed a person is to reach others.</dd>
+<dt style="font-weight:600">Support</dt><dd style="margin:0 0 18px">Here: two connected people have a friend in common.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Proof that the data can point to one answer only.</dd>
+<dt style="font-weight:600">Posterior distribution</dt><dd style="margin:0 0 18px">All possible answers, each weighted by how well it fits the data.</dd>
+<dt style="font-weight:600">Parametric model</dt><dd style="margin:0 0 18px">A model with a fixed form and a limited set of unknown numbers.</dd>
+<dt style="font-weight:600">Microcredit</dt><dd style="margin:0 0 18px">Small loans to people whom banks do not usually serve.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Breza, E., Chandrasekhar, A. G., McCormick, T. H., & Pan, M. (2020). Using aggregated relational data to feasibly identify network structure without network data. American Economic Review, 110(8), 2454–2484. https://doi.org/10.1257/aer.20170861</div>
+<div class="cite" data-cite="bib">@article{breza2020using,
+  author  = {Breza, Emily and Chandrasekhar, Arun G. and McCormick, Tyler H. and Pan, Mengjie},
+  title   = {Using Aggregated Relational Data to Feasibly Identify Network Structure without Network Data},
+  journal = {American Economic Review},
+  volume  = {110},
+  number  = {8},
+  pages   = {2454--2484},
+  year    = {2020},
+  doi     = {10.1257/aer.20170861}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20170861" style="overflow-wrap:anywhere">10.1257/aer.20170861</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Ties at work</p><a href="../TA-0058/"><b>Peer Pressure</b></a><p style="font-size:17px;margin-top:4px">How classmates change what students choose. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">More on small loans</p><a href="../TA-0101/"><b>Bundling Health Insurance and Microfinance</b></a><p style="font-size:17px;margin-top:4px">What happens when a loan comes with insurance. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
