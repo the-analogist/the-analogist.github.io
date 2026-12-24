@@ -45,10 +45,14 @@
 <section class="part" id="summary">
 <div class="txt"><h2>Five-minute summary</h2>
 <h3>Background</h3><p>Thirteen countries joined the EU in 2004, 2007 and 2013. The UK left in 2020. Most studies of these events look at gross trade, the full price of goods that cross a border. That counts some value more than once, because a car sold abroad may contain many foreign parts.</p>
-<h3>What they did</h3><p>The authors looked at value-added trade: the income a country itself earns from what is finally bought abroad. They used OECD data for 66 countries and 45 sectors from 1995 to 2018, and measured how this trade changed for pairs of countries once both were EU members.</p>
+<p>Brexit made the question urgent. The UK moved from deep membership to a free trade deal. That is close to the position the newer members were in just before they joined.</p>
+<h3>What they did</h3><p>The authors looked at value-added trade: the income a country itself earns from what is finally bought abroad. They used OECD data for 66 countries and 45 sectors from 1995 to 2018. Then they measured how this trade changed for pairs of countries once both were EU members.</p>
+<p>For Brexit they ran the logic backwards. They took the trade gain from sharing the EU with the UK. Then they multiplied it by the share of each country’s income that depends on UK buyers. No trade data from after Brexit were available, so this is a forecast.</p>
 <h3>What they found</h3><p>When both countries are in the EU, value-added exports between them are about 13.9% higher. For value finally bought in the UK, the effect was about twice as large, around 28%.</p>
+<p>The gain was larger for smaller economies. EU membership also mattered more between countries that are far apart, which suggests it lowers the cost of distance.</p>
 <p>Turning this around for Brexit, the projected loss is below 1% of GDP for most of the exporting countries studied. For Malta and Ireland it is more than 3%.</p>
-<h3>Why it matters</h3><p>Value added is what GDP is made of, so these results convert to GDP without another model in between. They also show that gains from joining are uneven. Farming and food gained most, while machinery and electrical equipment show a fall.</p></div>
+<h3>Why it matters</h3><p>Value added is what GDP is made of, so these results convert to GDP without another model in between. They also show that gains from joining are uneven. Farming and food gained most, while machinery and electrical equipment show a fall.</p>
+<p>That matters for politics too. The authors point out that support for integration may differ between countries, depending on which sectors they rely on.</p></div>
 </section>
 
 <section class="part" id="method">
@@ -56,13 +60,14 @@
 <p>The data come from the OECD’s Trade in Value Added database. Each row is one exporter, one importer and one year, which gives 102,960 observations. A second version splits them by sector and has about 4.5 million.</p>
 <p>The method is a structural gravity model. It starts from the idea that trade grows with the size of two economies and shrinks with the cost of trading between them. Then it adds fixed effects, which act like a separate starting level for each group.</p>
 <p>One set covers each exporter in each year, one covers each importer in each year, and one covers each pair of countries. Together they absorb things like GDP, national reforms and distance. What is left is the change within a pair when both become members.</p>
-<p>The model is estimated with PPML, a method that can handle pairs with zero trade. As a check, the authors repeated the work with another database, WIOD, and found almost the same EU effect.</p></div>
+<p>The model is estimated with PPML, a method that can handle pairs with zero trade. As a check, the authors repeated the work with another database, WIOD, and found almost the same EU effect.</p>
+<p>The estimate depends on one assumption: after all these fixed effects, nothing else changed for a pair at the moment both were in the EU. The Brexit forecast needs a second one, that leaving undoes what joining did.</p></div>
 </section>
 
 <section class="part" id="equations">
 <h2>The main equation, decoded</h2>
 <p class="eq">VA<sub>ijt</sub> = exp(β<sub>0</sub> + δ·EU<sub>ijt</sub> + β·rta<sub>ijt</sub> + γ·wto<sub>ijt</sub> + u<sub>it</sub> + u<sub>jt</sub> + u<sub>ij</sub>) × ε<sub>ijt</sub></p>
-<p style="max-width:66ch;margin-bottom:24px">The value country i earns from buyers in country j in year t depends on whether both are in the EU, on their other trade deals, and on fixed effects that take out everything about each country in that year and about the pair. We left out one term for extra control variables.</p>
+<p style="max-width:66ch;margin-bottom:24px">The left side is the value country i earns from buyers in country j in year t. It depends on whether both are in the EU and on their other trade deals. The three fixed effects take out everything about each country in that year, and everything lasting about the pair. We left out one term for extra control variables.</p>
 <div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
 <tr><td><i>VA<sub>ijt</sub></i></td><td>Value made in country i and finally used in country j</td><td>In year t, 1995 to 2018</td></tr>
 <tr><td><i>EU<sub>ijt</sub></i></td><td>1 if both countries are in the EU, 0 if not</td><td>Turns to 1 as countries join</td></tr>
@@ -72,7 +77,7 @@
 <tr><td><i>u<sub>it</sub>, u<sub>jt</sub>, u<sub>ij</sub></i></td><td>Fixed effects: exporter-year, importer-year, pair</td><td>Absorb size, reforms and distance</td></tr>
 <tr><td><i>ε<sub>ijt</sub></i></td><td>Everything else</td><td>Error term</td></tr>
 </tbody></table></div>
-<p style="max-width:66ch;margin-top:24px">The equation has an exponential, so δ is not yet a percentage. To convert it: exp(0.130) − 1 = 0.139, which is 13.9%. For exports to the UK the two effects are added first: exp(0.123 + 0.128) − 1 is about 0.285, which the paper reports as around 28%.</p>
+<p style="max-width:66ch;margin-top:24px">The equation has an exponential, so δ is not yet a percentage. To convert it: exp(0.130) − 1 = 0.139, which is 13.9%. For exports to the UK, add the two effects first: exp(0.123 + 0.128) − 1 is about 0.285. The paper reports this as around 28%.</p>
 </section>
 
 <section class="part" id="findings">
@@ -81,6 +86,7 @@
 <div class="dbar"><span style="flex:0 0 9em">Average pair</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34.75%"></i><span>13.9%</span></span></div>
 <div class="dbar"><span style="flex:0 0 9em">Sales to the UK</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>about 28%</span></span></div>
 <ul style="margin-top:24px">
+<li>Main result: EU membership raised value-added exports by about 13.9% (statistically significant at 1%).</li>
 <li>The average estimate hardly moves when sectors are used instead of totals, or when the second database is used.</li>
 <li>Smaller economies gained more. The EU effect was also stronger between countries that are far apart.</li>
 <li>Farming and food, drink and tobacco gained most. Services gained more than manufacturing did.</li>
@@ -97,7 +103,7 @@
 <li>The method cannot measure the effect for countries that were already members before the period began.</li>
 </ul><h3>Added by us</h3><ul style="margin:0">
 <li>The Brexit projection assumes that leaving is the mirror image of joining. The authors argue for this, but the paper cannot test it.</li>
-<li>Many tariffs between the EU and the countries that joined were already gone by 2000, so 13.9% is not the whole gain from opening up to trade.</li>
+<li>Most tariffs between the EU and the countries that joined were already gone by 2000. So 13.9% is not the whole gain from opening up to trade.</li>
 </ul></div>
 </section>
 

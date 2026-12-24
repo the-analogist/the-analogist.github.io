@@ -46,10 +46,12 @@
 <section class="part" id="summary">
 <div class="txt"><h2>Five-minute summary</h2>
 <h3>Background</h3><p>An electric grid has large costs that do not depend on how much power is used. In many places these are paid through the price of each unit. When some households make their own power, the same costs are spread over fewer customers. Richer households are more likely to buy solar, so the worry is that poorer ones pick up the bill.</p>
+<p>Past studies had described this cost shift. The authors ask what happens next. If higher bills push more people of modest income to buy solar themselves, could the shift end up helping them?</p>
 <h3>What they did</h3><p>The authors built a computer model of the grid run by the Tennessee Valley Authority in the United States, where some areas are very poor. To make its customers behave like real ones, they asked 2,307 households to choose between solar offers that differed in cost, savings and emissions. They then ran the model from 2021 to 2051.</p>
+<p>They ran it once with prices that rise as customers leave, and once with prices held fixed. Comparing the two runs shows what the price rise alone does.</p>
 <h3>What they found</h3><p>By 2051 about 35% of high-income customers and 30% of the others have solar. The average electricity price goes from 9.02 to 9.93 cents per kWh. In 2051, low- and middle-income customers without solar pay US$7.8 million more in total, or US$9.86 each, because of the shift in costs.</p>
 <p>Higher prices also lead 9,827 more of these customers to buy solar, but they save only about US$1 million.</p>
-<h3>Why it matters</h3><p>The problem comes from how the grid is paid for. If customers stay connected, a fixed access fee plus a price per unit could remove the cost shift. The authors also warn that help aimed only at low incomes would miss many of the people affected, because the cost moves from those with solar to those without, at every income level.</p></div>
+<h3>Why it matters</h3><p>The problem comes from how the grid is paid for. If customers stay connected, a fixed access fee plus a price per unit could remove the cost shift. The authors also warn that help aimed only at low incomes would miss many of the people affected. The cost moves from those with solar to those without, at every income level.</p></div>
 </section>
 
 <section class="part" id="method">
@@ -57,13 +59,14 @@
 <p>The model is “agent-based”. It has many separate decision makers, each with its own rule. One wholesale utility runs 141 power units at the lowest cost. Sixteen local utilities set prices that cover their costs. Customers in each area then decide whether to buy solar.</p>
 <p>Customers are split at an income of US$150,000 a year. Those above are “high-income”. Everyone below is “low- and middle-income”, which the paper shortens to LMI.</p>
 <p>The buying rule comes from the survey. Each person saw six sets of three solar offers, with random costs, savings and emission cuts, and picked one each time. A conditional logit model turns those picks into a weight for each feature.</p>
-<p>To isolate the effect of rising prices, the authors ran the model twice. In one run prices adjust. In the other they stay fixed. The gap between the two runs is the effect they are after.</p></div>
+<p>To isolate the effect of rising prices, the authors ran the model twice. In one run prices adjust. In the other they stay fixed. The gap between the two runs is the effect they are after.</p>
+<p>The size of the result depends on one assumption: anyone who buys solar leaves the grid and stops paying for it. The authors checked the model against the utility’s own forecasts, and its solar total for 2051 falls inside their middle range.</p></div>
 </section>
 
 <section class="part" id="equations">
 <h2>The main equation, decoded</h2>
 <p class="eq">Pr[adopt] = π₀ + π₁·cost + π₂·savings + π₃·abatement</p>
-<p style="max-width:66ch;margin-bottom:24px">The chance that a customer buys solar in a given year depends on what the system costs, how much it saves on bills, and how much pollution it avoids. Savings rise when the electricity price rises, and that link is what lets the spiral start.</p>
+<p style="max-width:66ch;margin-bottom:24px">The chance that a customer buys solar in a given year depends on three things: the system’s cost, the saving on bills, and the pollution avoided. Savings rise when the electricity price rises, and that link is what lets the spiral start.</p>
 <div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
 <tr><td><i>Pr[adopt]</i></td><td>Chance of switching to solar</td><td>One for each area, income group and year</td></tr>
 <tr><td><i>π₀</i></td><td>Starting level</td><td>Differs by area and income group</td></tr>
@@ -80,11 +83,12 @@
 <div class="dbar"><span style="flex:0 0 9em">Extra bills</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>US$7.77 million</span></span></div>
 <div class="dbar"><span style="flex:0 0 9em">Bills avoided</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8.79%"></i><span>US$0.98 million</span></span></div>
 <ul style="margin-top:24px">
+<li>Main result: low- and middle-income customers without solar pay US$7.77 million more in 2051. The savings of those who switch are US$0.98 million.</li>
 <li>High-income customers buy solar more often overall (35% against 30%). The gap is very different from place to place. In six of the sixteen areas, low- and middle-income customers are ahead.</li>
-<li>The spiral is weak. Each customer who buys solar leads to about 0.03 more, and rising prices add less than 1 percentage point to the share of customers with solar.</li>
+<li>The spiral is weak. Each customer who buys solar leads to about 0.03 more. Rising prices add less than 1 percentage point to the share of customers with solar.</li>
 <li>In every one of the sixteen areas, low- and middle-income customers as a group end up paying more.</li>
 <li>For their bills to fall, higher prices would have to raise their solar buying by 6.3 percentage points. In the model the rise is under 1.</li>
-<li>More than 86% of those who buy solar are themselves in the low- and middle-income group, so the cost does not simply move from rich to poor.</li>
+<li>More than 86% of those who buy solar are themselves in the low- and middle-income group. So the cost does not simply move from rich to poor.</li>
 </ul>
 </section>
 
@@ -94,10 +98,10 @@
 <li>There were too few answers from poorer households to study low and middle incomes separately.</li>
 <li>Customers in the model cannot choose the size of their panels or battery, and the utilities cannot build new power plants.</li>
 </ul><h3>Added by us</h3><ul style="margin:0">
-<li>The line of US$150,000 is high. “Low- and middle-income” here includes most households, not only poor ones.</li>
+<li>The line of US$150,000 is high. “Low- and middle-income” here includes most households, and many of them are not poor.</li>
 <li>People chose between offers in a survey. They did not spend their own money.</li>
 <li>The model’s home electricity price for 2020 was 18% above the official figure, according to the paper’s appendix.</li>
-<li>The abstract says rising prices narrow the solar gap by nearly 1 percentage point. The appendix table shows a rise of 0.81 points for low- and middle-income customers and 0.78 for high-income ones, which we read as almost no change in the gap.</li>
+<li>The abstract says rising prices narrow the solar gap by nearly 1 percentage point. The appendix table shows a rise of 0.81 points for low- and middle-income customers and 0.78 for high-income ones. We read that as almost no change in the gap.</li>
 </ul></div>
 </section>
 
