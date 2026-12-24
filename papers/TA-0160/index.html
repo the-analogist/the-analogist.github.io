@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium Allocations Under Alternative Waitlist Designs | The Analogist</title>
+<meta name="description" content="In the United States almost 100,000 people wait for a kidney, and yet about one in five donated kidneys is thrown away. One reason is that patients can say no and wait for a better one. A waiting list built around this could help patients as much as 18% more donors would.">
+<meta property="og:title" content="Equilibrium Allocations Under Alternative Waitlist Designs | The Analogist">
+<meta property="og:description" content="In the United States almost 100,000 people wait for a kidney, and yet about one in five donated kidneys is thrown away. One reason is that patients can say no and wait for a better one. A waiting list built around this could help patients as much as 18% more donors would.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Records of 2.7 million kidney offers to 9,623 patients in the New York City area from 2010 to 2013, and a model of when a patient says yes</p><h1>Equilibrium Allocations Under Alternative Waitlist Designs: Evidence From Deceased Donor Kidneys</h1><p>Nikhil Agarwal, Itai Ashlagi, Michael A. Rees, Paulo Somaini, Daniel Waldinger. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ECTA17017" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0160</p></div></section>
+<section class="line1">In one line: in the United States almost 100,000 people wait for a kidney, and yet about one in five donated kidneys is thrown away. One reason is that patients can say no and wait for a better one. A waiting list built around this could help patients as much as 18% more donors would.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bicycle list</h2>
+<p>Every few days somebody left an old bicycle at Henrik’s workshop. He gave them away. There were many more people than bicycles, so he kept a list.</p>
+<p>The rule was simple. Whoever had waited longest was asked first.</p>
+<p>“A tall black one,” he told Mr. Sommer on the telephone. “Straight handlebars.”</p>
+<p>“Hm,” said Mr. Sommer. “I’ll wait. I am at the top now. Something better will come.”</p>
+<p>So Henrik called the next one, and the next. By evening he had made thirty calls. He had no room in the shed, so the tall black one went to the scrap dealer.</p>
+<p>His sister Lotte had been listening. “Turn the list around,” she said. “Ask the newest first. They will take anything.”</p>
+<p>He tried it for a month. Nothing was scrapped any more. But a short woman wobbled past on a racing bicycle, and a boy pushed a lady’s bicycle that was far too big. Nobody looked happy.</p>
+<p>Lotte thought again. She took a pencil and wrote something beside each name. Then the next tall black one came in. She did not start at the top, and she did not start at the bottom.</p>
+<p>“Who is this Berger?” asked Henrik.</p>
+<p>“Number forty,” said Lotte. “Nearly two meters. He will say yes.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bicycles</td><td>Kidneys from people who have died</td></tr>
+<tr><td>The list</td><td>The waiting list for a transplant</td></tr>
+<tr><td>“Something better will come”</td><td>The value of waiting, which makes patients at the top choosy</td></tr>
+<tr><td>The scrap dealer</td><td>Kidneys that nobody accepts and that are thrown away</td></tr>
+<tr><td>The list turned around</td><td>Last come, first served</td></tr>
+<tr><td>Lotte’s pencil notes</td><td>Priorities that use what fits whom, and who will say yes</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nobody dies from waiting for a bicycle. On the real list many people do, and each kidney comes from a person who has just died. The story also has only one measure, body height. The real priorities use many traits, and they leave some patients worse off.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Kidneys cannot be bought. In the United States, those of people who have died go to patients on a list. A patient may refuse an offer without losing the place. So those near the top can wait for a better kidney, while others are refused by everyone and thrown away.</p>
+<h3>What they did</h3><p>Nikhil Agarwal and four coauthors ask how such a list should be designed. They use every offer made to patients in the New York City area from 2010 to 2013. Each yes or no tells something about how much a kidney is worth to that patient, compared with going on waiting. From this they build a model. Then they let it run under different rules.</p>
+<h3>What they found</h3><p>Simple rules gain one thing and lose another. “First come, first served” gives about the same result as the rules that were really used. “Last come, first served” wastes 25% fewer kidneys, because people accept more. But they accept kidneys that suit them badly, and patients are far worse off. The reform of 2014 mostly moved kidneys from older to younger patients.</p>
+<h3>Why it matters</h3><p>The authors then design their own priorities. These give kidneys to patients for whom the match is good, and who are therefore likely to accept. Patients gain as much as they would from 18.2% more donors, and 7.2% fewer kidneys are wasted. Some patients lose, though. A gentler version protects almost everyone and still gains 12.2%.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors see who was offered which kidney, in what order, and what they answered. They also know the exact rules, so they can work out what each patient could expect later.</p>
+<p>A patient says yes if the kidney is worth more than waiting. If someone with good prospects says no and someone with poor prospects says yes, both answers fit this idea. This is called an optimal stopping problem.</p>
+<p>Value cannot be measured in dollars here. So the authors count it in donors. How much would the number of donors have to rise under the old rules to help the patient just as much?</p>
+<p>The key assumption is that patients, advised by their surgeons, look ahead and know roughly what offers to expect. As support, the authors show that patients who can expect few offers accept more readily. The model also comes close to the true length of the list, though it was not built to do so: 5,113 patients against 4,508 in January 2013.</p>
+<p>The results hold with another discount rate and with other samples of patients and donors.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">(ρ + δ<sub>i</sub>(t)) V<sub>i</sub>(t) = λ ∫ π<sub>ij</sub>(t) ∫ max{0, Γ<sub>ij</sub>(t) − V<sub>i</sub>(t)} dG dF + V̇<sub>i</sub>(t)</p>
+<p style="max-width:66ch;margin-bottom:24px">The value of waiting comes from the kidneys that may still be offered. Each counts only by how much better it is than going on waiting, because a bad offer can be refused.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>V<sub>i</sub>(t)</td><td>Value of waiting for patient i after t years on the list</td><td>Compared with refusing every offer</td></tr>
+<tr><td>Γ<sub>ij</sub>(t)</td><td>Value of a transplant with kidney j for patient i</td><td>Worked out from yes and no answers</td></tr>
+<tr><td>π<sub>ij</sub>(t)</td><td>Chance that kidney j fits and is offered to patient i</td><td>Set by the rules of the list</td></tr>
+<tr><td>λ</td><td>How often donors arrive</td><td>5,642 donors in four years, from all areas</td></tr>
+<tr><td>δ<sub>i</sub>(t)</td><td>Rate of leaving the list for other reasons, such as death or a living donor</td><td>16% a year for the average patient</td></tr>
+<tr><td>ρ</td><td>How much less a later gain counts</td><td>Set at 5% a year</td></tr>
+<tr><td>G, F, V̇<sub>i</sub>(t)</td><td>Spread of chance tastes, spread of donor types, and change in the value of waiting</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the change in V<sub>i</sub>, counted in donors. Under the best priorities the authors find, it equals 18.2% more donors for the average patient.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What each rule does</h2>
+<p style="max-width:66ch;margin-bottom:18px">Gain for patients compared with the old rules, counted as extra donors:</p>
+<div class="dbar"><span style="flex:0 0 9em">Assignment by someone who knows everything (upper limit)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>34.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The authors’ priorities</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>18.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Gentler version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>12.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Highest predicted value first</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>3.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First come, first served</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>1.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: priorities that use what fits whom, and how patients will answer, help as much as 18.2% more donors. They also cut the number of kidneys thrown away by 7.2%.</li>
+<li>Last come, first served cuts waste by 24.8%. But for patients it is as bad as losing half of all donors.</li>
+<li>The rules of 2014 changed the average patient’s gain by only −0.8%.</li>
+<li>Simply giving each kidney to the patient with the highest predicted value gains little, 3.8%. One has to think about the answers too.</li>
+<li>Under the authors’ priorities nearly one third of patient types lose more than 5%. In the gentler version, 98% lose no more than 5%.</li>
+<li>The biggest winners are patients over 50 who are not yet on dialysis. Younger patients on dialysis lose by about 7%.</li>
+<li>Offers are mostly refused. Only 0.14% of all offers were accepted, because poor kidneys are offered to a great many people.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model assumes that patients who differ in the data differ only in ways that can be seen there. Hidden differences between patients are left out.</li>
+<li>Rules might change who joins the list, or who finds a living donor. The model takes both as fixed.</li>
+<li>Results are for a list that has settled down, not for the years of change after a new rule.</li>
+<li>Success is measured by the patients’ own choices, not by years of life gained or by how long the new kidneys last.</li>
+<li>Priorities this detailed are hard to explain, and hospitals might learn to play them. With 20 or 50 broad steps most of the gain remains.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>To average the gains, the authors must compare one patient’s gain with another’s. Whether a young or an older person should come first is also a moral question, and numbers alone do not answer it.</li>
+<li>The data come from one area and end in 2013. The real list has changed since then.</li>
+<li>In the introduction, giving kidneys by predicted value gains 3.5%. The table has 3.8%. We use the table.</li>
+<li>We read the author manuscript, without its online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Waitlist</dt><dd style="margin:0 0 18px">A list of people who wait for something that is scarce and has no price.</dd>
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">The full set of rules that decides who is offered what.</dd>
+<dt style="font-weight:600">Optimal stopping</dt><dd style="margin:0 0 18px">The problem of when to say yes, if a better offer may still come.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which everyone chooses what is best given the rules and what others do.</dd>
+<dt style="font-weight:600">First come, first served</dt><dd style="margin:0 0 18px">Whoever has waited longest is asked first.</dd>
+<dt style="font-weight:600">Discard</dt><dd style="margin:0 0 18px">A donated kidney that is not used, because nobody accepts it in time.</dd>
+<dt style="font-weight:600">Dialysis</dt><dd style="margin:0 0 18px">Cleaning the blood with a machine when the kidneys fail.</dd>
+<dt style="font-weight:600">Sensitized patient</dt><dd style="margin:0 0 18px">A patient whose body would attack most donated kidneys, so few are possible.</dd>
+<dt style="font-weight:600">Welfare</dt><dd style="margin:0 0 18px">How well off people are, here counted as an equal change in the number of donors.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">Differences between people, here in which kidney suits whom.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Agarwal, N., Ashlagi, I., Rees, M. A., Somaini, P., & Waldinger, D. (2021). Equilibrium allocations under alternative waitlist designs: Evidence from deceased donor kidneys. Econometrica, 89(1), 37–76. https://doi.org/10.3982/ECTA17017</div>
+<div class="cite" data-cite="bib">@article{agarwal2021equilibrium,
+  author  = {Agarwal, Nikhil and Ashlagi, Itai and Rees, Michael A. and Somaini, Paulo and Waldinger, Daniel},
+  title   = {Equilibrium Allocations Under Alternative Waitlist Designs: Evidence From Deceased Donor Kidneys},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {1},
+  pages   = {37--76},
+  year    = {2021},
+  doi     = {10.3982/ECTA17017}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ECTA17017" style="overflow-wrap:anywhere">10.3982/ECTA17017</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who will gain most from an operation?</p><a href="../TA-0098/"><b>Prediction Policy Problems</b></a><p style="font-size:17px;margin-top:4px">When a good forecast is what a decision needs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you find the people who need help most?</p><a href="../TA-0062/"><b>Targeting the Poor: Evidence from a Field Experiment in Indonesia</b></a><p style="font-size:17px;margin-top:4px">Rules for giving something scarce. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
