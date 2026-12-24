@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Robustness of Local Projections and Some Unpleasant VARithmetic | The Analogist</title>
+<meta name="description" content="What happens to prices two years after a jump in the oil price? Economists have two common ways to answer. One gives narrow ranges and the other wide ones. This paper shows that the narrow ranges are often too good to be true: if the model is only slightly wrong, they miss the true answer far too often.">
+<meta property="og:title" content="Double Robustness of Local Projections and Some Unpleasant VARithmetic | The Analogist">
+<meta property="og:description" content="What happens to prices two years after a jump in the oil price? Economists have two common ways to answer. One gives narrow ranges and the other wide ones. This paper shows that the narrow ranges are often too good to be true: if the model is only slightly wrong, they miss the true answer far too often.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, A mathematical comparison of two statistical methods, with a computer test</p><h1>Double Robustness of Local Projections and Some Unpleasant VARithmetic</h1><p>José Luis Montiel Olea, Mikkel Plagborg-Møller, Eric Qian and Christian K. Wolf. <i>Econometrica</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta23345" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0330</p></div></section>
+<section class="line1">In one line: what happens to prices two years after a jump in the oil price? Economists have two common ways to answer. One gives narrow ranges and the other wide ones. This paper shows that the narrow ranges are often too good to be true: if the model is only slightly wrong, they miss the true answer far too often.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Heat in the apple cellar</h2>
+<p>When a hot day hits the roof, some of the heat reaches the apple cellar. But when, and how much? Wouter and Gerda disagreed about it over breakfast.</p>
+<p>Wouter had a rule. He had measured many times how the cellar changes from one day to the next. “Each day, four fifths of the extra warmth stay,” he said. “So I take four fifths of four fifths, ten times over. Then I know day ten to a tenth of a degree.”</p>
+<p>Gerda had the cellar book. She looked up every hot day of the last twenty years and turned ten pages forward each time. “On day ten it is between half a degree and a degree and a half,” she said.</p>
+<p>“That is hardly an answer,” said Wouter.</p>
+<p>“It is a wide one.”</p>
+<p>On Tuesday it was hot. On the tenth day after, they went down with the lamp. It was one degree warmer than usual. Wouter’s rule had said a tenth.</p>
+<p>“The walls,” he said at last, with his hand on the stone. “They soak it up, and then they give it back.”</p>
+<p>“Your rule was right for tomorrow,” said Gerda. “You only used it ten times too often.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The hot day</td><td>A shock, such as a jump in the oil price</td></tr>
+<tr><td>Wouter’s rule</td><td>A vector autoregression, or VAR: a one-step rule, repeated</td></tr>
+<tr><td>Gerda’s book</td><td>A local projection: a direct look at each later date</td></tr>
+<tr><td>The stone walls</td><td>A small thing the model leaves out</td></tr>
+<tr><td>A tenth, and very sure</td><td>A narrow range in the wrong place</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the rule fails once, and one sees it at once. In real data nobody goes down with a lamp. The paper also shows that the usual tests often do not notice the error.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A central bank wants to know what a change in interest rates does after one, two or three years. There are two common methods. A VAR learns how the economy moves from one period to the next and repeats this rule. A local projection looks at each later date on its own.</p>
+<h3>What they did</h3><p>Both work if the model is exactly right. The authors ask what happens if it is slightly wrong, as every model is. They look at the range that each method reports. A 90% range should contain the true answer in 90 of 100 cases.</p>
+<h3>What they found</h3><p>The local projection keeps this promise even if the model has clear faults. The VAR range fails already with small faults that are hard to notice. It can be made safe by using many more past periods, but then it becomes as wide as the other one.</p>
+<h3>Why it matters</h3><p>In a computer test modeled on real oil price data, the VAR range contained the truth in less than 60% of cases at longer distances.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is mathematical. The authors compare the two methods when the sample is large and the model is close to the truth but not equal to it.</p>
+<p>They work out the worst case: the small error in the model that does the most harm to the VAR.</p>
+<p>They also read 81 papers in six leading journals from 2015 to 2025 to see how VARs are used in practice.</p>
+<p>Then they build a test on the computer, based on a published study of oil news. The data are made with 18 months of memory, and the methods are given 12 months or let a standard rule choose.</p>
+<p>The key assumption is that the error in the model becomes small as the sample grows. The local projection must also control for those past values that matter most. The authors show that other kinds of random shocks do not change the main results.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error of the local projection ≈ (what is missing in the outcome rule) × (what is missing in the shock rule)</p>
+<p style="max-width:66ch;margin-bottom:24px">Two small mistakes are multiplied, and the product is tiny. The VAR has no such protection, and its mistake stays as large as it is.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>missing in the outcome rule</td><td>How much left-out past values matter for the later outcome</td><td>0.1</td></tr>
+<tr><td>missing in the shock rule</td><td>How much left-out past values matter for the shock</td><td>0.1</td></tr>
+<tr><td>error of the local projection</td><td>What is left after multiplying</td><td>0.01</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers in the table are ours. With two gaps of 0.1 the product is 0.1 × 0.1 = 0.01. This is why the method is called doubly robust: one of the two rules may be wrong if the other is right.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often a 90% range contains the truth</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computer test modeled on oil price data, at medium and long distances. The paper shows these values in a figure and describes them in words.</p>
+<div class="dbar"><span style="flex:0 0 9em">What is promised</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>90%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Local projection</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89%"></i><span>close to 90%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">VAR, usual settings</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>can fall below 60%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: ranges from local projections stay honest even when the model has errors large enough to be detected for sure in a large sample.</li>
+<li>Ranges from a VAR are honest for all small model errors only if they are as wide as those of the local projection.</li>
+<li>If the VAR range is less than half as wide, a small error in the model can push its success rate below 48%, where 90% was promised.</li>
+<li>Such an error is hard to see. With the usual 10% level, a standard test finds it in only about 26% of cases.</li>
+<li>One can widen the VAR range to allow for the error. But then it is usually as wide as the local projection, or wider.</li>
+<li>Of the 81 papers read, fewer than one in ten used a much longer memory than is common. On average the memory was 28% as long as the longest distance shown.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The VAR can still be a good choice for a single best guess, since its average squared error can be smaller.</li>
+<li>The results hold for a fixed distance and a large sample. They leave out some other small-sample errors.</li>
+<li>Someone with strong reasons to trust the model may accept the narrow range.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Most of the figures for harm describe the worst case. In a given study the harm may be much smaller.</li>
+<li>We read the January 2026 version on arXiv and left out the longer proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">The path of a variable after a sudden shock.</dd>
+<dt style="font-weight:600">Vector autoregression (VAR)</dt><dd style="margin:0 0 18px">A model in which several variables depend on their own recent past.</dd>
+<dt style="font-weight:600">Local projection</dt><dd style="margin:0 0 18px">A separate regression for each distance in time.</dd>
+<dt style="font-weight:600">Lag</dt><dd style="margin:0 0 18px">A past period used in a model.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should contain the true value with a stated frequency.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often the range really contains it.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">A model that leaves something out or gets it wrong.</dd>
+<dt style="font-weight:600">Double robustness</dt><dd style="margin:0 0 18px">Protection that works if at least one of two parts is right.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always points the same way.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Montiel Olea, J. L., Plagborg-Møller, M., Qian, E., & Wolf, C. K. (2026). Double robustness of local projections and some unpleasant VARithmetic. Econometrica, 94(4), 1313–1343. https://doi.org/10.3982/ecta23345</div>
+<div class="cite" data-cite="bib">@article{montielolea2026double,
+  author  = {Montiel Olea, Jos{\'e} Luis and Plagborg-M{\o}ller, Mikkel and Qian, Eric and Wolf, Christian K.},
+  title   = {Double Robustness of Local Projections and Some Unpleasant {VARithmetic}},
+  journal = {Econometrica},
+  volume  = {94},
+  number  = {4},
+  pages   = {1313--1343},
+  year    = {2026},
+  doi     = {10.3982/ecta23345}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta23345" style="overflow-wrap:anywhere">10.3982/ecta23345</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">The same protection in machine learning</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">Two mistakes are multiplied there as well. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When a range is too narrow</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">Another common method that sounds more certain than it should. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

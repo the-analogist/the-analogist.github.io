@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Root Different Leaves | The Analogist</title>
+<meta name="description" content="What would have happened in one region without a certain event? Some researchers compare it with its own past, others with other regions. These were seen as two different methods. This paper shows that in several standard forms both give exactly the same number. But they do not agree on how certain that number is.">
+<meta property="og:title" content="Same Root Different Leaves | The Analogist">
+<meta property="og:description" content="What would have happened in one region without a certain event? Some researchers compare it with its own past, others with other regions. These were seen as two different methods. This paper shows that in several standard forms both give exactly the same number. But they do not agree on how certain that number is.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical comparison of two statistical methods, with three known cases</p><h1>Same Root Different Leaves: Time Series and Cross-Sectional Methods in Panel Data</h1><p>Dennis Shen, Peng Ding, Jasjeet Sekhon and Bin Yu. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta21248" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0331</p></div></section>
+<section class="line1">In one line: what would have happened in one region without a certain event? Some researchers compare it with its own past, others with other regions. These were seen as two different methods. This paper shows that in several standard forms both give exactly the same number. But they do not agree on how certain that number is.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The ink blot</h2>
+<p>On page 212 of the ferry book there was an ink blot. It covered one single number: how many people had taken the boat from Hallum in 1931.</p>
+<p>The museum asked two people to fill the gap.</p>
+<p>Rosa worked sideways. She looked at the other villages and learned how the year 1931 grew out of the years before. Then she used this on the old numbers of Hallum. “Four hundred and twelve,” she said.</p>
+<p>Emil worked downward. He looked at the old years and learned which villages Hallum had always been like. Then he used this on their numbers for 1931. “Four hundred and twelve,” he said.</p>
+<p>They looked at each other, a little annoyed.</p>
+<p>“Good,” said the director. “And how sure are you?”</p>
+<p>“Within five,” said Rosa.</p>
+<p>“Within forty,” said Emil.</p>
+<p>“But it is the same number.”</p>
+<p>“I asked how far off I would be if the villages had had a different 1931,” said Rosa. “He asked what if Hallum had had a different past.”</p>
+<p>The director thought about this for some time. Then she wrote 412 in pencil, and beside it, very small, both answers.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ink blot</td><td>The outcome without the event, which nobody can see</td></tr>
+<tr><td>Working sideways</td><td>Horizontal regression, along time</td></tr>
+<tr><td>Working downward</td><td>Vertical regression, across units, as in synthetic controls</td></tr>
+<tr><td>412 twice</td><td>Identical point estimates</td></tr>
+<tr><td>Five and forty</td><td>Different ranges of uncertainty for the same number</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the book the hidden number once existed. In a real study the missing number never happened at all: it is what would have been without the event. And with other forms of the two methods, Rosa and Emil would not agree on 412.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Suppose one region is hit by a new law or a crisis and the others are not. To measure the effect, one must guess how that region would have developed without it. Two families of methods do this. One learns from time, the other from other places.</p>
+<h3>What they did</h3><p>The authors compare the two with plain algebra. They sort the common versions into those that give the same number both ways and those that do not.</p>
+<h3>What they found</h3><p>Three common versions always agree. Versions that prefer to use only a few comparison units or years do not. When the numbers agree, the two methods still answer different questions about uncertainty. A range made for one question can be badly wrong for the other.</p>
+<h3>Why it matters</h3><p>The authors show this with three well-known cases: a Spanish region after violence began, a tobacco law in California, and the reunification of Germany. Their advice is to say clearly where chance enters the data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is algebra. It needs no assumption about how the data came about, and it holds for any number of places and years.</p>
+<p>The second part asks where chance comes from: from the way years follow each other, from the way places resemble each other, or from both. For each case the authors derive a range of uncertainty.</p>
+<p>They test the ranges on artificial data that are built to look like the three known cases, with 500 rounds for each.</p>
+<p>The key assumption in the second part is that the errors are independent of each other, across places or across time. The authors say that this is not always plausible. A different approach, in which the timing or the place of the event is random, leads to the same lesson.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">missing number = region before × (others after ÷ others before) = others after × (region before ÷ others before)</p>
+<p style="max-width:66ch;margin-bottom:24px">This is our simplest case, with one earlier year and one other region. The left form goes along time, and the right form goes across regions. It is the same product.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>region before</td><td>The region of interest before the event</td><td>60</td></tr>
+<tr><td>others before</td><td>The comparison region before the event</td><td>40</td></tr>
+<tr><td>others after</td><td>The comparison region after the event</td><td>50</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter are ours. Along time: 60 × (50 ÷ 40) = 75. Across regions: 50 × (60 ÷ 40) = 75. The paper proves the same for many years and many regions.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often a 95% range contains its target</h2>
+<p style="max-width:66ch;margin-bottom:18px">Artificial data built to look like the case of West Germany.</p>
+<div class="dbar"><span style="flex:0 0 9em">Range for time, question about time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Range for regions, question about regions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Range for regions, question about time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:49%"></i><span>49%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: ordinary least squares (in its smallest form), principal component regression and ridge regression give the same number along time and across units.</li>
+<li>The lasso, the elastic net, and the original form of synthetic controls do not. They give weight to a few units or years, and this breaks the balance.</li>
+<li>Some newer methods that combine both directions fall back to the same number if they are built from the first group.</li>
+<li>Adding a constant to the equation also breaks the agreement, unless the data are first centered in both directions.</li>
+<li>The same number can have different ranges. In the example built on West Germany, a range made for regions contained the time target in 49% of cases instead of 95%.</li>
+<li>In the Spanish example, a range made for time contained the region target in 74% of cases.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not say which source of chance is right in a given case. That needs knowledge of the case.</li>
+<li>The ranges rest on independent errors. Other kinds of errors are left for later work.</li>
+<li>With few places or few years, one of the ranges can shrink to a single point, which is misleading.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Agreement between two methods can look like a confirmation. After this paper we know that for some versions it is only algebra.</li>
+<li>We read the October 2022 version on arXiv and left out the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data on several units over several periods.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would have happened without the event.</dd>
+<dt style="font-weight:600">Synthetic control</dt><dd style="margin:0 0 18px">A mix of other units that imitates the unit of interest.</dd>
+<dt style="font-weight:600">Horizontal regression</dt><dd style="margin:0 0 18px">Learning from how later periods follow from earlier ones.</dd>
+<dt style="font-weight:600">Vertical regression</dt><dd style="margin:0 0 18px">Learning from how one unit resembles others.</dd>
+<dt style="font-weight:600">Point estimate</dt><dd style="margin:0 0 18px">The single best guess.</dd>
+<dt style="font-weight:600">Estimand</dt><dd style="margin:0 0 18px">The exact quantity that one tries to find.</dd>
+<dt style="font-weight:600">Ridge regression</dt><dd style="margin:0 0 18px">A regression that keeps all weights small.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A regression that sets many weights to zero.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Shen, D., Ding, P., Sekhon, J., & Yu, B. (2023). Same root different leaves: Time series and cross-sectional methods in panel data. Econometrica, 91(6), 2125–2154. https://doi.org/10.3982/ecta21248</div>
+<div class="cite" data-cite="bib">@article{shen2023same,
+  author  = {Shen, Dennis and Ding, Peng and Sekhon, Jasjeet and Yu, Bin},
+  title   = {Same Root Different Leaves: Time Series and Cross-Sectional Methods in Panel Data},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {6},
+  pages   = {2125--2154},
+  year    = {2023},
+  doi     = {10.3982/ecta21248}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta21248" style="overflow-wrap:anywhere">10.3982/ecta21248</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Using both directions at once</p><a href="../TA-0223/"><b>Synthetic Difference-in-Differences</b></a><p style="font-size:17px;margin-top:4px">A method that combines comparison over time and across units. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where does chance come from?</p><a href="../TA-0272/"><b>When Should You Adjust Standard Errors for Clustering?</b></a><p style="font-size:17px;margin-top:4px">The same question in another setting, with groups of observations. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
