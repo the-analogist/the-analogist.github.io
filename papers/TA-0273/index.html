@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs with Zeros? Some Problems and Solutions | The Analogist</title>
+<meta name="description" content="You cannot say by how many percent something grew if it started at zero. Researchers often add 1 before taking logarithms to get around this. This paper shows that the answer then depends on the units, such as dollars or cents.">
+<meta property="og:title" content="Logs with Zeros? Some Problems and Solutions | The Analogist">
+<meta property="og:description" content="You cannot say by how many percent something grew if it started at zero. Researchers often add 1 before taking logarithms to get around this. This paper shows that the answer then depends on the units, such as dollars or cents.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical proof and new calculations for published studies</p><h1>Logs with Zeros? Some Problems and Solutions</h1><p>Jiafeng Chen and Jonathan Roth. <i>Quarterly Journal of Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/qje/qjad054" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0273</p></div></section>
+<section class="line1">In one line: you cannot say by how many percent something grew if it started at zero. Researchers often add 1 before taking logarithms to get around this. This paper shows that the answer then depends on the units, such as dollars or cents.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Pages, chapters, words</h2>
+<p>Aunt Berit had promised a prize to whichever cousin improved the most at reading.</p>
+<p>In June, Nils read ten pages a day and Ada read none. In July, Nils read twenty and Ada read four.</p>
+<p>“I doubled,” said Nils.</p>
+<p>“And Ada?” said Aunt Berit. She wrote it down. Four divided by nothing. She looked at it for some time. Then she had an idea and added one to everybody, to be fair.</p>
+<p>From eleven to twenty-one was not quite double. From one to five was five times as much. “Ada, then.”</p>
+<p>“Count it in chapters,” said Nils, who was quick. A chapter was ten pages. Now he had gone from two to three, and Ada from one to not even one and a half. “I win.”</p>
+<p>“Count it in words,” said Ada, who was quicker. There were three hundred on a page.</p>
+<p>Aunt Berit worked it out on the back of the calendar. Ada had improved twelve hundred times over.</p>
+<p>“But we all read just the same as before,” said Nils.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Pages, chapters, words</td><td>Units, such as dollars and cents or weekly and yearly hours</td></tr>
+<tr><td>Ada’s June</td><td>An outcome of zero</td></tr>
+<tr><td>Adding one to everybody</td><td>The log(1 + Y) trick</td></tr>
+<tr><td>Nils doubling</td><td>A change among people who were not at zero</td></tr>
+<tr><td>The prize that changes hands</td><td>An estimate that depends on the units</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The cousins choose units to win. The paper does not say that researchers do this. Most use the unit in which the data came.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists like to report effects in percent. They often use logarithms for this. But the logarithm of zero does not exist, and many outcomes are zero, such as the earnings of people without work.</p>
+<h3>What they did</h3><p>A common way out is a formula that is almost a logarithm but also accepts zero. The best known adds 1 first. The authors study what results of this kind mean.</p>
+<h3>What they found</h3><p>They prove that the result is not a percentage. If a program moves people from zero to more than zero, the effect can be made as large or as small as you like. You only have to change the units.</p>
+<h3>Why it matters</h3><p>No clever formula can repair this. The authors suggest other measures and show how to use them.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A program can change an outcome in two ways. It can bring some people from zero to something, and it can raise the amount for people who already had something.</p>
+<p>For the first group a percentage makes no sense. Any formula that accepts zero must still give this step some value. The authors prove that for “almost logarithms” the units decide this value.</p>
+<p>They then look at papers in the American Economic Review since 2018 that use one of these formulas. Ten of 17 could be recalculated. The authors multiplied the outcome by 100, as when dollars become cents, and changed nothing else.</p>
+<p>Finally they apply better measures to three studies: a job program in South Africa, bribes at the border of Mozambique, and efficient stoves in Nairobi.</p>
+<p>The key condition is that the program changes how many people are at zero. If it does not, the result depends much less on the units.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">change in the estimate ≈ change in the share of people above zero × ln(factor)</p>
+<p style="max-width:66ch;margin-bottom:24px">An approximation from the paper for what happens if you multiply the outcome by some large factor. Here ln is the natural logarithm.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>change in the share above zero</td><td>How many more people have any work, sales or spending</td><td>0.055 in the job program</td></tr>
+<tr><td>factor</td><td>The number by which the units are multiplied</td><td>100</td></tr>
+<tr><td>change in the estimate</td><td>How far the reported effect moves</td><td>about 0.25</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.055. The job program raised the share of people with any work hours by 5.5 percentage points. Multiply hours by 100 and the formula predicts a change of 0.055 × 4.6 = 0.25. The real change was 0.252, from 0.201 to 0.453.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>One job program, one data set, three answers</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated effect of the program on hours of work in South Africa, using an almost-logarithm of hours in three different units.</p>
+<div class="dbar"><span style="flex:0 0 9em">Share of a full-time job</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>0.031</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Hours per week</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>0.201</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Hours per year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.417</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if a treatment moves people away from zero or to zero, an effect on an “almost logarithm” can take any size. It depends on the units.</li>
+<li>In 5 of the 10 studies that could be recalculated, multiplying the outcome by 100 changed the estimate by more than 100%.</li>
+<li>In three studies the change was below 10%. In all three the treatment hardly changed how many people were at zero.</li>
+<li>No measure can do three things together. It cannot average the effects on single people, stay the same in all units, and be learned from the data without extra assumptions.</li>
+<li>A simple alternative compares averages. In the job program, average hours were 9.84 with the program and 8.85 without it, or 11% higher. The original study had read its estimate as 20%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A comparison of averages can be ruled by a few very large values. It also does not show who gained.</li>
+<li>One can study people above zero separately, but the answer may be vague. In the job program the possible effect on their hours ran from about −20 to +28 log points.</li>
+<li>Each alternative gives something up. The authors say that the choice should follow the question.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The ten recalculations show that the numbers depend on units. This does not mean that their main conclusions are wrong. The authors make no such claim.</li>
+<li>The 11% for average hours is itself uncertain. Its standard error is about 8 percentage points.</li>
+<li>We read the version of November 2023 on arXiv. We did not verify the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Logarithm</dt><dd style="margin:0 0 18px">A function that turns equal percentage changes into equal steps.</dd>
+<dt style="font-weight:600">Log-like transformation</dt><dd style="margin:0 0 18px">A formula that acts like a logarithm for large numbers but also accepts zero.</dd>
+<dt style="font-weight:600">Inverse hyperbolic sine</dt><dd style="margin:0 0 18px">One such formula, often written arcsinh.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The average difference that a treatment makes.</dd>
+<dt style="font-weight:600">Extensive margin</dt><dd style="margin:0 0 18px">The change from zero to something, or from something to zero.</dd>
+<dt style="font-weight:600">Intensive margin</dt><dd style="margin:0 0 18px">The change in the amount for those who already have some.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The difference between two percentages. From 10% to 15% is 5 percentage points.</dd>
+<dt style="font-weight:600">Poisson regression</dt><dd style="margin:0 0 18px">A method that can estimate percentage changes in averages and allows zeros.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">The lowest and highest value that fit the data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, J., & Roth, J. (2023). Logs with zeros? Some problems and solutions. Quarterly Journal of Economics, 139(2), 891–936. https://doi.org/10.1093/qje/qjad054</div>
+<div class="cite" data-cite="bib">@article{chen2023logs,
+  author  = {Chen, Jiafeng and Roth, Jonathan},
+  title   = {Logs with Zeros? Some Problems and Solutions},
+  journal = {Quarterly Journal of Economics},
+  volume  = {139},
+  number  = {2},
+  pages   = {891--936},
+  year    = {2023},
+  doi     = {10.1093/qje/qjad054}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/qje/qjad054" style="overflow-wrap:anywhere">10.1093/qje/qjad054</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many dots belong in a plot?</p><a href="../TA-0268/"><b>On Binscatter</b></a><p style="font-size:17px;margin-top:4px">Another popular tool that can mislead. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When should errors be clustered?</p><a href="../TA-0272/"><b>When Should You Adjust Standard Errors for Clustering?</b></a><p style="font-size:17px;margin-top:4px">A second habit of researchers under the lens. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
