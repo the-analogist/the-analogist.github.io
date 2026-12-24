@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating Average Treatment Effects | The Analogist</title>
+<meta name="description" content="When people with and without a treatment differ in many ways, there are several good methods to make them comparable. They can still give different answers. The authors recommend using several methods, showing all the results and checking where each one is weak.">
+<meta property="og:title" content="Estimating Average Treatment Effects | The Analogist">
+<meta property="og:description" content="When people with and without a treatment differ in many ways, there are several good methods to make them comparable. They can still give different answers. The authors recommend using several methods, showing all the results and checking where each one is weak.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics, Health</a>, A guide to a statistical method, with hospital data</p><h1>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</h1><p>Susan Athey, Guido Imbens, Thai Pham and Stefan Wager. <i>American Economic Review</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.p20171042" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0246</p></div></section>
+<section class="line1">In one line: when people with and without a treatment differ in many ways, there are several good methods to make them comparable. They can still give different answers. The authors recommend using several methods, showing all the results and checking where each one is weak.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four sums in the hostel</h2>
+<p>Over the winter, Dorothea wanted to find out whether walking sticks were worth it. Her hostel lay at the end of the pilgrims’ stage. In the guest book she had noted for everyone when they arrived, and with or without sticks.</p>
+<p>With sticks they came 40 minutes earlier on average.</p>
+<p>“But many of the stick people are young,” said her brother. “And they set off early.”</p>
+<p>So he sat down and compared only walkers of the same age and with the same starting time. He got 30 minutes.</p>
+<p>Their aunt, a retired teacher, did not trust his sums and used her own method. She got 29.</p>
+<p>The neighbor had a third way, the postwoman a fourth. They got 18 and 17.</p>
+<p>All four had worked with the same book. Each wrote on the sheet: give or take 6 minutes.</p>
+<p>“Then somebody has made a mistake,” said Dorothea.</p>
+<p>They checked for a whole evening. Nobody had.</p>
+<p>“Which number do I write on the board?” she asked. “Thirty sounds best.”</p>
+<p>The aunt took the chalk out of her hand. She wrote: “Sticks probably help. Somewhere between 17 and 30 minutes, depending on how one counts.”</p>
+<p>“That is a lot of text for a board,” said Dorothea. But she left it there.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Arriving 40 minutes earlier</td><td>The simple difference between two groups</td></tr>
+<tr><td>Age and starting time</td><td>Characteristics in which the groups differ</td></tr>
+<tr><td>The four sums</td><td>Four modern methods of making groups comparable</td></tr>
+<tr><td>“Give or take 6 minutes”</td><td>The margin of error of one method</td></tr>
+<tr><td>Between 17 and 30</td><td>The range across the methods, wider than each one suggests</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Dorothea notes two things about her guests. In the hospital data there are 72. And both she and the hospital share a worry that no sum can remove: perhaps something important was never written down.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Often one cannot assign a treatment by lot. Then the treated and the untreated differ. If one knows all the differences that matter, one can adjust for them. With many characteristics this has to be done with methods from machine learning.</p>
+<h3>What they did</h3><p>The authors ask what older research teaches about this new situation. They also ask what a study should show so that readers can trust the number.</p>
+<h3>What they found</h3><p>They explain four issues and three promising methods. Then they use data on heart catheters in critically ill patients to try their own advice.</p>
+<h3>Why it matters</h3><p>The adjusted estimates range from 0.037 to 0.062, while the simple difference is 0.074. The effect is probably positive. But the true uncertainty is clearly larger than any single method admits.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is an assumption: all differences that matter were measured. No calculation can prove this.</p>
+<p>Good methods work on two sides. They model who gets the treatment, and they model how the result depends on the characteristics. Some of these methods still work if one of the two models is wrong.</p>
+<p>Where nearly everyone or nearly no one is treated, comparison is hard. Then the authors suggest also reporting the effect for the part where both groups are well represented.</p>
+<p>They propose four checks: use several methods, look at the overlap of the groups, split the data by each characteristic, and repeat the estimate on random halves.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">bias = Cov( e(X), p·μ(0,X) + (1−p)·μ(1,X) ) ÷ ( p·(1−p) )</p>
+<p style="max-width:66ch;margin-bottom:24px">The simple comparison is wrong to the extent that the chance of treatment and the expected result move together.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>e(X)</td><td>The chance of treatment for a person with characteristics X</td><td>Between 0 and 1</td></tr>
+<tr><td>p</td><td>The share of people treated</td><td>Between 0 and 1</td></tr>
+<tr><td>μ(0,X), μ(1,X)</td><td>The expected result without and with treatment</td><td>Depends on X</td></tr>
+<tr><td>Cov</td><td>How strongly two things move together</td><td>Zero in a fair lottery</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is zero. If a characteristic affects only the treatment or only the result, it does not bend the comparison. It must do both. In the simplest case of the paper, the bias is the product of the two influences, divided by p·(1−p). If p is one half, influences of 0.2 and 0.1 give 0.02 ÷ 0.25 = 0.08. These example numbers are ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>One data set, several answers</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated effect of the heart catheter, by method:</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple difference</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.074</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Double selection</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>0.062</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Residual balancing</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.061</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Doubly robust</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>0.038</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Double machine learning</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.037</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: methods that rest on the same basic assumption give clearly different answers, so one method alone is not enough.</li>
+<li>The four modern methods range from 0.037 to 0.062. The margins of error in the table are 0.012 to 0.015.</li>
+<li>Leaving out patients with an extreme chance of treatment does not make the range much smaller.</li>
+<li>When the sample is split by one characteristic after the other, the estimates vary almost as much as the margins of error suggest for pure chance. The result therefore also depends on details of the model.</li>
+<li>The effect is probably positive if all important differences were measured. Its uncertainty is wider than the usual intervals show.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The methods are tuned to predict well. That is not the same as estimating an effect well.</li>
+<li>There is little guidance on which prediction method to choose.</li>
+<li>More work is needed on checks that show whether an answer can be trusted.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Numbers in the text and table of our version do not always fit. The text gives margins of about 0.14, the table about 0.014. We use the table.</li>
+<li>The short paper does not say what result was measured in the patients. So we do not interpret 0.04 or 0.06 in medical terms.</li>
+<li>Nothing here is medical advice. The data come from a study published in 1996.</li>
+<li>We read the first arXiv version of February 2017, not the printed one. It mentions further examples in a longer version, which we did not read.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean difference that a treatment makes.</dd>
+<dt style="font-weight:600">Unconfoundedness</dt><dd style="margin:0 0 18px">The assumption that all differences that matter were measured.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of being treated, given the characteristics.</dd>
+<dt style="font-weight:600">Overlap</dt><dd style="margin:0 0 18px">Both groups contain people of every type.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Still right if one of two models is wrong.</dd>
+<dt style="font-weight:600">Covariate</dt><dd style="margin:0 0 18px">A measured characteristic, such as age.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that keeps only a few of many variables.</dd>
+<dt style="font-weight:600">Regularization</dt><dd style="margin:0 0 18px">Holding a model back so that it does not follow every accident in the data.</dd>
+<dt style="font-weight:600">Balancing</dt><dd style="margin:0 0 18px">Weighting people so that two groups look alike.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Athey, S., Imbens, G., Pham, T., & Wager, S. (2017). Estimating average treatment effects: Supplementary analyses and remaining challenges. American Economic Review, 107(5), 278–281. https://doi.org/10.1257/aer.p20171042</div>
+<div class="cite" data-cite="bib">@article{athey2017estimating,
+  author  = {Athey, Susan and Imbens, Guido and Pham, Thai and Wager, Stefan},
+  title   = {Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges},
+  journal = {American Economic Review},
+  volume  = {107},
+  number  = {5},
+  pages   = {278--281},
+  year    = {2017},
+  doi     = {10.1257/aer.p20171042}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.p20171042" style="overflow-wrap:anywhere">10.1257/aer.p20171042</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does double machine learning work?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">One of the four methods, step by step. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if something was not measured?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">The worry that no method removes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

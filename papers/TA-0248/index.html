@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2-Boosting for Economic Applications | The Analogist</title>
+<meta name="description" content="Sometimes there are more possible explanations than observations. Boosting finds the useful ones step by step: look at what is still unexplained, pick what helps most, repeat, and stop in time. The authors show that economists can use it to estimate effects.">
+<meta property="og:title" content="L2-Boosting for Economic Applications | The Analogist">
+<meta property="og:description" content="Sometimes there are more possible explanations than observations. Boosting finds the useful ones step by step: look at what is still unexplained, pick what helps most, repeat, and stop in time. The authors show that economists can use it to estimate effects.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A statistical method, tested with simulations and two data sets</p><h1>L2-Boosting for Economic Applications</h1><p>Ye Luo and Martin Spindler. <i>American Economic Review</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.p20171040" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0248</p></div></section>
+<section class="line1">In one line: sometimes there are more possible explanations than observations. Boosting finds the useful ones step by step: look at what is still unexplained, pick what helps most, repeat, and stop in time. The authors show that economists can use it to estimate effects.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The color of the old door</h2>
+<p>The door of the parsonage had to be painted, in exactly the old color. In the workshop there were 60 cans of pigment.</p>
+<p>“How do you find the right mixture?” asked Jonas. It was his second week.</p>
+<p>Ottilie stirred white paint in a bucket and held a painted slip of wood against the old door. “What is missing most?”</p>
+<p>“Green.”</p>
+<p>She put in green and held up a new slip. “And now?”</p>
+<p>“Now it is too cold. A little ocher.”</p>
+<p>Then came some black, then a touch of green again. After the fifth slip Jonas had to look twice to see the difference.</p>
+<p>“There is a reddish spot down here,” he said. “Shall I get red?”</p>
+<p>“That is rust from the hinge.”</p>
+<p>“And the light patch?”</p>
+<p>“The sun. It has shone there for thirty years.” Ottilie put the lid on the bucket. “If you mix in every spot, you get a paint that fits this door, today, at eleven o’clock. And no other wood.”</p>
+<p>“How do you know when to stop?”</p>
+<p>“When what is missing is no longer paint,” said Ottilie.</p>
+<p>On the shelf 57 cans had remained closed.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>60 cans of pigment</td><td>Many possible explaining variables</td></tr>
+<tr><td>“What is missing most?”</td><td>Finding the variable closest to the unexplained rest</td></tr>
+<tr><td>Adding a little and looking again</td><td>One boosting step</td></tr>
+<tr><td>The rust spot and the light patch</td><td>Chance in the data</td></tr>
+<tr><td>Putting on the lid</td><td>Stopping early</td></tr>
+<tr><td>57 closed cans</td><td>Only a few variables really matter</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ottilie wants the right color and nothing else. Economists usually want something more: the effect of one particular thing. For them the mixture is only a tool to remove the influence of everything else.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Data sets often have very many variables. A usual regression fails if there are more variables than observations. In economics a method called Lasso is common for this case. Boosting is popular in other fields but rarely used in economics.</p>
+<h3>What they did</h3><p>The authors think that theory was missing. They ask if boosting can help to estimate an effect with a reliable margin of error.</p>
+<h3>What they found</h3><p>They describe the method and two variants. Then they test them on artificial data in which the truth is known, and on two real questions.</p>
+<h3>Why it matters</h3><p>In the tests boosting does about as well as Lasso. In some it has less error, in others more. False alarms come about as often as they should, close to 5%. On real data, both lead to the same conclusions.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>At first nothing is explained. In each step the method calculates the rest and finds the variable that is most closely related to it. It adds this variable with a suitable weight.</p>
+<p>If one goes on forever, the method also explains chance. So stopping in time is part of the method.</p>
+<p>The first variant chooses variables in this way and then runs an ordinary regression with them. The second recalculates all the weights after each step.</p>
+<p>To get a reliable effect, boosting is built into formulas that forgive small errors in the selection. This assumes that only a few variables really matter.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new rest = old rest − γ × x<sub>j</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">In every step, the part that the best variable can explain is taken away from what is still unexplained.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>old rest</td><td>What is still unexplained before the step</td><td>For example 10</td></tr>
+<tr><td>x<sub>j</sub></td><td>The variable most closely related to the rest</td><td>For example 2</td></tr>
+<tr><td>γ</td><td>The weight that fits best</td><td>For example 3</td></tr>
+<tr><td>new rest</td><td>What is unexplained after the step</td><td>10 − 3 × 2 = 4</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the number of steps. With too few, something important is missing. With too many, chance is explained as well. The numbers in the table are our own example for one observation. The paper writes the step for the coefficients instead; we have turned it into the rest.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>False alarms in the tests</h2>
+<p style="max-width:66ch;margin-bottom:18px">Artificial data with 200 control variables and 100 observations. How often a true value was wrongly rejected (it should be 5%):</p>
+<div class="dbar"><span style="flex:0 0 9em">Lasso, then regression</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>0.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Boosting</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>4.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Boosting, then regression</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Boosting, recalculated</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>4.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: boosting is a usable alternative to Lasso when an effect has to be estimated with very many variables.</li>
+<li>With 100 possible instruments, boosting had a smaller average error than Lasso: about 0.14 against 0.19, for a true value of 1. False alarms were 5.6% to 6.4%, against 3.2%.</li>
+<li>With 200 control variables, Lasso had the smaller average error: 0.08 against 0.12 to 0.14, for a true value of 0.5. But its false alarms were too rare, at 0.2%.</li>
+<li>Do court rulings that protect property raise economic output? With 312 observations and 138 instruments, the estimates run from 0.004 to 0.008. None is clearly different from zero.</li>
+<li>Do poorer countries catch up? With data on 90 countries, boosting gives −0.041 to −0.042 and Lasso −0.040. All point to catching up.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The needed theory is proven only for the two variants, not for the simplest form. The proofs are in other papers.</li>
+<li>The known guarantee for how fast the simplest form learns is weaker than the one for Lasso.</li>
+<li>The authors expect the real strength of boosting in more complex models, which they do not test here.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Each test uses one artificial setting. In other settings the ranking could be different.</li>
+<li>False alarms that are too rare sound good, but they mean that true effects are also missed more easily.</li>
+<li>For the two real questions nobody knows the truth. Agreement between two methods is not proof.</li>
+<li>We read the version of February 2017 on arXiv with its supplement, not the printed one.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Boosting</dt><dd style="margin:0 0 18px">A method that explains the remaining error again and again in small steps.</dd>
+<dt style="font-weight:600">Residual</dt><dd style="margin:0 0 18px">The part of a result that is still unexplained.</dd>
+<dt style="font-weight:600">L2</dt><dd style="margin:0 0 18px">A sign that the sum of squared errors is used as the measure.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Explaining chance as if it were a rule.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">Another method that keeps only a few of many variables.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">The assumption that only a few of many variables matter.</dd>
+<dt style="font-weight:600">Instrumental variable</dt><dd style="margin:0 0 18px">A push from outside that helps to separate cause from coincidence.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">Something one adjusts for to make cases comparable.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">A test with artificial data in which the truth is known.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Luo, Y., & Spindler, M. (2017). L2-boosting for economic applications. American Economic Review, 107(5), 270–273. https://doi.org/10.1257/aer.p20171040</div>
+<div class="cite" data-cite="bib">@article{luo2017boosting,
+  author  = {Luo, Ye and Spindler, Martin},
+  title   = {L2-Boosting for Economic Applications},
+  journal = {American Economic Review},
+  volume  = {107},
+  number  = {5},
+  pages   = {270--273},
+  year    = {2017},
+  doi     = {10.1257/aer.p20171040}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.p20171040" style="overflow-wrap:anywhere">10.1257/aer.p20171040</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Formulas that forgive small errors</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">The frame in which boosting is used here. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Prediction that people try to trick</p><a href="../TA-0233/"><b>Manipulation-Robust Prediction</b></a><p style="font-size:17px;margin-top:4px">Another side of machine learning. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
