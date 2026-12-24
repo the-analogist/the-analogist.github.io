@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias-Aware Inference in Fuzzy Regression Discontinuity Designs | The Analogist</title>
+<meta name="description" content="Many rules begin at a birthday or a test score. Comparing people just above and just below shows what the rule does. But if only some people use the rule, or if ages come in whole years, the usual uncertainty ranges can be badly wrong. This paper gives a range that stays honest.">
+<meta property="og:title" content="Bias-Aware Inference in Fuzzy Regression Discontinuity Designs | The Analogist">
+<meta property="og:description" content="Many rules begin at a birthday or a test score. Comparing people just above and just below shows what the rule does. But if only some people use the rule, or if ages come in whole years, the usual uncertainty ranges can be badly wrong. This paper gives a range that stays honest.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new uncertainty range for a common research design, tried on spending after retirement in Italy</p><h1>Bias-Aware Inference in Fuzzy Regression Discontinuity Designs</h1><p>Claudia Noack and Christoph Rothe. <i>Econometrica</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta19466" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0314</p></div></section>
+<section class="line1">In one line: many rules begin at a birthday or a test score. Comparing people just above and just below shows what the rule does. But if only some people use the rule, or if ages come in whole years, the usual uncertainty ranges can be badly wrong. This paper gives a range that stays honest.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Take ten pages away</h2>
+<p>In Hollmark everyone who turned fifty could get free reading glasses from the nurse. Many came. Some never did.</p>
+<p>Nurse Pia asked people of all ages how many pages they read in a week. At fifty there was a small step upward.</p>
+<p>“So the glasses help,” said her assistant Jon. “But how much? Six pages more on average, and only half took them. Six divided by a half. Twelve pages.”</p>
+<p>“And if only two in a hundred had come?” asked Pia. “Then you would divide by almost nothing, and get any number you like.”</p>
+<p>Jon had no answer to that.</p>
+<p>“Do it the other way round,” she said. “Guess first. Say the glasses give ten pages. Then take ten pages away from everybody who has them. If you guessed right, the step at fifty has to disappear.”</p>
+<p>Jon tried ten. The step was gone, more or less. He tried fifteen, and it was still more or less gone. With thirty there was a hole.</p>
+<p>“So it is something from four to nineteen,” he said at last. “That isn’t very exact.”</p>
+<p>“No,” said Pia. “And we only know their ages in whole years. You’d better allow a little for that, too.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Turning fifty</td><td>The cutoff of a rule</td></tr>
+<tr><td>Some never came</td><td>A fuzzy design: only part of the people use the rule</td></tr>
+<tr><td>Dividing by a half</td><td>The usual method: one jump divided by another</td></tr>
+<tr><td>Taking ten pages away</td><td>Testing one candidate value of the effect</td></tr>
+<tr><td>From four to nineteen</td><td>The confidence set: all values that pass</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Pia’s numbers are ours. In the paper the user must also say how strongly the curves may bend near the cutoff. Pia only says “a little”, and that is the hard part in real work.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often use a cutoff in a rule to learn about cause and effect. The design is called fuzzy if crossing the cutoff only changes the chance of treatment. The effect is then one jump divided by another. The usual range for it needs a large second jump and many people very close to the cutoff.</p>
+<h3>What they did</h3><p>The authors turn the question around. For every possible effect they remove it from the data and check if the jump at the cutoff is gone. The check also allows for the error that comes from fitting straight lines to curves. They prove when this works and test it on made-up data and on 30,006 Italians.</p>
+<h3>What they found</h3><p>In easy cases the new range is about as short as the best usual one. In hard cases a range that promises 95% may reach under 20% with a common method, and the new one keeps about 97%.</p>
+<h3>Why it matters</h3><p>Ages in whole years, test scores and class sizes are common in this kind of study. In 9 of 20 recent papers in top journals the problem could arise.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The design compares people on both sides of a cutoff. The variable that decides, such as age, is called the running variable.</p>
+<p>For each candidate effect c, the authors take the outcome minus c times treatment. They fit a line on each side and measure the jump.</p>
+<p>They add the largest error that the curve’s bending could cause. If zero is still possible, c stays in the set.</p>
+<p>The key assumption is a limit on how strongly the true curves bend. The data cannot give this limit without further assumptions. The authors advise trying several values.</p>
+<p>The example asks how retirement changes spending in Italian households from 1993 to 2004.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">keep c if &nbsp;|jump of (Y − c·T)| ≤ limit</p>
+<p style="max-width:66ch;margin-bottom:24px">An effect c is possible if, once it is removed, no clear jump is left.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The outcome</td><td>log of household spending</td></tr>
+<tr><td>T</td><td>Treated or not</td><td>retired: 1, not retired: 0</td></tr>
+<tr><td>c</td><td>A candidate for the effect</td><td>every number is tried</td></tr>
+<tr><td>limit</td><td>What chance and bending can explain together</td><td>larger if the curves may bend more</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters for Italy is the set of c that stay: −0.150 ± 0.260 with the authors’ preferred limit. So retirement may lower spending by about a third or raise it by about a tenth (our conversion). The data cannot tell.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Does a 95% range hold 95% of the time?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of made-up samples in which the range contains the true effect, in percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">New range, hard case</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>96.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common method, easy case</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common method, hard case</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>16.6</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new range is right in large samples whether ages are exact or rounded, and whether the jump in treatment is large or tiny.</li>
+<li>Nothing is lost in the easy case. With many people near the cutoff and a clear jump, the new range is as short as the best known one.</li>
+<li>For Italian retirement, methods that take bending seriously give ranges that include zero. Simple lines or curves over all ages give narrow ranges that exclude it (−0.252 ± 0.065 for lines), but they fit the data badly.</li>
+<li>If the user sets the limit on bending too low, the new range also fails. In the harshest made-up case with half the true limit, it holds the truth only 2.7% of the time.</li>
+<li>An automatic rule based on a curve of second order gives sensible limits in many cases, but it can fail badly. It should be checked by eye.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There is no single right limit for the bending. Different experts may choose different ones.</li>
+<li>If the running variable takes few values, the effect may not be known exactly even with endless data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result can be a set in two pieces, or all numbers. That is honest, but hard to use.</li>
+<li>We read the September 2023 version on arXiv, without the online appendix and proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing people just above and below a cutoff.</dd>
+<dt style="font-weight:600">Fuzzy design</dt><dd style="margin:0 0 18px">A cutoff that changes only the chance of treatment.</dd>
+<dt style="font-weight:600">Running variable</dt><dd style="margin:0 0 18px">The number that decides, such as age or a score.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values that the data do not rule out.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that does not go away with more data of the same kind.</dd>
+<dt style="font-weight:600">Curvature</dt><dd style="margin:0 0 18px">How strongly a line bends.</dd>
+<dt style="font-weight:600">Local linear regression</dt><dd style="margin:0 0 18px">Fitting a straight line only near one point.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">When the design hardly moves the treatment.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often a range contains the truth.</dd>
+<dt style="font-weight:600">Log</dt><dd style="margin:0 0 18px">A scale on which equal steps are equal percentage changes.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Noack, C., & Rothe, C. (2024). Bias-aware inference in fuzzy regression discontinuity designs. Econometrica, 92(3), 687–711. https://doi.org/10.3982/ecta19466</div>
+<div class="cite" data-cite="bib">@article{noack2024bias,
+  author  = {Noack, Claudia and Rothe, Christoph},
+  title   = {Bias-Aware Inference in Fuzzy Regression Discontinuity Designs},
+  journal = {Econometrica},
+  volume  = {92},
+  number  = {3},
+  pages   = {687--711},
+  year    = {2024},
+  doi     = {10.3982/ecta19466}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta19466" style="overflow-wrap:anywhere">10.3982/ecta19466</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When ages come in whole years</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">The same worry for designs where everyone follows the rule. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can you see a jump by eye?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">People were asked to find jumps in graphs like these. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
