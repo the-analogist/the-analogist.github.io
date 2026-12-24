@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equitable Voting Rules | The Analogist</title>
+<meta name="description" content="When does a vote treat everybody equally? If all voters have the same role, many rules are possible besides simple majority. Under some of them a small group can decide, but never a group smaller than the square root of the number of voters.">
+<meta property="og:title" content="Equitable Voting Rules | The Analogist">
+<meta property="og:description" content="When does a vote treat everybody equally? If all voters have the same role, many rules are possible besides simple majority. Under some of them a small group can decide, but never a group smaller than the square root of the number of voters.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof</p><h1>Equitable Voting Rules</h1><p>Laurent Bartholdi, Wade Hann-Caruthers, Maya Josyula, Omer Tamuz and Leeat Yariv. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17032" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0350</p></div></section>
+<section class="line1">In one line: when does a vote treat everybody equally? If all voters have the same role, many rules are possible besides simple majority. Under some of them a small group can decide, but never a group smaller than the square root of the number of voters.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nine cousins in three cars</h2>
+<p>Nine cousins were on holiday with three cars. “Each car votes,” said Lotte, the oldest, “and then the cars vote.”</p>
+<p>In the first car two wanted the beach and one wanted the castle. In the second it was the same. In the third all three were for the castle.</p>
+<p>“Beach,” said Lotte. “Two cars to one.”</p>
+<p>It took a moment. Then Piet counted on his fingers. “Four want the beach. Five want the castle.”</p>
+<p>“But everybody had exactly one vote. And no car counts more than another.”</p>
+<p>“If I had sat in Ella’s place it would have come out differently.”</p>
+<p>“Yes. But she would then have sat in yours.” Lotte thought about it. “Tell me one person who has more say than you.”</p>
+<p>Piet looked from one to the other. He could not name anybody. Each was one of three, in one of three cars. If two whole cars had changed names, nobody would have noticed.</p>
+<p>“So it’s fair,” said Lotte.</p>
+<p>“It’s equal,” said Piet. He was already putting on his shoes. “I am still thinking about whether it is fair. Four people. With nine cars full it would be even stranger.”</p>
+<p>At the beach it rained.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Each car votes, then the cars vote</td><td>A representative democracy</td></tr>
+<tr><td>Nobody has more say than another</td><td>An equitable rule: all roles are equivalent</td></tr>
+<tr><td>If Piet and Ella change places, the result changes</td><td>The rule is not symmetric in the stricter sense</td></tr>
+<tr><td>The four who wanted the beach</td><td>A winning coalition</td></tr>
+<tr><td>“With nine cars full it would be even stranger”</td><td>With more groups, a smaller share of the voters can be enough</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Piet’s doubt is his own. The paper defines equality of roles and shows what follows from it. It does not say that rules with small winning groups are good.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In 1952 Kenneth May proved a famous result for votes between two options. If the options are treated alike, more support always helps, and any two voters can swap their votes without effect, then the rule must be simple majority.</p>
+<h3>What they did</h3><p>But many countries vote in districts. There a swap between two voters can change the result, and yet nobody has a special role. The authors therefore propose a weaker demand: any voter can take the role of any other, if the rest are rearranged in a suitable way.</p>
+<h3>What they found</h3><p>This opens the door to many rules. In some of them a surprisingly small group can decide if its members agree. For any number of voters there is a rule in which about twice the square root is enough. Fewer than the square root is never enough.</p>
+<h3>Why it matters</h3><p>If one demands equal roles for groups as well, majority rule comes back. For groups of six it is the only rule left, and for pairs it is almost always so.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is pure theory. A voting rule turns the votes of all people into one result, and people may also abstain.</p>
+<p>The rule is equitable if for any two voters there is a rearrangement of all voters that puts the first in the place of the second and never changes a result.</p>
+<p>Such rearrangements form what mathematicians call a group. So the authors can use deep results about groups, some of them only known since the 1980s.</p>
+<p>The key assumption is that equality means equal roles before one knows who votes for what. In addition, both options are treated alike and more support never hurts.</p>
+<p>The lower limit follows from a counting argument: two winning groups must always share a person, because otherwise both could win at once.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">√n ≤ smallest winning group, and rules exist with about 2 × √n</p>
+<p style="max-width:66ch;margin-bottom:24px">n is the number of voters. The first part is Theorem 2 and the second part is Theorem 1.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n</td><td>Number of voters</td><td>9 in the story</td></tr>
+<tr><td>√n</td><td>Its square root</td><td>3 for 9 voters, 100 for 10,000</td></tr>
+<tr><td>smallest winning group</td><td>The fewest people who, if they agree, always decide</td><td>More than half under majority rule</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the square root. Of 100 members of a department, 10 would be needed at least. Of 140 million voters it would be nearly 12,000. As a share this is tiny, but it is still a lot of people to bring together.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How few people can decide?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Smallest winning group among 6,561 voters under different rules. Our calculation with the paper’s formulas (6,561 = 81 × 81).</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple majority</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3,281</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">81 districts of 81 people</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>1,681</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Eight levels of three</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>256</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two crossing committees</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>161</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lower limit for any equal rule</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>81</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: rules with equal roles can have winning groups of about twice the square root of the number of voters. No such rule can go below the square root.</li>
+<li>One example: every person sits in one row committee and one column committee. If a row and a column are unanimous and agree, they win. Otherwise the majority decides.</li>
+<li>Another works for any number of voters. All stand in a circle, and the longest unbroken run of equal votes wins.</li>
+<li>With many levels of districts, the smallest winning group is at least n to the power of 0.63.</li>
+<li>If every group of six must have the same joint role, majority rule is the only one left. May’s result thus needs much less than he assumed.</li>
+<li>If only pairs must have the same role, majority is the only rule for almost all numbers of voters, but not for all.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Equal roles say nothing about manipulation. Rules with districts can be abused by drawing borders cleverly.</li>
+<li>A complete list of all equitable rules is out of reach. It would be as difficult as one of the largest projects in mathematics.</li>
+<li>Only two options are considered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real districts differ in size, turnout and borders. Then the roles of voters are not exactly equal, and the result does not apply directly.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Voting rule</dt><dd style="margin:0 0 18px">A rule that turns all votes into one result.</dd>
+<dt style="font-weight:600">Majority rule</dt><dd style="margin:0 0 18px">The option with more votes wins.</dd>
+<dt style="font-weight:600">Equitable rule</dt><dd style="margin:0 0 18px">A rule in which every voter has the same role.</dd>
+<dt style="font-weight:600">Symmetry</dt><dd style="margin:0 0 18px">Any two voters can swap votes without changing the result.</dd>
+<dt style="font-weight:600">Neutrality</dt><dd style="margin:0 0 18px">Both options are treated alike.</dd>
+<dt style="font-weight:600">Winning coalition</dt><dd style="margin:0 0 18px">A group that decides the result whenever its members agree.</dd>
+<dt style="font-weight:600">Permutation</dt><dd style="margin:0 0 18px">A rearrangement of all voters.</dd>
+<dt style="font-weight:600">Group theory</dt><dd style="margin:0 0 18px">The part of mathematics that studies such rearrangements.</dd>
+<dt style="font-weight:600">Representative democracy</dt><dd style="margin:0 0 18px">Districts choose representatives, who then decide.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bartholdi, L., Hann-Caruthers, W., Josyula, M., Tamuz, O., & Yariv, L. (2021). Equitable voting rules. Econometrica, 89(2), 563–589. https://doi.org/10.3982/ecta17032</div>
+<div class="cite" data-cite="bib">@article{bartholdi2021equitable,
+  author  = {Bartholdi, Laurent and Hann-Caruthers, Wade and Josyula, Maya and Tamuz, Omer and Yariv, Leeat},
+  title   = {Equitable Voting Rules},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {2},
+  pages   = {563--589},
+  year    = {2021},
+  doi     = {10.3982/ecta17032}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17032" style="overflow-wrap:anywhere">10.3982/ecta17032</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who sets the agenda?</p><a href="../TA-0234/"><b>Who Controls the Agenda Controls the Legislature</b></a><p style="font-size:17px;margin-top:4px">How the order of questions decides the result of votes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">One person with a veto</p><a href="../TA-0256/"><b>Delegation in Veto Bargaining</b></a><p style="font-size:17px;margin-top:4px">Bargaining when somebody can always say no. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
