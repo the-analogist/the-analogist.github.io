@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berk-Nash Equilibrium | The Analogist</title>
+<meta name="description" content="People learn from experience, but often with a wrong picture of how the world works. Where do they end up? The authors describe the resting point: everybody does what seems best, and believes whatever fits their own experience best within that wrong picture.">
+<meta property="og:title" content="Berk-Nash Equilibrium | The Analogist">
+<meta property="og:description" content="People learn from experience, but often with a wrong picture of how the world works. Where do they end up? The authors describe the resting point: everybody does what seems best, and believes whatever fits their own experience best within that wrong picture.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical theory with worked examples</p><h1>Berk-Nash Equilibrium: A Framework for Modeling Agents With Misspecified Models</h1><p>Ignacio Esponda and Demian Pouzo. <i>Econometrica</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12609" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0346</p></div></section>
+<section class="line1">In one line: people learn from experience, but often with a wrong picture of how the world works. Where do they end up? The authors describe the resting point: everybody does what seems best, and believes whatever fits their own experience best within that wrong picture.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The darts trainer who praised less and less</h2>
+<p>Ragna had trained the darts team for eleven years, and she had a notebook. In it was every round, and next to it what she had said.</p>
+<p>“Look,” she told her nephew. “Here I praised Tom for a wonderful round. The next one was worse. Here I scolded Ida for a terrible round. The next one was better. It is like that on every page.”</p>
+<p>“So you scold?”</p>
+<p>“More every year. Now I praise only if somebody is really brilliant. And since then it has become even clearer. After praise it goes down steeply.”</p>
+<p>The nephew leafed through. The notebook was honest, there was no mistake in it. “After a brilliant round,” he said slowly, “what else can come but a worse one?”</p>
+<p>Ragna looked at him as if he had said something about the weather.</p>
+<p>“Try it,” he said. “Say nothing at all for a month.”</p>
+<p>She did, and wrote everything down. After terrible rounds came better ones. After brilliant rounds came worse ones.</p>
+<p>“And?” asked the nephew.</p>
+<p>“Remarkable,” said Ragna and closed the notebook. “Silence works too.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>How rounds really go up and down</td><td>The objective game: the true environment</td></tr>
+<tr><td>Ragna’s idea that her words decide the next round</td><td>A misspecified model: the truth is not among the things she considers</td></tr>
+<tr><td>The honest notebook</td><td>Consequences observed after one’s own actions</td></tr>
+<tr><td>“Scolding helps, praise hurts”</td><td>The belief that fits best within her model</td></tr>
+<tr><td>Praise only for brilliant rounds</td><td>The strategy that is best given this belief</td></tr>
+<tr><td>Rarer praise, steeper falls</td><td>Beliefs that depend on one’s own behavior</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper’s version the teacher can only praise or criticize. The month of silence is our addition. Real trainers may also have some effect, while in the example the words change nothing at all.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In most economic models people understand the world they live in. They may lack information, but the truth is always among the things they think possible. Economists know that their own models are wrong. So why should everybody else’s be right?</p>
+<h3>What they did</h3><p>The authors give each player a set of possible beliefs, which may not contain the truth. They then define a resting point with two conditions. Each player acts in the best way given their belief. And the belief is the one, within the set, that comes closest to what the player really experiences.</p>
+<h3>What they found</h3><p>They show that such a point always exists in the games they study. They also show why it is the right one. If players learn from experience by the rules of probability and their behavior settles down, it can only settle at such a point.</p>
+<h3>Why it matters</h3><p>Many older ideas turn out to be special cases, among them the famous Nash equilibrium. It is what remains when the picture is right and experience is rich enough.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The theory separates two things: the real game, and each player’s model of it. The model is a set of possible links between actions and results.</p>
+<p>Closeness is measured by the Kullback-Leibler divergence. It asks how surprising the real results are for somebody who holds a certain belief. The least surprised belief wins.</p>
+<p>Only results of actions that a player really takes count. So behavior shapes beliefs, and beliefs shape behavior.</p>
+<p>The key assumption is that no possible event is completely ruled out by the whole model. The authors show with an example that without it, an equilibrium may not exist.</p>
+<p>For the learning result, players repeat the same game, look only at the present round, and have small random changes in taste. Forward-looking players are treated in an online appendix, which we did not read.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">surprise of a belief = average of ln(true chance of a result ÷ believed chance of it), over what one really does</p>
+<p style="max-width:66ch;margin-bottom:24px">Shortened from equation 5. The player keeps the beliefs with the smallest value. If the truth is among them, the smallest value is zero.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>true chance</td><td>How often a result really follows an action</td><td>Depends on what all players do</td></tr>
+<tr><td>believed chance</td><td>How often it follows according to the belief</td><td>One for each belief in the player’s set</td></tr>
+<tr><td>ln</td><td>The natural logarithm</td><td>Zero if both chances are equal</td></tr>
+<tr><td>what one really does</td><td>The weights in the average</td><td>An action never taken counts for nothing</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example: a result happens in 1 of 2 cases, and somebody believes 1 in 4. The surprise is 0.5 × ln(2) + 0.5 × ln(0.667) = 0.14 (our numbers). With the right belief it would be zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A seller with a wrong picture of demand</h2>
+<p style="max-width:66ch;margin-bottom:18px">The paper’s example: only the prices 2 and 10 are possible. Units sold on average, and what the seller believes at the resting point.</p>
+<div class="dbar"><span style="flex:0 0 9em">Price 2: true</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>34</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Price 2: believed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>33.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Price 10: true</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Price 10: believed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>6.7</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if people learn with a wrong model and their behavior settles down, it settles at a Berk-Nash equilibrium.</li>
+<li>Every game with a finite number of choices and results has at least one such equilibrium, if no possible event is ruled out.</li>
+<li>If the model is right and experience tells all beliefs apart, the result is the same as the well-known Nash equilibrium.</li>
+<li>In the seller example, price 2 always earns more. Yet the seller asks 10 in 1 of 36 cases, because both prices seem equally good.</li>
+<li>Taxpayers who take their average tax rate for the rate on the next unit of income work too much when taxes are progressive. If they believe in one constant rate on extra income plus a fixed amount, they choose just as well as somebody who knows the truth.</li>
+<li>A teacher who does not know that extreme results are usually followed by more normal ones criticizes too much.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Behavior may never settle down. The theory says only where it can end if it does.</li>
+<li>The game is repeated in the same form. Games in which players move one after another with a wrong picture of the rules are left for later.</li>
+<li>Convergence to a given equilibrium is shown only if players may make mistakes that fade over time, and under further conditions.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The modeler has to choose which wrong picture people have. The theory does not say where it comes from, and the paper tests none with data.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Misspecified model</dt><dd style="margin:0 0 18px">A set of beliefs that does not include the truth.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody has a reason to change what they do.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Each player does the best against what the others really do.</dd>
+<dt style="font-weight:600">Berk-Nash equilibrium</dt><dd style="margin:0 0 18px">Each player does the best given the belief that fits their experience best.</dd>
+<dt style="font-weight:600">Kullback-Leibler divergence</dt><dd style="margin:0 0 18px">A measure of how far a belief is from the true chances.</dd>
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">The rule for changing a belief after new evidence.</dd>
+<dt style="font-weight:600">Self-confirming equilibrium</dt><dd style="margin:0 0 18px">Beliefs are right about what one sees, but may be wrong about what one never tries.</dd>
+<dt style="font-weight:600">Mixed strategy</dt><dd style="margin:0 0 18px">Choosing between actions by chance, with fixed probabilities.</dd>
+<dt style="font-weight:600">Regression to the mean</dt><dd style="margin:0 0 18px">After an extreme result, the next one is usually closer to normal.</dd>
+<dt style="font-weight:600">Marginal tax rate</dt><dd style="margin:0 0 18px">The tax on one more unit of income.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Esponda, I., & Pouzo, D. (2016). Berk-Nash equilibrium: A framework for modeling agents with misspecified models. Econometrica, 84(3), 1093–1130. https://doi.org/10.3982/ecta12609</div>
+<div class="cite" data-cite="bib">@article{esponda2016berk,
+  author  = {Esponda, Ignacio and Pouzo, Demian},
+  title   = {Berk-Nash Equilibrium: A Framework for Modeling Agents With Misspecified Models},
+  journal = {Econometrica},
+  volume  = {84},
+  number  = {3},
+  pages   = {1093--1130},
+  year    = {2016},
+  doi     = {10.3982/ecta12609}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12609" style="overflow-wrap:anywhere">10.3982/ecta12609</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which wrong model wins?</p><a href="../TA-0298/"><b>Competing Models</b></a><p style="font-size:17px;margin-top:4px">What happens when several pictures of the world compete. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Missing what others know</p><a href="../TA-0259/"><b>Cursed Sequential Equilibrium</b></a><p style="font-size:17px;margin-top:4px">People who overlook the link between actions and information. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

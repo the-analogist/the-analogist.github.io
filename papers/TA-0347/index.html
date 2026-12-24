@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave-Out Estimation of Variance Components | The Analogist</title>
+<meta name="description" content="How much of the difference in pay comes from the employer, and how much from the worker? The usual calculation mistakes chance for real differences. With a correction, employers matter less than it seemed, and well-paid workers are found more often at well-paying firms.">
+<meta property="og:title" content="Leave-Out Estimation of Variance Components | The Analogist">
+<meta property="og:description" content="How much of the difference in pay comes from the employer, and how much from the worker? The usual calculation mistakes chance for real differences. With a correction, employers matter less than it seemed, and well-paid workers are found more often at well-paying firms.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, wage records from Italy and computer simulations</p><h1>Leave-Out Estimation of Variance Components</h1><p>Patrick Kline, Raffaele Saggio and Mikkel Sølvsten. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16410" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0347</p></div></section>
+<section class="line1">In one line: how much of the difference in pay comes from the employer, and how much from the worker? The usual calculation mistakes chance for real differences. With a correction, employers matter less than it seemed, and well-paid workers are found more often at well-paying firms.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The street musicians and their corners</h2>
+<p>The city wanted to know which corners were good for street musicians. Bruno had been asked to find out, and he had two summers of notes.</p>
+<p>“The corners are enormously different,” he said. “Look, the fountain, wonderful. The post office, terrible.”</p>
+<p>Alma, who played the accordion, bent over the sheet. “How many people have played at the post office?”</p>
+<p>“Two who also played elsewhere.”</p>
+<p>“One of them is Jon. He had a cold that day, and it rained.”</p>
+<p>Bruno was silent. Then he said, “So Jon’s cold is now in my number for the post office.”</p>
+<p>“Leave him out,” said Alma. “Work out the post office from the other one, and then see whether it fits Jon. If a corner is really good, somebody else must have noticed it too.”</p>
+<p>He did this for everybody, one after another. It took the whole evening. The corners moved closer together. They were still different, but no longer enormously.</p>
+<p>“And something else,” he said, surprised. “The good musicians are at the good corners.”</p>
+<p>Alma packed up her accordion. “We could have told you that,” she said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The corners</td><td>Firms, some of which pay everybody more</td></tr>
+<tr><td>The musicians</td><td>Workers, who earn more or less wherever they are</td></tr>
+<tr><td>Musicians who played at several corners</td><td>Movers: workers who change firms</td></tr>
+<tr><td>Jon’s cold and the rain</td><td>Noise: chance differences in pay</td></tr>
+<tr><td>Leave Jon out and see whether it fits him</td><td>The leave-out estimator</td></tr>
+<tr><td>The good musicians are at the good corners</td><td>Sorting of workers to firms</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bruno has a few dozen notes and the paper has more than a million. The paper removes the error with a formula in one step, and it also says how uncertain the result is.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some firms pay more than others for the same kind of worker. Economists measure this with people who change jobs. But most firms have only a few such people, so the estimate for each firm contains much chance. If one then asks how different the firms are, chance is counted as difference.</p>
+<h3>What they did</h3><p>Older corrections assume that chance is equally strong for everybody. The authors do without this assumption. They judge the noise of each observation with an estimate from which this observation was left out.</p>
+<h3>What they found</h3><p>They try it with wage records from the Veneto region in Italy. The old calculation says that firms account for about 20% of the variation in pay. The older correction gives 16%, and the new one 13%.</p>
+<h3>Why it matters</h3><p>The link between well-paid workers and well-paying firms becomes much stronger, with a correlation of 0.28 in place of 0.06. The authors also show how to compute margins of error, even when parts of the labor market are hardly connected.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The wage model has one number for each worker and one for each firm. Only people who move between firms can separate the two.</p>
+<p>The naive calculation is too large by a known amount: the noise of each observation times its influence. The influence is known, and the noise has to be estimated.</p>
+<p>To estimate it, the model is fitted without the observation in question and then compared with it. The result is right on average, whatever the pattern of the noise.</p>
+<p>The key assumption is that the errors are independent of each other and are zero on average. For wages this means that people do not change firms because of temporary ups and downs in pay. If one worker’s errors are related, one leaves out the whole period at a firm.</p>
+<p>The main sample has 1,319,972 observations from 1999 and 2001 and 42,489 firms. All firms must stay connected if any one mover is removed. Six years of data give almost the same result for firms. We read the main text and did not check the proofs in the appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">corrected variance = naive variance − sum of (influence × estimated noise) over all observations</p>
+<p style="max-width:66ch;margin-bottom:24px">Shortened from equation 1. The older correction uses the same noise for everybody.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>naive variance</td><td>How different the estimated firm numbers are</td><td>0.0358 in the main sample</td></tr>
+<tr><td>influence</td><td>How much an observation’s noise enters the naive variance</td><td>Large for firms with few movers</td></tr>
+<tr><td>estimated noise</td><td>Pay × (pay − prediction without this observation)</td><td>One for each observation</td></tr>
+<tr><td>corrected variance</td><td>How different firms really are</td><td>0.0240</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.0240. The variance of pay (in logs) is 0.1843, and 0.0240 ÷ 0.1843 is 13%. Without the correction it would be 0.0358 ÷ 0.1843, which is 19%, or roughly 20%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much of the variation in pay comes from firms?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the variance of log pay, main sample. Shares calculated by us from Table 2.</p>
+<div class="dbar"><span style="flex:0 0 9em">No correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>19%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>16%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>13%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the leave-out method is right on average even if chance is stronger for some people than for others. The older methods are not.</li>
+<li>In Veneto, firms account for 13% of the variation in pay, compared with about 20% in the usual calculation.</li>
+<li>Workers with high pay are more often at firms with high pay. The correlation is 0.28. Without a correction it seems to be 0.06.</li>
+<li>Older workers are at better-paying firms, mostly because they are more often at large ones.</li>
+<li>Firms that pay younger workers well also pay older ones well. The correlation is 0.89, while the uncorrected figure is 0.54. Still, the two sets of firm numbers are not identical (p-value below 0.1%).</li>
+<li>Usual margins of error for firm numbers can be far too small. In this application they were at least 2 times too small, and once about 24 times.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs firms that stay connected if one mover is left out. This removes about half of the firms, mostly small ones.</li>
+<li>If only a few people move between two parts of the market, the normal margin of error is not reliable. The authors offer a special one for this case.</li>
+<li>Data over many years may mix different truths, because firms and workers change.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The wage data come from one region of Italy around the year 2000. How much firms matter elsewhere has to be measured there.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how different values are from each other.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A number for each worker or firm that stays the same over time.</dd>
+<dt style="font-weight:600">Mover</dt><dd style="margin:0 0 18px">A worker who changes firms.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that does not go away on average.</dd>
+<dt style="font-weight:600">Heteroscedasticity</dt><dd style="margin:0 0 18px">Chance is stronger for some observations than for others.</dd>
+<dt style="font-weight:600">Leave-out estimate</dt><dd style="margin:0 0 18px">An estimate made without the observation one wants to judge.</dd>
+<dt style="font-weight:600">Sorting</dt><dd style="margin:0 0 18px">Certain workers are found more often at certain firms.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two things move together, from −1 to 1.</dd>
+<dt style="font-weight:600">Log pay</dt><dd style="margin:0 0 18px">Pay on a scale where equal steps are equal percentages.</dd>
+<dt style="font-weight:600">Connected set</dt><dd style="margin:0 0 18px">Firms that are linked to each other through people who moved.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kline, P., Saggio, R., & Sølvsten, M. (2020). Leave-out estimation of variance components. Econometrica, 88(5), 1859–1898. https://doi.org/10.3982/ecta16410</div>
+<div class="cite" data-cite="bib">@article{kline2020leave,
+  author  = {Kline, Patrick and Saggio, Raffaele and S{\o}lvsten, Mikkel},
+  title   = {Leave-Out Estimation of Variance Components},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {5},
+  pages   = {1859--1898},
+  year    = {2020},
+  doi     = {10.3982/ecta16410}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16410" style="overflow-wrap:anywhere">10.3982/ecta16410</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When a group is small</p><a href="../TA-0310/"><b>Robust Empirical Bayes Confidence Intervals</b></a><p style="font-size:17px;margin-top:4px">Honest margins of error for many estimates at once. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do good colleagues stay hidden?</p><a href="../TA-0224/"><b>Talent Hoarding in Organizations</b></a><p style="font-size:17px;margin-top:4px">What happens inside firms when managers keep their best people. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
