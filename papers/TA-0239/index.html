@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Effect of Omitted Variables on the Sign of Regression Coefficients | The Analogist</title>
+<meta name="description" content="Researchers often report how strong a hidden cause would have to be to push their result down to exactly zero. A large number sounds safe. This paper shows that a much weaker hidden cause can turn the result into its opposite. The result can jump over zero without ever stopping there.">
+<meta property="og:title" content="The Effect of Omitted Variables on the Sign of Regression Coefficients | The Analogist">
+<meta property="og:description" content="Researchers often report how strong a hidden cause would have to be to push their result down to exactly zero. A large number sounds safe. This paper shows that a much weaker hidden cause can turn the result into its opposite. The result can jump over zero without ever stopping there.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Statistical theory, with 58 published studies checked again</p><h1>The Effect of Omitted Variables on the Sign of Regression Coefficients</h1><p>Matthew A. Masten and Alexandre Poirier. <i>American Economic Review</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20230242" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0239</p></div></section>
+<section class="line1">In one line: researchers often report how strong a hidden cause would have to be to push their result down to exactly zero. A large number sounds safe. This paper shows that a much weaker hidden cause can turn the result into its opposite. The result can jump over zero without ever stopping there.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The weather house at the inn</h2>
+<p>On the wall of the inn hung a little wooden weather house. If a woman with a basket stood outside, the day would be dry. If a man with an umbrella came out, it would rain. A twisted cord inside moved them both.</p>
+<p>Henrike wanted to cut her hay. The woman with the basket was outside, but the cord was old. “Can I trust it?” she asked.</p>
+<p>“I tested it,” said Valentin, the innkeeper. “I put water on the cord, one spoon after another. Only after 32 spoons did both stand in the doorway, side by side, and say nothing. It takes that much to spoil this forecast.”</p>
+<p>Henrike asked for a spoon and a glass of water. She let it drip slowly. The spoon was not much more than half empty when there was a click. The woman was gone, and the man with the umbrella stood outside.</p>
+<p>Valentin took off his glasses and put them on again. “That happened on my evening too,” he said. “They went in and out several times. But I was waiting for the doorway.”</p>
+<p>“What did you want to find out?” asked Henrike.</p>
+<p>“When it says nothing at all.”</p>
+<p>“And I want to know when it says the opposite,” she said. “My hay gets wet either way, if I only hear about the doorway.”</p>
+<p>Valentin took the card with the 32 off the wall. Under the number he wrote a second one, and it was smaller than 1.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The woman with the basket</td><td>The result of a study, for example a positive effect</td></tr>
+<tr><td>The man with the umbrella</td><td>The opposite result</td></tr>
+<tr><td>Both in the doorway</td><td>An effect of exactly zero</td></tr>
+<tr><td>Water on the cord</td><td>Hidden causes that the study could not measure</td></tr>
+<tr><td>32 spoons</td><td>The number that researchers usually report</td></tr>
+<tr><td>A little more than half a spoon</td><td>The number that turns the sign around</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story you can see when the figures change places. In a study nobody sees the hidden cause. The formula only tells which true effects would fit the data. For one strength of the hidden cause there can be up to three of them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A study may find that one thing raises another, but a cause that nobody measured could be behind it. Many economists report a number for this worry, often called Oster’s delta. It compares the pull of hidden causes with the pull of the causes that were measured. A number above 1 is usually seen as safe.</p>
+<h3>What they did</h3><p>The authors show that this number answers only one question: when could the true effect be exactly zero? A different question is when it could have the opposite sign. Because of the way delta is built, the answer to the second question can never be above 1.</p>
+<h3>What they found</h3><p>In one well-known study the usual number is 32 in size. But the sign can already turn at 0.586. The authors also check two groups of studies, 58 in all. In more than half, the usual number is a safe answer about the sign only if one already knows the sign.</p>
+<h3>Why it matters</h3><p>There is a way out. Researchers can say how large the error could reasonably be, and then report the number for a change of sign. Some results stay strong. The authors offer free software for this.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a regression: a formula that estimates the effect of one thing while others are held fixed. If an important cause is missing, the estimate is off. This is called omitted variable bias.</p>
+<p>The usual method assumes a strength for the hidden cause and then works out the true effect. The authors show that this means solving an equation with up to three answers.</p>
+<p>They prove that very large positive and negative answers appear when delta is close to 1. So the sign is open there, whatever the data say.</p>
+<p>Like the usual method, theirs assumes that the hidden cause is not linked to the measured ones. One must also assume how much all causes together could explain. The authors find the first assumption doubtful, but keep it for the comparison.</p>
+<p>They then look at four published studies in detail. For the wider check they use 34 regressions from 12 recent papers and 141 from 55 older ones. Only results that pass the usual test are compared.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">δ = [ cov(X, U) / var(U) ] / [ cov(X, S) / var(S) ]</p>
+<p style="max-width:66ch;margin-bottom:24px">Delta is one pull divided by another. On top is how closely the cause that we study moves with the hidden causes. Below is the same for the measured causes. If δ is 1, people say that both pulls are “equally strong”.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>δ</td><td>Delta: hidden pull compared with measured pull</td><td>Half a spoon or 32 spoons</td></tr>
+<tr><td>X</td><td>The cause that we study</td><td>Clubs per 1,000 people in a town</td></tr>
+<tr><td>U</td><td>The part of the outcome that comes from hidden causes</td><td>Not known</td></tr>
+<tr><td>S</td><td>The part that comes from measured causes</td><td>Such as jobs and incomes</td></tr>
+<tr><td>cov, var</td><td>How two things move together, and how much one thing varies</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 1. The paper proves that the sign can always turn at a delta of 1 or less, unless one limits the size of the error. Even “equally strong” is less clear than it sounds. If the hidden cause is ten times as strong as the measured one, both for X and for the outcome, delta is still 1. We write U and S where the authors use γ and W.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How safe do results look?</h2>
+<p style="max-width:66ch;margin-bottom:18px">The middle study among 111 results from 47 papers. How large must delta be? A higher number looks safer:</p>
+<div class="dbar"><span style="flex:0 0 9em">To make the effect zero (usual number)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">To turn the sign, error at most ten times the result</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>2.21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">To turn the sign, no limit on the error</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>1.0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: without further assumptions, a delta of 1 or less is always enough to turn the sign, even if the usual number is very large.</li>
+<li>One study of 229 German towns linked a rich club life to more people joining the Nazi party. The usual number is 32 in size, but the sign can turn at 0.586.</li>
+<li>With a looser assumption in the same study, and an error of at most twice the result, the sign turns only at 2.83. So the answer depends on what one is ready to assume.</li>
+<li>In the group of recent papers, the top tenth has a usual number of at least 13.22. With a limit on the error, the number for the sign is 1.66.</li>
+<li>A common way to correct results, with delta set to exactly 1, is very shaky. In the town study a delta of 0.99 allows an effect of −18.66, and 1.01 allows 15.64. The first estimate was 0.17.</li>
+<li>Not every study loses. For two of three other papers in the same journal, the main results still look strong once the error is limited.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method takes over the assumption that hidden and measured causes are not linked. This is often doubtful.</li>
+<li>The authors compare estimates and do not work out how uncertain they are. They expect that this would make the gap larger.</li>
+<li>A limit on the error has to be chosen by the researcher.</li>
+<li>Of 23 recent papers with the method, only 12 could be recalculated.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result does not show that the older studies are wrong. It shows that one number was asked to prove more than it can.</li>
+<li>Extreme answers, such as an effect a hundred times the estimate, are often not believable. With no limit they count as much as the others.</li>
+<li>The software comes from the authors. We have not tested it.</li>
+<li>We used the version of May 2026 on arXiv. The journal version may differ. We read the proofs, but did not check them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression</dt><dd style="margin:0 0 18px">A formula that estimates how one thing changes with others.</dd>
+<dt style="font-weight:600">Coefficient</dt><dd style="margin:0 0 18px">The number in a regression that shows the size and direction of an effect.</dd>
+<dt style="font-weight:600">Sign</dt><dd style="margin:0 0 18px">Whether an effect is positive or negative.</dd>
+<dt style="font-weight:600">Omitted variable</dt><dd style="margin:0 0 18px">A cause that matters but is missing from the analysis.</dd>
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">The error that comes from such a missing cause.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Testing how much a result changes if an assumption is wrong.</dd>
+<dt style="font-weight:600">Breakdown point</dt><dd style="margin:0 0 18px">How wrong an assumption must be before the conclusion falls.</dd>
+<dt style="font-weight:600">Oster’s delta</dt><dd style="margin:0 0 18px">A common number for the strength of hidden causes that would bring an effect to zero.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Here, still true if the assumptions are a little wrong.</dd>
+<dt style="font-weight:600">R-squared</dt><dd style="margin:0 0 18px">The share of the differences in an outcome that a regression explains.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit the data and the assumptions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Masten, M. A., & Poirier, A. (2026). The effect of omitted variables on the sign of regression coefficients. American Economic Review, 116(7), 2685–2710. https://doi.org/10.1257/aer.20230242</div>
+<div class="cite" data-cite="bib">@article{masten2026effect,
+  author  = {Masten, Matthew A. and Poirier, Alexandre},
+  title   = {The Effect of Omitted Variables on the Sign of Regression Coefficients},
+  journal = {American Economic Review},
+  volume  = {116},
+  number  = {7},
+  pages   = {2685--2710},
+  year    = {2026},
+  doi     = {10.1257/aer.20230242}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20230242" style="overflow-wrap:anywhere">10.1257/aer.20230242</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can a test show that a method fails?</p><a href="../TA-0236/"><b>Negative Control Falsification Tests for Instrumental Variable Designs</b></a><p style="font-size:17px;margin-top:4px">Another check on hidden causes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does the place where you live change how long you live?</p><a href="../TA-0192/"><b>Place-Based Drivers of Mortality: Evidence from Migration</b></a><p style="font-size:17px;margin-top:4px">A study that uses the method discussed here. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

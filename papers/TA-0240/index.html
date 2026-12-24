@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monotone Function Intervals | The Analogist</title>
+<meta name="description" content="How far can a clever map of voting districts move the result? If districts choose the middle view and parliament does the same, the law can end up anywhere in the middle half of all views, but never outside it. The paper proves this with one mathematical idea. The same idea explains why many loan contracts look the way they do.">
+<meta property="og:title" content="Monotone Function Intervals | The Analogist">
+<meta property="og:description" content="How far can a clever map of voting districts move the result? If districts choose the middle view and parliament does the same, the law can end up anywhere in the middle half of all views, but never outside it. The paper proves this with one mathematical idea. The same idea explains why many loan contracts look the way they do.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics, Public</a>, A mathematical theorem with uses in voting, beliefs and finance</p><h1>Monotone Function Intervals: Theory and Applications</h1><p>Kai Hao Yang and Alexander K. Zentefis. <i>American Economic Review</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20230330" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0240</p></div></section>
+<section class="line1">In one line: how far can a clever map of voting districts move the result? If districts choose the middle view and parliament does the same, the law can end up anywhere in the middle half of all views, but never outside it. The paper proves this with one mathematical idea. The same idea explains why many loan contracts look the way they do.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The seating plan of the brass band</h2>
+<p>The brass band needed a new tuba. Each of the 25 members had written on a slip how much everybody should pay. As it happened, every sum from 1 to 25 crowns was there exactly once.</p>
+<p>The band had an old rule. They sat down at five tables, five people at each. Every table took its middle sum. Then five speakers met and again took the middle one.</p>
+<p>Ludger, the treasurer, was allowed to make the seating plan. The evening before, he pushed the slips around on the kitchen table until midnight. “With this plan we get 9 crowns,” he said to his sister Rena. “And with that one 17.”</p>
+<p>“Why not 25?” she asked.</p>
+<p>“I tried. For more than 17, three tables need a middle above 17. That takes three people at each table, so nine people who want more than 17. We only have eight.”</p>
+<p>“And if you all voted together, without tables?”</p>
+<p>“Then it would be 13.”</p>
+<p>Rena looked at the slips for a while and said nothing.</p>
+<p>The next evening Ludger came into the hall with his plan. Rena stood at the door with the old tuba in her arms. She had put 25 little cards with table numbers into it, and everybody who came in had to reach down and take one.</p>
+<p>“And what will come out now?” asked Ludger.</p>
+<p>“Something between 9 and 17,” said Rena. “You worked it out yourself.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The sums on the slips</td><td>The political views of the voters, from one side to the other</td></tr>
+<tr><td>The five tables</td><td>Voting districts</td></tr>
+<tr><td>The middle sum of a table</td><td>The view of the member that the district elects</td></tr>
+<tr><td>The middle sum of the five speakers</td><td>The law that parliament passes</td></tr>
+<tr><td>Ludger’s seating plan</td><td>Drawing district borders to get a result</td></tr>
+<tr><td>From 9 to 17, but never 25</td><td>The limits that the paper proves</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there are only 25 people at small tables. With a very large number of voters and districts the limits are a little wider: the middle half of all views. Real borders must also follow a map and the law. The model allows any border.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many things in economics only go up: a supply curve, the share of people below an income, or the payment on a loan as profits rise. Often they must also stay between two limits. The authors study all curves of this kind at once.</p>
+<h3>What they did</h3><p>Their theorem describes the “corner” cases. Such a curve either runs along one of the two limits or is flat, and every flat piece touches a limit at one end. All other curves are mixtures of these. The best solution to many problems is a corner case, so there is much less to search.</p>
+<h3>What they found</h3><p>They use this for voting districts. Whoever draws the borders can create very different parliaments, but the law stays within the middle half of the voters’ views. The more divided the voters are, the wider this range.</p>
+<h3>Why it matters</h3><p>They also use it for loans. The best contract gives each extra crown of profit fully to one side and never shares it. An ordinary loan is the simplest case. Older papers had shown this only under a strong assumption.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is pure theory. The authors first prove which curves are corner cases, also called extreme points.</p>
+<p>Then they use two known facts. Every curve in the set is a mixture of corner cases. And if a problem has a certain simple form, one of its best solutions is a corner case.</p>
+<p>For voting they assume that views lie on one line and that each district elects the person in the middle. In an extra step they assume the same for the vote in parliament.</p>
+<p>For contracts they assume that nobody can lose more than the profit, that payments never fall when profits rise, and that both sides do not mind risk.</p>
+<p>They show that older results on loans and on people’s judgment of themselves follow from the theorem, often with weaker assumptions.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">max(0, 2F(x) − 1) ≤ H(x) ≤ min(1, 2F(x))</p>
+<p style="max-width:66ch;margin-bottom:24px">F(x) is the share of voters whose view is x or further to the left. H(x) is the same share among the elected members. Any parliament between the two limits can be made by some map. None outside them can.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>A view on a line</td><td>A sum between 1 and 25 crowns</td></tr>
+<tr><td>F(x)</td><td>Share of voters at x or below</td><td>For 9 crowns: 9 of 25, or 36%</td></tr>
+<tr><td>H(x)</td><td>Share of elected members at x or below</td><td>For 9 crowns: 3 of 5 tables, or 60%</td></tr>
+<tr><td>min, max</td><td>The smaller or larger of two numbers</td><td>They keep shares between 0 and 1</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is one quarter. If a quarter of voters are at x or below, up to half of the members can be. Then x can be the middle of parliament. On the other side the same holds at three quarters. In the story 60% is allowed, since twice 36% is 72%. With few and small tables the exact limit is not reached. The paper has this formula for any rank; we show it for the middle.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What Ludger could reach</h2>
+<p style="max-width:66ch;margin-bottom:18px">The payment per member that comes out, in crowns (the numbers of our story):</p>
+<div class="dbar"><span style="flex:0 0 9em">Seating plan for a low sum</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One vote of all members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>13</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Seating plan for a high sum</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a curve that only rises and stays between two limits is a corner case exactly if it follows a limit or is flat, with each flat piece touching a limit at one end.</li>
+<li>With freely drawn districts, any parliament between “all from the left half” and “all from the right half” of voters is possible.</li>
+<li>If parliament also decides by its middle member, a law can lie anywhere from the one-quarter point to the three-quarter point of voters’ views, and nowhere else.</li>
+<li>From the views of the members alone one can work out limits for the views of the voters.</li>
+<li>If many people rank themselves too high, this need not be a mistake in thinking. But there is a limit. For example, less than 60% can honestly expect to be in the top 30%.</li>
+<li>The best contract between a founder and an investor is a loan whose size may depend on the profit. The two never share a piece of the profit.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The part on voting and beliefs works only if views lie on a single line.</li>
+<li>The part on contracts leaves out people who dislike risk.</li>
+<li>The results are for the middle and other ranks. They say little about other measures.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In real life not everybody votes, parties choose the candidates, and districts have to be connected. The limits show what cannot happen, not what will.</li>
+<li>The paper has no data. It does not say how far real maps have moved real laws.</li>
+<li>The example with 60% and 30% is ours. It follows from the paper’s formula if people give the middle of what they believe.</li>
+<li>We used the version of April 2024 on arXiv. The journal version may differ. We checked the story by hand, but not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Monotone function</dt><dd style="margin:0 0 18px">A curve that never goes down, or never goes up.</dd>
+<dt style="font-weight:600">Extreme point</dt><dd style="margin:0 0 18px">A corner case: it cannot be made by mixing two others from the same set.</dd>
+<dt style="font-weight:600">Median</dt><dd style="margin:0 0 18px">The middle value: half are below and half above.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A value that a certain share lies below. The median is the 50% quantile.</dd>
+<dt style="font-weight:600">Gerrymandering</dt><dd style="margin:0 0 18px">Drawing voting districts to get a wished-for result.</dd>
+<dt style="font-weight:600">Median voter theorem</dt><dd style="margin:0 0 18px">The idea that the view of the middle voter wins a majority vote.</dd>
+<dt style="font-weight:600">Middle half</dt><dd style="margin:0 0 18px">Here, the views between the one-quarter and the three-quarter point.</dd>
+<dt style="font-weight:600">Limited liability</dt><dd style="margin:0 0 18px">Nobody has to pay more than the project earns.</dd>
+<dt style="font-weight:600">Standard debt</dt><dd style="margin:0 0 18px">A loan: the lender gets a fixed sum, or everything if there is less.</dd>
+<dt style="font-weight:600">Contingent debt</dt><dd style="margin:0 0 18px">A loan whose fixed sum depends on how much was earned.</dd>
+<dt style="font-weight:600">Overconfidence</dt><dd style="margin:0 0 18px">Thinking that one is better than one is.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Yang, K. H., & Zentefis, A. K. (2024). Monotone function intervals: Theory and applications. American Economic Review, 114(8), 2239–2270. https://doi.org/10.1257/aer.20230330</div>
+<div class="cite" data-cite="bib">@article{yang2024monotone,
+  author  = {Yang, Kai Hao and Zentefis, Alexander K.},
+  title   = {Monotone Function Intervals: Theory and Applications},
+  journal = {American Economic Review},
+  volume  = {114},
+  number  = {8},
+  pages   = {2239--2270},
+  year    = {2024},
+  doi     = {10.1257/aer.20230330}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20230330" style="overflow-wrap:anywhere">10.1257/aer.20230330</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much power has the person who sets the agenda?</p><a href="../TA-0234/"><b>Who Controls the Agenda Controls the Legislature</b></a><p style="font-size:17px;margin-top:4px">Another way to steer a vote. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does democracy do for growth?</p><a href="../TA-0178/"><b>Institutions and Behavior: Experimental Evidence on the Effects of Democracy</b></a><p style="font-size:17px;margin-top:4px">Votes and the economy, with data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

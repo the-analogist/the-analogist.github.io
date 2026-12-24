@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, Competition, and Digital Platforms | The Analogist</title>
+<meta name="description" content="Online platforms know a lot about us and show us ads that fit. That helps us find good products. But this model shows a hidden price. As more people shop through the platform, sellers have more reason to make their offers elsewhere worse. In the end buyers pay more in both places, and the platform earns most of the gain.">
+<meta property="og:title" content="Data, Competition, and Digital Platforms | The Analogist">
+<meta property="og:description" content="Online platforms know a lot about us and show us ads that fit. That helps us find good products. But this model shows a hidden price. As more people shop through the platform, sellers have more reason to make their offers elsewhere worse. In the end buyers pay more in both places, and the platform earns most of the gain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of a platform, sellers and buyers</p><h1>Data, Competition, and Digital Platforms</h1><p>Dirk Bergemann and Alessandro Bonatti. <i>American Economic Review</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20230478" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0237</p></div></section>
+<section class="line1">In one line: online platforms know a lot about us and show us ads that fit. That helps us find good products. But this model shows a hidden price. As more people shop through the platform, sellers have more reason to make their offers elsewhere worse. In the end buyers pay more in both places, and the platform earns most of the gain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The glove shop and the visitors’ desk</h2>
+<p>Rosalind sold two kinds of gloves in the spa town: simple ones for 2 crowns and fine ones for 8. She could have asked 9 for the fine ones. But then the people who loved fine gloves would have taken the simple pair instead.</p>
+<p>One summer the town opened a visitors’ desk. Adele sat there, and she had an eye for people. After a short chat she wrote a card: this shop, this pair, this price. Her cards were right. The visitors were pleased, and each shop paid Adele for being on them.</p>
+<p>Now Rosalind could offer everybody the right pair. Only one thing stood in her way. Visitors with a card could still walk in and buy from the shelf. As long as the shelf was good, she could not ask more on the card.</p>
+<p>When a third of her customers came with cards, she put thinner simple gloves on the shelf. They cost 1 crown. Hardly anybody wanted them, so the fine pair could now cost 8.50.</p>
+<p>When half of them came with cards, she took the simple pair off the shelf altogether. The fine gloves now cost 9, on the card and in the shop.</p>
+<p>Jolanda lived up on the hill and had never been to the desk. She stood before the shelf with her old gloves in her hand. “They cost 8 last year,” she said. “Are they better now?” Rosalind shook her head. “They are the same.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Adele’s desk</td><td>A digital platform with a lot of data</td></tr>
+<tr><td>The cards</td><td>Targeted ads, one for each buyer</td></tr>
+<tr><td>What the shops pay Adele</td><td>The advertising budget</td></tr>
+<tr><td>The shelf in the shop</td><td>The seller’s own website or store</td></tr>
+<tr><td>Visitors who could still buy from the shelf</td><td>“Showrooming”: look on the platform, buy elsewhere</td></tr>
+<tr><td>Jolanda, who pays more</td><td>Buyers outside the platform, hurt by its growth</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there is one shop. The full model has many sellers, and Adele picks the best one for each buyer. In the story prices rise as more visitors use the desk. The model treats the size of the platform as given and compares different sizes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Platforms such as Google, Amazon or Alibaba collect data and earn money with ads. The data can bring buyers and sellers together better. But they also give the platform power. The authors ask who gains, on the platform and off it.</p>
+<h3>What they did</h3><p>In their model a platform knows what each buyer likes. It asks every seller for an advertising budget and shows each buyer one product. Buyers can also go to the seller’s own shop. Looking around in more shops costs them a little effort. The authors work out which qualities and prices sellers choose in both places.</p>
+<h3>What they found</h3><p>The platform matches buyers and products well. A seller who does not pay is not seen there at all, so sellers pay a lot. To charge more on the platform, sellers make the offers in their own shops worse. The larger the platform, the stronger this effect. Every buyer then gets less, wherever they shop.</p>
+<h3>Why it matters</h3><p>Rules about data can change this. Showing buyers all prices for free makes sellers compete harder. Buyers also gain if sellers learn only which group a buyer belongs to and not the exact taste. In both cases the platform earns less. The paper is a model and has no data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each seller offers different qualities at different prices. Better quality costs more to make. Buyers differ in how much they value quality from each seller, and they do not know their own value exactly.</p>
+<p>The platform knows it exactly. A given share of buyers shops there. The others buy from the seller that they expect to like best.</p>
+<p>The authors look for an equilibrium: no seller can earn more with other offers, and buyers’ expectations are right. They compare sellers who are alike at the start.</p>
+<p>Two assumptions drive the result. Buyers believe that the ad shows the best seller for them, which is true in equilibrium. And looking further costs a little, so nobody checks a second shop.</p>
+<p>Then they change the rules one at a time: better informed buyers, free links with all prices, ads for groups, a platform that keeps some facts back, a larger platform and more sellers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">q<sub>L</sub> = v<sub>L</sub> − (s<sub>H</sub> / s<sub>L</sub>) · (v<sub>H</sub> − v<sub>L</sub>) · (1 + λ / (1 − λ))</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the quality of the simple product in the seller’s own shop. Start with the quality that would be best for the buyers who care less. Take away an amount that keeps the other buyers from switching to it. The larger the platform, the more is taken away. The result cannot go below zero.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>q<sub>L</sub></td><td>Quality of the simple product off the platform</td><td>1 at first in the story</td></tr>
+<tr><td>v<sub>L</sub>, v<sub>H</sub></td><td>How much the two kinds of buyers value quality</td><td>2 and 3</td></tr>
+<tr><td>s<sub>L</sub>, s<sub>H</sub></td><td>Share of each kind of buyer</td><td>One half each</td></tr>
+<tr><td>λ</td><td>Share of buyers on the platform</td><td>0, then 1/3, then 1/2</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0. Without a platform the simple gloves have quality 2 − 1 = 1. With a third of the buyers on it, they have 2 − 1.5 = 0.5. With half of them it is 2 − 2 = 0, so the simple pair disappears. The case with one seller and two kinds of buyers is the paper’s; the values are ours. We write v and s where the authors use θ and f.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What is left for people who love fine gloves</h2>
+<p style="max-width:66ch;margin-bottom:18px">Their gain (what the gloves are worth to them minus the price) by the share of buyers who use the platform. Our numbers with the paper’s formula:</p>
+<div class="dbar"><span style="flex:0 0 9em">Nobody on the platform</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1 crown</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One third</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.50 crowns</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One half</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0 crowns</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: when the platform grows, off-platform quality falls for all but the keenest buyers, and every buyer’s gain falls or stays at zero.</li>
+<li>At a given size, buyers on the platform get better matches and, as a group, are better off than the others. The same quality is even cheaper there.</li>
+<li>The platform earns the most by showing each buyer the seller that suits them best. Sellers give up nearly all of what they earn there.</li>
+<li>Even a tiny lead in knowledge over the buyers gives the platform a clear gain.</li>
+<li>If the platform also shows all shop prices for free, prices fall in both places and its income falls.</li>
+<li>If sellers learn only which seller a buyer likes best, and not how much, buyers gain. This needs an extra condition on how tastes are spread.</li>
+<li>More sellers do not save buyers. With very many sellers, buyers’ gains shrink to nothing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model is simple on purpose. Sellers are alike at the start, and each buyer sees one ad.</li>
+<li>The platform always knows exactly what buyers want. Real data are less perfect.</li>
+<li>The case in which the platform keeps back facts from buyers who already know something themselves is not solved.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result that nobody visits a second shop is strong. Where comparing prices online is really free, sellers have less power. The part on free price links points the same way.</li>
+<li>People choose here only what to buy. In the main model the size of the platform does not depend on whether people like it.</li>
+<li>There is no estimate of how large these effects are in a real market.</li>
+<li>We used the version of April 2023 on arXiv. The journal version may differ. We checked the first formula by hand, but not the other proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Platform</dt><dd style="margin:0 0 18px">A place, often online, that brings buyers and sellers together.</dd>
+<dt style="font-weight:600">Targeted advertising</dt><dd style="margin:0 0 18px">Ads chosen for each person by using data.</dd>
+<dt style="font-weight:600">Steering</dt><dd style="margin:0 0 18px">Guiding buyers to certain products.</dd>
+<dt style="font-weight:600">Showrooming</dt><dd style="margin:0 0 18px">Looking at a product in one place and buying it in another.</dd>
+<dt style="font-weight:600">Price discrimination</dt><dd style="margin:0 0 18px">Earning more from buyers who value a product more, for example with different versions.</dd>
+<dt style="font-weight:600">Information rent</dt><dd style="margin:0 0 18px">The gain that buyers keep because the seller does not know what they would pay.</dd>
+<dt style="font-weight:600">Search cost</dt><dd style="margin:0 0 18px">The effort of looking for another offer.</dd>
+<dt style="font-weight:600">Consumer surplus</dt><dd style="margin:0 0 18px">What a product is worth to buyers minus what they pay.</dd>
+<dt style="font-weight:600">Outside option</dt><dd style="margin:0 0 18px">What somebody gets if they say no.</dd>
+<dt style="font-weight:600">Cohort</dt><dd style="margin:0 0 18px">Here, a group of buyers who rank the sellers in the same order.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bergemann, D., & Bonatti, A. (2024). Data, competition, and digital platforms. American Economic Review, 114(8), 2553–2595. https://doi.org/10.1257/aer.20230478</div>
+<div class="cite" data-cite="bib">@article{bergemann2024data,
+  author  = {Bergemann, Dirk and Bonatti, Alessandro},
+  title   = {Data, Competition, and Digital Platforms},
+  journal = {American Economic Review},
+  volume  = {114},
+  number  = {8},
+  pages   = {2553--2595},
+  year    = {2024},
+  doi     = {10.1257/aer.20230478}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20230478" style="overflow-wrap:anywhere">10.1257/aer.20230478</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a formula survive people who play against it?</p><a href="../TA-0233/"><b>Manipulation-Robust Prediction</b></a><p style="font-size:17px;margin-top:4px">Another side of decisions made with data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people compare offers when it is a little work?</p><a href="../TA-0069/"><b>Comparison Friction: Experimental Evidence from Medicare Drug Plans</b></a><p style="font-size:17px;margin-top:4px">An experiment on the effort of comparing. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
