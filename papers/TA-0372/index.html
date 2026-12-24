@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Evaluation and Causal Inference With High-Dimensional Data | The Analogist</title>
+<meta name="description" content="To judge a program one must take other differences between people into account. But which, when there are hundreds? The paper shows how a computer can choose them and how to get honest margins of error all the same. The test case is a US retirement plan, which seems to add about $11,000 to the savings of those who join.">
+<meta property="og:title" content="Program Evaluation and Causal Inference With High-Dimensional Data | The Analogist">
+<meta property="og:description" content="To judge a program one must take other differences between people into account. But which, when there are hundreds? The paper shows how a computer can choose them and how to get honest margins of error all the same. The test case is a US retirement plan, which seems to add about $11,000 to the savings of those who join.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, Mathematical proof and savings data for 9,915 US households, 1991</p><h1>Program Evaluation and Causal Inference With High-Dimensional Data</h1><p>Alexandre Belloni, Victor Chernozhukov, Iván Fernández-Val and Christian Hansen. <i>Econometrica</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12723" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0372</p></div></section>
+<section class="line1">In one line: to judge a program one must take other differences between people into account. But which, when there are hundreds? The paper shows how a computer can choose them and how to get honest margins of error all the same. The test case is a US retirement plan, which seems to add about $11,000 to the savings of those who join.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Rubber tires and everything else</h2>
+<p>After the soapbox race in Oberau everybody was talking about rubber tires. The carts that had them were faster. “That proves it,” said the man who sold them.</p>
+<p>Hedda, who kept the list, was not so sure. The children with rubber tires also had fathers in the workshop. She began to write down what else could matter: the weight of the child, the length of the axle, the steepness of the lane, the grease, the wind. By Thursday she had a hundred and twelve things. There had been a hundred and thirty carts.</p>
+<p>She tried to take them all into account. It didn’t work. With that many reasons she could explain every single cart, even the one that lost a wheel, and nothing was left over for the tires.</p>
+<p>Her niece took two pencils. With the red one she marked what went together with a good time. With the blue one she marked what went together with having rubber tires. Most things got no mark at all.</p>
+<p>“And if you’ve missed one with the red?”</p>
+<p>“Then I may still have it in blue.”</p>
+<p>In the end there were seven things. Between carts that were alike in all seven, rubber tires were worth about two seconds.</p>
+<p>The man who sold them had said five.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Rubber tires</td><td>The program: a retirement savings plan</td></tr>
+<tr><td>Fathers in the workshop</td><td>Higher income, which goes with the plan and also with savings</td></tr>
+<tr><td>A hundred and twelve things for a hundred and thirty carts</td><td>Hundreds of possible control variables</td></tr>
+<tr><td>The red pencil</td><td>A model for the outcome</td></tr>
+<tr><td>The blue pencil</td><td>A model for who is offered the program</td></tr>
+<tr><td>One pencil makes up for the other</td><td>The formula that forgives small mistakes in either model</td></tr>
+<tr><td>Seven things</td><td>Sparsity: a few variables are enough</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The niece marks things by eye. In the paper a fixed rule does it, and the proof says how strict the rule has to be. A thing nobody wrote down, such as how much a family likes to save, gets no mark from either pencil.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Whoever compares people with and without a program must allow for other differences. With a few chosen variables one may forget something. With very many, the calculation becomes shaky or breaks down.</p>
+<h3>What they did</h3><p>The authors let a selection method called Lasso pick the variables that matter. Then they use a formula in which small selection mistakes hardly count. They prove that the margins of error are right even if the choice was not perfect.</p>
+<h3>What they found</h3><p>The example is the 401(k), a retirement plan that some US employers offer. Joining it adds about $10,200 to $11,300 to net financial assets on average, whether one offers the method 35, 311 or 1,756 variables. Without selection the result jumps to $17,500 with 311 variables. With 1,756 there is no usable result.</p>
+<h3>Why it matters</h3><p>Researchers no longer have to choose between a short list and a shaky result. The method is also a base for later work with other kinds of machine learning.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Joining the plan is a choice, and keen savers may join more often. So the authors use the offer. After taking income and other traits into account, they treat it as chance whether an employer offers a plan.</p>
+<p>Step one: Lasso builds two predictions, one for the outcome and one for who gets an offer. It drops variables that add little.</p>
+<p>Step two: a correction uses the actual misses of the first prediction, weighted by the second. If one prediction is slightly off, the result hardly changes. The authors call this orthogonality.</p>
+<p>Step three: the effect of the offer is divided by the share of people who join because of it. This gives the effect for those who join when they can.</p>
+<p>The key assumption is that a small number of variables, unknown in advance, is enough for good predictions. The offer must also be as good as random among similar households. Some economists have questioned this for the 401(k), as the paper notes.</p>
+<p>The method also gives the effect at every level of savings, with a margin that holds for the whole curve.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect of joining = effect of the offer on savings ÷ effect of the offer on joining</p>
+<p style="max-width:66ch;margin-bottom:24px">LATE = (α<sub>Y</sub>(1) − α<sub>Y</sub>(0)) / (α<sub>D</sub>(1) − α<sub>D</sub>(0))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>α<sub>Y</sub>(1) − α<sub>Y</sub>(0)</td><td>Difference in savings between households with and without an offer, traits taken into account</td><td>$7,848</td></tr>
+<tr><td>α<sub>D</sub>(1) − α<sub>D</sub>(0)</td><td>Difference in the share that joins</td><td>About 0.70 (our calculation)</td></tr>
+<tr><td>LATE</td><td>Effect on those who join because they can</td><td>$11,267</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The dollar numbers are the paper’s, with 1,756 possible variables. The number that matters is the 0.70. Three in ten households do not use the offer, so the effect on those who do must be larger than $7,848. Each α is calculated with the correction from step two.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does joining the plan add?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average effect on net financial assets in 1991 dollars. The number of possible control variables stands in brackets.</p>
+<div class="dbar"><span style="flex:0 0 9em">All variables used (35)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:66%"></i><span>$11,579</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Variables selected (35)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:62.4%"></i><span>$10,937</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All variables used (311)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$17,529</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Variables selected (311)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>$10,168</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Variables selected (1,756)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64.3%"></i><span>$11,267</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the effect and its margin of error are right in large samples even if the selection makes small mistakes, and even with more variables than people.</li>
+<li>With selection, the plan adds $10,168 to $11,267 to the savings of those who join. The standard errors are about $1,800 to $2,000.</li>
+<li>Without selection and with 311 variables, the result is $17,529 and the standard error is three times as large: $6,256.</li>
+<li>With 1,756 variables and no selection, the model thinks it knows for sure who gets an offer. Then no comparison is left.</li>
+<li>The plan adds little for households with low savings and much more for those with high savings.</li>
+<li>For the average effects the method keeps only 2 to 22 variables at a time. Most of them have to do with income.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A few variables must be enough. If hundreds matter a little, the proof does not cover it.</li>
+<li>The offer counts as random only among households that are alike in the recorded traits.</li>
+<li>The result holds for households that join because they are offered a plan.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data are from 1991, when the plans were still young. Today’s effect may be different.</li>
+<li>The outcome is net financial assets. It does not tell us whether families saved less elsewhere, for example in their homes.</li>
+<li>We read the main text on the method and the example in the arXiv version of January 2018. We did not check the proofs or the general theory in sections 5 and 6.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">401(k)</dt><dd style="margin:0 0 18px">A US retirement plan offered by an employer, with a tax advantage.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">A trait one takes into account to compare like with like.</dd>
+<dt style="font-weight:600">High-dimensional</dt><dd style="margin:0 0 18px">With very many variables, perhaps more than people.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that sets the weight of unhelpful variables to zero.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">The assumption that few variables are enough.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">A model that also learns the accidents in the data.</dd>
+<dt style="font-weight:600">Orthogonality</dt><dd style="margin:0 0 18px">A formula on which small mistakes in the first step have almost no effect.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that changes who joins but has no other link to the outcome.</dd>
+<dt style="font-weight:600">LATE</dt><dd style="margin:0 0 18px">The average effect for people who join because of the offer.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Belloni, A., Chernozhukov, V., Fernández-Val, I., & Hansen, C. (2017). Program evaluation and causal inference with high-dimensional data. Econometrica, 85(1), 233–298. https://doi.org/10.3982/ecta12723</div>
+<div class="cite" data-cite="bib">@article{belloni2017program,
+  author  = {Belloni, Alexandre and Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Hansen, Christian},
+  title   = {Program Evaluation and Causal Inference With High-Dimensional Data},
+  journal = {Econometrica},
+  volume  = {85},
+  number  = {1},
+  pages   = {233--298},
+  year    = {2017},
+  doi     = {10.3982/ecta12723}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12723" style="overflow-wrap:anywhere">10.3982/ecta12723</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does this also work with other learning methods?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">The same idea for forests, networks and more. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people treat the money in their retirement plan?</p><a href="../TA-0197/"><b>Mental Accounting in Portfolio Choice: Evidence from a Flypaper Effect</b></a><p style="font-size:17px;margin-top:4px">Mental accounts in 401(k) savings. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

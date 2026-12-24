@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sorted Effects Method | The Analogist</title>
+<meta name="description" content="An average effect can hide a lot. The paper proposes to calculate the effect for every person, line the effects up from smallest to largest, and show the whole line. For US women the average pay gap was about 20%, but it ranged from none at all to 40% and more.">
+<meta property="og:title" content="The Sorted Effects Method | The Analogist">
+<meta property="og:description" content="An average effect can hide a lot. The paper proposes to calculate the effect for every person, line the effects up from smallest to largest, and show the whole line. For US women the average pay gap was about 20%, but it ranged from none at all to 40% and more.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof and wage data for 32,523 US workers in 2015</p><h1>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</h1><p>Victor Chernozhukov, Iván Fernández-Val and Ye Luo. <i>Econometrica</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta14415" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0371</p></div></section>
+<section class="line1">In one line: an average effect can hide a lot. The paper proposes to calculate the effect for every person, line the effects up from smallest to largest, and show the whole line. For US women the average pay gap was about 20%, but it ranged from none at all to 40% and more.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eleven minutes on average</h2>
+<p>The new footbridge at Kaltenau was finished in May, and the paper wrote that it saved everyone eleven minutes on the way to the station.</p>
+<p>“Everyone?” said the postwoman, Ines. “Me it costs two.”</p>
+<p>She knew all the doors, so she asked at each one. How long did you walk before, how long now? She wrote the answers on slips of paper, one per door. In the evening she put the slips on the floor of the sorting room in a line, the smallest number at the window and the largest by the stove.</p>
+<p>Eleven was somewhere in the middle. By the stove it said twenty-six, twenty-four, twenty-four. At the window there were zeros, and two slips with a minus.</p>
+<p>Her colleague stepped along the line in his socks. “Who are these, by the stove?”</p>
+<p>Ines turned the slips over. On the back were the names. “Mill Lane. Mill Lane. The brickworks houses. Mill Lane.”</p>
+<p>“And at the window?”</p>
+<p>“All from this side of the river. And nearly all of them moved here in the last few years.”</p>
+<p>He thought for a moment. “So the paper is wrong.”</p>
+<p>“No,” said Ines. “It’s right on average. There’s just hardly anybody it’s right for.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The eleven minutes in the paper</td><td>The average effect</td></tr>
+<tr><td>One slip per door</td><td>The estimated effect for each person</td></tr>
+<tr><td>The line on the floor</td><td>The sorted effects</td></tr>
+<tr><td>Window and stove</td><td>The 10% least and the 10% most affected</td></tr>
+<tr><td>The names on the back</td><td>Classification: who the two groups are</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ines can ask people for their old and new times. Nobody can be asked what they would earn as a man. This number comes from a model, so every slip has a margin of error. The paper shows how to work it out for the whole line.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often report one number, such as an average pay gap. If the gap depends on marriage, job and schooling, that number may fit few people.</p>
+<h3>What they did</h3><p>The authors calculate the effect for every person in the data and sort the results. Then they compare the people at both ends of the line. They prove how to get margins of error for the whole line and for these comparisons.</p>
+<h3>What they found</h3><p>For full-time US workers in 2015, women earned about 20% less than men with the same recorded traits. Sorted, the gap runs from 40% less to 6.5% more. A second model gives 54% less to 14% more. Of the most affected women, 87% were married. Of the least affected, 28% were.</p>
+<h3>Why it matters</h3><p>The line shows at one glance how different people are, even in a model with hundreds of terms. The second step says who is hit hardest, which an average cannot do.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The wage model lets the gap depend on marriage, schooling, experience, region, job and industry, and on combinations of them. That makes 332 terms. No one could read the pattern off such a list.</p>
+<p>So one puts every woman’s traits into the model twice, once with the pay rule for women and once with the rule for men. The difference is her gap.</p>
+<p>Margins of error come from resampling with random weights, 500 times. They hold for the entire line at once. The comparison of the two ends takes into account that many traits are tested together.</p>
+<p>The key condition is that the effect changes smoothly from person to person and is not flat over a stretch. If it is flat, the proof does not hold. The authors advise testing the method on artificial data that look like one’s own, and they did so for this example.</p>
+<p>The sample has 18,137 men and 14,382 women, white and not Hispanic, aged 25 to 64, who worked full time nearly the whole year.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gap for one woman = log wage predicted by the rule for women − log wage predicted by the rule for men, both with her own traits</p>
+<p style="max-width:66ch;margin-bottom:24px">Δ(x) = g(1, w) − g(0, w), and the sorted effect Δ*(u) is the value below which a share u of all Δ(x) lie</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w</td><td>A woman’s traits, such as schooling, job and marriage</td><td>For example: married, sales job, 26 years of experience</td></tr>
+<tr><td>g(1, w), g(0, w)</td><td>Predicted log wage with these traits as a woman and as a man</td><td>2.9 and 3.2</td></tr>
+<tr><td>Δ(x)</td><td>Her pay gap</td><td>−0.3, roughly 30% less</td></tr>
+<tr><td>u</td><td>Position in the line</td><td>0.1 for the most affected tenth</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The wages here are our example. The number that matters is Δ*(0.1). If it is −0.3, one woman in ten faces a gap of about 30% or more, even if the average is −0.2.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who is hit hardest by the pay gap?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share among the 10% most and the 10% least affected women, second model, 2015.</p>
+<div class="dbar"><span style="flex:0 0 9em">Married: most affected</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>87%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Married: least affected</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32.2%"></i><span>28%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Sales or office job: most</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48.3%"></i><span>42%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Sales or office job: least</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21.8%"></i><span>19%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Management or profession: most</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:43.7%"></i><span>38%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Management or profession: least</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>67%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the whole line of sorted effects can be estimated with correct margins in large samples, and so can the traits of the people at both ends.</li>
+<li>Average gap after taking traits into account: about 20%. Without them it is 23%.</li>
+<li>The gap runs from −40% to +6.5% in the model for average wages, and from −54% to +14% in the model for the whole range of wages.</li>
+<li>The most affected women have twice as much possible work experience as the least affected: 26 against 13 years.</li>
+<li>Never-married women make up 4% of the most affected and 52% of the least affected.</li>
+<li>These differences remain clear when all traits are tested together: marriage, experience, high school as the highest degree, sales jobs and management jobs.</li>
+<li>Married women at the top of the pay scale for their traits have the largest gaps of all.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof fails where the effect is flat. A method that also works there is left for later.</li>
+<li>Most models of this kind describe differences. They show causes only under extra assumptions.</li>
+<li>In small samples the ends of the line can be off. The authors give a correction.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gap says what a model finds with the recorded traits. It does not say why married women earn less than comparable men.</li>
+<li>Only white, non-Hispanic full-time workers are in the sample. Women who left work or cut their hours are missing.</li>
+<li>“Experience” is age minus years of school. Time out of work is not taken off, and this may matter for mothers.</li>
+<li>We read the main text of the arXiv version of May 2018 and parts of the supplement, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Heterogeneous effects</dt><dd style="margin:0 0 18px">Effects that differ from person to person.</dd>
+<dt style="font-weight:600">Average partial effect</dt><dd style="margin:0 0 18px">The mean of all these effects.</dd>
+<dt style="font-weight:600">Sorted effects</dt><dd style="margin:0 0 18px">All effects in order, from smallest to largest.</dd>
+<dt style="font-weight:600">Classification analysis</dt><dd style="margin:0 0 18px">Comparing the most and the least affected people.</dd>
+<dt style="font-weight:600">Interaction</dt><dd style="margin:0 0 18px">When the effect of one trait depends on another.</dd>
+<dt style="font-weight:600">Quantile regression</dt><dd style="margin:0 0 18px">A model for low, middle and high values as well as the average.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing the data again and again to see how much a result moves.</dd>
+<dt style="font-weight:600">Glass ceiling</dt><dd style="margin:0 0 18px">A pay gap that grows toward the top.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Fernández-Val, I., & Luo, Y. (2018). The sorted effects method: Discovering heterogeneous effects beyond their averages. Econometrica, 86(6), 1911–1938. https://doi.org/10.3982/ecta14415</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2018sorted,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Luo, Ye},
+  title   = {The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages},
+  journal = {Econometrica},
+  volume  = {86},
+  number  = {6},
+  pages   = {1911--1938},
+  year    = {2018},
+  doi     = {10.3982/ecta14415}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta14415" style="overflow-wrap:anywhere">10.3982/ecta14415</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do women and men get equal pay for similar work?</p><a href="../TA-0226/"><b>Equal Pay for Similar Work</b></a><p style="font-size:17px;margin-top:4px">Pay gaps within firms and jobs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one find out who gains from a program?</p><a href="../TA-0305/"><b>Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, With an Application to Immunization in India</b></a><p style="font-size:17px;margin-top:4px">Sorting people by effect in an experiment, with machine learning. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
