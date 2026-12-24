@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvaging Falsified Instrumental Variable Models | The Analogist</title>
+<meta name="description" content="Researchers sometimes have several ways to measure the same effect, and the ways contradict each other. Then at least one assumption is wrong. This paper says what to do next: do not hide the problem and do not give up. Show the whole range of answers that remain possible if one bends the assumptions as little as necessary.">
+<meta property="og:title" content="Salvaging Falsified Instrumental Variable Models | The Analogist">
+<meta property="og:description" content="Researchers sometimes have several ways to measure the same effect, and the ways contradict each other. Then at least one assumption is wrong. This paper says what to do next: do not hide the problem and do not give up. Show the whole range of answers that remain possible if one bends the assumptions as little as necessary.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof and new calculations for four published studies</p><h1>Salvaging Falsified Instrumental Variable Models</h1><p>Matthew A. Masten and Alexandre Poirier. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17969" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0364</p></div></section>
+<section class="line1">In one line: researchers sometimes have several ways to measure the same effect, and the ways contradict each other. Then at least one assumption is wrong. This paper says what to do next: do not hide the problem and do not give up. Show the whole range of answers that remain possible if one bends the assumptions as little as necessary.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>What the ram weighs</h2>
+<p>The ram stood on the old scale in the barn and looked offended. Eighty-one kilos.</p>
+<p>Then Runa put the tape measure around his chest and looked at the table on the barn door. Ninety-six.</p>
+<p>“So one of them is broken,” said Emil, who wanted to buy.</p>
+<p>“Or both a little.”</p>
+<p>“Let’s take the middle. Eighty-eight and a half.”</p>
+<p>“The middle is right only if both are off by the same amount. Do you know that?” Emil did not. “If the scale is good, he weighs eighty-one. If the tape is good, ninety-six. If both are a little off, one too low and one too high, then something in between.”</p>
+<p>“And if both are off a lot?”</p>
+<p>“Then he weighs whatever he likes.” She scratched the ram behind the horn. “But I would start with as little broken as possible.”</p>
+<p>Emil wrote two numbers on the back of his hand, with a line between them. “You can’t pay a line,” he said.</p>
+<p>“No. But you can see how sure you are.”</p>
+<p>The ram stepped down. The pointer of the scale did not go back quite to zero.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The weight of the ram</td><td>The effect one would like to know</td></tr>
+<tr><td>Scale and tape measure</td><td>Two instruments</td></tr>
+<tr><td>Eighty-one and ninety-six</td><td>Estimates that contradict each other: the model is falsified</td></tr>
+<tr><td>As little broken as possible</td><td>The falsification frontier</td></tr>
+<tr><td>The line between the two numbers</td><td>The falsification adaptive set</td></tr>
+<tr><td>The pointer that does not go back</td><td>A hint, but no proof, of which instrument is bad</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A scale shows the weight directly. An instrument in economics is an outside influence that shifts the cause, and it is valid only if it affects the result in no other way.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An instrument helps to find causes. If roads were built along old railway lines, the lines can help to measure what roads do for trade. This works only if the old lines do not influence trade in another way.</p>
+<h3>What they did</h3><p>With several instruments one can check whether they give the same answer. If not, some assumption is false. Many researchers then report an average result all the same, or explain the contradiction away.</p>
+<h3>What they found</h3><p>The authors propose four steps. Measure how far the assumptions have to be bent until the contradiction is gone. Show all results that are possible with this smallest bending. Show the result for one particular bending. And show what happens if one bends more.</p>
+<h3>Why it matters</h3><p>In the basic model the second step is easy: calculate the effect with one instrument at a time, with the others as control variables. The range runs from the smallest to the largest value. For four well-known studies the direction of the results stays, but the size is often less certain than it seemed.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each instrument is allowed a small direct effect on the result. The paper looks for the smallest limits on these direct effects at which the data no longer contradict the model.</p>
+<p>There are many such combinations, because one can bend one assumption more and the other less. Together they form the falsification frontier.</p>
+<p>Each point on the frontier gives one value of the effect. All these values together form the falsification adaptive set. If the instruments agree, the set shrinks to a single number, the usual one.</p>
+<p>An instrument that hardly shifts the cause is left out, because its value would be mostly noise.</p>
+<p>The key assumption is that the effect is the same for all and that the true error is no larger than necessary. A second part of the paper allows effects that differ between people.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">range of the effect = from the smallest to the largest value, using one instrument at a time</p>
+<p style="max-width:66ch;margin-bottom:24px">The other instruments stay in the calculation as control variables.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>one instrument at a time</td><td>The effect if only this instrument is valid</td><td>0.18 with the plan of 1947, 0.42 with old exploration routes</td></tr>
+<tr><td>control variable</td><td>Something that is held constant in the comparison</td><td>The other instruments</td></tr>
+<tr><td>range</td><td>All answers that need only the smallest bending</td><td>0.18 to 0.42</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter are 0.18 and 0.42. Read roughly, 10% more highway within a city raises the weight of its exports by about 2% to 4%. The original study gave 0.39.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>One effect, several answers</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect of city highways on the weight of exports, 66 US regions, main specification. The third instrument, railways, was too weak on its own.</p>
+<div class="dbar"><span style="flex:0 0 9em">Plan of 1947 alone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42.9%"></i><span>0.18</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All three together (original)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92.9%"></i><span>0.39</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Exploration routes alone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.42</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: there is a simple range that shows how much a contradiction between instruments matters. No extra number has to be chosen for it.</li>
+<li>The usual result with all instruments together need not lie within this range. It can even be far away from it.</li>
+<li>Roads and trade: with all control variables the range is 0.18 to 0.69. The effect is probably positive, but its size is much less certain than in the original.</li>
+<li>The plough and gender roles: the direction stays. The effects are on average 22% smaller, apart from political positions, where they hardly change.</li>
+<li>Institutions and prosperity: in all variants the range lies above zero, but it is sometimes wide.</li>
+<li>Breakfast cereals: every variant of the model is rejected. In the one with the most control variables, customers react more strongly to prices than the usual result suggests, perhaps up to about three times.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The range is optimistic. It supposes that the assumptions are wrong only as far as necessary. More may be wrong.</li>
+<li>Instruments can also agree and all be wrong in the same way. Then the check notices nothing.</li>
+<li>How to choose the limit for weak instruments, and how to add the uncertainty from chance, is only partly settled.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The ranges are built from estimates and contain no margin for chance. The single estimates in the example of the roads are not statistically significant.</li>
+<li>We read the main text of the arXiv version of January 2020, not the proofs and appendices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside influence that shifts the cause but touches the result only through it.</dd>
+<dt style="font-weight:600">Falsified model</dt><dd style="margin:0 0 18px">A set of assumptions that the data contradict.</dd>
+<dt style="font-weight:600">Overidentification test</dt><dd style="margin:0 0 18px">A check of whether several instruments give the same answer.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that an instrument has no direct effect on the result.</dd>
+<dt style="font-weight:600">Two-stage least squares</dt><dd style="margin:0 0 18px">The usual way to calculate with instruments.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">An instrument that hardly shifts the cause.</dd>
+<dt style="font-weight:600">Falsification frontier</dt><dd style="margin:0 0 18px">The smallest bendings of the assumptions that remove the contradiction.</dd>
+<dt style="font-weight:600">Falsification adaptive set</dt><dd style="margin:0 0 18px">All values of the effect that belong to these smallest bendings.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Testing how much a result changes with the assumptions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Masten, M. A., & Poirier, A. (2021). Salvaging falsified instrumental variable models. Econometrica, 89(3), 1449–1469. https://doi.org/10.3982/ecta17969</div>
+<div class="cite" data-cite="bib">@article{masten2021salvaging,
+  author  = {Masten, Matthew A. and Poirier, Alexandre},
+  title   = {Salvaging Falsified Instrumental Variable Models},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {3},
+  pages   = {1449--1469},
+  year    = {2021},
+  doi     = {10.3982/ecta17969}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17969" style="overflow-wrap:anywhere">10.3982/ecta17969</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When can one trust an instrument?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">How strong an instrument must be before the usual test can be trusted. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Could a hidden cause turn the result around?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">Another way of testing how fragile a result is. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
