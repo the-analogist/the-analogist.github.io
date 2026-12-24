@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers | The Analogist</title>
+<meta name="description" content="For decades, belief in the “hot hand” in basketball was a textbook case of human error. The test behind that verdict had a hidden flaw that made streaks look weaker than they were. With the flaw removed, the same data show that players do get hot.">
+<meta property="og:title" content="Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers | The Analogist">
+<meta property="og:description" content="For decades, belief in the “hot hand” in basketball was a textbook case of human error. The test behind that verdict had a hidden flaw that made streaks look weaker than they were. With the flaw removed, the same data show that players do get hot.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A proof about coin flips, then a second look at 26 basketball players</p><h1>Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers</h1><p>Joshua B. Miller and Adam Sanjurjo. <i>Econometrica</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta14943" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0303</p></div></section>
+<section class="line1">In one line: for decades, belief in the “hot hand” in basketball was a textbook case of human error. The test behind that verdict had a hidden flaw that made streaks look weaker than they were. With the flaw removed, the same data show that players do get hot.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three flips a night</h2>
+<p>Ida and her brother Jon flipped a coin three times every evening to settle who would wash, who would dry, and who would take out the scraps.</p>
+<p>Ida kept a notebook. Whenever heads came up and there was another flip to go, she wrote down what followed. Before bed she worked out the evening’s share of heads and put it in the margin. At Easter she took the average of the margin. It was well below a half.</p>
+<p>“The coin dislikes repeating itself,” she said.</p>
+<p>Their aunt asked for the pencil. She drew up every evening the coin could give them, all eight. Two had nothing to write down. In three the margin said nought, in one a half, in two it said one.</p>
+<p>“Five twelfths,” she said. “From a perfectly honest coin.”</p>
+<p>Ida looked for the mistake and did not find it.</p>
+<p>“When heads follows heads, the good news crowds into one evening,” said her aunt. “And your margin counts each evening once.”</p>
+<p>Jon had been thinking about something else. “Last summer you said cousin Per was no better at ring toss after three hits than after three misses. You did it in this same notebook.”</p>
+<p>Ida turned back the pages. An honest coin would have looked worse after three hits. Per had come out even.</p>
+<p>“Then he was on fire,” said Jon, “and you told him he wasn’t.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>One evening of three flips</td><td>One player’s series of shots</td></tr>
+<tr><td>Writing down what follows heads</td><td>Picking the shots that come after a run of hits</td></tr>
+<tr><td>Averages in the margin</td><td>One hit rate per player, then the average of those</td></tr>
+<tr><td>Five twelfths</td><td>The bias: below the true chance, even for a fair coin</td></tr>
+<tr><td>Per, who came out even</td><td>Players whose equal hit rates hid a hot hand</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With a coin we know the true chance. A player’s chance has to be estimated, and it may drift for many reasons. The correction for players therefore rests on the comparison with a steady shooter who has the same overall hit rate.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Fans, players and coaches believe that a player who has just scored several times is more likely to score again. A famous study from 1985 found no sign of it. The belief became a standard example of how people see patterns in chance.</p>
+<h3>What they did</h3><p>The authors prove that the usual test is biased. Take a finite series of flips and look only at those that follow a streak of heads. The share of heads among them is expected to be below one half, even with a fair coin. They measure this bias, correct the 1985 study for it and test again.</p>
+<h3>What they found</h3><p>In the original numbers, players shot 3 percentage points better after three hits than after three misses. That could be chance. After the correction the gap is 13 points, and chance is an unlikely explanation.</p>
+<h3>Why it matters</h3><p>The old conclusion is turned around: believing in the hot hand is not an illusion as such. The same trap waits for anyone who looks for patterns after streaks in short series, for instance in share prices.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is a mathematical proof. It holds for any fixed chance of success and for streaks of any length that leaves room for more flips.</p>
+<p>The second part uses the 1985 experiment. Each of 26 university players took up to 100 shots from a distance where they would hit about half.</p>
+<p>For every player the authors work out how large the gap would look if the player were perfectly steady. They subtract this from the measured gap.</p>
+<p>As a check, they shuffle each player’s hits and misses into other orders. This test cannot suffer from the bias, and it gives the same answer.</p>
+<p>The key assumption for the test is that a steady player has the same chance at every shot.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">E[share of heads after heads] = (0 + 0 + 1 + 0 + ½ + 1) / 6 = 5/12</p>
+<p style="max-width:66ch;margin-bottom:24px">Three flips of a fair coin: the average over the six possible evenings that have something to write down.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>E[…]</td><td>The average one should expect</td><td>5/12, about 0.42</td></tr>
+<tr><td>0, ½, 1</td><td>The share of heads in one evening’s notes</td><td>one value for each possible series</td></tr>
+<tr><td>6</td><td>Series with at least one flip to record</td><td>two of the eight have none</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 5/12, which is less than 1/2. The bias shrinks when the series gets longer and grows with the length of the streak. With 100 flips and streaks of five, the expected share is still only 0.35.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much better after three hits than after three misses?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Gap in percentage points, 1985 experiment.</p>
+<div class="dbar"><span style="flex:0 0 9em">As first measured</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>+3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With the bias taken out</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>+13</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the bias removed, players hit 13 percentage points more often after three hits than after three misses (standard error 4.7).</li>
+<li>For a steady shooter who takes 100 shots and hits half, the test would show a gap of −8 points. So “no gap” was in truth a sign of streaks.</li>
+<li>After the correction, 19 of 25 players shot better on a hit streak. For five of them the evidence is strong even alone.</li>
+<li>A repeat study with Olympic players had shown −2 points. Corrected, it is about +18.</li>
+<li>In the three-point contest of the US professional league, 33 players over 28 years show a corrected gap of 8 points.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>That hot hands exist does not mean that people judge them well. Players and coaches may still see them too often or react too strongly.</li>
+<li>A few hits in a row are a weak signal of being hot, so the true effect is probably larger than the measured one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The main experiment has 26 players and shots without defenders. In a real match, opponents guard a hot player more closely.</li>
+<li>We read the version on arXiv, with the main text and part of the appendix. The web appendix was left out.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hot hand</dt><dd style="margin:0 0 18px">The idea that success makes further success more likely for a while.</dd>
+<dt style="font-weight:600">Fallacy</dt><dd style="margin:0 0 18px">A belief that seems right but is wrong.</dd>
+<dt style="font-weight:600">Streak</dt><dd style="margin:0 0 18px">Several equal results in a row.</dd>
+<dt style="font-weight:600">Selection bias</dt><dd style="margin:0 0 18px">An error caused by how the cases were picked.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The unit for differences between percentages.</dd>
+<dt style="font-weight:600">Permutation test</dt><dd style="margin:0 0 18px">A test that shuffles the order of the data many times.</dd>
+<dt style="font-weight:600">Law of small numbers</dt><dd style="margin:0 0 18px">The mistaken belief that short series look like long ones.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">A measure of how uncertain an estimate is.</dd>
+<dt style="font-weight:600">Conditional probability</dt><dd style="margin:0 0 18px">The chance of something, given that something else has happened.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Miller, J. B., & Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers. Econometrica, 86(6), 2019–2047. https://doi.org/10.3982/ecta14943</div>
+<div class="cite" data-cite="bib">@article{miller2018surprised,
+  author  = {Miller, Joshua B. and Sanjurjo, Adam},
+  title   = {Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers},
+  journal = {Econometrica},
+  volume  = {86},
+  number  = {6},
+  pages   = {2019--2047},
+  year    = {2018},
+  doi     = {10.3982/ecta14943}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta14943" style="overflow-wrap:anywhere">10.3982/ecta14943</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the eye judge a graph?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">Another case where a statistical habit was put to the test. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why thinking takes time</p><a href="../TA-0249/"><b>Speed, Accuracy, and the Optimal Timing of Choices</b></a><p style="font-size:17px;margin-top:4px">How the speed and the quality of decisions hang together. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonrandom Exposure to Exogenous Shocks | The Analogist</title>
+<meta name="description" content="A lottery can be fair and still leave some people far more exposed to its results than others. Those people may differ in other ways too. The remedy is to replay the lottery many times on a computer, find what each person could expect, and compare only the part that was luck.">
+<meta property="og:title" content="Nonrandom Exposure to Exogenous Shocks | The Analogist">
+<meta property="og:description" content="A lottery can be fair and still leave some people far more exposed to its results than others. Those people may differ in other ways too. The remedy is to replay the lottery many times on a computer, find what each person could expect, and compare only the part that was luck.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new method, tried on high-speed rail lines in 275 Chinese prefectures</p><h1>Nonrandom Exposure to Exogenous Shocks</h1><p>Kirill Borusyak and Peter Hull. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta19367" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0302</p></div></section>
+<section class="line1">In one line: a lottery can be fair and still leave some people far more exposed to its results than others. Those people may differ in other ways too. The remedy is to replay the lottery many times on a computer, find what each person could expect, and compare only the part that was luck.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Pancake plates</h2>
+<p>On Shrove Tuesday the village drew lots from a hat. The ten houses that were drawn put a plate of pancakes on the doorstep, and children could take one from each on their way home.</p>
+<p>In May the teacher, Mr. Falk, timed the sprint at the sports day. He found something. The children who had passed the most plates were the fastest.</p>
+<p>“Pancakes,” he said in the staff room. “And it was a lottery, so nobody can object.”</p>
+<p>The caretaker, Mrs. Holt, did object. “Marit lives past the mill,” she said. “She walks by thirty houses. Little Pål lives across the road.”</p>
+<p>“But the lots were drawn fairly.”</p>
+<p>“The houses were. The way home was not. Marit has run that road since she was six.”</p>
+<p>That evening she put all the house names back in the hat at her kitchen table. She drew ten, counted the plates each child would have passed, and put them back. She did it until the coffee was cold. In the end she had a number for every child: the plates of an ordinary year.</p>
+<p>Marit had passed four, and four was ordinary for her. Pål had passed one, and that was a lucky year.</p>
+<p>Mr. Falk looked at who had been luckier than usual, and at the running times. Then he put the pancakes out of his report.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The lots from the hat</td><td>Shocks that come at random</td></tr>
+<tr><td>The way home</td><td>Features that decide how exposed someone is</td></tr>
+<tr><td>Plates passed</td><td>The treatment, made of both luck and location</td></tr>
+<tr><td>Plates of an ordinary year</td><td>The expected treatment, averaged over many redraws</td></tr>
+<tr><td>Luckier than usual</td><td>The recentered treatment, which is luck alone</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mrs. Holt knew the exact rules of the draw. For railway lines nobody drew lots. The authors have to assume which lines could just as well have opened earlier or later, and the answer depends on that assumption.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many studies build a treatment from random events and fixed features. A railway line opens, and each town gains from it depending on where it lies. Even if the openings are random, the gains are not. Central towns nearly always gain more.</p>
+<h3>What they did</h3><p>The authors show that one number takes care of the whole problem: the treatment a unit could expect. To find it, one redraws the random events many times and takes the average. Then one subtracts it, or controls for it. They try this on new high-speed rail in China from 2007 to 2016.</p>
+<h3>What they found</h3><p>A simple comparison says that better rail access brought many more jobs, with an elasticity of 0.23. After the correction it is 0.08 and cannot be told apart from zero.</p>
+<h3>Why it matters</h3><p>Researchers often use such treatments, for instance with neighbors who got medicine or with rules for health insurance. The paper gives them a test and a repair. It also warns that the usual controls for geography may not be enough.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Market access says how easily a place can reach people in other places. It grows when new lines open nearby or far away.</p>
+<p>By 2016, 83 lines had opened. Another 66 were planned or being built. The authors swap the two groups among lines with the same number of links, which gives 1,999 alternative maps.</p>
+<p>For every prefecture they work out the average growth of market access over these maps. It is then subtracted from the real growth.</p>
+<p>The key assumption is that the timing of similar lines was as good as random. As a check, what is left after the correction no longer follows geography (p = 0.44).</p>
+<p>The alternative maps also give the uncertainty: one asks how unusual the real map looks among the others.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">x̃<sub>i</sub> = x<sub>i</sub> − μ<sub>i</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">The part of a treatment that was luck is the real treatment minus the one that could be expected.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>i</sub></td><td>The treatment that place i really got</td><td>growth of market access</td></tr>
+<tr><td>μ<sub>i</sub></td><td>The treatment it could expect</td><td>average over 1,999 alternative maps</td></tr>
+<tr><td>x̃<sub>i</sub></td><td>The recentered treatment</td><td>the surprise, up or down</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is μ. Suppose that each neighbor has a 30% chance of getting medicine. Someone with 10 neighbors can expect 3 treated ones, and someone with 2 can expect 0.6. (The two neighbor counts are our example.) Any difference between them that comes from this gap is not luck.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Did better rail access bring jobs?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Elasticity of employment to market access, with three ways of correcting for location.</p>
+<div class="dbar"><span style="flex:0 0 9em">No correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.23</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual geography controls</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57%"></i><span>0.13</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Recentered</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>0.08</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Controlling for expected growth</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>0.07</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the link between rail access and jobs falls from 0.23 (standard error 0.075) to 0.08 (standard error 0.097) once expected access is taken out.</li>
+<li>The first number would mean that rail explains almost half of the average growth in jobs. The second gives no clear sign of any effect.</li>
+<li>Places that could expect more access grew faster anyway. The coefficient on expected growth is 0.32.</li>
+<li>Controls for distance to Beijing, latitude and longitude bring the simple estimate only down to 0.13.</li>
+<li>Those same three features explain over 80% of the differences in access growth. So most of it was location.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs a rule for how the random events could have turned out. In a lottery it is known. Elsewhere it has to be assumed.</li>
+<li>The new lines carry passengers. Gains in some places may be offset by losses in others, which an average can hide.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The range for the corrected estimate is wide, from −0.25 to 0.34. It rules out neither a loss nor an effect as large as the first estimate.</li>
+<li>We read the author manuscript and left out the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">An event from outside that changes things.</dd>
+<dt style="font-weight:600">Exposure</dt><dd style="margin:0 0 18px">How strongly a unit is touched by an event.</dd>
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">An error that comes from leaving out something that matters.</dd>
+<dt style="font-weight:600">Expected treatment</dt><dd style="margin:0 0 18px">The average treatment over all the ways the draw could have gone.</dd>
+<dt style="font-weight:600">Recentering</dt><dd style="margin:0 0 18px">Taking the expected treatment away from the real one.</dd>
+<dt style="font-weight:600">Market access</dt><dd style="margin:0 0 18px">How easily a place can reach people and buyers elsewhere.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By what percentage one thing changes when another rises by 1%.</dd>
+<dt style="font-weight:600">Randomization inference</dt><dd style="margin:0 0 18px">Judging a result by comparing it with results from many redraws.</dd>
+<dt style="font-weight:600">Prefecture</dt><dd style="margin:0 0 18px">An administrative area in China, below the province.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Borusyak, K., & Hull, P. (2023). Nonrandom exposure to exogenous shocks. Econometrica, 91(6), 2155–2185. https://doi.org/10.3982/ecta19367</div>
+<div class="cite" data-cite="bib">@article{borusyak2023nonrandom,
+  author  = {Borusyak, Kirill and Hull, Peter},
+  title   = {Nonrandom Exposure to Exogenous Shocks},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {6},
+  pages   = {2155--2185},
+  year    = {2023},
+  doi     = {10.3982/ecta19367}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta19367" style="overflow-wrap:anywhere">10.3982/ecta19367</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When national changes hit places differently</p><a href="../TA-0274/"><b>Shift-Share Designs: Theory and Inference</b></a><p style="font-size:17px;margin-top:4px">Another common way of mixing outside shocks with local features. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What new highways do to cities</p><a href="../TA-0184/"><b>Changes in Transportation Infrastructure and Commuting Patterns in US Metropolitan Areas, 1960–2000</b></a><p style="font-size:17px;margin-top:4px">A study of roads that faces the same worry about location. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
