@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Inference and Graphical Representation in Regression Discontinuity Designs | The Analogist</title>
+<meta name="description" content="Many papers ask readers to see a sudden jump in a graph. How the graph is drawn changes what people see. With a few big dots, about one in four or five see a jump that is not there. With many small dots and no lines drawn through them, it is about one in twenty.">
+<meta property="og:title" content="Visual Inference and Graphical Representation in Regression Discontinuity Designs | The Analogist">
+<meta property="og:description" content="Many papers ask readers to see a sudden jump in a graph. How the graph is drawn changes what people see. With a few big dots, about one in four or five see a jump that is not there. With many small dots and no lines drawn through them, it is about one in twenty.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Experiments in which students, staff and 143 researchers looked at graphs and said whether they saw a jump</p><h1>Visual Inference and Graphical Representation in Regression Discontinuity Designs</h1><p>Christina Korting, Carl Lieberman, Jordan Matsudaira, Zhuan Pei and Yi Shen. <i>Quarterly Journal of Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/qje/qjad011" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0299</p></div></section>
+<section class="line1">In one line: many papers ask readers to see a sudden jump in a graph. How the graph is drawn changes what people see. With a few big dots, about one in four or five see a jump that is not there. With many small dots and no lines drawn through them, it is about one in twenty.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The meadow drawings</h2>
+<p>People in the parish had always said that an old chapel wall ran under the meadow. If so, the grass ought to be shorter on the far side of it, all at once.</p>
+<p>Berit and Jon measured the grass at a thousand places. In the evening each of them made a drawing of the same numbers.</p>
+<p>Berit put them together in eight big dots and drew a handsome line through each half. She hung it up in the parish hall. “There,” people said, and pointed at the middle, where the two lines did not meet. “There’s the wall.”</p>
+<p>Jon had made sixty small dots and no lines at all. They went up and down like a row of gnats. People stood in front of it for a while. “Hm,” they said. “I can’t say I see anything.”</p>
+<p>So on Saturday they dug. They dug all day, very neatly, and found a teaspoon.</p>
+<p>“But I saw it,” said the sexton, back in the hall, in front of Berit’s drawing. He could still see it.</p>
+<p>“You saw eight dots,” said Berit. She took it down herself. Then she asked Jon if he would draw the other meadow too, the one behind the mill.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The line where the wall should be</td><td>The cutoff, a point where a rule starts to apply</td></tr>
+<tr><td>Shorter grass on one side, all at once</td><td>A jump that would show the effect of the rule</td></tr>
+<tr><td>Berit’s eight big dots and two lines</td><td>A graph with large bins and fit lines</td></tr>
+<tr><td>Jon’s sixty small dots</td><td>A graph with small bins and no lines</td></tr>
+<tr><td>The day of digging</td><td>Knowing the truth, because the authors made the data themselves</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there was no wall. If there is a real but small jump, small dots make it easier to miss. So Berit’s kind of drawing also has an advantage, and one has to weigh the two kinds of mistakes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often study rules with a sharp limit, such as a prize for all who score above 50. If the rule has an effect, results should jump at the limit. Papers show this in a graph, and readers judge with their eyes. Nobody had tested well how good those eyes are.</p>
+<h3>What they did</h3><p>The authors made graphs in which they knew the truth. The data copied the shape of 11 published studies. They showed them to students, staff and local people, and to 143 researchers. Each person said whether there was a jump.</p>
+<h3>What they found</h3><p>Two choices matter most. A few wide groups of data make people see false jumps. Lines drawn through the points can do the same, though not in every test. The scale, a line at the limit and the spacing hardly matter.</p>
+<h3>Why it matters</h3><p>With good graphs, trained eyes are about as reliable as a strong statistical test at saying whether a jump exists. They are worse at saying how large it is. Researchers did only slightly better than others.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is an experiment. People were placed by chance in groups that saw different styles of graph.</p>
+<p>The authors picked 11 of 110 published studies by chance and built artificial data with a similar shape. The jump was zero or one of five sizes, up or down.</p>
+<p>Each person judged 11 graphs and could bet a small sum on each answer. Every graph was seen by one person only.</p>
+<p>The authors compare the answers with three common statistical tests run on the same data.</p>
+<p>A key assumption is that these 11 studies stand for the many others. A second set of artificial data, built in another way, gave very similar results.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Y = smooth(X) + d × [X ≥ 0] + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">How the authors made data in which the truth is known.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The result that is studied, such as income</td><td>height of the dots</td></tr>
+<tr><td>X</td><td>Distance from the limit</td><td>limit at 0</td></tr>
+<tr><td>d</td><td>The true jump at the limit</td><td>0, or 0.19 to 1.5 times the usual noise</td></tr>
+<tr><td>[X ≥ 0]</td><td>1 on one side of the limit and 0 on the other</td><td>switches the jump on</td></tr>
+<tr><td>noise</td><td>Chance ups and downs</td><td>taken from real studies</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is d. When d is 0, everyone who reports a jump has made a mistake. The share of such mistakes is the false alarm rate.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often a jump is seen where there is none</h2>
+<p style="max-width:66ch;margin-bottom:18px">False alarm rate. A lower number is better, as long as real jumps are still found.</p>
+<div class="dbar"><span style="flex:0 0 9em">Common test IK</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>22.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common test CCT</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>13.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Researchers’ eyes, small dots</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35%"></i><span>about 8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common test AK</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>about 6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Other people’s eyes, small dots</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>about 5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Eyes and test IK must agree</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>2.6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: small groups of data and no lines give the most reliable graphs. False alarms are then close to 5%.</li>
+<li>With large groups, false alarms rise to about 20% to 25%. In return, people miss fewer real jumps.</li>
+<li>Lines through the points raised false alarms to 17.5% in one round of the experiment, but only 5.2% in the next. So their effect is uncertain.</li>
+<li>Researchers looking at good graphs do about as well as the test called AK. Two other tests find more real jumps, and one of them gives far more false alarms.</li>
+<li>Eyes and tests make different false alarms. If both must agree, false alarms fall to 2.6% with the test called IK.</li>
+<li>For the size of a jump, a simple calculation beats the eye in all 11 kinds of data.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Only some choices were tested. Bands of uncertainty, colors and dot sizes were not.</li>
+<li>The advice rests on 11 kinds of data. Other data could behave differently.</li>
+<li>The authors could not find out how people see a jump. Following eye movements did not explain it.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>People judged quickly and without the text of a paper. Real readers have more to go on.</li>
+<li>The advice is about this one kind of graph. It may not hold for others.</li>
+<li>We read the arXiv version of January 2023 and not the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity design</dt><dd style="margin:0 0 18px">A method that compares people just above and just below a limit.</dd>
+<dt style="font-weight:600">Cutoff</dt><dd style="margin:0 0 18px">The limit where a rule starts to apply.</dd>
+<dt style="font-weight:600">Discontinuity</dt><dd style="margin:0 0 18px">A sudden jump in a line.</dd>
+<dt style="font-weight:600">Bin</dt><dd style="margin:0 0 18px">A small group of neighboring data points shown as one dot.</dd>
+<dt style="font-weight:600">Fit line</dt><dd style="margin:0 0 18px">A smooth line drawn through the points.</dd>
+<dt style="font-weight:600">Type I error</dt><dd style="margin:0 0 18px">A false alarm: seeing something that is not there.</dd>
+<dt style="font-weight:600">Type II error</dt><dd style="margin:0 0 18px">A miss: not seeing something that is there.</dd>
+<dt style="font-weight:600">Statistical test</dt><dd style="margin:0 0 18px">A rule for deciding whether a pattern is more than chance.</dd>
+<dt style="font-weight:600">Randomized experiment</dt><dd style="margin:0 0 18px">A study in which chance decides who gets which version.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Korting, C., Lieberman, C., Matsudaira, J., Pei, Z., & Shen, Y. (2023). Visual inference and graphical representation in regression discontinuity designs. Quarterly Journal of Economics, 138(3), 1977–2019. https://doi.org/10.1093/qje/qjad011</div>
+<div class="cite" data-cite="bib">@article{korting2023visual,
+  author  = {Korting, Christina and Lieberman, Carl and Matsudaira, Jordan and Pei, Zhuan and Shen, Yi},
+  title   = {Visual Inference and Graphical Representation in Regression Discontinuity Designs},
+  journal = {Quarterly Journal of Economics},
+  volume  = {138},
+  number  = {3},
+  pages   = {1977--2019},
+  year    = {2023},
+  doi     = {10.1093/qje/qjad011}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/qje/qjad011" style="overflow-wrap:anywhere">10.1093/qje/qjad011</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When the limit falls between whole numbers</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">The same method with data that come in steps, such as age in years. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Dots that stand for many people</p><a href="../TA-0268/"><b>On Binscatter</b></a><p style="font-size:17px;margin-top:4px">More on graphs made of grouped data, and how to draw them well. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
