@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M Equilibrium | The Analogist</title>
+<meta name="description" content="The classic theory of games assumes that people guess others correctly and never slip. Real players do neither. The authors ask for much less: better options are chosen more often, and wrong beliefs must not lead astray. That already explains a lot.">
+<meta property="og:title" content="M Equilibrium | The Analogist">
+<meta property="og:description" content="The classic theory of games assumes that people guess others correctly and never slip. Real players do neither. The authors ask for much less: better options are chosen more often, and wrong beliefs must not lead astray. That already explains a lot.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A mathematical model and laboratory experiments</p><h1>M Equilibrium: A Theory of Beliefs and Choices in Games</h1><p>Jacob K. Goeree and Philippos Louis. <i>American Economic Review</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20201683" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0257</p></div></section>
+<section class="line1">In one line: the classic theory of games assumes that people guess others correctly and never slip. Real players do neither. The authors ask for much less: better options are chosen more often, and wrong beliefs must not lead astray. That already explains a lot.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bench by the mill</h2>
+<p>Runa and Bo ate their lunch together, but they never arranged where. There were two benches: one by the mill and one at the harbor. Anyone who picked the wrong one ate alone.</p>
+<p>“You always go to the mill,” said Bo. “Nine times out of ten, I’d say.”</p>
+<p>Runa had kept a list, for fun. “Seven,” she said.</p>
+<p>“Only seven?”</p>
+<p>“Sometimes I feel like harbor. Sometimes I’m just not paying attention. And you?”</p>
+<p>“Eight, maybe.”</p>
+<p>“I had guessed six.”</p>
+<p>They chewed for a while. A duck came and went again.</p>
+<p>“So we were both wrong,” said Bo. “Do I have to do something differently now?”</p>
+<p>“Would you go to the harbor more often, now that you know it’s seven?”</p>
+<p>He thought about it. “No. The mill is still the better bet.”</p>
+<p>“And with six?”</p>
+<p>“Also the mill.”</p>
+<p>“With four?”</p>
+<p>“Then harbor. Then I’d have sat here alone for weeks and noticed that something was off.”</p>
+<p>Runa shook the crumbs from her lap. “So you may be wrong about me. Just not on the wrong side of five.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two benches</td><td>The options in a game</td></tr>
+<tr><td>Seven or eight times out of ten</td><td>Better options are chosen more often, but not always</td></tr>
+<tr><td>Nine instead of seven</td><td>A wrong belief without consequences</td></tr>
+<tr><td>On the wrong side of five</td><td>A belief that would change the ranking of the options</td></tr>
+<tr><td>Any number above five</td><td>A whole range of possible beliefs instead of a single point</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Runa and Bo want the same thing. In many games in the paper one player gains when the other loses. There it is harder to see which ranges fit together.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a Nash equilibrium everyone guesses the others correctly and then plays the best answer. In laboratory experiments this often fails. People guess wrong, slip, and do not all play alike.</p>
+<h3>What they did</h3><p>There are many repairs, each with its own special assumptions. The authors want to manage with as few as possible. Two are enough for them. Options that seem better are chosen more often. And beliefs may be wrong as long as they put the options in the right order.</p>
+<h3>What they found</h3><p>They call the result M equilibrium. It is a range of choices and beliefs, not a point.</p>
+<h3>Why it matters</h3><p>In experiments with simple games, average choices and beliefs in five variants all lie inside the predicted range. Several well-known models fail there. In harder games the theory shows that players with different beliefs can miss each other.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The theory compares only rankings. For each player it asks which option brings more, first according to the belief and then according to what the others really do. Both rankings must be the same.</p>
+<p>Then it asks whether the better options are also chosen more often. All combinations that pass form the predicted range.</p>
+<p>For the test, 16 people took part in each session. They played small games on the computer, each game for 8 or 15 rounds, always with a new partner.</p>
+<p>In every round they chose an option and stated what they expected of the other. One of the two, drawn at random, was paid.</p>
+<p>For harder games the authors sort the stated beliefs into groups by computer. They then look at what each group chose.</p>
+<p>The key assumption is that beliefs and choices have settled down. As a check, the pictures for five games look much the same with only the second half of the rounds.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">better according to the belief ⇔ better in reality, and better ⇒ chosen more often</p>
+<p style="max-width:66ch;margin-bottom:24px">The first part allows errors that do not matter. The second allows slips, but the worse option must be the rarer one.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>belief</td><td>What Bo expects of Runa</td><td>mill 9 out of 10</td></tr>
+<tr><td>reality</td><td>What Runa really does</td><td>mill 7 out of 10</td></tr>
+<tr><td>chosen more often</td><td>How often Bo picks the better bench</td><td>8 out of 10</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 5 out of 10. Above it, the mill is the better bet for Bo, and 9 and 7 are both above it. So his error has no consequences. This number belongs to our story. In every game the limit lies elsewhere.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Predicting a game from another game</h2>
+<p style="max-width:66ch;margin-bottom:18px">How often a model with one adjustable number beat pure chance, out of 12 tries</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple version of M equilibrium</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>11</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common model (logit)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in five related games, average choices and average beliefs all lie inside the range that M equilibrium predicts.</li>
+<li>Nash equilibrium and several newer models predict the same behavior in all five games. But choices and beliefs differed.</li>
+<li>Only 65 percent of choices were the best answer to the player’s own stated belief. By game and role it was between 55 and 75 percent.</li>
+<li>In one game 62 percent of choices lay in a region that the common logit model can never reach.</li>
+<li>The theory can be refuted. With three players and three options each, one predicted range covers less than half a percent of all possibilities.</li>
+<li>It also contains the results of several older models that had been thought unrelated.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors expect the theory to fail in some games, for example when fairness or fear of risk matter.</li>
+<li>A range predicts less sharply than a point. The authors see it as a starting point for adding more assumptions.</li>
+<li>In one of the harder games the overall average fits none of the predicted ranges. Only the groups with similar beliefs mostly do.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The games are small and the stakes are low. The paper does not test markets or politics.</li>
+<li>In the comparison of models, each player may be matched with the closest of several predictions. That helps the new model.</li>
+<li>We read the version of April 2021 on arXiv, not the printed article. We did not verify the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Game</dt><dd style="margin:0 0 18px">A situation in which my result also depends on what others do.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Everyone plays the best answer to what the others really do.</dd>
+<dt style="font-weight:600">Belief</dt><dd style="margin:0 0 18px">What a player expects the others to do.</dd>
+<dt style="font-weight:600">Best response</dt><dd style="margin:0 0 18px">The option that brings the most, given the belief.</dd>
+<dt style="font-weight:600">Monotonicity</dt><dd style="margin:0 0 18px">Better options are chosen more often than worse ones.</dd>
+<dt style="font-weight:600">Consequential unbiasedness</dt><dd style="margin:0 0 18px">Beliefs may be wrong, but they rank the options correctly.</dd>
+<dt style="font-weight:600">Rational expectations</dt><dd style="margin:0 0 18px">The assumption that beliefs are correct on average.</dd>
+<dt style="font-weight:600">Quantal response</dt><dd style="margin:0 0 18px">A model in which costly mistakes are rarer than cheap ones.</dd>
+<dt style="font-weight:600">Falsifiable</dt><dd style="margin:0 0 18px">A theory is falsifiable if data could show that it is wrong.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Goeree, J. K., & Louis, P. (2021). M equilibrium: A theory of beliefs and choices in games. American Economic Review, 111(12), 4002–4045. https://doi.org/10.1257/aer.20201683</div>
+<div class="cite" data-cite="bib">@article{goeree2021m,
+  author  = {Goeree, Jacob K. and Louis, Philippos},
+  title   = {M Equilibrium: A Theory of Beliefs and Choices in Games},
+  journal = {American Economic Review},
+  volume  = {111},
+  number  = {12},
+  pages   = {4002--4045},
+  year    = {2021},
+  doi     = {10.1257/aer.20201683}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20201683" style="overflow-wrap:anywhere">10.1257/aer.20201683</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When people overlook what others know</p><a href="../TA-0254/"><b>Sequential Cursed Equilibrium</b></a><p style="font-size:17px;margin-top:4px">Another way to describe players who reason imperfectly. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Fast or accurate</p><a href="../TA-0249/"><b>Speed, Accuracy, and the Optimal Timing of Choices</b></a><p style="font-size:17px;margin-top:4px">Why the same person chooses differently at different times. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

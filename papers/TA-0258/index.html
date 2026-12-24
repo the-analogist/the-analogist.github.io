@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Utility with Unobservable Alternatives | The Analogist</title>
+<meta name="description" content="Researchers often do not see everything people choose. They then put the rest into one box called “other”. This paper shows how much is lost that way, and how to look into the box a little without opening it.">
+<meta property="og:title" content="Random Utility with Unobservable Alternatives | The Analogist">
+<meta property="og:description" content="Researchers often do not see everything people choose. They then put the rest into one box called “other”. This paper shows how much is lost that way, and how to look into the box a little without opening it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model, applied to data from an experiment</p><h1>Random Utility with Unobservable Alternatives</h1><p>Haruki Kono, Kota Saito and Alec Sandroni. <i>American Economic Review</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20240712" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0258</p></div></section>
+<section class="line1">In one line: researchers often do not see everything people choose. They then put the rest into one box called “other”. This paper shows how much is lost that way, and how to look into the box a little without opening it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>What the other sixty do</h2>
+<p>The guesthouse on the island had 100 guests, and Nerea knew what 40 of them did all day. They took the boat to the seals. She sold the tickets.</p>
+<p>“And the other 60?” asked the new owner.</p>
+<p>“Swimming in the bay or walking up to the cape. Nobody buys a ticket for that.”</p>
+<p>“So we don’t know.”</p>
+<p>“We write ‘other’.”</p>
+<p>The owner wanted to build something, either changing huts or a hut at the cape. “Other” was no help.</p>
+<p>Nerea fetched the ticket book. “Here, the week with the jellyfish. The bay was closed. That week 75 took the boat every day.”</p>
+<p>“So 25 went to the cape.”</p>
+<p>“And when the bay is open, surely no more than that. So at least 35 swim.”</p>
+<p>She turned the pages. “And here the path was washed out. That week 50 took the boat.”</p>
+<p>“Then the other 50 swam.”</p>
+<p>“And with an open path no more than that. So at least 10 go to the cape.”</p>
+<p>The owner wrote it down. Between 35 and 50 swim, between 10 and 25 walk. “You never counted them,” he said.</p>
+<p>“No,” said Nerea. “I only wrote down what was closed.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Boat tickets</td><td>Choices that can be observed</td></tr>
+<tr><td>Swimming and walking</td><td>Options whose shares are missing</td></tr>
+<tr><td>“Other”</td><td>The usual lump category, the outside option</td></tr>
+<tr><td>Jellyfish week, washed-out path</td><td>Choice sets that lack one hidden option</td></tr>
+<tr><td>Surely no more than that</td><td>If an option is added, the others do not become more popular</td></tr>
+<tr><td>Between 35 and 50</td><td>Limits for a share that nobody has counted</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nerea assumes that the same kind of guests came every week. The paper needs this too. And real guests may be drawn to the cape because the bay beside it is full, which would break the rule.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A bus company knows its ticket sales. It does not know who drives and who walks. In data like this, researchers often combine everything unseen into one “outside option”.</p>
+<h3>What they did</h3><p>The standard model of choice says: each person has a ranking and picks the best of what is available. The authors ask how one can test this model when some shares are missing. And what is lost by lumping them together?</p>
+<h3>What they found</h3><p>They give a complete list of conditions that the data must meet. No condition on the list is superfluous. The lump category ignores most of the new conditions. So it can accept the model although the full data refute it.</p>
+<h3>Why it matters</h3><p>They also calculate limits for the hidden shares. In data from an experiment with 141 people the limits become much narrower than with the lump category. And they show which of two hidden options is more popular.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors know for each situation which options were available, but not how often some of them were chosen.</p>
+<p>They picture each ranking as a path through a network. Each step adds one option. The shares of people are then like water flowing along the paths.</p>
+<p>What flows into a group of nodes must flow out again. So even where a pipe is hidden, one can work out how much must have passed through all hidden pipes together. This sum must not be negative.</p>
+<p>The key assumption is that the mix of rankings is the same in every choice situation. For missing options this cannot be checked directly.</p>
+<p>As a test they take an experiment with five lotteries in which all choices are known. They first adjust the data slightly so that they fit the model. Then they hide two lotteries and see how well they can be narrowed down.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">hidden share of an option ≥ visible share without this option − visible share with it</p>
+<p style="max-width:66ch;margin-bottom:24px">If an option disappears and the visible ones gain, those people must have come from the hidden option. This is the simple version. The full version of the paper uses more conditions.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>hidden share</td><td>Guests who swim</td><td>at least 35</td></tr>
+<tr><td>visible share without it</td><td>Boat tickets when the bay is closed</td><td>75</td></tr>
+<tr><td>visible share with it</td><td>Boat tickets when everything is open</td><td>40</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 75 − 40 = 35. At least 35 guests must like swimming better than the boat, because they switch to it only when the bay is closed. In the same way 50 − 40 = 10 follows for the cape. The numbers are from our story.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide is the range for a hidden share?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our calculation from the paper’s table: menu with all five lotteries, in percentage points</p>
+<div class="dbar"><span style="flex:0 0 9em">Lump category “other”</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>12.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple comparison of menus</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>2.1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the authors give a complete test of the standard model of choice for data in which certain options are never counted. None of its conditions can be dropped.</li>
+<li>The lump category ignores all but the simplest of the new conditions. It can therefore approve data that contradict the model.</li>
+<li>In the experiment, the lump category says that each of the two hidden lotteries was chosen by 0 to 12.5 percent.</li>
+<li>With the simple comparison of menus we get 2.6 to 4.7 percent for one and 7.8 to 9.9 percent for the other. The true shares, 4.7 and 7.8, lie right at the edge.</li>
+<li>With the authors’ full method, one hidden lottery ranks clearly above the other in every menu except the one that contains only these two. With the lump category both look the same.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs data that already fit the model of choice. Otherwise the limits can be empty.</li>
+<li>The authors do not examine how the test behaves with small samples.</li>
+<li>The lump category must always hide the same options. If its content changes unnoticed, even less can be said.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The experiment has only 5 lotteries and 141 people. We do not learn how large the gain is with real market data.</li>
+<li>One must know which options each person had. This is often exactly what is missing.</li>
+<li>We read the fourth version on arXiv, from October 2025, not the printed article. We did not verify the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Random utility model</dt><dd style="margin:0 0 18px">Each person has a ranking. The shares reflect how common each ranking is.</dd>
+<dt style="font-weight:600">Choice set</dt><dd style="margin:0 0 18px">All options available in a situation, also called a menu.</dd>
+<dt style="font-weight:600">Outside option</dt><dd style="margin:0 0 18px">A lump category for everything that is not observed.</dd>
+<dt style="font-weight:600">Observable</dt><dd style="margin:0 0 18px">Something that appears in the data.</dd>
+<dt style="font-weight:600">Monotonicity</dt><dd style="margin:0 0 18px">If an option is added, no old option gains share.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">A lower and an upper limit for an unknown number.</dd>
+<dt style="font-weight:600">Network flow</dt><dd style="margin:0 0 18px">A quantity that moves along connections without being lost.</dd>
+<dt style="font-weight:600">Nonredundant</dt><dd style="margin:0 0 18px">No condition follows from the others.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">The data can be explained by the model.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kono, H., Saito, K., & Sandroni, A. (2026). Random utility with unobservable alternatives. American Economic Review, 116(8), 2850–2882. https://doi.org/10.1257/aer.20240712</div>
+<div class="cite" data-cite="bib">@article{kono2026random,
+  author  = {Kono, Haruki and Saito, Kota and Sandroni, Alec},
+  title   = {Random Utility with Unobservable Alternatives},
+  journal = {American Economic Review},
+  volume  = {116},
+  number  = {8},
+  pages   = {2850--2882},
+  year    = {2026},
+  doi     = {10.1257/aer.20240712}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20240712" style="overflow-wrap:anywhere">10.1257/aer.20240712</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Fast or accurate</p><a href="../TA-0249/"><b>Speed, Accuracy, and the Optimal Timing of Choices</b></a><p style="font-size:17px;margin-top:4px">What the time taken says about a choice. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What a missing variable does</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">How to deal with things one cannot see in the data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
