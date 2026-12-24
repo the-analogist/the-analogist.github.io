@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Binscatter | The Analogist</title>
+<meta name="description" content="Economists often replace a cloud of data points with a few averages. The picture looks simple, but it can mislead. This paper shows how many averages to draw, how to show doubt, and which common shortcut gives the wrong picture.">
+<meta property="og:title" content="On Binscatter | The Analogist">
+<meta property="og:description" content="Economists often replace a cloud of data points with a few averages. The picture looks simple, but it can mislead. This paper shows how many averages to draw, how to show doubt, and which common shortcut gives the wrong picture.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Statistical theory, and a second look at two published studies</p><h1>On Binscatter</h1><p>Matias D. Cattaneo, Richard K. Crump, Max H. Farrell and Yingjie Feng. <i>American Economic Review</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20221576" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0268</p></div></section>
+<section class="line1">In one line: economists often replace a cloud of data points with a few averages. The picture looks simple, but it can mislead. This paper shows how many averages to draw, how to show doubt, and which common shortcut gives the wrong picture.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The weather scarf</h2>
+<p>Oda was knitting the year into a scarf. Blue for cold days, yellow for mild, red for hot, one row for each day.</p>
+<p>By June it looked like a box of spilled buttons. Blue, red, blue, yellow, blue.</p>
+<p>“When did it get warm?” asked her grandson. She held it up to the window. Neither of them could say.</p>
+<p>She unpicked it. This time she took one color for each season: four broad bands. It was neat, and it told him nothing he did not know.</p>
+<p>“So when did it get warm?”</p>
+<p>She unpicked that as well, which he thought was very patient of her. Then she wrote the numbers on a sheet of paper, took the average of every fortnight, and started again.</p>
+<p>The blue ran on longer than he remembered. Then in three stripes it was gone.</p>
+<p>“Middle of April,” he said, with his finger on it.</p>
+<p>“Give or take,” said Oda. She had pencilled beside each stripe how much the days had jumped about.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>One row for each day</td><td>A plot of every data point</td></tr>
+<tr><td>Four broad bands</td><td>Too few bins: the shape disappears</td></tr>
+<tr><td>One stripe for each fortnight</td><td>A number of bins that suits the data</td></tr>
+<tr><td>The average color of a stripe</td><td>The average outcome in a bin</td></tr>
+<tr><td>The pencil notes</td><td>The confidence band</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Oda’s scarf has one variable, the date. The paper’s main warning is about plots that also adjust for other variables, and the scarf cannot show that.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A plot of a million data points is just a black cloud. So researchers sort the points into groups, called bins, and draw one average for each. This is a binned scatter plot, or binscatter. It is very common in economics.</p>
+<h3>What they did</h3><p>The authors study what such a plot really shows. They develop rules for drawing it and test them on two published studies.</p>
+<h3>What they found</h3><p>A common way to adjust for other variables is wrong. It first removes their effect from both variables and then draws the bins. This can change the shape and the range of the curve. The authors give a correct way.</p>
+<h3>Why it matters</h3><p>In one study, the corrected plot supports the original straight line. In the other it does not. The free software makes the better method easy to use.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A binscatter estimates a curve: the average outcome at each level of some variable. The dots are not data. They are estimates of points on that curve.</p>
+<p>The first question is how many bins to use. Few bins hide the shape. Many bins make the picture jump about. The authors derive the number that balances the two errors.</p>
+<p>The second question is how to hold other variables fixed. The authors put the bins and the other variables into one regression, instead of cleaning the variables first.</p>
+<p>The third question is doubt. They draw a band that contains the whole true curve with a chosen probability, such as 95%. If no straight line fits inside the band, the relation is not a straight line.</p>
+<p>The key assumption is that the other variables add to the outcome in a simple, straight-line way, whatever the level of the main variable. The authors show what the method estimates when this fails. Formal proofs are in the online appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">best number of bins = ∛(2 × roughness ÷ noise) × ∛(number of observations)</p>
+<p style="max-width:66ch;margin-bottom:24px">Result (7) of the paper, rounded up to a whole number. The rule is worked out from the data by the software.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>roughness</td><td>How much the true curve bends and climbs</td><td>B<sub>n</sub></td></tr>
+<tr><td>noise</td><td>How far single observations lie from the curve</td><td>V<sub>n</sub></td></tr>
+<tr><td>number of observations</td><td>The size of the data set</td><td>n</td></tr>
+<tr><td>best number of bins</td><td>How many averages to draw</td><td>J = 11 in the tax study</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the cube root. If the data set becomes eight times as large, the best number of bins only doubles, because 2 × 2 × 2 = 8. A much larger data set needs only a few more dots. The example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Common choices do not match the best number of bins</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of bins in the plot.</p>
+<div class="dbar"><span style="flex:0 0 9em">Default in a popular program</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>20</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Original tax study</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Tax study, best number</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>11</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Inventor study, best number</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>18</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the usual way to adjust a binscatter for other variables is only justified when the true relation is a straight line. Otherwise shape and range can be wrong.</li>
+<li>The first study looks at taxes and patents in the United States, with about 3,000 observations. The usual plot does not look straight. The corrected one does, and a straight line fits inside the 95% band.</li>
+<li>In that study a flat line does not fit inside the band. So the data reject the idea that taxes and patents are unrelated.</li>
+<li>The second study looks at top inventors and the size of their local cluster, with close to one million observations. It reported that a 1% larger cluster goes with about 0.07% more patents.</li>
+<li>The corrected plot rejects a straight line there. The relation is roughly flat for small clusters and rises steeply for large ones.</li>
+<li>With only five bins, the tax study could not even rule out that all averages are equal.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The band shows doubt about the average curve. It does not show how widely single observations spread. The authors point to other plots for that.</li>
+<li>The method covers averages. Medians and other parts of the distribution are treated in a separate paper.</li>
+<li>The number of bins that is best for the plot is too small for the usual error formulas. The authors correct for this when they draw the band.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A better plot is still not proof of cause. Clusters may be large because good inventors move there.</li>
+<li>The two studies were picked to show the method. They do not tell us how many published binscatters would change.</li>
+<li>We read the version of May 2024 on arXiv. We read the main text and did not verify the proofs in the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Scatter plot</dt><dd style="margin:0 0 18px">A picture with one point for each observation.</dd>
+<dt style="font-weight:600">Bin</dt><dd style="margin:0 0 18px">A group of observations with similar values of one variable.</dd>
+<dt style="font-weight:600">Binscatter</dt><dd style="margin:0 0 18px">A plot that shows the average outcome in each bin.</dd>
+<dt style="font-weight:600">Conditional mean</dt><dd style="margin:0 0 18px">The average outcome among observations with a given value of another variable.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">A variable that is held fixed so that it does not confuse the comparison.</dd>
+<dt style="font-weight:600">Residual</dt><dd style="margin:0 0 18px">What is left of a variable after the part explained by others is removed.</dd>
+<dt style="font-weight:600">Confidence band</dt><dd style="margin:0 0 18px">An area that contains the whole true curve with a chosen probability.</dd>
+<dt style="font-weight:600">Bias and variance</dt><dd style="margin:0 0 18px">Two kinds of error: being wrong on average, and jumping about by chance.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">The percent change in one thing that goes with a 1% change in another.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cattaneo, M. D., Crump, R. K., Farrell, M. H., & Feng, Y. (2024). On binscatter. American Economic Review, 114(5), 1488–1514. https://doi.org/10.1257/aer.20221576</div>
+<div class="cite" data-cite="bib">@article{cattaneo2024binscatter,
+  author  = {Cattaneo, Matias D. and Crump, Richard K. and Farrell, Max H. and Feng, Yingjie},
+  title   = {On Binscatter},
+  journal = {American Economic Review},
+  volume  = {114},
+  number  = {5},
+  pages   = {1488--1514},
+  year    = {2024},
+  doi     = {10.1257/aer.20221576}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20221576" style="overflow-wrap:anywhere">10.1257/aer.20221576</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When the scale has only a few steps</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">Another common method that needs care with error bars. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which controls belong in?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">How much could a missing variable change the answer? Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
