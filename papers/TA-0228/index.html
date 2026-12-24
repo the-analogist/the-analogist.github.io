@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-Optional Admissions | The Analogist</title>
+<meta name="description" content="Many US colleges no longer ask for test scores. Why would anyone choose to know less? This model gives a reason: colleges are criticized for whom they admit. Where no score is on the table, there is less to criticize. Some groups of students gain from this and others lose.">
+<meta property="og:title" content="Test-Optional Admissions | The Analogist">
+<meta property="og:description" content="Many US colleges no longer ask for test scores. Why would anyone choose to know less? This model gives a reason: colleges are criticized for whom they admit. Where no score is on the table, there is less to criticize. Some groups of students gain from this and others lose.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, A mathematical model of a college that chooses students while the public looks on</p><h1>Test-Optional Admissions</h1><p>Wouter Dessein, Alex Frankel and Navin Kartik. <i>American Economic Review</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20231407" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0228</p></div></section>
+<section class="line1">In one line: many US colleges no longer ask for test scores. Why would anyone choose to know less? This model gives a reason: colleges are criticized for whom they admit. Where no score is on the table, there is less to criticize. Some groups of students gain from this and others lose.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rowing trial</h2>
+<p>Coach Moen picked rowers for the town club. First came a trial, with 0 to 100 points. The results hung on the boathouse door.</p>
+<p>The town was sure that anyone above 40 belonged in a boat, and nobody below. The coach saw it differently. Those who had helped to build the boathouse should all row. From the big school across the lake, the coach wanted only people above 60.</p>
+<p>So there was trouble at the baker’s every week. “A builder with 25 points gets a seat, and a pupil with 55 does not?”</p>
+<p>The next year there was a new notice. “You may hand in your result, but you need not. Without a result, a builder counts as excellent. A pupil without a result counts as 60, and we take only those above 60.”</p>
+<p>No builder handed anything in. Pupils with 60 or less kept quiet too.</p>
+<p>The town was not stupid. “The builders have about 50 on average,” said the baker. “That will do. And the silent pupils have about 30. Right to leave them out.”</p>
+<p>Nobody complained. The coach had exactly the crew they wanted.</p>
+<p>Only Ida, a pupil with 57 points, was thinking. Last year, with all the results on the door, the coach would have given in and taken her.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Coach Moen</td><td>A college that chooses its students</td></tr>
+<tr><td>The town</td><td>Society: the public, alumni, courts or current students</td></tr>
+<tr><td>The results on the door</td><td>A rule that everyone must send in a test score</td></tr>
+<tr><td>The new notice</td><td>A rule under which scores are optional</td></tr>
+<tr><td>“Counts as 60”</td><td>The score that a college assumes when none is sent</td></tr>
+<tr><td>The talk at the baker’s</td><td>The cost of making choices that others disagree with</td></tr>
+<tr><td>The town works out the average</td><td>People are not fooled: they know that missing scores tend to be low</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The coach announces exactly how missing results are treated. Real colleges usually say only that no one will be at a disadvantage. The club also has room for everyone the coach wants. A real college has a limited number of places, so a place for one student can cost another theirs.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In 2019 about one third of the more than 900 US colleges on a common application form did not require test scores. In the season of 2021 to 2022 it was 95%, and most stayed with this after the pandemic. That is a puzzle. A college that gets the scores can always choose to give them little weight. So why refuse the information?</p>
+<h3>What they did</h3><p>The authors build a model. A college has its own wishes about whom to admit. Society has others. Whenever a decision goes against what society would want, given what is known, the college pays a price. Society does not blame it for collecting less information.</p>
+<h3>What they found</h3><p>Without scores there are fewer decisions that society can call wrong. Low and high scorers melt into one group, and people judge the average. If a college is free to choose how it treats missing scores, making them optional never hurts it, and often it helps. This is true even though nobody is fooled.</p>
+<h3>Why it matters</h3><p>Student groups that the college likes more than society does gain or stay the same. Groups for which the college is stricter lose or stay the same. Society gets an intake it likes less. But if a college must treat missing scores in a fixed way, the optional rule can also harm the college. That may help to explain why a few have gone back.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are no data here. The paper is a model with proofs and small examples in numbers.</p>
+<p>A student has traits that everyone can see, such as grades or a talent for fencing, and a test score that only the student knows. The college announces two things: which score it assumes when none is sent, and who is admitted. Students send in their score if it is higher than the assumed one.</p>
+<p>The key assumption is that society judges only the decision, using the information that is there. If people also blamed a college for not wanting to know the scores, the benefit would shrink. The authors take that as given and do not test it.</p>
+<p>Two extensions follow. In one, the college is no longer allowed to consider which group a student belongs to. In the other, two colleges compete for the same students.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">U = A · u<sub>c</sub>(x, t) − δ · d(x, t<sub>s</sub>, A)</p>
+<p style="max-width:66ch;margin-bottom:24px">What a decision is worth to the college is the value it sees in the student, if it admits them, minus the price of disagreement with society.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>U</td><td>What the decision is worth to the college</td><td></td></tr>
+<tr><td>A</td><td>1 if the student is admitted, 0 if not</td><td></td></tr>
+<tr><td>x</td><td>Traits that everyone sees</td><td>Grades, sports, family ties</td></tr>
+<tr><td>t</td><td>The test score</td><td>0 to 100 in the examples</td></tr>
+<tr><td>u<sub>c</sub></td><td>What the college itself thinks of the student</td><td></td></tr>
+<tr><td>t<sub>s</sub></td><td>The score that society reckons with; without a score, the average of those who sent none</td><td></td></tr>
+<tr><td>d</td><td>How strongly society disagrees with the decision</td><td>8 or 0 in the example</td></tr>
+<tr><td>δ</td><td>How much public pressure weighs on the college</td><td>Above 0</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the fall of d from 8 to 0. In the example, scores are spread evenly from 0 to 100, and society wants students above 40. If the college admits everyone and all scores are known, the average disagreement is 8. If no scores are known, society reckons with 50 for everyone. That is above 40, so it has no objection.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Hiding scores lowers the disagreement, whatever the college decides</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average disagreement in the paper’s example. Society wants to admit students with more than 40 points:</p>
+<div class="dbar"><span style="flex:0 0 9em">All admitted, scores known</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All admitted, scores hidden</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All rejected, scores known</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>18</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All rejected, scores hidden</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>10</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a college under public pressure can gain by knowing less. If it can freely decide how to treat missing scores, optional scores are never worse for it than required ones.</li>
+<li>Where the college is less strict than society, it either keeps to the old outcome or admits the whole group. Then only students with low scores gain, and nobody in the group loses.</li>
+<li>Where the college is stricter than society, students in the middle can lose. With required scores the college would have given in to the pressure and admitted them.</li>
+<li>More pressure can backfire. In one example, a college with little pressure rejects weak students from a favored group. With more pressure, it hides the scores and admits them all.</li>
+<li>If the assumed score is fixed, for example at the average for students with the same traits, required scores are better for a college in two cases: when pressure is low, or when it wants nearly the same as society.</li>
+<li>If a college may no longer consider group membership, it can become more attractive to ignore test scores altogether. In the model this can leave society worse off than before the ban.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of places is not limited in the model. With a fixed number, a gain for one group would have to be a loss for another.</li>
+<li>Students do not decide how much to study or where to apply. Their score is simply given.</li>
+<li>The model does not explain why colleges make test scores optional and not, say, essays. The authors suspect that scores are easier for outsiders to compare.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows that public pressure can be a reason. It does not measure how often it is the real one. The authors name others, such as better places in rankings.</li>
+<li>Words like “gain” and “lose” refer only to being admitted. The model does not ask whether students do well at the college later.</li>
+<li>We read the proofs but did not verify them. We used the version of November 2024 on arXiv, which may differ in details from the journal.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Test-optional</dt><dd style="margin:0 0 18px">A rule under which applicants may send in a test score but need not.</dd>
+<dt style="font-weight:600">Test-blind</dt><dd style="margin:0 0 18px">A rule under which a college does not look at test scores at all.</dd>
+<dt style="font-weight:600">Imputation</dt><dd style="margin:0 0 18px">Filling in a missing number with an assumed one.</dd>
+<dt style="font-weight:600">Social pressure</dt><dd style="margin:0 0 18px">Here: the price a college pays when others disagree with its decisions.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">Someone who draws the right conclusions from all clues, also from silence.</dd>
+<dt style="font-weight:600">Threshold</dt><dd style="margin:0 0 18px">The score above which a student is admitted.</dd>
+<dt style="font-weight:600">Affirmative action</dt><dd style="margin:0 0 18px">Rules that take membership of a disadvantaged group into account.</dd>
+<dt style="font-weight:600">Adverse selection</dt><dd style="margin:0 0 18px">When an offer attracts mainly those whom one wants least.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">Announcing a rule and keeping to it, even when a different choice looks better later.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dessein, W., Frankel, A., & Kartik, N. (2025). Test-optional admissions. American Economic Review, 115(9), 3130–3170. https://doi.org/10.1257/aer.20231407</div>
+<div class="cite" data-cite="bib">@article{dessein2025test,
+  author  = {Dessein, Wouter and Frankel, Alex and Kartik, Navin},
+  title   = {Test-Optional Admissions},
+  journal = {American Economic Review},
+  volume  = {115},
+  number  = {9},
+  pages   = {3130--3170},
+  year    = {2025},
+  doi     = {10.1257/aer.20231407}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20231407" style="overflow-wrap:anywhere">10.1257/aer.20231407</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do students choose a subject?</p><a href="../TA-0143/"><b>College-Major Choice to College-Then-Major Choice</b></a><p style="font-size:17px;margin-top:4px">What happens after admission. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gets held back at work?</p><a href="../TA-0224/"><b>Talent Hoarding in Organizations</b></a><p style="font-size:17px;margin-top:4px">Another case of information that is kept quiet. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
