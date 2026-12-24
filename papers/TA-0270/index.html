@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy-Preserving Methods for Sharing Financial Risk Exposures | The Analogist</title>
+<meta name="description" content="Banks keep their risks secret, so nobody can see how much risk there is in total. This paper shows a simple way to add up secret numbers. Everyone learns the exact total, and nobody learns another bank’s number.">
+<meta property="og:title" content="Privacy-Preserving Methods for Sharing Financial Risk Exposures | The Analogist">
+<meta property="og:description" content="Banks keep their risks secret, so nobody can see how much risk there is in total. This paper shows a simple way to add up secret numbers. Everyone learns the exact total, and nobody learns another bank’s number.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, A method from cryptography, shown on public data from three US banks</p><h1>Privacy-Preserving Methods for Sharing Financial Risk Exposures</h1><p>Emmanuel A. Abbe, Amir E. Khandani and Andrew W. Lo. <i>American Economic Review</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.102.3.65" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0270</p></div></section>
+<section class="line1">In one line: banks keep their risks secret, so nobody can see how much risk there is in total. This paper shows a simple way to add up secret numbers. Everyone learns the exact total, and nobody learns another bank’s number.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three boats and the lobsters</h2>
+<p>There were fewer lobsters in the bay each year. Three boats fished it, and no skipper would say how many they had landed.</p>
+<p>“I only want the sum,” said the harbor master.</p>
+<p>“So the others can work out mine? No.”</p>
+<p>It was the schoolteacher who had them stand on the quay a few steps apart. Each was to whisper a number to each of the others, any number, the sillier the better.</p>
+<p>Then each took their own catch, added the numbers they had heard, and took away the numbers they had whispered.</p>
+<p>“Now call it out.”</p>
+<p>“Three,” said the first skipper, who had plainly landed more than three.</p>
+<p>“Forty-three.”</p>
+<p>“Minus six,” said the third, and the others laughed.</p>
+<p>The teacher wrote it on the harbor wall in chalk. Three and forty-three, less six.</p>
+<p>“Forty,” said the harbor master. “Forty in a week, from this whole bay.”</p>
+<p>Nobody laughed at that. They looked at the wall, and then at the water.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The skippers</td><td>Banks and other financial firms</td></tr>
+<tr><td>The catch</td><td>A secret number, such as the size of risky loans</td></tr>
+<tr><td>The whispered numbers</td><td>Random numbers that pairs of banks exchange</td></tr>
+<tr><td>The number called out</td><td>The scrambled value that each bank publishes</td></tr>
+<tr><td>Forty in a week</td><td>The total risk in the system</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With whole numbers called out like this, a wild guess might still be narrowed down. The paper’s version counts like a clock that starts again at a fixed limit, and this hides each number completely.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Before the crisis of 2007 to 2009, large firms did not have to report how much they had borrowed or how much risk they held. They saw such data as trade secrets. So nobody could watch the total grow.</p>
+<h3>What they did</h3><p>The authors take a tool from cryptography, the science of secret messages. It lets several parties calculate something together without showing each other their inputs.</p>
+<h3>What they found</h3><p>They give simple recipes for sums and for correlations. In the first, random numbers are added and taken away again, so they cancel in the total. The authors prove that nothing leaks except the total.</p>
+<h3>Why it matters</h3><p>The authors argue that banks could then publish total risk quickly and safely. Whether banks would take part, and tell the truth, is not tested.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each pair of banks exchanges random numbers in private. Each bank adds the numbers it received to its own secret and subtracts those it gave away. Then it publishes the result.</p>
+<p>Every random number is added once and subtracted once. So the published values add up to the true total. Each published value alone looks like pure chance.</p>
+<p>The authors prove this. They also give three recipes for correlations, which show whether two firms’ positions move together. Two of these need a neutral helper who learns nothing of use.</p>
+<p>As an example they use property loans of Bank of America, JPMorgan and Wells Fargo from June 1986 to December 2010. These numbers are public, so the reader can check the result.</p>
+<p>The key assumption is that everyone follows the recipe. Nobody cheats, and no banks work together to uncover another’s number.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">published value = own secret + numbers received − numbers given away</p>
+<p style="max-width:66ch;margin-bottom:24px">All sums start again from zero at a fixed limit, as hours do on a clock. With three parties and secrets between 0 and 1, the limit is 3.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>own secret</td><td>The number the party wants to hide</td><td>0.1 for party 1</td></tr>
+<tr><td>numbers received</td><td>Random numbers whispered by the others</td><td>1.1 and 0.3</td></tr>
+<tr><td>numbers given away</td><td>Random numbers whispered to the others</td><td>1.4 and 2.1</td></tr>
+<tr><td>published value</td><td>What everybody may see</td><td>1.0</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.6. In the authors’ example the published values are 1.0, 1.1 and 1.5. They add up to 3.6. Past the limit of 3 the count starts again, which leaves 0.6. That is exactly 0.1 + 0.2 + 0.3, the sum of the secrets.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The published values hide the secrets but keep their total</h2>
+<p style="max-width:66ch;margin-bottom:18px">The authors’ example with three parties. The three published values add up to 3.6, which counts as 0.6.</p>
+<div class="dbar"><span style="flex:0 0 9em">Party 1, secret</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>0.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Party 1, published</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>1.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Party 2, secret</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>0.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Party 2, published</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>1.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Party 3, secret</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>0.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Party 3, published</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a group can calculate the exact sum of its members’ secret numbers. Each member learns the total and nothing more about the others.</li>
+<li>The recipe for sums works for any group of three or more. The authors say that even several thousand members would take very little time.</li>
+<li>With the bank data, the total from the scrambled values is the same as the true total. The scrambled values themselves look like noise.</li>
+<li>A measure of how concentrated a market is takes two rounds of the same recipe. Correlations need one of the three longer recipes.</li>
+<li>Similar methods were already in use. In 2008, 1,200 farmers in Denmark took part in a sugar beet auction of this kind. It took about half an hour.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method cannot show whether a bank’s number is true. The authors say that inspections and penalties are still needed.</li>
+<li>The recipes do not cover members who break the rules or work together. The authors say that other versions could.</li>
+<li>If members can guess the others’ numbers in another way, for example from published accounts, the method does not change that.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The third point above is ours. A total can itself reveal something. In a group of three, two banks that compare notes can work out the third bank’s number.</li>
+<li>The authors expect banks to join by choice, because it costs little and brings benefits. The paper gives no test of this.</li>
+<li>One author was also investment chief of a private firm and advised a US government office on financial risk. The paper itself says so.</li>
+<li>We read the version of November 2011 on arXiv. It is longer than the printed article, so some parts may not appear there.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Systemic risk</dt><dd style="margin:0 0 18px">The danger that trouble in some firms brings down the whole financial system.</dd>
+<dt style="font-weight:600">Leverage</dt><dd style="margin:0 0 18px">How much a firm has borrowed compared with its own money.</dd>
+<dt style="font-weight:600">Cryptography</dt><dd style="margin:0 0 18px">The science of keeping messages and data secret.</dd>
+<dt style="font-weight:600">Secure multi-party computation</dt><dd style="margin:0 0 18px">Calculating a result together without showing the inputs.</dd>
+<dt style="font-weight:600">Protocol</dt><dd style="margin:0 0 18px">A fixed list of steps that all parties follow.</dd>
+<dt style="font-weight:600">Modulo</dt><dd style="margin:0 0 18px">Counting that starts again at a limit, like hours on a clock.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">A measure of how closely two things move together.</dd>
+<dt style="font-weight:600">Trade secret</dt><dd style="margin:0 0 18px">Business knowledge that a firm protects by not telling anyone.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abbe, E. A., Khandani, A. E., & Lo, A. W. (2012). Privacy-preserving methods for sharing financial risk exposures. American Economic Review, 102(3), 65–70. https://doi.org/10.1257/aer.102.3.65</div>
+<div class="cite" data-cite="bib">@article{abbe2012privacy,
+  author  = {Abbe, Emmanuel A. and Khandani, Amir E. and Lo, Andrew W.},
+  title   = {Privacy-Preserving Methods for Sharing Financial Risk Exposures},
+  journal = {American Economic Review},
+  volume  = {102},
+  number  = {3},
+  pages   = {65--70},
+  year    = {2012},
+  doi     = {10.1257/aer.102.3.65}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.102.3.65" style="overflow-wrap:anywhere">10.1257/aer.102.3.65</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How private should public data be?</p><a href="../TA-0238/"><b>An Economic Analysis of Privacy Protection and Statistical Accuracy as Social Choices</b></a><p style="font-size:17px;margin-top:4px">The trade between privacy and accuracy in official statistics. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What your data does for a platform</p><a href="../TA-0237/"><b>Data, Competition, and Digital Platforms</b></a><p style="font-size:17px;margin-top:4px">Who gains when personal data is shared. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
