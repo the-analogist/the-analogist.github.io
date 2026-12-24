@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determination of Pareto Exponents in Economic Models Driven by Markov Multiplicative Processes | The Analogist</title>
+<meta name="description" content="In many places a few are very large and most are small: fortunes, firms, cities. One known cause is growth in percent, year after year, until something starts again from zero. This paper gives an equation for how heavy the top end is, when growth also depends on a type that can change.">
+<meta property="og:title" content="Determination of Pareto Exponents in Economic Models Driven by Markov Multiplicative Processes | The Analogist">
+<meta property="og:description" content="In many places a few are very large and most are small: fortunes, firms, cities. One known cause is growth in percent, year after year, until something starts again from zero. This paper gives an equation for how heavy the top end is, when growth also depends on a type that can change.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical result about growth by percentages</p><h1>Determination of Pareto Exponents in Economic Models Driven by Markov Multiplicative Processes</h1><p>Brendan K. Beare and Alexis Akira Toda. <i>Econometrica</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17984" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0328</p></div></section>
+<section class="line1">In one line: in many places a few are very large and most are small: fortunes, firms, cities. One known cause is growth in percent, year after year, until something starts again from zero. This paper gives an equation for how heavy the top end is, when growth also depends on a type that can change.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The wisteria walls</h2>
+<p>Every house in Lindenau had a wisteria on the wall. Each year a vine grew by a few percent, more on the sunny side of the street and less in the shade. And each winter the storms tore some of them down. Then old Marta came and planted a new one, exactly one meter long.</p>
+<p>Her apprentice measured them all in the spring. “It is not fair,” he said. “Most are two or three meters. And then there is the one at the pharmacy.”</p>
+<p>“How many are longer than ten meters?”</p>
+<p>He counted on his list. “Thirty.”</p>
+<p>“Then nine or so are longer than twenty.”</p>
+<p>He counted again. There were nine. He looked at her as if she had cheated.</p>
+<p>“And of those nine, two or three are longer than forty,” said Marta. “It goes on like that. You only need to know the storms and the growth.”</p>
+<p>“Is the pharmacy such a good wall?”</p>
+<p>“It has sun, and it had sixty winters of luck. But many houses change. Someone builds a tower across the street, and the sun is gone.” She picked up her ladder. “If that happened more often, you would find fewer giants.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A vine</td><td>A household or a firm, with its size</td></tr>
+<tr><td>Growth in percent</td><td>Random growth in proportion to size</td></tr>
+<tr><td>Sun and shade</td><td>Types that differ in average growth</td></tr>
+<tr><td>The storm and the new vine</td><td>Death or closure, and a new start at a fixed size</td></tr>
+<tr><td>Thirty, then nine, then two or three</td><td>A Pareto tail: each doubling cuts the share by the same factor</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Marta knows the rule from experience. The paper proves it, and it holds only for the largest sizes, not for the whole list. In real life wages also add to wealth, and those do not grow in percent.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When something grows by random percentages, a few units become very large. If the units also start again from time to time, the sizes settle into a stable pattern. At the top this pattern is often a Pareto tail, named after the economist who saw it in incomes.</p>
+<h3>What they did</h3><p>For a single kind of unit, the shape of the tail was already known. But fortunes do not all grow alike. Some people earn high returns for years, and then things change. The authors let each unit have a type, such as fast or slow, which can switch from one period to the next.</p>
+<h3>What they found</h3><p>They find one equation that gives the shape of the tail. It needs only the chances of switching type, the chances of survival, and the spread of the growth rates. Under a mild condition it also tells which types are found at the very top.</p>
+<h3>Why it matters</h3><p>The tail becomes heavier if units survive longer, grow faster, face more spread in growth, or keep their type for longer.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is mathematical. There are no data.</p>
+<p>Each unit has a size and a type. In every period the type may change. Then the unit either survives and grows by a random percentage, or starts again at size one.</p>
+<p>The authors study the pattern of sizes after a very long time, when it no longer changes.</p>
+<p>They show that the main result holds even for growth rates that move in fixed steps. A sharper version needs growth rates without such steps.</p>
+<p>The key assumptions are that every type can be reached from every other type, and that a new start is possible. Growth must be in proportion to size. The authors expect that the result also holds when this is only nearly true for the largest units, but they leave the proof for later.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">survival chance × average of (growth factor)<sup>α</sup> = 1</p>
+<p style="max-width:66ch;margin-bottom:24px">This is the simple case with one type. The number α that solves it tells how fast the tail thins out. With several types, the same balance is written with a table of numbers, one for each switch.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>survival chance</td><td>The chance of not starting again in a period</td><td>0.95</td></tr>
+<tr><td>growth factor</td><td>New size divided by old size</td><td>on average about 1.03 for the fast type</td></tr>
+<tr><td>α</td><td>The Pareto exponent; lower means more giants</td><td>1.7 to 2.56</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is α. In the authors’ example it is about 1.7 for a unit that always grows fast. By our own arithmetic, the share above a high mark then falls to about 0.31 each time the mark is doubled. At α = 2.56 it falls to about 0.17.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many remain when the mark is doubled</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the units above a high mark that are also above twice that mark. Our arithmetic from the two ends of the authors’ example.</p>
+<div class="dbar"><span style="flex:0 0 9em">Fast units stay fast</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>31%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Types switch every period</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>17%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the exponent of the upper tail is the one positive solution of a single equation. The equation joins switching, survival and growth.</li>
+<li>The equation has at most one such solution. It surely has one if growth rates have no extreme outliers and some type can grow while it stays the same.</li>
+<li>A negative solution, if there is one, describes the lower tail, the pattern among the very small.</li>
+<li>In the example with a fast and a slow type, α rises from about 1.7 to about 2.56 as the chance of switching goes from 0 to 1. More switching means fewer giants.</li>
+<li>In the same example, almost all of the largest units are of the fast type if types rarely change. With constant switching it is half.</li>
+<li>If growth comes in fixed steps, the tail can wobble around the Pareto line. The slope of the line is still right.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of types must be finite.</li>
+<li>Types that can never be left, such as a lasting illness, are not covered.</li>
+<li>The paper gives the tool and points to other papers that use it. It has no application of its own.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The equation describes the end state. It does not say how long an economy needs to get there.</li>
+<li>We read the January 2022 version on arXiv and left out the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Pareto tail</dt><dd style="margin:0 0 18px">A pattern where each doubling of size cuts the number of units by the same factor.</dd>
+<dt style="font-weight:600">Pareto exponent</dt><dd style="margin:0 0 18px">The number that says how fast the tail thins out.</dd>
+<dt style="font-weight:600">Multiplicative growth</dt><dd style="margin:0 0 18px">Growth by a percentage of the present size.</dd>
+<dt style="font-weight:600">Markov chain</dt><dd style="margin:0 0 18px">A process where the next step depends only on the present state.</dd>
+<dt style="font-weight:600">Reset</dt><dd style="margin:0 0 18px">A new start at a fixed size.</dd>
+<dt style="font-weight:600">Stationary distribution</dt><dd style="margin:0 0 18px">The pattern of sizes that no longer changes over time.</dd>
+<dt style="font-weight:600">Spectral radius</dt><dd style="margin:0 0 18px">A number that says how strongly a table of numbers can stretch things.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Beare, B. K., & Toda, A. A. (2022). Determination of Pareto exponents in economic models driven by Markov multiplicative processes. Econometrica, 90(4), 1811–1833. https://doi.org/10.3982/ecta17984</div>
+<div class="cite" data-cite="bib">@article{beare2022determination,
+  author  = {Beare, Brendan K. and Toda, Alexis Akira},
+  title   = {Determination of {Pareto} Exponents in Economic Models Driven by {Markov} Multiplicative Processes},
+  journal = {Econometrica},
+  volume  = {90},
+  number  = {4},
+  pages   = {1811--1833},
+  year    = {2022},
+  doi     = {10.3982/ecta17984}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17984" style="overflow-wrap:anywhere">10.3982/ecta17984</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why some countries produce more</p><a href="../TA-0079/"><b>Human Capital and the Wealth of Nations</b></a><p style="font-size:17px;margin-top:4px">Another model in which small differences add up over time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Large and small cities</p><a href="../TA-0139/"><b>Inequality and City Size</b></a><p style="font-size:17px;margin-top:4px">How unequal wages are in cities of different size. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

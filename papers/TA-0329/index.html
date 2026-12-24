@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk and Optimal Policies in Bandit Experiments | The Analogist</title>
+<meta name="description" content="Websites, shops and health programs can learn while they work: try an option, watch the result, choose again. How much should they try, and when should they stop? This paper works out the best possible rule. A popular rule used today often loses about twice as much, because it keeps trying for too long.">
+<meta property="og:title" content="Risk and Optimal Policies in Bandit Experiments | The Analogist">
+<meta property="og:description" content="Websites, shops and health programs can learn while they work: try an option, watch the result, choose again. How much should they try, and when should they stop? This paper works out the best possible rule. A popular rule used today often loses about twice as much, because it keeps trying for too long.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical method for experiments that learn as they go</p><h1>Risk and Optimal Policies in Bandit Experiments</h1><p>Karun Adusumilli. <i>Econometrica</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta21075" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0329</p></div></section>
+<section class="line1">In one line: websites, shops and health programs can learn while they work: try an option, watch the result, choose again. How much should they try, and when should they stop? This paper works out the best possible rule. A popular rule used today often loses about twice as much, because it keeps trying for too long.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A new tune for the ice rink</h2>
+<p>For forty winters the ice rink had played the same waltz. Mr. Brand knew exactly how many people it brought. In November his niece gave him a new record with trumpets.</p>
+<p>The season had sixty evenings. On the first one with the trumpets, fewer people came than for the waltz.</p>
+<p>“So that is that,” said the ticket girl.</p>
+<p>“One evening is weather,” said Mr. Brand, and he played it again.</p>
+<p>His brother ran the rink across the river and had the same record. He was a careful man. Even in weeks when the trumpets did well, he put the waltz on every few evenings, to be fair to both.</p>
+<p>“What do you learn from that?” asked Mr. Brand. “You have known the waltz since you were born.”</p>
+<p>In January the trumpets fell behind again, by about as much as on the first evening. This time Mr. Brand put the record back in its cover, and it stayed there.</p>
+<p>“In November you gave it another chance,” said the ticket girl.</p>
+<p>“In November there were fifty-nine evenings left to use what I found out.”</p>
+<p>His brother went on switching until the ice melted.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The waltz</td><td>An option with a known result</td></tr>
+<tr><td>The trumpets</td><td>A new option with an unknown result</td></tr>
+<tr><td>Sixty evenings</td><td>An experiment with a fixed length</td></tr>
+<tr><td>Playing on after a bad evening</td><td>Exploring: paying a little to learn</td></tr>
+<tr><td>The brother</td><td>A common rule that explores too much</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mr. Brand decides by feeling. The paper computes the exact line between going on and stopping. And with two new records at once the choice is harder: then trying one can also teach something about the other.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An ordinary experiment first tests and then decides. An experiment of the “bandit” kind does both at once: with every round it may choose the option that looks best so far. This saves losses, but it needs a rule.</p>
+<h3>What they did</h3><p>Many rules exist, and by the usual theoretical yardstick several of them look equally good. The author looks more closely, at cases where the options differ only a little, so that the choice is hard. There the loss of each rule can be computed, and so can the smallest loss that any rule can have.</p>
+<h3>What they found</h3><p>The best rule follows from an equation that a computer can solve. It needs only two facts per option: how often it was tried, and how much it brought. The popular rule called Thompson sampling often loses about twice as much as the best one. Another simple rule comes close if it is tuned well.</p>
+<h3>Why it matters</h3><p>The author shows this on two examples from practice, a new website and a choice of pictures for a news story.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is mathematical. The two examples use numbers from real cases to run the rules on a computer.</p>
+<p>Each option gives a random reward with an unknown average. The experiment has a fixed number of rounds. The loss is the reward missed by not choosing the better option every time.</p>
+<p>The author studies two goals. One is a small average loss, given a first guess about the options. The other is a small loss in the worst case.</p>
+<p>The paper shows that with many rounds, almost any kind of reward behaves like the well-known bell curve. So one solution serves many cases.</p>
+<p>The key assumption is that the differences between the options are small compared with the noise. If they are large, every sensible rule finds the better option soon. A simulation suggests that the results are also good for a limited number of rounds.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of an option now = what it is expected to bring + what trying it teaches for later</p>
+<p style="max-width:66ch;margin-bottom:24px">The best rule picks the option with the highest sum. The second part shrinks as the end comes closer.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>what it is expected to bring</td><td>The average, given all results so far</td><td>the trumpets’ visitors minus the waltz’s</td></tr>
+<tr><td>what trying it teaches</td><td>How much later losses fall by knowing more</td><td>large in November, small at the end</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 0.373. For one new option against a known one, no rule can keep its worst loss below 0.373 × the spread of the rewards × the square root of the number of rounds.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The worst-case loss of four rules</h2>
+<p style="max-width:66ch;margin-bottom:18px">Example of a new website, with the smallest possible loss set to 100. We computed the values from the percentages in the paper; 110 is the upper end of a range.</p>
+<div class="dbar"><span style="flex:0 0 9em">Best possible rule</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>100</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">MOSS, well tuned</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>up to 110</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Thompson sampling</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>about 180</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">MOSS, as in textbooks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 210</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the smallest possible loss, and the rule that reaches it, can be found by solving one equation on a computer.</li>
+<li>With one new option, Thompson sampling generally has about twice the average loss of the best rule.</li>
+<li>A small change helps this rule: when the new option is ahead, always choose it. That lowers the average loss by 15 to 20%.</li>
+<li>With one new option, the best rule tries it for a while even after poor results. It becomes stricter with time, and once it drops the option it never comes back.</li>
+<li>The simple rule MOSS does badly in its textbook form. If it is tuned as the author proposes, its worst loss is within 7 to 10% of the best in the website example.</li>
+<li>In the example with two pictures for a news story, the tuned rule comes within 15% of the smallest average loss.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For the worst case, the paper proves only that no rule can do better than the bound. The author believes that the bound can be reached, but leaves the proof open.</li>
+<li>When knowledge about one option also says something about another, simple rules of this type can fail.</li>
+<li>Finding the hardest case is much more work with more than two options.</li>
+<li>The number of rounds is known in advance. The author treats other cases in an appendix.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The best rule for average loss needs a first guess about the options. If this guess is poor, the advantage may be smaller.</li>
+<li>We read the May 2025 version on arXiv and left out the longer proofs and the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bandit experiment</dt><dd style="margin:0 0 18px">An experiment that chooses again after each result. The name comes from slot machines.</dd>
+<dt style="font-weight:600">Exploration</dt><dd style="margin:0 0 18px">Trying an option to learn about it.</dd>
+<dt style="font-weight:600">Exploitation</dt><dd style="margin:0 0 18px">Using the option that looks best now.</dd>
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">The reward missed by not always choosing the best option.</dd>
+<dt style="font-weight:600">Thompson sampling</dt><dd style="margin:0 0 18px">A rule that picks each option with the chance that it is the best one.</dd>
+<dt style="font-weight:600">Bayes risk</dt><dd style="margin:0 0 18px">The average loss, given a first guess about the options.</dd>
+<dt style="font-weight:600">Minimax risk</dt><dd style="margin:0 0 18px">The loss in the worst case, made as small as possible.</dd>
+<dt style="font-weight:600">MOSS</dt><dd style="margin:0 0 18px">A rule that picks the option with the highest hopeful estimate.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Adusumilli, K. (2025). Risk and optimal policies in bandit experiments. Econometrica, 93(3), 1003–1029. https://doi.org/10.3982/ecta21075</div>
+<div class="cite" data-cite="bib">@article{adusumilli2025risk,
+  author  = {Adusumilli, Karun},
+  title   = {Risk and Optimal Policies in Bandit Experiments},
+  journal = {Econometrica},
+  volume  = {93},
+  number  = {3},
+  pages   = {1003--1029},
+  year    = {2025},
+  doi     = {10.3982/ecta21075}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta21075" style="overflow-wrap:anywhere">10.3982/ecta21075</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Trying out people one has not tried before</p><a href="../TA-0041/"><b>Hiring as Exploration</b></a><p style="font-size:17px;margin-top:4px">The same idea applied to choosing whom to invite for an interview. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What to look at next</p><a href="../TA-0266/"><b>Optimal Dynamic Allocation of Attention</b></a><p style="font-size:17px;margin-top:4px">A theory of how to divide attention while learning. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
