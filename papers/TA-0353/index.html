@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistent Probabilistic Social Choice | The Analogist</title>
+<meta name="description" content="Two reasonable demands on a voting rule cannot be met together if the rule must name winners without chance. If chance may help, exactly one rule meets both. It uses a lottery only when no option beats all the others.">
+<meta property="og:title" content="Consistent Probabilistic Social Choice | The Analogist">
+<meta property="og:description" content="Two reasonable demands on a voting rule cannot be met together if the rule must name winners without chance. If chance may help, exactly one rule meets both. It uses a lottery only when no option beats all the others.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof; no data</p><h1>Consistent Probabilistic Social Choice</h1><p>Florian Brandl, Felix Brandt and Hans Georg Seedig. <i>Econometrica</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta13337" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0353</p></div></section>
+<section class="line1">In one line: two reasonable demands on a voting rule cannot be met together if the rule must name winners without chance. If chance may help, exactly one rule meets both. It uses a lottery only when no option beats all the others.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three records for breakfast</h2>
+<p>The hostel had three records and nine people on the breakfast shift. They voted on every pair. Tango beat waltz by six to three. Waltz beat march by six to three. “So tango,” said the cook, and put it on.</p>
+<p>“March beats tango,” said Irma. “Also six to three.”</p>
+<p>The cook lifted the needle again. “That can’t be.”</p>
+<p>“It can. They go round in a circle.” She took a die out of the drawer. “One and two, tango. Three and four, waltz. Five and six, march. Every morning anew.”</p>
+<p>“And if one of them beat both others?”</p>
+<p>“Then we would play that one, and the die would stay in the drawer.”</p>
+<p>A week later the cook brought another recording of the march, with a little more drum. “Now there are four records. So the marches get more mornings.”</p>
+<p>“No,” said Irma. “It’s still a march. The two of them share the five and the six.”</p>
+<p>“Who gets which?”</p>
+<p>“Ask the shift which march they prefer.” The cook asked. Eight wanted the drum. After that nobody ever heard the old one, but tango and waltz had exactly as many mornings as before.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The three records</td><td>The alternatives</td></tr>
+<tr><td>Six to three in every pair</td><td>The majority margins</td></tr>
+<tr><td>The circle</td><td>The Condorcet paradox</td></tr>
+<tr><td>The die</td><td>A maximal lottery</td></tr>
+<tr><td>A record that beats both others</td><td>A Condorcet winner, chosen without chance</td></tr>
+<tr><td>The second march shares the five and the six</td><td>Composition-consistency</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the breakfast shift the circle is perfectly even, so all three get the same chance. With uneven majorities the rule gives uneven chances.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Majorities can go round in a circle: A beats B, B beats C, and C beats A. Then it is unclear who has won. For more than two hundred years people have argued about what a good voting rule should do.</p>
+<h3>What they did</h3><p>The authors take two demands. First: if two groups of voters accept the same result, it should also be right for both groups together. Second: adding a near copy of one option must not change the chances of the other options, and the copies share their part fairly.</p>
+<h3>What they found</h3><p>They prove that no rule without chance can meet both demands. With chance there is exactly one, proposed by Peter Fishburn in 1984. It looks for a lottery that no other option or lottery beats by an expected majority.</p>
+<h3>Why it matters</h3><p>If one option beats every other option in pairs, it wins for certain. Chance comes in only when there is no such option.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model counts what share of voters has each ranking. A rule turns these shares into one or several lotteries over the options.</p>
+<p>For every pair one takes the majority margin: the share that prefers the first minus the share that prefers the second.</p>
+<p>The margins can be read as a game between two players in which one wins what the other loses. The best mixed strategy in this game is the lottery. This is why such a lottery always exists and can be computed quickly.</p>
+<p>The key assumption is that voters’ rankings are strict and that all voters count the same. The rule must also be decisive: cases with several possible lotteries must be rare exceptions.</p>
+<p>As a check the authors remove their demands one after another and show each time a different rule that would then be possible.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">expected majority of the lottery p against any other lottery q ≥ 0</p>
+<p style="max-width:66ch;margin-bottom:24px">p is maximal if this holds for every q.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>p</td><td>The chosen lottery over the options</td><td>A maximal lottery</td></tr>
+<tr><td>q</td><td>Any other lottery, or a single option</td><td>All possibilities</td></tr>
+<tr><td>majority margin</td><td>Share for the first minus share for the second option</td><td>From −1 to 1</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example from the paper: 5/6 of the voters put option a first and 1/6 option b. The rule chooses a for certain. A rule that draws one voter by lot would choose b in one case out of six.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much is left to chance?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Chance of winning for the option that 5/6 of voters put first (Example 1 of the paper).</p>
+<div class="dbar"><span style="flex:0 0 9em">Maximal lottery</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One voter drawn by lot</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83.3%"></i><span>83%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: only one rule with chance meets both demands, and it is the rule of maximal lotteries.</li>
+<li>Without chance no rule meets both demands.</li>
+<li>If an option beats every other in pairs, it is chosen for certain.</li>
+<li>The lottery is nearly always unique, for example whenever the number of voters is odd.</li>
+<li>Drawing one voter by lot, a well-known alternative, meets the first demand but not the second in full.</li>
+<li>Options that everybody finds worse than some other option never get a chance.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Whether people accept chance in a decision depends on the occasion. The authors think of small groups that choose again and again, and call a lottery for a high political office highly controversial.</li>
+<li>Voters may gain by not stating their true ranking. This is impossible if there is an option that beats all others.</li>
+<li>The proof needs at least four possible options.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We read the main text and not the long proofs in the appendix.</li>
+<li>The die in the story is our own example, not one from the paper.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social choice</dt><dd style="margin:0 0 18px">The theory of how a group turns many wishes into one decision.</dd>
+<dt style="font-weight:600">Condorcet winner</dt><dd style="margin:0 0 18px">An option that beats every other option in a vote between two.</dd>
+<dt style="font-weight:600">Condorcet paradox</dt><dd style="margin:0 0 18px">Majorities that go round in a circle.</dd>
+<dt style="font-weight:600">Majority margin</dt><dd style="margin:0 0 18px">By how much one option is ahead of another.</dd>
+<dt style="font-weight:600">Lottery</dt><dd style="margin:0 0 18px">A result that gives each option a certain chance.</dd>
+<dt style="font-weight:600">Maximal lottery</dt><dd style="margin:0 0 18px">A lottery that no other beats by an expected majority.</dd>
+<dt style="font-weight:600">Random dictatorship</dt><dd style="margin:0 0 18px">One voter is drawn by lot, and this voter’s first choice wins.</dd>
+<dt style="font-weight:600">Zero-sum game</dt><dd style="margin:0 0 18px">A game in which one wins what the other loses.</dd>
+<dt style="font-weight:600">Clone</dt><dd style="margin:0 0 18px">An option that voters rank right next to another one.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A demand that a rule must meet.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Brandl, F., Brandt, F., & Seedig, H. G. (2016). Consistent probabilistic social choice. Econometrica, 84(5), 1839–1880. https://doi.org/10.3982/ecta13337</div>
+<div class="cite" data-cite="bib">@article{brandl2016consistent,
+  author  = {Brandl, Florian and Brandt, Felix and Seedig, Hans Georg},
+  title   = {Consistent Probabilistic Social Choice},
+  journal = {Econometrica},
+  volume  = {84},
+  number  = {5},
+  pages   = {1839--1880},
+  year    = {2016},
+  doi     = {10.3982/ecta13337}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta13337" style="overflow-wrap:anywhere">10.3982/ecta13337</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a vote be fair in other ways?</p><a href="../TA-0350/"><b>Equitable Voting Rules</b></a><p style="font-size:17px;margin-top:4px">Voting rules in which every voter has an equal role. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who sets the agenda?</p><a href="../TA-0234/"><b>Who Controls the Agenda Controls the Legislature</b></a><p style="font-size:17px;margin-top:4px">What happens when one person decides about the order of votes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
