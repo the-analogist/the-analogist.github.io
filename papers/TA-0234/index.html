@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Controls the Agenda Controls the Legislature | The Analogist</title>
+<meta name="description" content="In a parliament or committee, one person often decides what comes up for a vote. The others can say no. Does that protect them? This model says: often it does not. If the chair can choose each new proposal after seeing the last vote, the chair usually gets exactly what the chair wants, even when all voters think ahead.">
+<meta property="og:title" content="Who Controls the Agenda Controls the Legislature | The Analogist">
+<meta property="og:description" content="In a parliament or committee, one person often decides what comes up for a vote. The others can say no. Does that protect them? This model says: often it does not. If the chair can choose each new proposal after seeing the last vote, the chair usually gets exactly what the chair wants, even when all voters think ahead.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, A mathematical model of voting with one person who makes all proposals</p><h1>Who Controls the Agenda Controls the Legislature</h1><p>S. Nageeb Ali, B. Douglas Bernheim, Alexander W. Bloedel and Silvia Console Battilana. <i>American Economic Review</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20221578" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0234</p></div></section>
+<section class="line1">In one line: in a parliament or committee, one person often decides what comes up for a vote. The others can say no. Does that protect them? This model says: often it does not. If the chair can choose each new proposal after seeing the last vote, the chair usually gets exactly what the chair wants, even when all voters think ahead.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three votes on the club outing</h2>
+<p>The walking club had always gone to the lake. Unless something else was decided tonight, it would be the lake again.</p>
+<p>Henrike, who led the meeting, could make a proposal three times. After each one the three members voted, and two hands were enough. Henrike had no vote. But she loved the steam railway, and the lake bored her.</p>
+<p>Her first proposal was the moor. Anton disliked the moor more than any other place. He raised his hand for it all the same. He knew the others and had thought it through. If the lake stayed, the evening would end with the island. If the moor won, it would end with the railway. And he liked the railway better than the island.</p>
+<p>Clemens had come to the same result, and his hand went up too. So the moor replaced the lake.</p>
+<p>Henrike’s second proposal was the island. Anton and Clemens said yes again, for the same reason. Her third proposal was the railway. They liked it better than the island, and that was that.</p>
+<p>On the way home they talked under the street lamps. Anton would have liked the lake better than the railway. So would Clemens. So would Berit, who had voted no all evening.</p>
+<p>“Then why did we not stay with the lake?” asked Berit. Nobody had made a mistake. But the lake against the railway was a question that Henrike had never asked.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The lake</td><td>The default: what happens if nothing passes</td></tr>
+<tr><td>Henrike, who proposes but does not vote</td><td>The agenda setter, such as a committee chair</td></tr>
+<tr><td>Two hands out of three</td><td>Majority rule</td></tr>
+<tr><td>Three proposals in one evening</td><td>The rounds before the deadline</td></tr>
+<tr><td>Anton, who votes for the place he likes least</td><td>A voter who thinks ahead to the final result</td></tr>
+<tr><td>The railway</td><td>The agenda setter’s favorite policy</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story everybody knows what the others like. The model assumes the same, but real chairs often have to guess. The story also has four fixed places. In a real parliament the choices can be almost endless. Most results of the paper are about that case.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a legislature, one person or party often decides which bills come up. All bills still need a majority. Earlier theory said that this protects voters if they think ahead. But it assumed that the whole list of proposals is fixed at the start.</p>
+<h3>What they did</h3><p>The authors drop this assumption. In their model the agenda setter proposes round by round and reacts to each vote. She cannot promise anything about later rounds. Voters know this and look ahead to the end. The last policy to win becomes real.</p>
+<h3>What they found</h3><p>The setter gets her favorite policy, whatever the starting point, if one condition holds. For every other policy there must be some alternative that she and a majority both like better. The authors call this “manipulable”. Without the condition, she fails from some starting points.</p>
+<h3>Why it matters</h3><p>The condition is common. It holds when money or local projects can be shared out. It also holds in almost all cases when a policy has at least three dimensions, such as taxes, schools and defense. So a chair gains by packing several topics into one bill. A deadline helps her too. The paper is pure theory and uses no data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There is an odd number of voters and one agenda setter who has no vote. In each round she proposes a policy against the current default. The winner is the default for the next round. The number of rounds is limited and known.</p>
+<p>The authors look for a subgame perfect equilibrium. This means that everybody chooses well in every round, given what will follow. They also assume that people vote as if their own vote decides.</p>
+<p>They solve the game from the end. In the last round the setter proposes what she likes best among all that a majority prefers to the default. Voters in the round before know this. They compare two endings, not two proposals.</p>
+<p>So each extra round adds one more step of the same kind. With enough rounds the steps stop only where no step is left. If the condition holds, that is her favorite.</p>
+<p>The proof is given first for a limited list of policies. It is then extended to endless choices, to other voting rules and to other procedures, such as those where a yes ends the debate.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Result after T rounds = φ(φ(…φ(x<sub>0</sub>)…)), with φ used T times</p>
+<p style="max-width:66ch;margin-bottom:24px">Start with the default. Ask: which policy does the setter like best among those that a majority prefers to it? Go there. Repeat once for each round. Where you stop is where the vote will end.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>0</sub></td><td>The policy that holds if nothing passes</td><td>The lake</td></tr>
+<tr><td>φ(x)</td><td>The setter’s favorite among all policies that a majority prefers to x</td><td>φ(lake) = moor</td></tr>
+<tr><td>T</td><td>The number of rounds</td><td>3</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 3. With the likes of our story, φ leads from the lake to the moor, then to the island, then to the railway. With two rounds the club ends at the island. With three it ends at the railway. The likes are those in an example of the paper; the places are ours. When something can be shared out, three rounds are enough for any number of voters under majority rule.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many rounds the setter needs when something is shared out</h2>
+<p style="max-width:66ch;margin-bottom:18px">101 voters, by the number of yes votes a proposal needs. Our calculation with the paper’s formula:</p>
+<div class="dbar"><span style="flex:0 0 9em">51 votes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>3 rounds</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">67 votes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>3 rounds</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">76 votes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>5 rounds</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">90 votes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>10 rounds</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with enough rounds, the agenda setter always gets her favorite policy if, and only if, the choice is manipulable. Voters who think ahead do not stop her.</li>
+<li>It holds in almost all cases when policies have three or more dimensions and each voter wants to be close to an ideal point. With one dimension it fails unless the setter agrees with the middle voter.</li>
+<li>It always holds when money can be shared out, for every voting rule in which no single voter has a veto.</li>
+<li>She does not have to pay for this. In the end the voters get nothing from the pot. That money could be moved is enough.</li>
+<li>It makes no difference whether an accepted proposal ends the debate or can be changed again. The result is the same.</li>
+<li>A few rounds are best for the setter, and an open end is worst. So she may gain from creating a deadline or a crisis.</li>
+<li>If the choice is not manipulable, being able to make binding promises can help her. If it is, promises add little or nothing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With an open end, other studies find that the setter is much weaker. The authors say their model fits decisions with a date, such as a yearly budget.</li>
+<li>For choices without gaps, such as sums of money, the result needs voters who break ties in a steady way. If they do not, there are cases where the setter does not get everything.</li>
+<li>With only two dimensions the result fails whenever the setter’s ideal lies outside the area spanned by the voters’ ideals.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The model has one setter for the whole time. If others can also propose, or can replace her, the result may change.</li>
+<li>Everybody knows what everybody wants. In real life voters can hide their wishes, promise each other support or act out of anger.</li>
+<li>There is no data here, so the paper does not show how strong real chairs are.</li>
+<li>We used the version of December 2022 on arXiv, which had a slightly different title. The journal version may differ. We read the proofs but checked only the example and the round formula ourselves.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Agenda setter</dt><dd style="margin:0 0 18px">The person who decides what is voted on.</dd>
+<dt style="font-weight:600">Default</dt><dd style="margin:0 0 18px">What happens if no proposal passes.</dd>
+<dt style="font-weight:600">Majority rule</dt><dd style="margin:0 0 18px">A proposal passes if more than half of the voters say yes.</dd>
+<dt style="font-weight:600">Majority cycle</dt><dd style="margin:0 0 18px">When a majority prefers A to B, B to C and also C to A.</dd>
+<dt style="font-weight:600">Manipulable</dt><dd style="margin:0 0 18px">Here: for every policy except the setter’s favorite, there is another that she and a majority like better.</dd>
+<dt style="font-weight:600">Subgame perfect equilibrium</dt><dd style="margin:0 0 18px">A plan for everybody that stays sensible in every later step of the game.</dd>
+<dt style="font-weight:600">Backward induction</dt><dd style="margin:0 0 18px">Solving a game by starting at the last step.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">Being able to make a promise that cannot be broken later.</dd>
+<dt style="font-weight:600">Pork</dt><dd style="margin:0 0 18px">Money for local projects, given to win votes.</dd>
+<dt style="font-weight:600">Veto</dt><dd style="margin:0 0 18px">The power of one person to stop a proposal alone.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ali, S. N., Bernheim, B. D., Bloedel, A. W., & Console Battilana, S. (2023). Who controls the agenda controls the legislature. American Economic Review, 113(11), 3090–3128. https://doi.org/10.1257/aer.20221578</div>
+<div class="cite" data-cite="bib">@article{ali2023agenda,
+  author  = {Ali, S. Nageeb and Bernheim, B. Douglas and Bloedel, Alexander W. and Console Battilana, Silvia},
+  title   = {Who Controls the Agenda Controls the Legislature},
+  journal = {American Economic Review},
+  volume  = {113},
+  number  = {11},
+  pages   = {3090--3128},
+  year    = {2023},
+  doi     = {10.1257/aer.20221578}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20221578" style="overflow-wrap:anywhere">10.1257/aer.20221578</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why can two wrong stories split a country?</p><a href="../TA-0232/"><b>A Model of Competing Narratives</b></a><p style="font-size:17px;margin-top:4px">Another model of politics. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when people choose their own rules?</p><a href="../TA-0178/"><b>Institutions and Behavior: Experimental Evidence on the Effects of Democracy</b></a><p style="font-size:17px;margin-top:4px">Voting, tested in the lab. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
