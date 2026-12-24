@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generalized Social Marginal Welfare Weights Imply Inconsistent Comparisons of Tax Policies | The Analogist</title>
+<meta name="description" content="When a tax changes, some people win and others lose. A recent idea lets us weigh them by what we find fair, for example by how much tax they already pay. This paper proves that such weights often lead in a circle: A beats B, B beats C, and C beats A.">
+<meta property="og:title" content="Generalized Social Marginal Welfare Weights Imply Inconsistent Comparisons of Tax Policies | The Analogist">
+<meta property="og:description" content="When a tax changes, some people win and others lose. A recent idea lets us weigh them by what we find fair, for example by how much tax they already pay. This paper proves that such weights often lead in a circle: A beats B, B beats C, and C beats A.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, A mathematical proof about rules for judging taxes</p><h1>Generalized Social Marginal Welfare Weights Imply Inconsistent Comparisons of Tax Policies</h1><p>Itai Sher. <i>American Economic Review</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aer.20211025" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0269</p></div></section>
+<section class="line1">In one line: when a tax changes, some people win and others lose. A recent idea lets us weigh them by what we find fair, for example by how much tax they already pay. This paper proves that such weights often lead in a circle: A beats B, B beats C, and C beats A.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two sisters and a summer cabin</h2>
+<p>The cabin cost forty a week. There was a rule in the family that whoever paid more should get the next bit of help.</p>
+<p>Runa paid thirty and did no work. Siv paid ten and painted the fence. Neither minded. Painting for twenty was a fair price, they both said, and each would have taken the other’s place.</p>
+<p>“Runa pays more,” said their father. “That isn’t right. Siv, take one off her.” Now it was twenty-nine and eleven.</p>
+<p>It rained, and they swapped. Runa painted, Siv paid. With the one that had been moved, that made nine for Runa and thirty-one for Siv. Nobody minded.</p>
+<p>“Siv pays more,” said their father. “Runa, take one off her.”</p>
+<p>Ten and thirty. On Friday the sun came back and the sisters changed places again.</p>
+<p>Their father sat down on the step to write it all in the cabin book. He had put things right twice that week. He looked at the figures for Friday, and then turned back a page and looked at Monday.</p>
+<p>“Oh,” he said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two sisters</td><td>Two groups of taxpayers</td></tr>
+<tr><td>Paying more and not painting</td><td>A lower tax rate, more earnings and a higher total tax</td></tr>
+<tr><td>Swapping places</td><td>A change in taxes that leaves everyone equally well off</td></tr>
+<tr><td>The father’s rule</td><td>A weight that rises with the tax a person pays</td></tr>
+<tr><td>Moving one coin</td><td>A small tax reform that the weights call better</td></tr>
+<tr><td>Friday looks like Monday</td><td>The circle</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the father sees the circle in a week. A government that judges each small reform by itself might never notice it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists judge a tax reform by adding up gains and losses. In the classic approach a gain counts for more if it goes to someone who gets more well-being from it. Many people think that other things matter too, such as rights, effort or poverty.</p>
+<h3>What they did</h3><p>In 2016 two economists proposed a simple way to include such values: choose the weights freely, by whatever seems fair. The author asks whether judgments made this way fit together.</p>
+<h3>What they found</h3><p>They often do not. Unless a person’s weight depends only on their well-being and fixed traits, one can always find four tax policies that the weights rank in a circle.</p>
+<h3>Why it matters</h3><p>So wider values cannot simply be added as new weights. The author argues that they need a deeper change in how taxes are judged.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A weight says how much one more unit of money for a person counts. The 2016 approach uses weights only to judge small reforms. It has no overall goal.</p>
+<p>The author first links small steps. If every step along a path is an improvement, the end must be better than the start. If every step is neutral, start and end are equally good.</p>
+<p>The paper then builds a circle of four policies. Two steps are neutral. The other two move a little money between groups, and the weights call both an improvement. All four policies raise the same revenue.</p>
+<p>This works when a person’s weight can change while their well-being does not. That happens, for example, if the weight depends on the tax they pay.</p>
+<p>The key assumption is the linking of small steps. The author says that it is taken by analogy from the classic approach. In most of the paper, extra income also does not change how much people work. An online appendix drops this limit.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">tax paid = ½ × (1 − tax rate × tax rate)</p>
+<p style="max-width:66ch;margin-bottom:24px">From the author’s example. Each person also gets a fixed charge that keeps their well-being the same at every tax rate. The formula is our short form of the paper’s calculation.</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>tax rate</td><td>The share taken from each unit earned</td><td>√(1/3) = 0.58 or √(2/3) = 0.82</td></tr>
+<tr><td>tax paid</td><td>The total tax per person, including the fixed charge</td><td>1/3 or 1/6</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the gap between 1/3 and 1/6. Both sorts of people are equally well off. Yet one pays twice as much tax, because they work more and face a higher fixed charge. A rule that looks at tax paid sees a difference where the people themselves see none.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The bigger taxpayers change, although nobody is better or worse off</h2>
+<p style="max-width:66ch;margin-bottom:18px">Tax per person in the author’s example. Total revenue is the same before and after.</p>
+<div class="dbar"><span style="flex:0 0 9em">Group A, first policy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.33</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Group B, first policy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.17</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Group A, after the swap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.17</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Group B, after the swap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.33</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: weights fit together if and only if they can be derived from one overall goal that adds up some function of each person’s well-being. Otherwise there are four policies ranked in a circle.</li>
+<li>Weights that rise with the tax a person already pays lead to a circle. They were meant to express the libertarian idea that income belongs to the person who earned it.</li>
+<li>Weights that favor people below a poverty line for spending also lead to a circle. A person can cross the line by working more and be no better off.</li>
+<li>Weights may differ by fixed traits. A person’s background, for example, can count without causing a circle.</li>
+<li>The result holds even when all people face the same tax schedule and when the reforms bring in the same money.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Weights that depend on the whole distribution of income, such as a person’s rank, lie outside the main model.</li>
+<li>The author names two ways forward. One keeps an overall goal but reshapes it. The other gives up the rule that a change everyone likes must be good. Neither is worked out in full.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows that circles exist. It does not show how often a real tax debate would run into one.</li>
+<li>A reader who only wants to judge one small reform may still find such weights useful. The problem appears when judgments are put together.</li>
+<li>We read the version of June 2024 on arXiv, not the printed article. We did not verify the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Welfare weight</dt><dd style="margin:0 0 18px">A number that says how much one more unit of money for a person counts.</dd>
+<dt style="font-weight:600">Utilitarian</dt><dd style="margin:0 0 18px">Judging a policy by the sum of people’s well-being.</dd>
+<dt style="font-weight:600">Social welfare function</dt><dd style="margin:0 0 18px">One overall goal that ranks all policies.</dd>
+<dt style="font-weight:600">Preference cycle</dt><dd style="margin:0 0 18px">A ranking that goes in a circle, so that no policy is best.</dd>
+<dt style="font-weight:600">Pareto principle</dt><dd style="margin:0 0 18px">If everyone prefers a change, the change is good.</dd>
+<dt style="font-weight:600">Marginal tax rate</dt><dd style="margin:0 0 18px">The share of the next unit earned that goes to tax.</dd>
+<dt style="font-weight:600">Lump-sum tax</dt><dd style="margin:0 0 18px">A fixed amount that does not depend on what a person earns.</dd>
+<dt style="font-weight:600">Libertarian</dt><dd style="margin:0 0 18px">Here: the view that people have a right to their income before tax.</dd>
+<dt style="font-weight:600">Structural utilitarianism</dt><dd style="margin:0 0 18px">The author’s name for weights that change only when well-being changes.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Sher, I. (2024). Generalized social marginal welfare weights imply inconsistent comparisons of tax policies. American Economic Review, 114(11), 3551–3577. https://doi.org/10.1257/aer.20211025</div>
+<div class="cite" data-cite="bib">@article{sher2024generalized,
+  author  = {Sher, Itai},
+  title   = {Generalized Social Marginal Welfare Weights Imply Inconsistent Comparisons of Tax Policies},
+  journal = {American Economic Review},
+  volume  = {114},
+  number  = {11},
+  pages   = {3551--3577},
+  year    = {2024},
+  doi     = {10.1257/aer.20211025}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aer.20211025" style="overflow-wrap:anywhere">10.1257/aer.20211025</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who sets the order of the votes?</p><a href="../TA-0234/"><b>Who Controls the Agenda Controls the Legislature</b></a><p style="font-size:17px;margin-top:4px">What happens when group choices can go in circles. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Seats for a fair share</p><a href="../TA-0252/"><b>Constrained Pseudo-Market Equilibrium</b></a><p style="font-size:17px;margin-top:4px">Another problem of combining fairness and efficiency. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
