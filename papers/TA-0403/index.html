@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models | The Analogist</title>
+<meta name="description" content="When one rates many people from few observations each, luck plays a large part. So one pulls every rating toward the middle. This paper shows how strongly to pull, without assuming what the true ratings look like, and allows people to change over time.">
+<meta property="og:title" content="Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models | The Analogist">
+<meta property="og:description" content="When one rates many people from few observations each, luck plays a large part. So one pulls every rating toward the middle. This paper shows how strongly to pull, without assuming what the true ratings look like, and allows people to change over time.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, A new way of estimating, with proofs, tried on 1,185 teachers in New York City</p><h1>Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models</h1><p>Soonwoo Kwon. <i>Econometrica</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta22386" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0403</p></div></section>
+<section class="line1">In one line: when one rates many people from few observations each, luck plays a large part. So one pulls every rating toward the middle. This paper shows how strongly to pull, without assuming what the true ratings look like, and allows people to change over time.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eight canoe guides and a jar of pebbles</h2>
+<p>At the end of a canoe trip each guest put a pebble in the guide’s jar: white for good, gray for so-so. In September Henrike counted. She had eight guides and could keep seven.</p>
+<p>“Joris is the worst,” said her husband. “Three trips, two grays.”</p>
+<p>“Three trips,” said Henrike. “That could be the weather.” In the notebook she moved Joris a good way toward the middle. Pia had made forty trips, and Pia’s number she hardly touched.</p>
+<p>“How far do you move them?”</p>
+<p>“So that I’d have been wrong the least in the past.”</p>
+<p>Then she took out the older notebooks. Sander had been wonderful six years ago, good four years ago, and since then it had gone down every summer.</p>
+<p>“Over all the years Sander is still above Joris,” said her husband.</p>
+<p>“Yes. But I’m not looking for a guide for all the years. I need one for next summer.”</p>
+<p>She didn’t write a name down that evening. She drew a line through Sander’s summers, though, and looked at where it pointed.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Pebbles in the jar</td><td>Test scores of a teacher’s students</td></tr>
+<tr><td>Three trips or forty</td><td>Small or large classes, so noisy or steady ratings</td></tr>
+<tr><td>Moving toward the middle</td><td>Shrinkage</td></tr>
+<tr><td>“Wrong the least”</td><td>Choosing the pull that makes estimated errors smallest</td></tr>
+<tr><td>Sander’s summers</td><td>Effects that change over time</td></tr>
+<tr><td>Next summer</td><td>The forecast</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Henrike can remember how a guide turned out later. The method has to estimate its own error from the same data, and it needs many people to do so.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Which teacher helps students learn more? Which insurer keeps people healthier? Such ratings often rest on few observations. Many researchers therefore pull them toward the average.</p>
+<h3>What they did</h3><p>The usual recipe works well if true ratings follow a bell curve and have nothing to do with class size. Often neither is true. Also, many studies treat a teacher’s rating as the same every year.</p>
+<h3>What they found</h3><p>Kwon chooses the pull in a different way: so that the estimated error becomes as small as possible. With many units, no other choice of pull in the same family does better, and no bell curve is needed. Ratings may vary from year to year.</p>
+<h3>Why it matters</h3><p>In data from New York City, the choice of method decides who ends up in the bottom 5%. With the new forecast, 58% of the names on that list change.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a rating for each teacher and year, after taking out earlier scores and background of the students. The noise in it depends on class size.</p>
+<p>The new estimate mixes this rating with a common value. How strongly, and how much the years of one teacher inform each other, is set by a table of numbers.</p>
+<p>The true error is unknown, but a formula by Stein gives an estimate of it that is right on average. The method picks the numbers that make this estimate smallest.</p>
+<p>The proof shows that this estimate comes ever closer to the true error as the number of teachers grows.</p>
+<p>The key assumptions: teachers’ errors are independent, and the noise is known or can be estimated. The forecast also needs next year to follow the same pattern as earlier years.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new rating = spread of true ratings ÷ (spread of true ratings + noise) × raw rating</p>
+<p style="max-width:66ch;margin-bottom:24px">θ̂ = λ / (λ + σ²) × y</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̂</td><td>New rating</td><td>The number in Henrike’s notebook</td></tr>
+<tr><td>y</td><td>Raw rating</td><td>Pebbles counted</td></tr>
+<tr><td>λ</td><td>Spread that decides how strongly to pull</td><td>Set so that errors are smallest</td></tr>
+<tr><td>σ²</td><td>Noise in the raw rating</td><td>Large after three trips, small after forty</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the simple case with one rating per person and a middle of zero. Our own example: λ is 0.04 and the noise is 0.6 divided by class size. With 10 students the raw rating is multiplied by 0.40, with 40 students by 0.73. The number that matters is λ. The usual recipe takes it from a bell curve, the new one from the estimated error. For several years, tables take the place of λ and σ².</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who is on the list of the bottom 60?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of names on the usual list that drop off it under another method, New York City.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ratings that vary by year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>24%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Forecast for next year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>58%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with many units, the new method has the smallest possible average error among all methods of this type. It needs no bell curve.</li>
+<li>It also does at least as well as raw ratings without any pull. The usual recipe can guarantee that only under its own assumptions.</li>
+<li>In New York City, teachers with larger classes had higher ratings on average. That speaks against the assumption that ratings have nothing to do with class size.</li>
+<li>Of the 60 teachers with the lowest usual ratings, 14 are replaced by others if ratings may vary by year. With the forecast only 25 of the 60 remain.</li>
+<li>In a test with a year held back, teachers picked by the forecast did in fact have ratings about 20% lower than those picked by the usual method. The forecast error was 35% smaller.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The guarantee holds for a large number of units. The paper does not state how many are enough.</li>
+<li>It applies within one family of methods. Others might do better in some cases.</li>
+<li>The forecast works only if the pattern over time stays the same.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Test scores show only part of what teachers do. The paper does not discuss whether dismissing by rank is a good policy.</li>
+<li>In the test, the comparison is with raw ratings of the last year, and these are noisy themselves.</li>
+<li>We read the main text of the September 2025 arXiv version, not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A separate number for each unit, such as each teacher.</dd>
+<dt style="font-weight:600">Value-added</dt><dd style="margin:0 0 18px">How much a teacher contributes to students’ progress in tests.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling noisy numbers toward a common value.</dd>
+<dt style="font-weight:600">Empirical Bayes</dt><dd style="margin:0 0 18px">A recipe that learns the strength of the pull from all units together.</dd>
+<dt style="font-weight:600">Noise</dt><dd style="margin:0 0 18px">Differences due to chance.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">Average of the squared distances from the truth.</dd>
+<dt style="font-weight:600">Unbiased</dt><dd style="margin:0 0 18px">Right on average.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same units observed over several periods.</dd>
+<dt style="font-weight:600">Serial correlation</dt><dd style="margin:0 0 18px">Values in nearby years resemble each other.</dd>
+<dt style="font-weight:600">Out of sample</dt><dd style="margin:0 0 18px">Tested on data that were not used for the estimate.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kwon, S. (2026). Optimal shrinkage estimation of fixed effects in linear panel data models. Econometrica, 94(2), 663–677. https://doi.org/10.3982/ecta22386</div>
+<div class="cite" data-cite="bib">@article{kwon2026optimal,
+  author  = {Kwon, Soonwoo},
+  title   = {Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models},
+  journal = {Econometrica},
+  volume  = {94},
+  number  = {2},
+  pages   = {663--677},
+  year    = {2026},
+  doi     = {10.3982/ecta22386}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta22386" style="overflow-wrap:anywhere">10.3982/ecta22386</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if noise and true values are linked?</p><a href="../TA-0375/"><b>Empirical Bayes When Estimation Precision Predicts Parameters</b></a><p style="font-size:17px;margin-top:4px">It solves the same problem for neighborhoods. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can one be about a pulled rating?</p><a href="../TA-0310/"><b>Robust Empirical Bayes Confidence Intervals</b></a><p style="font-size:17px;margin-top:4px">It adds honest ranges to such estimates. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
