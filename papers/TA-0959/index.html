@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation of optimal dynamic treatment assignment rules under policy constraints | The Analogist</title>
+<meta name="description" content="Many programs run in stages. Help in the second round can depend on how the first one went. This paper shows how to learn a good plan for all stages from an experiment, even if the plan must stay simple, fair or within a budget.">
+<meta property="og:title" content="Estimation of optimal dynamic treatment assignment rules under policy constraints | The Analogist">
+<meta property="og:description" content="Many programs run in stages. Help in the second round can depend on how the first one went. This paper shows how to learn a good plan for all stages from an experiment, even if the plan must stay simple, fair or within a budget.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Who should get help first, and who should get it next, once we have seen how the first round went?</p><h1>Estimation of optimal dynamic treatment assignment rules under policy constraints</h1><p>Shosei Sakaguchi. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2106.05031" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0959</p></div></section>
+<section class="line1">In one line: many programs run in stages. Help in the second round can depend on how the first one went. This paper shows how to learn a good plan for all stages from an experiment, even if the plan must stay simple, fair or within a budget.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Rehearsing for the maypole</h2>
+<p>Two rehearsals are left before the maypole dance, and there is only one dance teacher. Whoever she takes by the hand learns quickly. But every hour with her costs money.</p>
+<p>Irmtraud makes the plan. “Who gets her on the first evening, and who on the second?”</p>
+<p>“The bad ones,” says Leopold. “Both times.”</p>
+<p>“Last year we drew lots and wrote everything down. Let’s have a look.” She leafs through the pages. “Here. If someone had her on the first evening and got the hang of it, a second evening helped a lot. If someone didn’t get it, a second one hardly helped.”</p>
+<p>“Then we start from the end,” says Leopold. “First we settle what is best for the second evening. When we know that, we choose for the first.”</p>
+<p>“That would be right if we were free. But the plan has to fit on one page. One simple rule for everyone, or there’ll be arguments.”</p>
+<p>“And?”</p>
+<p>“Then the best second evening may not suit the first. We’d better try out both evenings together. All pairs of rules.”</p>
+<p>It takes until midnight. In the end one pair remains.</p>
+<p>On the day of the dance, the ribbons get tangled all the same. The teacher had the flu.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two evenings</td><td>The stages of a program</td></tr>
+<tr><td>Last year’s lots</td><td>Data from an experiment</td></tr>
+<tr><td>Starting from the end</td><td>The backward method</td></tr>
+<tr><td>One page for everyone</td><td>A limit on how complicated the rule may be</td></tr>
+<tr><td>Trying both evenings together</td><td>The simultaneous method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Irmtraud can try all pairs of rules by hand. In the paper there are endless rules, and a computer needs special solvers. In the author’s tests, the joint method took up to about fifteen times as long as going backward.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Job training, school support and medical care often come in stages. What is best at each stage depends on the person and on how things have gone so far. A good plan looks at all stages together. Until now, methods for this often needed a model of how outcomes come about.</p>
+<h3>What they did</h3><p>The author needs no such model. The methods use data from an experiment in which lots were drawn at each stage. They search among allowed plans for the one with the best average result. Allowed plans can be simple, fair or cheap.</p>
+<h3>What they found</h3><p>There are two ways. One starts at the last stage and works backward. It is quick, but it can fail if the allowed plans are too simple. The other chooses all stages at once. It is slower but safe. The author proves how close both come to the best plan. No method could come close faster in general.</p>
+<h3>Why it matters</h3><p>The example is a US school experiment. Some children got a teacher’s aide in class, in kindergarten and in first grade. With a made-up cost for the aides, targeted plans do clearly better than giving an aide to all or to none.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each child counts according to how likely their path was in the experiment. So the average result of a plan can be computed even if few children followed exactly that plan.</p>
+<p>A version for budgets makes sure that the plan costs about as much as allowed. Another version is for data without lots.</p>
+<p>Key assumption: at each stage, given what is known so far, help was given out as if by lot. And each allowed path was possible.</p>
+<p>The school data come from Project STAR and cover 1,346 kindergarten children. The rules use school lunch support, rural location and the kindergarten math score. One third of the data sets the plan, and two thirds test it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a plan = average result of those whose help happened to match the plan, each counted by how rare that was</p>
+<p style="max-width:66ch;margin-bottom:24px">W(g) = E[ 1{D<sub>1</sub>=g<sub>1</sub>, D<sub>2</sub>=g<sub>2</sub>} · Y / (e<sub>1</sub> · e<sub>2</sub>) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g<sub>1</sub>, g<sub>2</sub></td><td>The rules for stage one and two</td><td>Who gets the teacher on which evening</td></tr>
+<tr><td>D<sub>1</sub>, D<sub>2</sub></td><td>The help really received</td><td>What last year’s lots decided</td></tr>
+<tr><td>Y</td><td>The final result</td><td>How well someone dances</td></tr>
+<tr><td>e<sub>1</sub>, e<sub>2</sub></td><td>The chance of that help</td><td>How likely the lot was</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is W. One picks the plan g with the largest W. We show two stages with only the last result counting.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does each plan gain?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Points in the math test at the end of first grade after a made-up cost, compared with no aide at all.</p>
+<div class="dbar"><span style="flex:0 0 9em">Aide only in kindergarten</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>1.93</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Aide only in first grade</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>3.58</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Aide both years for all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:0%"></i><span>0.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plan found backward</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>16.68</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plan found jointly</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89%"></i><span>14.91</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a good plan for several stages can be learned from an experiment without a model of the outcome, and within set limits.</li>
+<li>If the allowed rules contain the best one, the quick backward method is enough. If not, only the joint method is sure to find the best allowed plan.</li>
+<li>In the school example the learned plans gain about 15 to 17 points. An aide for all in both years gains nothing after costs, because the cost was chosen that way.</li>
+<li>Under both plans, children who had an aide in kindergarten and scored well there are more likely to get one in first grade.</li>
+<li>If one only decides when help starts, the gains are 9 and 10 points.</li>
+<li>In invented data, a standard method with a correct model was better. With a wrong model it was worse than both new ones.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The joint method takes long. With 800 cases it needed between one and a half and three and a half minutes, against 9 to 14 seconds for the backward one.</li>
+<li>The plan does not consider that children in a class influence each other.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gains come without a margin of error in the table. The test scores vary a lot, with a standard deviation of 83.</li>
+<li>A plan that helps those who already do well raises the average. It may widen gaps.</li>
+<li>We read the arXiv version of August 2024. We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic treatment regime</dt><dd style="margin:0 0 18px">A plan that says who gets help at each stage.</dd>
+<dt style="font-weight:600">Welfare</dt><dd style="margin:0 0 18px">Here: the average result of all people under a plan.</dd>
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">What is lost compared with the best possible plan.</dd>
+<dt style="font-weight:600">Backward induction</dt><dd style="margin:0 0 18px">Solving the last step first.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance that a person gets help.</dd>
+<dt style="font-weight:600">Policy constraint</dt><dd style="margin:0 0 18px">A limit on which plans are allowed.</dd>
+<dt style="font-weight:600">Project STAR</dt><dd style="margin:0 0 18px">A US experiment that drew lots for types of classes.</dd>
+<dt style="font-weight:600">Q-learning</dt><dd style="margin:0 0 18px">A method that models the value of each choice.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Sakaguchi, S. (2025). Estimation of optimal dynamic treatment assignment rules under policy constraints. Quantitative Economics, 16(3), 981–1022. https://doi.org/10.3982/qe2288</div>
+<div class="cite" data-cite="bib">@article{sakaguchi2025estimation,
+  author  = {Sakaguchi, Shosei},
+  title   = {Estimation of Optimal Dynamic Treatment Assignment Rules under Policy Constraints},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {3},
+  pages   = {981--1022},
+  doi     = {10.3982/qe2288}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2288" style="overflow-wrap:anywhere">10.3982/qe2288</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should one help if friends share?</p><a href="../TA-0510/"><b>Policy Targeting under Network Interference</b></a><p style="font-size:17px;margin-top:4px">Learning a rule from a small experiment. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a course do for those who finish it?</p><a href="../TA-0787/"><b>Instrument-Based Estimation of Full Treatment Effects with Partial Compliers</b></a><p style="font-size:17px;margin-top:4px">Two halves, one lottery. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

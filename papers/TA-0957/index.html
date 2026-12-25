@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permutation-based tests for discontinuities in event studies | The Analogist</title>
+<meta name="description" content="To see what a piece of news does, one compares the minutes before with the minutes after. That leaves little data, and usual tests need a lot. This paper shows that a simple test by shuffling works, although minutes in a row are not independent of each other.">
+<meta property="og:title" content="Permutation-based tests for discontinuities in event studies | The Analogist">
+<meta property="og:description" content="To see what a piece of news does, one compares the minutes before with the minutes after. That leaves little data, and usual tests need a lot. This paper shows that a simple test by shuffling works, although minutes in a row are not independent of each other.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Did a central bank’s announcement really change the market at that very moment?</p><h1>Permutation-based tests for discontinuities in event studies</h1><p>Federico A. Bugni, Jia Li, and Qiyuan Li. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2007.09837" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0957</p></div></section>
+<section class="line1">In one line: to see what a piece of news does, one compares the minutes before with the minutes after. That leaves little data, and usual tests need a lot. This paper shows that a simple test by shuffling works, although minutes in a row are not independent of each other.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Fireflies at ten o’clock</h2>
+<p>Every evening at ten the church bell rings. Rosalie claims that the fireflies in the meadow get upset by it.</p>
+<p>“They blink differently afterward,” she says. “Quicker.”</p>
+<p>Gebhard counts. For each minute he writes the number of flashes on a slip. Ten slips before the bell and ten after it.</p>
+<p>“The night gets colder all the time,” he says. “They change anyway, bell or no bell.”</p>
+<p>“In twenty minutes? Hardly. That’s why we only count just before and just after.”</p>
+<p>“But twenty slips. That’s nothing.”</p>
+<p>Rosalie puts all of them into his hat, shakes it, and draws two new piles of ten. She looks at how different they are. Then she puts everything back and does it again, and again.</p>
+<p>“If the bell doesn’t matter, my two real piles are just two piles like these.”</p>
+<p>After the hundredth round Gebhard compares. Hardly any pair of drawn piles is as different as the real one.</p>
+<p>“So something did happen at ten,” he says slowly.</p>
+<p>“The bell.”</p>
+<p>“Or the sexton’s flashlight.”</p>
+<p>They look over at the church. There, between the graves, something is blinking.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bell at ten</td><td>A news release at a known time</td></tr>
+<tr><td>The slips before and after</td><td>Market data for the minutes around it</td></tr>
+<tr><td>“The night gets colder all the time”</td><td>Slow changes that go on anyway</td></tr>
+<tr><td>Shuffling in the hat</td><td>The permutation test</td></tr>
+<tr><td>The sexton’s flashlight</td><td>Another cause at the same moment</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Fireflies may blink independently of each other. In markets, a wild minute is often followed by another wild one. The paper’s main work is to show that shuffling is still allowed if one looks at a short enough window.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often ask what news does to a market. They look at a short window around it, since later many other things happen. The usual test compares two averages. It relies on large samples and on one special model of price swings.</p>
+<h3>What they did</h3><p>The authors use a different test. It compares the whole pattern of values before and after the event. Then it shuffles all the values and checks how often chance alone produces a gap this large.</p>
+<h3>What they found</h3><p>Shuffling normally requires independent data. Minutes in a row are not. The authors prove that within a very short window the data still behave almost as if they were independent. So the test holds even with few minutes. It also works for many kinds of data without changes.</p>
+<h3>Why it matters</h3><p>They apply it to four announcements by the US central bank during the pandemic. Trading jumped each time. Buying and selling became more expensive. Price swings jumped in three of the four cases.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The test statistic adds up the squared gaps between two curves. Each curve shows what share of values lies below a given level, once before and once after.</p>
+<p>In invented markets the authors check how often the test gives a false alarm, with 15 to 90 minutes on each side.</p>
+<p>Key assumption: apart from the event, the state of the market changes only smoothly. The time of the event is known.</p>
+<p>The real data are one-minute values of a large fund that follows the S&P 500 index. The windows are 10 or 30 minutes on each side.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gap = average of the squared differences between the pattern before and the pattern after</p>
+<p style="max-width:66ch;margin-bottom:24px">T = (1/2k) · Σ ( F<sub>1</sub>(Y<sub>i</sub>) − F<sub>2</sub>(Y<sub>i</sub>) )²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>i</sub></td><td>The value in one minute</td><td>Flashes on one slip</td></tr>
+<tr><td>F<sub>1</sub>, F<sub>2</sub></td><td>Share of minutes with at most this value, before and after</td><td>The two piles</td></tr>
+<tr><td>k</td><td>Minutes on each side</td><td>Ten slips</td></tr>
+<tr><td>T</td><td>The gap</td><td>How different the piles are</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is how often shuffled data give a T at least as large as the real one. If this is rare, something jumped.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is there a false alarm?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Invented market with quick swings and 90 minutes on each side. The target is 5 percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Target</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>5.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Shuffling test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>6.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>13.6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: shuffling is a valid test for a sudden change around a known moment, even with only a few minutes of data.</li>
+<li>In invented markets it gives false alarms in 4.7 to 6.4 percent of cases, where 5 is the target. The usual test ranges from 1.1 to 14.7.</li>
+<li>This safety has a price. If there is a real jump, the shuffling test notices it less often than the usual one.</li>
+<li>Trading volume and the gap between buying and selling prices jumped at all four announcements.</li>
+<li>Price swings jumped at three of four. On March 3, 2020, the market was already very nervous before the news.</li>
+<li>For another measure, how much a trade moves the price, there is little sign of a sudden change.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test only says whether something jumped. It does not say by how much.</li>
+<li>If one is willing to assume more about the market, other tests may be better at finding real jumps.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test shows a change at that minute. It does not prove that the announcement caused it, though little else is likely in so short a time.</li>
+<li>Four events are a demonstration. They do not show what announcements do in general.</li>
+<li>We read the arXiv version of July 2022 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Event study</dt><dd style="margin:0 0 18px">Comparing data shortly before and after an event.</dd>
+<dt style="font-weight:600">Permutation test</dt><dd style="margin:0 0 18px">Testing for luck by shuffling the data.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly prices swing.</dd>
+<dt style="font-weight:600">Liquidity</dt><dd style="margin:0 0 18px">How easily one can buy or sell without moving the price.</dd>
+<dt style="font-weight:600">Bid-ask spread</dt><dd style="margin:0 0 18px">The gap between the buying and the selling price.</dd>
+<dt style="font-weight:600">FOMC</dt><dd style="margin:0 0 18px">The committee that sets US interest rates.</dd>
+<dt style="font-weight:600">High-frequency data</dt><dd style="margin:0 0 18px">Data for each minute or even second.</dd>
+<dt style="font-weight:600">Exchange-traded fund</dt><dd style="margin:0 0 18px">A basket of stocks that is traded like one stock.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bugni, F. A., Li, J., & Li, Q. (2023). Permutation-based tests for discontinuities in event studies. Quantitative Economics, 14(1), 37–70. https://doi.org/10.3982/qe1775</div>
+<div class="cite" data-cite="bib">@article{bugni2023permutation,
+  author  = {Bugni, Federico A. and Li, Jia and Li, Qiyuan},
+  title   = {Permutation-Based Tests for Discontinuities in Event Studies},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {1},
+  pages   = {37--70},
+  doi     = {10.3982/qe1775}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1775" style="overflow-wrap:anywhere">10.3982/qe1775</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why can new money raise production at all?</p><a href="../TA-0056/"><b>Monetary Shocks in Models with Inattentive Producers</b></a><p style="font-size:17px;margin-top:4px">Because some firms notice late. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What goes wrong when one compares both sides of a cutoff?</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">A popular rule and why it can mislead. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
