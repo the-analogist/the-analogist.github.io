@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A unified framework for efficient estimation of general treatment models | The Analogist</title>
+<meta name="description" content="A course can last one hour or fifty. An ad can run ten times or ten thousand times. This paper gives one method for all such cases. It weights people so that the dose no longer depends on who they are.">
+<meta property="og:title" content="A unified framework for efficient estimation of general treatment models | The Analogist">
+<meta property="og:description" content="A course can last one hour or fifty. An ad can run ten times or ten thousand times. This paper gives one method for all such cases. It weights people so that the dose no longer depends on who they are.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do we measure an effect when people get different doses, and not by chance?</p><h1>A unified framework for efficient estimation of general treatment models</h1><p>Chunrong Ai, Oliver Linton, Kaiji Motegi, and Zheng Zhang. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://hdl.handle.net/10419/253601" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0937</p></div></section>
+<section class="line1">In one line: a course can last one hour or fifty. An ad can run ten times or ten thousand times. This paper gives one method for all such cases. It weights people so that the dose no longer depends on who they are.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The string of lights at the market stall</h2>
+<p>Hedwig wants to know if lights sell waffles. At the Christmas market some stalls have a short string of lights, some a long one. The stalls with long strings sell more.</p>
+<p>“Of course they do,” says Eckbert. “Those are the big stalls. They would sell more in the dark.”</p>
+<p>“Then I need small stalls with long strings.”</p>
+<p>There are few of them. Hedwig counts. Of all stalls, 30 in 100 have a long string. Of the small ones, only 10 in 100.</p>
+<p>“So each of these counts three times,” she says. “And a big stall with a long string counts less than once.”</p>
+<p>She writes a weight next to every stall and adds up. Now big and small stalls are equally common at every length.</p>
+<p>“And?”</p>
+<p>“If I only ask long or short, the long strings sell a bit more. I can just about say so.” She turns the page. “If I ask what each extra meter brings, I can’t say.”</p>
+<p>“Same stalls, same waffles?”</p>
+<p>“Same everything. So if the lights do help, it’s not by much.” She buys a waffle at the darkest stall. It is excellent.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Meters of lights</td><td>The dose of the treatment</td></tr>
+<tr><td>Waffles sold</td><td>The outcome</td></tr>
+<tr><td>Size of the stall</td><td>A trait that affects both dose and outcome</td></tr>
+<tr><td>“Counts three times”</td><td>The stabilized weight: 30 divided by 10</td></tr>
+<tr><td>Long or short / each extra meter</td><td>Yes-or-no treatment / continuous treatment</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hedwig counts stalls in a few classes. The paper handles many traits at once, and it finds the weights by solving equations. And stall size may not be the only difference. The method cannot see what nobody wrote down.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many studies ask only whether someone took part or not. But the dose often matters: hours of training, the tax rate, the number of ads. And the dose is rarely handed out by chance.</p>
+<h3>What they did</h3><p>The authors build one frame for all of these cases. It covers yes-or-no, several levels, and a sliding scale. It works for averages and for other parts of the distribution, such as the lower end.</p>
+<h3>What they found</h3><p>The idea is to weight people. Someone with a dose that is rare for people like them counts more. The weights are chosen so that dose and traits are no longer related. A surprise follows: weights estimated in this way give more precise results than the true weights would.</p>
+<h3>Why it matters</h3><p>As an example, the authors look at political ads and campaign donations in 16,265 US postal areas. Comparing many ads with few, ads raise donations slightly. On a sliding scale no clear effect appears. The authors conclude that the effect must be small, if there is one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is mathematics. The authors work out how precise any method can be at best. Then they show that theirs gets there in large samples.</p>
+<p>Key assumption: among people with the same recorded traits, the dose has nothing to do with how they would respond. Also, every kind of person must have some chance of every dose.</p>
+<p>Tests on invented data follow, with 100 or 500 people and 1,000 repetitions each.</p>
+<p>The example uses public data from an earlier study. The areas lie in states where the election was not close. They got ads only because TV markets cross state borders. Eight traits are taken into account, such as population, age, income and education.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">weight = how common this dose is overall ÷ how common it is among people like this one</p>
+<p style="max-width:66ch;margin-bottom:24px">π<sub>0</sub>(T, X) = f(T) / f(T | X)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>T</td><td>The dose</td><td>Meters of lights</td></tr>
+<tr><td>X</td><td>Traits of the person or area</td><td>Size of the stall</td></tr>
+<tr><td>f(T)</td><td>Share of all who get this dose</td><td>30 in 100</td></tr>
+<tr><td>f(T | X)</td><td>Share among those with the same traits</td><td>10 in 100</td></tr>
+<tr><td>π<sub>0</sub></td><td>The weight</td><td>3</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the weight. At one, the dose is as common in this group as anywhere. Above one, this case is rare and counts more. We write the formula with shares; the paper uses general probability distributions.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the estimated effect of one more unit?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Typical error with 500 invented people. The true effect is 1, and the traits act in a curved way.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method, fixed settings</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22.7%"></i><span>0.048</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, settings from data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:63%"></i><span>0.133</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.211</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one method covers yes-or-no, stepwise and sliding doses, and in large samples nothing can be more precise under the same assumptions.</li>
+<li>Using the true weights is not the best choice. It ignores a fact about the weights that the estimation puts to use.</li>
+<li>When traits act in a straight line, an older method by Fong, Hazlett and Imai does as well or slightly better.</li>
+<li>When they act in a curved way, the older method misses the effect by about 0.19, even with 500 people. With fixed settings, the new one misses by almost nothing.</li>
+<li>Ads as yes or no, with the cut at 100 ads: the effect is 0.061 on the log scale. The 95 percent range runs from 0.003 to 0.076.</li>
+<li>Ads on a sliding scale: the range for the main term runs from −0.025 to 0.232, so zero is possible.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method gets harder as the number of traits grows.</li>
+<li>In a small part of the test runs, the computer found no sensible weights. The authors left these runs out.</li>
+<li>With the sliding scale many numbers must be estimated together. This may be why no effect shows up there.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The two answers on ads do not really contradict each other. One range just misses zero, the other just includes it.</li>
+<li>The text says that a log value of 4 equals 100 ads. With the usual natural logarithm it would be about 55. We could not clear this up.</li>
+<li>We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment</dt><dd style="margin:0 0 18px">The thing whose effect is studied, such as ads or training.</dd>
+<dt style="font-weight:600">Continuous treatment</dt><dd style="margin:0 0 18px">A treatment with a dose on a sliding scale.</dd>
+<dt style="font-weight:600">Unconfounded assignment</dt><dd style="margin:0 0 18px">Once recorded traits are the same, the dose is as good as random.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of getting a treatment, given one’s traits.</dd>
+<dt style="font-weight:600">Stabilized weight</dt><dd style="margin:0 0 18px">Overall share of a dose divided by its share among similar people.</dd>
+<dt style="font-weight:600">Covariate balance</dt><dd style="margin:0 0 18px">Traits look the same at every dose after weighting.</dd>
+<dt style="font-weight:600">Efficiency bound</dt><dd style="margin:0 0 18px">The best precision that any method can reach.</dd>
+<dt style="font-weight:600">Quantile effect</dt><dd style="margin:0 0 18px">The effect on one place in the distribution, such as the lower end.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing again and again from the data to see how much a result varies.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ai, C., Linton, O., Motegi, K., & Zhang, Z. (2021). A unified framework for efficient estimation of general treatment models. Quantitative Economics, 12(3), 779–816. https://doi.org/10.3982/qe1494</div>
+<div class="cite" data-cite="bib">@article{ai2021unified,
+  author  = {Ai, Chunrong and Linton, Oliver and Motegi, Kaiji and Zhang, Zheng},
+  title   = {A Unified Framework for Efficient Estimation of General Treatment Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {3},
+  pages   = {779--816},
+  doi     = {10.3982/qe1494}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1494" style="overflow-wrap:anywhere">10.3982/qe1494</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can go wrong when the dose differs over time?</p><a href="../TA-0244/"><b>Difference-in-Differences with a Continuous Treatment</b></a><p style="font-size:17px;margin-top:4px">More of a policy is a harder question. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which method makes groups comparable?</p><a href="../TA-0246/"><b>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</b></a><p style="font-size:17px;margin-top:4px">Several ways, side by side. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

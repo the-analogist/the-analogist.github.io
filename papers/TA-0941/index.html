@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semiparametric estimation of structural functions in nonseparable triangular models | The Analogist</title>
+<meta name="description" content="Families with bigger budgets differ from others in taste too. This paper separates the two with one extra piece of information, such as earnings. It then shows the effect of a bigger budget on the whole range of families, and it needs less from the data than earlier methods.">
+<meta property="og:title" content="Semiparametric estimation of structural functions in nonseparable triangular models | The Analogist">
+<meta property="og:description" content="Families with bigger budgets differ from others in taste too. This paper separates the two with one extra piece of information, such as earnings. It then shows the effect of a bigger budget on the whole range of families, and it needs less from the data than earlier methods.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How does spending on food change with the budget, if the budget itself follows from taste?</p><h1>Semiparametric estimation of structural functions in nonseparable triangular models</h1><p>Victor Chernozhukov, Iván Fernández-Val, Whitney Newey, Sami Stouli, and Francis Vella. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1711.02184" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0941</p></div></section>
+<section class="line1">In one line: families with bigger budgets differ from others in taste too. This paper separates the two with one extra piece of information, such as earnings. It then shows the effect of a bigger budget on the whole range of families, and it needs less from the data than earlier methods.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Bumper cars at the village fair</h2>
+<p>Kunigunde runs the bumper cars. She has noticed something: children who bring more money to the fair spend a larger part of it on her.</p>
+<p>“So give every child 5 euros more,” she says, “and I’ll be rich.”</p>
+<p>Siegbert sells the tickets. “Some bring a lot because they are mad about bumper cars. They empty the piggy bank for you. That’s not the money. That’s the child.”</p>
+<p>“And how would I tell the two apart?”</p>
+<p>“Ask what they get as pocket money. Take all who get the same. Line them up by what they brought. The one at the front has scraped everything together. The one at the back couldn’t care less.”</p>
+<p>So Kunigunde notes a place in line for each child. Then she compares only children with the same place: both in the middle, say, but one with 8 euros and one with 15.</p>
+<p>It still goes up with the money. But not equally for all. Some hardly change. Others spend nearly all the extra money on her.</p>
+<p>“So not every child makes me rich,” she says.</p>
+<p>“No. But three of them do,” says Siegbert, and waves them through.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Money brought to the fair</td><td>The endogenous treatment: total spending</td></tr>
+<tr><td>Share spent on bumper cars</td><td>The outcome: share for leisure or food</td></tr>
+<tr><td>Pocket money</td><td>The outside information: earnings of the household head</td></tr>
+<tr><td>The place in line</td><td>The control variable</td></tr>
+<tr><td>“Not equally for all”</td><td>Effects along the whole distribution, not only on average</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The amounts are invented. Pocket money helps only if it is unrelated to a child’s love of bumper cars. In the paper, too, earnings must have nothing to do with taste. That is assumed and not tested.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How does the share spent on food change when a family’s budget grows? One cannot simply compare rich and poor families. The budget is a choice, and it goes along with taste.</p>
+<h3>What they did</h3><p>A known way out uses a third quantity that moves the budget but not the taste. From it one works out how unusual a family’s budget is, given its earnings. Families that are equally unusual can then be compared. Until now this needed huge amounts of data and earnings that vary very widely.</p>
+<h3>What they found</h3><p>The authors use simpler building blocks. The effect of the budget may still differ from family to family. But the shape of the curves is partly fixed. In return, even a yes-or-no quantity can be enough. They also show how to draw honest error bands.</p>
+<h3>Why it matters</h3><p>They try it on 1,655 British couples from 1995. With a bigger budget the share for food falls almost in a straight line. The share for leisure rises, and families drift apart: some spend far more on leisure, others hardly more.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The estimate has three steps. First comes the family’s place among those with the same earnings. Then the spread of the shares, given budget and place. Finally one averages over the places.</p>
+<p>The authors use two kinds of building blocks, quantile regression and distribution regression. Proofs for the second kind show that the error bands hold for whole curves in large samples.</p>
+<p>Key assumption: earnings have nothing to do with taste. And the relations must follow the chosen form at least roughly.</p>
+<p>The couples have at most two children, and the household head has a job and is aged 20 to 55. With more flexible curves the picture stays the same.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average share at a given budget = average over all places in line of (expected share at this budget and this place)</p>
+<p style="max-width:66ch;margin-bottom:24px">μ(x) = ∫ E[Y | X = x, V = v] dv</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>The budget</td><td>Money brought along</td></tr>
+<tr><td>Y</td><td>Share spent on one thing</td><td>Part that goes to the bumper cars</td></tr>
+<tr><td>V</td><td>Place among those with the same earnings, from 0 to 1</td><td>The place in line</td></tr>
+<tr><td>μ(x)</td><td>Average share if everyone had budget x</td><td>What Kunigunde wants to know</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is how μ changes with x. It is the effect of the budget alone, with the mix of tastes held fixed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with a simple form for the curves, effects on the whole distribution can be found even if the outside quantity has only two values.</li>
+<li>Food: the share falls as the budget grows, almost in a straight line. We read about 25 percent at small budgets and 17 percent at large ones from the graph.</li>
+<li>Leisure: the share rises. For distribution regression the curve gets steeper at large budgets.</li>
+<li>Families differ much more in leisure at large budgets than at small ones. For food this is weaker.</li>
+<li>The two kinds of building blocks show different things. Quantile regression, as used here, forces the average onto a straight line. Distribution regression does not.</li>
+<li>The simple models find the main patterns that a more demanding earlier study found in the same data.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The simple form is a restriction. It takes the place of data that would otherwise be needed.</li>
+<li>The proofs cover the version with distribution regression. For the other version the authors only say that similar arguments apply.</li>
+<li>The budget must be a quantity on a sliding scale.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper gives its results as graphs, without a table. Our percentages are read off by eye.</li>
+<li>Earnings could well go along with taste, for example if people who love leisure work less. Then the results would be off.</li>
+<li>We read the arXiv version of October 2019, not the proofs and not the extra tests in the online appendix. No JEL codes are printed there, so the codes are our suggestion.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Engel curve</dt><dd style="margin:0 0 18px">How spending on one thing changes with the total budget.</dd>
+<dt style="font-weight:600">Endogenous</dt><dd style="margin:0 0 18px">Tied up with other causes of the outcome, such as taste.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The outside quantity acts on the outcome only through the budget.</dd>
+<dt style="font-weight:600">Control function</dt><dd style="margin:0 0 18px">A calculated value that stands for the hidden differences.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A place in a ranking, such as the middle.</dd>
+<dt style="font-weight:600">Quantile regression</dt><dd style="margin:0 0 18px">Describes how each place in the ranking changes.</dd>
+<dt style="font-weight:600">Distribution regression</dt><dd style="margin:0 0 18px">Describes how the chance of staying below a value changes.</dd>
+<dt style="font-weight:600">Average structural function</dt><dd style="margin:0 0 18px">The average outcome if everyone had the same budget.</dd>
+<dt style="font-weight:600">Uniform confidence band</dt><dd style="margin:0 0 18px">An error band that holds for the whole curve at once.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Fernández-Val, I., Newey, W., Stouli, S., & Vella, F. (2020). Semiparametric estimation of structural functions in nonseparable triangular models. Quantitative Economics, 11(2), 503–533. https://doi.org/10.3982/qe1239</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2020semiparametric,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Newey, Whitney and Stouli, Sami and Vella, Francis},
+  title   = {Semiparametric Estimation of Structural Functions in Nonseparable Triangular Models},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {2},
+  pages   = {503--533},
+  doi     = {10.3982/qe1239}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1239" style="overflow-wrap:anywhere">10.3982/qe1239</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a higher fuel price cost a family?</p><a href="../TA-0922/"><b>Optimal Sup-Norm Rates and Uniform Inference on Nonlinear Functionals of Nonparametric IV Regression</b></a><p style="font-size:17px;margin-top:4px">Another curve that must be freed from other causes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one show effects for everyone?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">Line them up from smallest to largest. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

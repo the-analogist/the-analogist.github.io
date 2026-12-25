@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting with a panel Tobit model | The Analogist</title>
+<meta name="description" content="For most small banks the record of lost loans is short and full of zeros. This paper forecasts each bank by also learning from all the others. It pays to let every bank have its own level of ups and downs.">
+<meta property="og:title" content="Forecasting with a panel Tobit model | The Analogist">
+<meta property="og:description" content="For most small banks the record of lost loans is short and full of zeros. This paper forecasts each bank by also learning from all the others. It pays to let every bank have its own level of ups and downs.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How do we forecast losses for thousands of small banks when most of them report zero?</p><h1>Forecasting with a panel Tobit model</h1><p>Laura Liu, Hyungsik Roger Moon, and Frank Schorfheide. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2110.14117" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0943</p></div></section>
+<section class="line1">In one line: for most small banks the record of lost loans is short and full of zeros. This paper forecasts each bank by also learning from all the others. It pays to let every bank have its own level of ups and downs.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Lost books in the lending libraries</h2>
+<p>Adelheid looks after a hundred small village libraries. Each season they report how many books were lost. For most of them it says: zero.</p>
+<p>“Then forecast zero,” says Ruprecht.</p>
+<p>“Zero and zero are not the same. In one place nobody borrows anything. In the other it nearly went wrong three times. The list doesn’t show it.”</p>
+<p>She has only ten seasons for each library. That is little. But she has a hundred libraries, and together they show what is normal.</p>
+<p>For each she writes a range. “In nine out of ten cases I want to be right.”</p>
+<p>“For every single one?”</p>
+<p>“That makes the ranges for the wild ones endless. No, over all hundred. For the steady ones I add a little. For the wild ones I cut a lot. Ninety hits are still ninety hits.”</p>
+<p>On many sheets there is just a zero. On some it says zero to two. On one, zero or between four and nine.</p>
+<p>“Zero or four to nine?”</p>
+<p>“The one with the goat,” says Adelheid. “Either it gets in or it doesn’t.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The libraries</td><td>Small banks</td></tr>
+<tr><td>Lost books per season</td><td>Loans written off per quarter</td></tr>
+<tr><td>“It nearly went wrong”</td><td>The hidden value below zero that nobody sees</td></tr>
+<tr><td>A hundred libraries together</td><td>Learning a bank’s level from all other banks</td></tr>
+<tr><td>Ninety hits over all hundred</td><td>Ranges that aim at average coverage</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The numbers of books are invented. The paper forecasts one quarter ahead, not a season. And its ranges for banks also use local house prices and unemployment. These help only a little.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a borrower will probably not pay any more, the bank writes off the loan. Banks and regulators want to see such losses coming. For small banks this is hard. The usable record is short, and in most quarters the loss is zero.</p>
+<h3>What they did</h3><p>The authors use a model in which a hidden value stands behind every zero. If it is negative, we see zero. Each bank has its own level and its own size of ups and downs. What is typical is learned from all banks together.</p>
+<h3>What they found</h3><p>The forecast is not one number but a range. The authors choose the ranges so that 90 percent of all banks fall inside, not each bank with 90 percent. That makes the ranges shorter on average.</p>
+<h3>Why it matters</h3><p>They test this on 111 data sets of small US banks, with four types of loans. Letting the ups and downs differ between banks clearly improves the forecasts. For home loans in early 2010 the average range shrinks from 0.75 to 0.31 percentage points when the aim is the average. It then holds 88 percent of banks.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The estimate is Bayesian. It starts from loose guesses and updates them with the data. The hidden values are filled in by the computer again and again.</p>
+<p>Key assumption: the local economy affects write-offs only one quarter later. And loss rates follow the assumed bell curves or mixtures of them.</p>
+<p>Banks count as small below one billion dollars in assets. Each data set has ten quarters to learn from and one to be forecast.</p>
+<p>First, tests on invented data with 1,000 units and 100 repetitions. Then the bank data. The authors also check whether the model can produce data that look like the real ones.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">hidden value now = bank’s own level + part of the hidden value before + local economy + surprise; what we see = this value, or zero if it is negative</p>
+<p style="max-width:66ch;margin-bottom:24px">y*<sub>it</sub> = λ<sub>i</sub> + ρ y*<sub>i,t−1</sub> + β′x<sub>i,t−1</sub> + u<sub>it</sub>, &nbsp; y<sub>it</sub> = max(y*<sub>it</sub>, 0)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>it</sub></td><td>Write-off rate that we see</td><td>Books lost</td></tr>
+<tr><td>y*<sub>it</sub></td><td>The hidden value</td><td>How close it came</td></tr>
+<tr><td>λ<sub>i</sub></td><td>The bank’s own level of risk</td><td>What kind of library it is</td></tr>
+<tr><td>ρ</td><td>How much carries over from last quarter</td><td>Last season’s trouble</td></tr>
+<tr><td>x<sub>i,t−1</sub></td><td>House prices and unemployment in the state</td><td>No match in the story</td></tr>
+<tr><td>u<sub>it</sub></td><td>Surprise, with its own size for each bank</td><td>The goat</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the size of the surprises. If one gives all banks the same size, the forecasts get clearly worse.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide is the forecast range?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average width in percentage points, home loans, first quarter of 2010.</p>
+<div class="dbar"><span style="flex:0 0 9em">90 percent for each bank</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.75</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">90 percent over all banks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41.3%"></i><span>0.31</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: forecasts for many short records full of zeros get better if each bank has its own level and its own size of surprises.</li>
+<li>Among 2,576 banks with home loans, 76 percent of all reports are zero. And 61 percent of the banks never wrote off anything in the sample.</li>
+<li>For credit cards, the average range falls from 7.74 to 6.48 points. Both kinds of range hold 91 percent of the banks.</li>
+<li>Over all 111 data sets, aiming at the average always gives shorter ranges. In 52 percent of them the hit rate also gets closer to 90 percent.</li>
+<li>If unemployment rises by one point, write-offs on home loans rise by 0.15 points. For credit cards it is 0.46. Differences between banks matter far more.</li>
+<li>Larger banks among the small ones tend to hold riskier loans.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model writes off slightly too rarely in very small amounts, compared with the real data.</li>
+<li>It cannot explain why no bank had zeros in just ten or eleven of the twelve quarters.</li>
+<li>The link between bank traits and risk describes a pattern. It does not show a cause.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A range that is right on average can be wrong for the riskiest banks more often. A supervisor may care most about those.</li>
+<li>The forecasts look one quarter ahead, and the main example is the time right after the Great Recession.</li>
+<li>We read the arXiv version of May 2022, not the proofs and not the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Charge-off</dt><dd style="margin:0 0 18px">A loan that the bank writes off as lost.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same units observed several times.</dd>
+<dt style="font-weight:600">Censoring</dt><dd style="margin:0 0 18px">Values below a limit are all shown as the limit, here zero.</dd>
+<dt style="font-weight:600">Tobit model</dt><dd style="margin:0 0 18px">A model with a hidden value behind the zeros.</dd>
+<dt style="font-weight:600">Heteroskedasticity</dt><dd style="margin:0 0 18px">Surprises are larger for some units than for others.</dd>
+<dt style="font-weight:600">Random effects</dt><dd style="margin:0 0 18px">Each unit’s own level, drawn from a common distribution.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one assumes before seeing the data.</dd>
+<dt style="font-weight:600">Density forecast</dt><dd style="margin:0 0 18px">A forecast that gives a probability to every possible value.</dd>
+<dt style="font-weight:600">Set forecast</dt><dd style="margin:0 0 18px">A range, possibly with gaps, that should hold the outcome.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often the outcome falls inside the range.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Liu, L., Moon, H. R., & Schorfheide, F. (2023). Forecasting with a panel Tobit model. Quantitative Economics, 14(1), 117–159. https://doi.org/10.3982/qe1505</div>
+<div class="cite" data-cite="bib">@article{liu2023forecasting,
+  author  = {Liu, Laura and Moon, Hyungsik Roger and Schorfheide, Frank},
+  title   = {Forecasting with a Panel {Tobit} Model},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {1},
+  pages   = {117--159},
+  doi     = {10.3982/qe1505}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1505" style="overflow-wrap:anywhere">10.3982/qe1505</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How quickly do people recover from a bad year?</p><a href="../TA-0566/"><b>Identification and Estimation of Dynamic Random Coefficient Models</b></a><p style="font-size:17px;margin-top:4px">Again few years, and everyone is different. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do banks fail?</p><a href="../TA-0297/"><b>Failing Banks</b></a><p style="font-size:17px;margin-top:4px">Losses build up for years before the end. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
