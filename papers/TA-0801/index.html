@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dynamic Persistence of Economic Shocks | The Analogist</title>
+<meta name="description" content="Some price shocks are over in two months. Others drag on for years. And this changes over time. The paper splits shocks by how long they last, period by period, and uses this to make better forecasts.">
+<meta property="og:title" content="The Dynamic Persistence of Economic Shocks | The Analogist">
+<meta property="og:description" content="Some price shocks are over in two months. Others drag on for years. And this changes over time. The paper splits shocks by how long they last, period by period, and uses this to make better forecasts.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Inflation and markets</a>, New method, used on US inflation and 496 US shares</p><h1>The Dynamic Persistence of Economic Shocks</h1><p>Jozef Baruník and Lukáš Vácha. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2306.01511" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0801</p></div></section>
+<section class="line1">In one line: some price shocks are over in two months. Others drag on for years. And this changes over time. The paper splits shocks by how long they last, period by period, and uses this to make better forecasts.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How long will it smell of garlic?</h2>
+<p>The guest stood in the hall and sniffed. “How long will that last?”</p>
+<p>“An hour,” said Leontine.</p>
+<p>“Yesterday you said an hour, and it was still there at breakfast,” called Anselm from the kitchen.</p>
+<p>“On average it’s an hour.”</p>
+<p>“The guest won’t be sleeping in an average.”</p>
+<p>Leontine kept a book of everything that was cooked in the inn, and of how long it could be smelled. She had always worked out one number for the whole year. Now she laid the pages side by side.</p>
+<p>“In summer it’s gone before the soup is,” she said. “The windows are open. In November it hangs in the curtains for three days.”</p>
+<p>“And the fried fish?”</p>
+<p>“That’s two smells. The sharp one is gone at once. The other one crawls into the wood.” She counted on her fingers. “So I’d have to follow the quick one and the slow one separately. And for each season anew.”</p>
+<p>“And what do you tell the guest?”</p>
+<p>She looked at the windows, which had been shut since Sunday. “Today mostly the slow kind. Room seven, on the other side of the yard.” She wrote the time in the book. “In May I might be able to tell you less. Then it changes from day to day.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The smell from the kitchen</td><td>A shock to prices or shares</td></tr>
+<tr><td>One number for the whole year</td><td>A model that never changes</td></tr>
+<tr><td>The quick and the slow smell</td><td>Shocks that fade fast and shocks that linger</td></tr>
+<tr><td>Anew for each season</td><td>Letting the pattern change over time</td></tr>
+<tr><td>Days on which one can tell more</td><td>Periods in which forecasts work well</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Leontine knows why a smell lingers: the windows are shut. The method sees that shocks last longer in some years, but it does not say why.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When prices jump, does it pass quickly or does it stay? Standard models give one answer for all years. But inflation in the 1970s behaved differently from inflation in the 1990s.</p>
+<h3>What they did</h3><p>Jozef Baruník and Lukáš Vácha split each series into parts that last for 2, 4, 8, 16 or 32 months. How much each part counts may change slowly over time.</p>
+<h3>What they found</h3><p>In US inflation since 1959, they find clear shifts. In the years around 1960 and in the late 1990s, short shocks counted most. In the recession of 1973 to 1975, shocks of 16 and 32 months did.</p>
+<h3>Why it matters</h3><p>The method also forecasts better. For inflation it beat four simpler methods at every distance, from one month to a year. For the ups and downs of 496 US shares it was mostly ahead, above all for a month ahead. The gains were largest in certain periods, which the authors call pockets of predictability.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method gives more weight to nearby months than to distant ones. So it gets its own picture for each point in time.</p>
+<p>From this picture it works out how a shock spreads, and splits it into quick and slow parts. For a forecast, each part gets its own weight.</p>
+<p>The key assumption is that things change smoothly. Over a short time, the series must behave as if nothing changed.</p>
+<p>The authors test forecasts on data that the method had not seen before. For inflation these are the last 136 of 781 months. They also check with simulated data how often a good period would appear by pure chance, and keep only those with a chance below 5%.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value today = slow trend + part from 2-month shocks + part from 4-month shocks + and so on</p>
+<p style="max-width:66ch;margin-bottom:24px">x<sub>t</sub> = trend<sub>t</sub> + Σ<sub>j</sub> x<sub>t</sub><sup>(j)</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>t</sub></td><td>The series at time t, such as inflation</td><td>How strongly it smells now</td></tr>
+<tr><td>j</td><td>Kind of shock. It lasts about 2 to the power of j months</td><td>Quick or slow smell</td></tr>
+<tr><td>x<sub>t</sub><sup>(j)</sup></td><td>What shocks of this kind add</td><td>What the curtains still give off</td></tr>
+<tr><td>trend<sub>t</sub></td><td>Slow drift</td><td>What the house always smells of</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: j. It runs from 1 to 5 here, so from 2 to 32 months. The authors let the weight of each part change over time.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large is the error of a forecast?</h2>
+<p style="max-width:66ch;margin-bottom:18px">US inflation, one year ahead. A forecast of “same as now” is 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">Same as now</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Standard model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>0.87</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Changes over time only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>0.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>0.75</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: how long shocks last changes over the years, and taking this into account improves forecasts.</li>
+<li>For inflation one year ahead, the typical error was about 25% smaller than when simply assuming that nothing changes.</li>
+<li>In the pockets of predictability it was 54% smaller.</li>
+<li>For shares, the typical error a month ahead was about 18% smaller than with a widely used model.</li>
+<li>For one day and one week ahead, a simpler model that also changes over time was slightly better by one measure.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>In calm times the method brings little. From 2016 to 2017 it was no better than the widely used model for a month ahead by one measure.</li>
+<li>If nothing changes over time, a simple model is better. The authors show this with simulated data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The method describes. It does not explain why shocks lasted longer in one period than in another.</li>
+<li>The good periods are found by looking back. To use them, one would have to notice them in time.</li>
+<li>The settings were chosen so that errors in the test data were small. That may make the method look a little better than it would in real use.</li>
+<li>We read the June 2025 arXiv version, not the final journal version.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How long the effect of a shock lasts.</dd>
+<dt style="font-weight:600">Transitory shock</dt><dd style="margin:0 0 18px">A shock that fades quickly.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly prices swing.</dd>
+<dt style="font-weight:600">Random walk forecast</dt><dd style="margin:0 0 18px">The forecast that things stay as they are.</dd>
+<dt style="font-weight:600">Out-of-sample test</dt><dd style="margin:0 0 18px">Testing forecasts on data that were not used before.</dd>
+<dt style="font-weight:600">Local stationarity</dt><dd style="margin:0 0 18px">When things change so slowly that they look steady over a short time.</dd>
+<dt style="font-weight:600">Pocket of predictability</dt><dd style="margin:0 0 18px">A period in which forecasts work better than usual.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Baruník, J., & Vácha, L. (2025). The dynamic persistence of economic shocks. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.270</div>
+<div class="cite" data-cite="bib">@article{barunik2025dynamic,
+  author  = {Barun{\'i}k, Jozef and V{\'a}cha, Luk{\'a}{\v s}},
+  title   = {The Dynamic Persistence of Economic Shocks},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  doi     = {10.1162/rest.a.270},
+  note    = {Advance online publication}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.270" style="overflow-wrap:anywhere">10.1162/rest.a.270</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do people start to notice inflation?</p><a href="../TA-0225/"><b>The Inflation Attention Threshold and Inflation Surges</b></a><p style="font-size:17px;margin-top:4px">At about 4% a year. Then shocks hit harder. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What is inflation made of?</p><a href="../TA-0744/"><b>A Model of the Fed’s View on Inflation</b></a><p style="font-size:17px;margin-top:4px">A trend, the state of the economy, and energy prices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

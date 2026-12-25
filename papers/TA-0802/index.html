@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymptotics of Cointegration Tests for High-Dimensional VAR(k) | The Analogist</title>
+<meta name="description" content="Some prices wander about but never stray far from each other. With a hundred prices, some will always look tied together by pure chance. This paper works out how strong a tie must be before it counts.">
+<meta property="og:title" content="Asymptotics of Cointegration Tests for High-Dimensional VAR(k) | The Analogist">
+<meta property="og:description" content="Some prices wander about but never stray far from each other. With a hundred prices, some will always look tied together by pure chance. This paper works out how strong a tie must be before it counts.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Mathematical theory, simulations and prices of shares and digital currencies</p><h1>Asymptotics of Cointegration Tests for High-Dimensional VAR(k)</h1><p>Anna Bykhovskaya and Vadim Gorin. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2202.07150" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0802</p></div></section>
+<section class="line1">In one line: some prices wander about but never stray far from each other. With a hundred prices, some will always look tied together by pure chance. This paper works out how strong a tie must be before it counts.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twenty-five cats</h2>
+<p>“The gray one and the striped one belong together,” said Severa. “Wherever they roam, they’re never far apart.”</p>
+<p>Bertil put another pin in the village map. For weeks they had been noting every evening where the cats were. There were twenty-five of them. “How many evenings do we have?”</p>
+<p>“Two hundred.”</p>
+<p>“And how many ways are there to link up twenty-five cats? Pairs, threes, fives, all of them at once.” He pulled a thread from one pin to another. “Somewhere there’s always a thread that hardly moves. Even if every cat just goes where it likes.”</p>
+<p>“So my two are nothing special?”</p>
+<p>“I don’t know. How would twenty-five cats look that know nothing of each other?”</p>
+<p>They tried it out. For each cat, they threw dice to decide where it went. Then they looked for the tightest thread. And again, with new dice. By supper they knew how tight the tightest thread usually got by chance.</p>
+<p>Severa laid the real threads next to it. Most fell right in among the diced ones. Three were tighter than anything the dice had brought.</p>
+<p>“The gray and the striped one?”</p>
+<p>“They’re part of it.” Bertil took the pins out again. “With the dogs we did the same, remember? There was nothing. They just wander.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The cats</td><td>Prices that wander over time</td></tr>
+<tr><td>A thread that hardly moves</td><td>A combination of prices that stays steady</td></tr>
+<tr><td>Two hundred evenings for twenty-five cats</td><td>Few time points for many series</td></tr>
+<tr><td>Cats moved by dice</td><td>What the math predicts if there are no ties</td></tr>
+<tr><td>Three threads tighter than all diced ones</td><td>Ties that chance can’t explain</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bertil and Severa throw dice. The paper calculates the pattern of chance with exact mathematics, so nobody needs to throw anything.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Prices of shares seem to wander without a goal. Some are tied to each other all the same: their gap always returns to normal. Tests for such ties are old, but they were built for a few series over a long time. With many series, they see ties where there are none.</p>
+<h3>What they did</h3><p>Anna Bykhovskaya and Vadim Gorin work out what pure chance looks like when there are many series. They then build a new test. It takes the strongest ties found and asks if they stand out from this pattern. The test also works when today depends on several past periods.</p>
+<h3>What they found</h3><p>With 92 large US shares over ten years, nothing stood out. The strength of all ties matched the pattern of chance.</p>
+<h3>Why it matters</h3><p>With 25 digital currencies over two years it was different. About three ties were far stronger than chance allows.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The test measures how strongly today’s changes are linked to past levels. It does so for the best possible combination, then the next best, and so on. That gives a list of numbers between 0 and 1.</p>
+<p>The authors prove that without ties this list follows a known curve. The largest number also has a known pattern of chance, taken from the theory of large tables of random numbers.</p>
+<p>The key condition is that there are many series and many points in time. Most series must also not be driven by their own past changes. A few exceptions are fine.</p>
+<p>The exact proof for the new test covers only the case in which past changes play no role at all. For other cases the authors rely on simulations, and say so.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = (strength of the strongest ties − what chance would give) ÷ usual swing of chance</p>
+<p style="max-width:66ch;margin-bottom:24px">test = ( Σ<sub>i≤r</sub> ln(1 − λ<sub>i</sub>) − r·c<sub>1</sub> ) / ( N<sup>−2/3</sup>·c<sub>2</sub> )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>λ<sub>i</sub></td><td>Strength of tie number i, between 0 and 1</td><td>How little a thread moves</td></tr>
+<tr><td>r</td><td>How many of the strongest ties are used</td><td>The three tightest threads</td></tr>
+<tr><td>N</td><td>Number of series</td><td>Number of cats</td></tr>
+<tr><td>c<sub>1</sub>, c<sub>2</sub></td><td>Center and swing under pure chance</td><td>How tight threads get with dice</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 0.97. If only the strongest tie is used, a larger test value would turn up by chance in fewer than 5% of cases.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with many series, the pattern of chance can be calculated exactly, and real ties can be told apart from it.</li>
+<li>For the large US shares, the test values lay between −3.84 and −0.28. A tie would need more than 0.97.</li>
+<li>For the digital currencies, results this extreme would occur by chance in fewer than 1% of cases, in all four versions of the test.</li>
+<li>In a million simulated data sets without ties, the test gave false alarms in 5.8% to 7.0% of cases. The aim was 5%.</li>
+<li>It matters how much of the past is included. If too little is, the test can see ties that do not exist.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test says whether there are ties. How many there are can so far only be read off a chart, without proof.</li>
+<li>If most series depend on their own past changes, the test goes wrong.</li>
+<li>The authors guess that digital markets are less mature. They did not test that explanation.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A tie in past prices is no promise of profit. Trading costs money, and ties can break.</li>
+<li>With 25 currencies, “many series” is a stretch. The theory is made for larger numbers.</li>
+<li>We read the November 2023 arXiv version, not the final journal version. We did not read the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Cointegration</dt><dd style="margin:0 0 18px">When wandering series are tied so that a combination of them stays steady.</dd>
+<dt style="font-weight:600">Nonstationary</dt><dd style="margin:0 0 18px">Wandering without a fixed level to return to.</dd>
+<dt style="font-weight:600">Vector autoregression</dt><dd style="margin:0 0 18px">A model in which many series depend on their own and each other’s past.</dd>
+<dt style="font-weight:600">Lag</dt><dd style="margin:0 0 18px">A past period that is taken into account.</dd>
+<dt style="font-weight:600">High-dimensional</dt><dd style="margin:0 0 18px">With very many series compared with the time available.</dd>
+<dt style="font-weight:600">Random matrix</dt><dd style="margin:0 0 18px">A large table of random numbers. Its patterns are well known in mathematics.</dd>
+<dt style="font-weight:600">Canonical correlation</dt><dd style="margin:0 0 18px">The strongest link between two sets of numbers.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bykhovskaya, A., & Gorin, V. (2026). Asymptotics of cointegration tests for high-dimensional VAR(k). Review of Economics and Statistics, 108(5), 1319–1331. https://doi.org/10.1162/rest_a_01464</div>
+<div class="cite" data-cite="bib">@article{bykhovskaya2026asymptotics,
+  author  = {Bykhovskaya, Anna and Gorin, Vadim},
+  title   = {Asymptotics of Cointegration Tests for High-Dimensional {VAR(k)}},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  volume  = {108},
+  number  = {5},
+  pages   = {1319--1331},
+  doi     = {10.1162/rest_a_01464}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01464" style="overflow-wrap:anywhere">10.1162/rest_a_01464</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you test hundreds of shares at once?</p><a href="../TA-0374/"><b>Power Enhancement in High-Dimensional Cross-Sectional Tests</b></a><p style="font-size:17px;margin-top:4px">A related problem with many series. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people see patterns where there is only chance?</p><a href="../TA-0120/"><b>What Goes Up Must Come Down? Experimental Evidence on Intuitive Forecasting</b></a><p style="font-size:17px;margin-top:4px">An experiment on how people make forecasts. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
