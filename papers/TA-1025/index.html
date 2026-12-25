@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial identification of finite mixtures in econometric models | The Analogist</title>
+<meta name="description" content="Data often mix groups of people that nobody has marked. This paper shows how much one can still learn. All it needs is something that changes how many belong to each group, while the groups themselves stay the same.">
+<meta property="og:title" content="Partial identification of finite mixtures in econometric models | The Analogist">
+<meta property="og:description" content="Data often mix groups of people that nobody has marked. This paper shows how much one can still learn. All it needs is something that changes how many belong to each group, while the groups themselves stay the same.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can you separate two groups nobody has labeled?</p><h1>Partial identification of finite mixtures in econometric models</h1><p>Marc Henry, Yuichi Kitamura and Bernard Salanié. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/03/01/Partial-identification-of-finite-mixtures-in-econometric-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1025</p></div></section>
+<section class="line1">In one line: data often mix groups of people that nobody has marked. This paper shows how much one can still learn. All it needs is something that changes how many belong to each group, while the groups themselves stay the same.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who knitted these socks?</h2>
+<p>At the Christmas bazaar there are two baskets of hand-knitted socks. Waltraud and Birte made them. Nobody wrote down who made which.</p>
+<p>Folkert would like to know, because he wants to thank each of them properly.</p>
+<p>“In the first basket there are more of Waltraud’s,” his wife Jorinde remembers. “In the second more of Birte’s.”</p>
+<p>So Folkert sorts by size. Of 100 pairs in the first basket, 40 are tiny. In the second only 10.</p>
+<p>“Neither of them changed her habits between the baskets,” he says. “So the difference can only come from the mix.”</p>
+<p>He thinks for a while. The tiny ones have dropped to a quarter. Then Waltraud’s share must have dropped at least that much. So in the second basket at most a quarter can be hers.</p>
+<p>Next he counts the giant socks. 10 in the first basket, 30 in the second. Three times as many. So Birte’s share has at least tripled, and in the first it was a third at most.</p>
+<p>“And exactly?” asks Jorinde.</p>
+<p>“Exactly I can’t say. But it’s no longer just anything.”</p>
+<p>He takes two pairs of tiny socks and writes a card to Waltraud. He leaves the middle sizes alone.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Socks without a name</td><td>Data from groups nobody has marked</td></tr>
+<tr><td>Waltraud and Birte</td><td>The hidden groups</td></tr>
+<tr><td>First and second basket</td><td>Something that shifts the shares</td></tr>
+<tr><td>Nobody changed her habits</td><td>The key assumption: groups stay the same</td></tr>
+<tr><td>Tiny and giant sizes</td><td>Values where the baskets differ most</td></tr>
+<tr><td>At most a quarter, at most a third</td><td>A range instead of a number</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Folkert knows from Jorinde which basket had more of whose socks. In the paper that is only a matter of naming. The socks are our example, but the calculation follows the paper’s rule. With real samples, chance would come on top.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People react differently, and often one can’t see what type someone is. The data then show only the mixture. Without further help, countless splits would fit.</p>
+<h3>What they did</h3><p>Marc Henry, Yuichi Kitamura and Bernard Salanié assume there is something that changes the shares but not the types. An example would be the region, if types behave the same everywhere but are more common in some places.</p>
+<h3>What they found</h3><p>Then the possible answers shrink a lot. For two types, two unknown numbers are enough to describe all splits that fit. The authors say exactly which values these can take. The more the shares vary, the narrower the range. Sometimes just one answer remains.</p>
+<h3>Why it matters</h3><p>The assumption can also fail visibly. If no split fits, either it is wrong or there are more types than expected. That gives a way to find the smallest number of types.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A theoretical paper with proofs. There’s no application to real data.</p>
+<p>It assumes that the observed distributions are known exactly.</p>
+<p>Key assumption: a visible variable shifts the shares, but within each type nothing changes with it.</p>
+<p>From this it follows that differences between observed mixtures split into two parts: change in shares times difference between types.</p>
+<p>Limits come from two facts: shares lie between 0 and 1, and no value can have a negative frequency.</p>
+<p>With more types the same idea works, but the search takes more computing.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">difference between two baskets = change in the share × difference between the two knitters</p>
+<p style="max-width:66ch;margin-bottom:24px">F(y|w) − F(y|w′) = (λ(w) − λ(w′)) (F<sub>1</sub>(y) − F<sub>0</sub>(y))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>F(y|w)</td><td>What is observed: distribution at setting w</td><td>Sizes in one basket</td></tr>
+<tr><td>w</td><td>What shifts the shares</td><td>First or second basket</td></tr>
+<tr><td>λ(w)</td><td>Share of type 1</td><td>Birte’s share</td></tr>
+<tr><td>F<sub>0</sub>, F<sub>1</sub></td><td>Distributions of the two types</td><td>Sizes Waltraud and Birte knit</td></tr>
+<tr><td>y</td><td>The observed value</td><td>Size of the sock</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For two types, 2 numbers stay open. For three types it’s 6, for four 12. In general: number of types times one less.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with something that shifts only the shares, all possible splits can be described exactly.</li>
+<li>For two types, a range for two numbers is enough. It is as narrow as the assumptions allow.</li>
+<li>The more the shares and the values vary, the narrower the range.</li>
+<li>In special cases one answer is left. For example, if at one end of the scale only one type occurs, and at the other end only the other.</li>
+<li>Ratios of effects can sometimes be known exactly even when each effect alone cannot.</li>
+<li>If no split fits, one more type is tried until it works. That gives the smallest possible number of types.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How to deal with chance in real samples is left to further work, above all for more than two types.</li>
+<li>Without something that shifts the shares but nothing else, the method can’t be used.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Whether types really stay the same can’t be proven. The test only notices some violations.</li>
+<li>The smallest number of types that fits need not be the true one.</li>
+<li>The paper has no worked example with real numbers, so it’s hard to tell how narrow the ranges are in practice.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mixture</dt><dd style="margin:0 0 18px">Data from several groups without labels.</dd>
+<dt style="font-weight:600">Component</dt><dd style="margin:0 0 18px">One of the hidden groups.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">The share of a group in the mixture.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that something acts only through one channel.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data narrow the answer to a range.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All answers that fit the data and the assumptions.</dd>
+<dt style="font-weight:600">Distribution</dt><dd style="margin:0 0 18px">How often each value occurs.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Henry, M., Kitamura, Y., & Salanié, B. (2014). Partial identification of finite mixtures in econometric models. Quantitative Economics, 5(1), 123–144. https://doi.org/10.3982/qe170</div>
+<div class="cite" data-cite="bib">@article{henry2014partial,
+  author  = {Henry, Marc and Kitamura, Yuichi and Salani{\'e}, Bernard},
+  title   = {Partial Identification of Finite Mixtures in Econometric Models},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {1},
+  pages   = {123--144},
+  doi     = {10.3982/qe170}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe170" style="overflow-wrap:anywhere">10.3982/qe170</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which group does someone belong to?</p><a href="../TA-0954/"><b>Confidence set for group membership</b></a><p style="font-size:17px;margin-top:4px">Lists of possible groups instead of a guess. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can one be about a range?</p><a href="../TA-0992/"><b>Bayesian inference in a class of partially identified models</b></a><p style="font-size:17px;margin-top:4px">When data allow several answers. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

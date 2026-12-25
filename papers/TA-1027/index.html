@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market counterfactuals and the specification of multiproduct demand | The Analogist</title>
+<meta name="description" content="Would a tax on strawberries end up in the price? The answer depends on the exact shape of demand. This paper lets supermarket data draw that shape freely. For organic strawberries, the usual formula says 91% of a tax reaches the price. The free method says 33%.">
+<meta property="og:title" content="Market counterfactuals and the specification of multiproduct demand | The Analogist">
+<meta property="og:description" content="Would a tax on strawberries end up in the price? The answer depends on the exact shape of demand. This paper lets supermarket data draw that shape freely. For organic strawberries, the usual formula says 91% of a tax reaches the price. The free method says 33%.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What if the usual demand formula is too stiff?</p><h1>Market counterfactuals and the specification of multiproduct demand: A nonparametric approach</h1><p>Giovanni Compiani. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/05/01/Market-counterfactuals-and-the-specification-of-multiproduct-demand-A-nonparametric-approach" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1027</p></div></section>
+<section class="line1">In one line: would a tax on strawberries end up in the price? The answer depends on the exact shape of demand. This paper lets supermarket data draw that shape freely. For organic strawberries, the usual formula says 91% of a tax reaches the price. The free method says 33%.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A shelf for a crooked wall</h2>
+<p>The house is old, and no wall in it is straight. Birte wants two shelves in the hallway that fit without a gap.</p>
+<p>Hauke, the carpenter, brings his box of stencils. Ten curves of thin wood, from almost flat to very round.</p>
+<p>“One of these always fits,” he says and holds the third against the wall, up at the top. It fits.</p>
+<p>At the lower shelf he tries for longer. In the end he takes the sixth.</p>
+<p>Birte crouches down and shines a flashlight on it. In the middle there’s a gap as wide as a thumb.</p>
+<p>So she fetches a soft wire. She presses it against the wall, every hand’s width, and lifts it off carefully. A single rule applies: no kinks, because a wall doesn’t have any.</p>
+<p>At the top the wire has almost exactly the shape of the third stencil. At the bottom it bulges in a way that no stencil in the box does.</p>
+<p>“Why don’t you always use wire?” she asks.</p>
+<p>Hauke looks down the long hallway. “For two shelves, gladly. For fifty I’d still be pressing next winter.”</p>
+<p>But he saws the lower one by the wire. And in his notebook he writes down which stencil had been right for the top.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The crooked wall</td><td>The true demand for a product</td></tr>
+<tr><td>The box of stencils</td><td>The usual formula with a few adjustable numbers</td></tr>
+<tr><td>The soft wire</td><td>A free curve without a set shape</td></tr>
+<tr><td>No kinks</td><td>Rules from economic theory</td></tr>
+<tr><td>The shelf at the top</td><td>A question where both give the same answer</td></tr>
+<tr><td>Fifty shelves</td><td>Too many products for the free method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">You can see a wall and check for gaps. Nobody sees true demand. So the free curve isn’t automatically right, it only assumes less. And the rule in the paper isn’t about kinks. It says, for example, that people buy less when the price goes up.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>What happens to prices after a tax or a merger? To answer that, economists need the shape of demand. The usual formula allows only certain shapes. So part of the answer may come from the formula.</p>
+<h3>What they did</h3><p>Giovanni Compiani lets the data draw the curve and adds only a few rules from theory. The method is tried on made-up data first, then on strawberries in California supermarkets, organic and ordinary.</p>
+<h3>What they found</h3><p>Suppose a tax of 25% is put on organic strawberries. With the usual formula, 91% of it reaches the price. With the free curve it’s 33%, because shoppers become much more sensitive as the price rises. A second question, how much of the markup comes from selling both kinds, gave nearly the same answer both ways.</p>
+<h3>Why it matters</h3><p>So the usual formula can be good enough or far off. The free method shows which. But it works only with few products and lots of data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A new estimation method with proofs, simulations and one application.</p>
+<p>Data: weekly prices and quantities of fresh fruit in California stores.</p>
+<p>The curve is built from many small pieces. The computer looks for the best fit that obeys the rules.</p>
+<p>Prices react to demand themselves. So the paper uses wholesale prices and prices in nearby markets as outside pushes.</p>
+<p>Key assumption: these outside pushes have nothing to do with sudden wishes of a store’s customers.</p>
+<p>For the two “what if” questions, each store is assumed to set its strawberry prices without looking at rivals.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share of a product = unknown function of all prices, taste for organic food, other fruit on offer and income</p>
+<p style="max-width:66ch;margin-bottom:24px">s<sub>j</sub> = σ<sub>j</sub>(δ<sub>1</sub>, δ<sub>2</sub>, p, x)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s<sub>j</sub></td><td>Share of product j in fruit sales</td><td>No match in the story</td></tr>
+<tr><td>σ<sub>j</sub></td><td>Unknown demand function</td><td>The shape of the wall</td></tr>
+<tr><td>δ<sub>j</sub></td><td>What makes the product attractive, seen and unseen</td><td>No match in the story</td></tr>
+<tr><td>p</td><td>Prices of all products</td><td>Position along the wall</td></tr>
+<tr><td>x</td><td>Income</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The usual formula fixes σ except for a few numbers. Here only a few rules are fixed. In tests on held-back data, the average error was 0.93 instead of 2.38.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much of a tax reaches the price?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of the tax, middle market</p>
+<div class="dbar"><span style="flex:0 0 9em">Organic, usual formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>91</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Organic, free curve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>33</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ordinary, usual formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>53</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ordinary, free curve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>84</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for organic strawberries, the free curve predicts that a third of the tax reaches the price. The usual formula predicts nine tenths.</li>
+<li>For ordinary strawberries it’s the other way round, 84% against 53%. But there the difference may be chance.</li>
+<li>If the price of organic strawberries rises by 1%, sales fall by about 5.5% with the free curve and 2.7% with the formula.</li>
+<li>Selling both kinds explains about 10% of the markup on ordinary and 43% on organic strawberries. The usual formula says 8% and 42%.</li>
+<li>Simpler versions of the formula said 20% and more than half. They were off.</li>
+<li>In made-up data where some shoppers overlook expensive products, the free curve found the truth and the formula missed it.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of unknowns grows very fast with the number of products. For dozens of products more assumptions are needed.</li>
+<li>How happy each single shopper is can’t be read off the curve.</li>
+<li>Strawberries are a small case, chosen because they can’t be stored.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The free estimates are less precise. The 33% have a standard error of 23 points.</li>
+<li>Both answers rest on the assumption that a store ignores its rivals. That may matter for the size of the pass-through.</li>
+<li>No real tax was observed. We can’t check which forecast would have been right.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Demand function</dt><dd style="margin:0 0 18px">How much is bought at each price.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without fixing the shape of a curve in advance.</dd>
+<dt style="font-weight:600">Pass-through</dt><dd style="margin:0 0 18px">The part of a tax or cost that ends up in the price.</dd>
+<dt style="font-weight:600">Markup</dt><dd style="margin:0 0 18px">The gap between price and cost.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent sales change when the price changes by 1%.</dd>
+<dt style="font-weight:600">Mixed logit</dt><dd style="margin:0 0 18px">The usual formula for how people choose among products.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside push that moves the price but not people’s wishes.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">With every added product, the free method needs far more data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Compiani, G. (2022). Market counterfactuals and the specification of multiproduct demand: A nonparametric approach. Quantitative Economics, 13(2), 545–591. https://doi.org/10.3982/qe1653</div>
+<div class="cite" data-cite="bib">@article{compiani2022market,
+  author  = {Compiani, Giovanni},
+  title   = {Market Counterfactuals and the Specification of Multiproduct Demand: A Nonparametric Approach},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {2},
+  pages   = {545--591},
+  doi     = {10.3982/qe1653}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1653" style="overflow-wrap:anywhere">10.3982/qe1653</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who drives less when fuel costs more?</p><a href="../TA-0986/"><b>Measuring the price responsiveness of gasoline demand: Economic shape restrictions and nonparametric demand estimation</b></a><p style="font-size:17px;margin-top:4px">A free curve with one rule. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do companies set their prices?</p><a href="../TA-0935/"><b>Testing Firm Conduct</b></a><p style="font-size:17px;margin-top:4px">Comparing stories about yogurt makers. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
