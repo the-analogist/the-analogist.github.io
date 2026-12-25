@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty in the Hot Hand Fallacy | The Analogist</title>
+<meta name="description" content="Do basketball players really get “hot”? This paper shows that the famous experiments are too small to say. Only one player in the best-known one is clearly streaky.">
+<meta property="og:title" content="Uncertainty in the Hot Hand Fallacy | The Analogist">
+<meta property="og:description" content="Do basketball players really get “hot”? This paper shows that the famous experiments are too small to say. Only one player in the best-known one is clearly streaky.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A statistical theory of reshuffling tests, applied to four basketball shooting experiments</p><h1>Uncertainty in the Hot Hand Fallacy: Detecting Streaky Alternatives to Random Bernoulli Sequences</h1><p>David M. Ritzwoller, Joseph P. Romano. <i>Review of Economic Studies</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdab020" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0555</p></div></section>
+<section class="line1">In one line: do basketball players really get “hot”? This paper shows that the famous experiments are too small to say. Only one player in the best-known one is clearly streaky.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Shuffling the stone cards</h2>
+<p>Dagny sat on the jetty with a pile of cards. Mattis threw flat stones across the lake. Five hops or more was a good throw, and she wrote each result on its own card.</p>
+<p>“Did you see that? Four good ones in a row,” said Mattis. “I’m on fire.”</p>
+<p>“You had fifty good ones in a hundred. Four in a row will turn up.”</p>
+<p>“Not like this.”</p>
+<p>She counted how often a good throw had followed three good ones. Then she shuffled the hundred cards, laid them out and counted again. She did it many times, until the tea was cold.</p>
+<p>“The shuffled piles look like yours,” she said. “Some have even longer runs.”</p>
+<p>“So I’m never on fire.”</p>
+<p>“I didn’t say that. If a good throw helped your next one only a little, a hundred cards wouldn’t show it. I’d need thousands.”</p>
+<p>His aunt had thrown in the morning. Her cards went sixteen good, then fifteen bad out of eighteen, then sixteen good again. Dagny shuffled those all through supper and never got a pile like it.</p>
+<p>“And her?” asked Mattis.</p>
+<p>“Her I believe.”</p>
+<p>Mattis went back out with his pockets full. It was nearly dark, and nobody could count the hops anymore.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A good or a bad throw</td><td>A shot that goes in or misses</td></tr>
+<tr><td>Counting after three good throws</td><td>The test statistic for streaks of three</td></tr>
+<tr><td>Shuffling the cards</td><td>The permutation test</td></tr>
+<tr><td>Thousands of cards needed</td><td>The sample size for enough power</td></tr>
+<tr><td>The aunt</td><td>Shooter 109, the one clearly streaky player</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Dagny tests one thrower by eye. The authors test many players and correct for this, since with 26 players one odd pattern can appear by luck. A stone thrower may also tire or learn, while the tests ask only whether the order looks random.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In 1985 a well-known study of basketball shooting found no sign that players get hot. Belief in streaks was named the hot hand fallacy. In 2018 other researchers showed that the old calculation had a hidden bias, and that the same data then pointed the other way.</p>
+<h3>What they did</h3><p>The authors study tests that reshuffle each player’s results. They prove how such tests behave and how much data they need. Then they look again at four shooting experiments.</p>
+<h3>What they found</h3><p>In the 1985 data, one player out of 26 is clearly streaky. Without that player, only one of eight joint tests still finds streaks. None of the four experiments is large enough to reliably find streaks of a realistic size.</p>
+<h3>Why it matters</h3><p>So the data cannot say whether fans see too many streaks. That needs far more shots, and better measures of what people believe.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A shot is one or zero. If shots are random, every order of a player’s results is equally likely. So the authors shuffle the order many times and ask how often chance alone looks as streaky as the real order.</p>
+<p>They prove that reshuffling tests are the only ones with exactly the promised rate of false alarms. The hidden bias is no problem, because the shuffled orders carry the same bias.</p>
+<p>The 1985 experiment had 26 college players, most with 100 shots, from spots where they hit about half. The authors test each player, all players together, and correct for the number of tests.</p>
+<p>To judge what is realistic, they use how much shooting percentages differ between NBA players in the 2018–2019 season. That this is a fair upper limit for changes within one player is their own argument.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">shots needed in total ≈ (a number set by the wanted certainty ÷ (2 × share of streaky players × size of the streak effect)) squared</p>
+<p style="max-width:66ch;margin-bottom:24px">n·s ≈ ( (z<sub>1−α</sub> − z<sub>1−β</sub>) / (2ζε) )<sup>2</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n, s</td><td>Shots per player and number of players</td><td>Cards per thrower, and throwers</td></tr>
+<tr><td>z<sub>1−α</sub>, z<sub>1−β</sub></td><td>Set by the false-alarm rate α and the wanted chance β of finding a true effect</td><td>How sure Dagny wants to be</td></tr>
+<tr><td>ζ</td><td>Share of players who are streaky at all</td><td>Throwers like the aunt</td></tr>
+<tr><td>ε</td><td>How far the hit rate moves up after a hit, and down after a miss</td><td>How much a good throw helps the next</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our calculation: with half the players streaky, a move of 3.8 percentage points, 5% false alarms and an 80% chance of success, about 4,300 shots are needed. The 1985 study had about 2,500. This is the easiest case, with streaks that depend on one shot.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the existing experiments are too small. None can reliably detect realistic streaks of three shots.</li>
+<li>Pure chance looks like a cold hand. With 100 shots at a 50% hit rate, the hit rate after three hits is expected to be 8 percentage points lower than after three misses.</li>
+<li>In the 1985 data, joint tests that compare shots after hits with shots after misses give p-values of 0.146, 0.040, 0.004 and 0.072 for streaks of one to four.</li>
+<li>After correction for many tests, only “Shooter 109” is consistently streaky. At one point this player hit 16 of 17, missed 15 of 18, and then hit 16 in a row.</li>
+<li>Without Shooter 109, only one of eight joint tests stays below 5%, with a p-value of 0.013.</li>
+<li>In the old survey, fans expected a 50% shooter to hit 61% after a hit and 42% after a miss. The authors think such made-up questions can steer the answers.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The data cannot show that streaks are small, and they cannot show that they are large. The result cuts both ways.</li>
+<li>They found no measure of fans’ beliefs that can be compared directly with the size of real streaks.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The shots come from practice experiments and one three-point contest. Normal games, with defenders and choices about when to shoot, are a different setting.</li>
+<li>We read the April 2021 version on arXiv, not the online appendix, and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hot hand</dt><dd style="margin:0 0 18px">The idea that success makes the next success more likely.</dd>
+<dt style="font-weight:600">Hot hand fallacy</dt><dd style="margin:0 0 18px">The claim that people see hot hands where there is only chance.</dd>
+<dt style="font-weight:600">Permutation test</dt><dd style="margin:0 0 18px">A test that reshuffles the data to see what chance alone would produce.</dd>
+<dt style="font-weight:600">Bernoulli sequence</dt><dd style="margin:0 0 18px">A row of results that can each be only success or failure.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance that a test finds an effect that is really there.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How often chance alone would give a result at least this extreme.</dd>
+<dt style="font-weight:600">Multiple testing</dt><dd style="margin:0 0 18px">Running many tests at once, which makes a false alarm more likely unless one corrects for it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ritzwoller, D. M., & Romano, J. P. (2022). Uncertainty in the hot hand fallacy: Detecting streaky alternatives to random Bernoulli sequences. Review of Economic Studies, 89(2), 976–1007. https://doi.org/10.1093/restud/rdab020</div>
+<div class="cite" data-cite="bib">@article{ritzwoller2022uncertainty,
+  author  = {Ritzwoller, David M. and Romano, Joseph P.},
+  title   = {Uncertainty in the Hot Hand Fallacy: Detecting Streaky Alternatives to Random {Bernoulli} Sequences},
+  journal = {Review of Economic Studies},
+  volume  = {89},
+  number  = {2},
+  pages   = {976--1007},
+  year    = {2022},
+  doi     = {10.1093/restud/rdab020}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdab020" style="overflow-wrap:anywhere">10.1093/restud/rdab020</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where does the hidden bias in streak counts come from?</p><a href="../TA-0303/"><b>Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers</b></a><p style="font-size:17px;margin-top:4px">It is the 2018 paper that turned the old result around. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What should you do when you run many tests at once?</p><a href="../TA-0534/"><b>A Model of Multiple Hypothesis Testing</b></a><p style="font-size:17px;margin-top:4px">It asks when and how to correct for them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
