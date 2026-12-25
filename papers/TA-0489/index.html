@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial Identification in Matching Models for the Marriage Market | The Analogist</title>
+<meta name="description" content="Some well-known findings on who marries whom rest on a convenient assumption more than on the data.">
+<meta property="og:title" content="Partial Identification in Matching Models for the Marriage Market | The Analogist">
+<meta property="og:description" content="Some well-known findings on who marries whom rest on a convenient assumption more than on the data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, A statistical method and US census survey data</p><h1>Partial Identification in Matching Models for the Marriage Market</h1><p>Cristina Gualdani and Shruti Sinha. <i>Journal of Political Economy</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/722415" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0489</p></div></section>
+<section class="line1">In one line: some well-known findings on who marries whom rest on a convenient assumption more than on the data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The list from the card evenings</h2>
+<p>For years Arne had kept the list from the card evenings at the inn. It said who had partnered with whom, and who had stayed at the bar.</p>
+<p>“Good players want good partners more than they used to,” he announced. “I’ve worked it out.”</p>
+<p>Pia looked at his sheet. “How? The list only says who sat down together.”</p>
+<p>“There’s a formula.”</p>
+<p>“And whims? Someone picks a partner because she tells good jokes.”</p>
+<p>“The formula knows how whims behave. Everyone’s are drawn the same way.”</p>
+<p>“Who told you that?”</p>
+<p>Arne turned the sheet over. Nobody had told him. It made the sums easy.</p>
+<p>So they did it Pia’s way. They wrote down every wish that could have led to this list, as long as whims kept to a few mild rules. For the weak players the range was narrow enough. They did like to sit together.</p>
+<p>For the strong players it ran off both edges of the paper.</p>
+<p>“So they may want each other more than before,” said Arne. “Or less. Or not at all.”</p>
+<p>“That’s what your list says,” said Pia. “The rest was the formula.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Who partnered with whom</td><td>Data on marriages by education</td></tr>
+<tr><td>How much two kinds of players gain by pairing</td><td>The systematic match surplus</td></tr>
+<tr><td>Whims such as good jokes</td><td>Taste shocks that the researcher cannot see</td></tr>
+<tr><td>Arne’s formula</td><td>The Logit assumption</td></tr>
+<tr><td>Every wish that fits the list</td><td>The identified set</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Card partners change every week. The paper looks at first marriages, and it needs a large market in which no couple would rather re-match.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In the United States, people more often marry someone with similar education than chance would suggest. If this tendency grows, it can widen inequality between families. To measure it, economists use a model of the marriage market. Most assume a special form for people’s unseen tastes, called Logit.</p>
+<h3>What they did</h3><p>Gualdani and Sinha ask what the model can say without that form. Their method finds all values that fit the data under milder assumptions.</p>
+<h3>What they found</h3><p>With no assumption on tastes, the model says nothing at all. With mild ones, data on people born from 1940 to 1967 show that the less educated tend to marry each other, but no clear trend. For the highly educated, any answer fits. The same holds for the claim that a degree has become worth more in marriage.</p>
+<h3>Why it matters</h3><p>The earlier findings may still be true. But they come mainly from the assumption, and readers should know that.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model says that each couple creates some value and can divide it freely. The value has one part that depends on both partners’ education and one part that depends on personal taste.</p>
+<p>In a stable market, nobody prefers another partner or being single. So the pattern of marriages carries hints about the first part.</p>
+<p>The authors test each possible value by asking whether any pattern of tastes could make it fit the marriages. This is a problem a computer can solve step by step with straight-line equations.</p>
+<p>The key assumption is that tastes concern a partner’s education group, not one particular person. Milder rules on tastes include symmetry.</p>
+<p>The data are 1,502,157 couples and 136,052 singles, white adults in the American Community Survey of 2008 to 2014.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">sorting at the top = value of both similar couples − value of both mixed couples</p>
+<p style="max-width:66ch;margin-bottom:24px">D = Φ₄₄ + Φ₃₃ − Φ₄₃ − Φ₃₄</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Φ₄₄</td><td>The value of a couple in which both have a four-year degree or more</td><td>Two strong players</td></tr>
+<tr><td>Φ₃₃</td><td>The value of a couple in which both have some college</td><td>Two players one level lower</td></tr>
+<tr><td>Φ₄₃, Φ₃₄</td><td>The value of the two mixed couples</td><td>A strong player with a weaker one</td></tr>
+<tr><td>D</td><td>Above zero, like tends to marry like</td><td>Whether the strong want each other</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Under Logit, our sum from the paper’s table gives −1.11 − 2.12 + 2.46 + 4.32 = 3.55 for the earliest groups and 3.64 for the latest. Under the milder rules, D can be any number, below zero or above.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: without any rule for unseen tastes, every value of the match surplus fits every data set.</li>
+<li>Under Logit, sorting by education is positive everywhere and rises among the highly educated.</li>
+<li>Under two sets of milder rules, sorting among the highly educated has no lower and no upper bound.</li>
+<li>Among the less educated, sorting is positive for people born from about 1954 on. The bounds show no clear trend.</li>
+<li>The marriage gain from a college degree has almost no bounds either, especially for women.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method uses one large market at a time. Data from many separate markets could tell more, but such markets are hard to define.</li>
+<li>Tastes are about groups, not persons, and value can be shared freely. The authors keep these standard assumptions.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The sample covers first marriages of white adults only. The paper cannot speak about other groups.</li>
+<li>A wide range is not evidence that nothing changed. It says that this model with these data cannot tell.</li>
+<li>We read the main text of the arXiv version of July 2022. We did not check the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Sorting</dt><dd style="margin:0 0 18px">The tendency of people to pair with others like themselves.</dd>
+<dt style="font-weight:600">Match surplus</dt><dd style="margin:0 0 18px">The value two people gain by being a couple instead of single.</dd>
+<dt style="font-weight:600">Logit</dt><dd style="margin:0 0 18px">A convenient assumption about how unseen tastes vary from person to person.</dd>
+<dt style="font-weight:600">Taste shock</dt><dd style="margin:0 0 18px">A personal liking that the researcher cannot see.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Learning a range of possible values instead of one number.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit both the data and the assumptions.</dd>
+<dt style="font-weight:600">Cohort</dt><dd style="margin:0 0 18px">People born in the same year.</dd>
+<dt style="font-weight:600">Linear program</dt><dd style="margin:0 0 18px">A problem with straight-line rules that computers solve quickly.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gualdani, C., & Sinha, S. (2023). Partial identification in matching models for the marriage market. Journal of Political Economy, 131(5), 1109–1171. https://doi.org/10.1086/722415</div>
+<div class="cite" data-cite="bib">@article{gualdani2023partial,
+  author  = {Gualdani, Cristina and Sinha, Shruti},
+  title   = {Partial Identification in Matching Models for the Marriage Market},
+  journal = {Journal of Political Economy},
+  volume  = {131},
+  number  = {5},
+  pages   = {1109--1171},
+  year    = {2023},
+  doi     = {10.1086/722415}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/722415" style="overflow-wrap:anywhere">10.1086/722415</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does personality matter for who marries whom?</p><a href="../TA-0460/"><b>Personality Traits and the Marriage Market</b></a><p style="font-size:17px;margin-top:4px">It uses a related model with more traits than education. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can we learn when data give only a range?</p><a href="../TA-0378/"><b>Intersection Bounds: Estimation and Inference</b></a><p style="font-size:17px;margin-top:4px">It shows how to handle bounds in a careful way. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
