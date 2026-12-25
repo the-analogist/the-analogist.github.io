@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A GMM Approach for Dealing with Missing Data on Regressors | The Analogist</title>
+<meta name="description" content="Some answers are missing in almost every survey. Many researchers write a zero and mark the gap. That can bend all the results. This paper shows a safer way that still uses every person in the data.">
+<meta property="og:title" content="A GMM Approach for Dealing with Missing Data on Regressors | The Analogist">
+<meta property="og:description" content="Some answers are missing in almost every survey. Many researchers write a zero and mark the gap. That can bend all the results. This paper shows a safer way that still uses every person in the data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Research methods</a>, Theory, simulations and a count of published papers, 2006 to 2008</p><h1>A GMM Approach for Dealing with Missing Data on Regressors</h1><p>Jason Abrevaya and Stephen G. Donald. <i>Review of Economics and Statistics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11392222/" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0811</p></div></section>
+<section class="line1">In one line: some answers are missing in almost every survey. Many researchers write a zero and mark the gap. That can bend all the results. This paper shows a safer way that still uses every person in the data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The cards from the sledding hill</h2>
+<p>A whole winter of sledding lay on the kitchen table, one card per run. How far the sled went. How tall the rider was. How heavy.</p>
+<p>“Half of them have no weight,” said Ottokar. “The scale was broken in January.”</p>
+<p>“Throw those away,” said Signe.</p>
+<p>“Then half the winter is gone.”</p>
+<p>“Write zero, and put a star next to it. The star says that it isn’t really zero.”</p>
+<p>Ottokar tried it. After a while he frowned. “Now it looks as if tall people slide further just because they’re tall.”</p>
+<p>“Don’t they?”</p>
+<p>“They’re heavier. On the January cards nobody can see the weight. So height gets the praise for it. One star can’t fix that. It’s the same star for a child and for my uncle.”</p>
+<p>Signe took a January card. “Tall rider. I can guess the weight from the other cards.”</p>
+<p>“You can. But it’s a guess, and we should trust that card a bit less than one with a real weight.”</p>
+<p>“And if January was different? If only light people came that month?”</p>
+<p>“Then the guess is wrong for all of January.” Ottokar thought about it. “But we’d notice. Height and distance would go together differently on those cards.”</p>
+<p>“So we use all the cards, trust some less, and check whether January fits.”</p>
+<p>“And no zeros,” said Ottokar, and rubbed out a star.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The cards</td><td>People in a data set</td></tr>
+<tr><td>The missing weight</td><td>A fact that is missing for some people</td></tr>
+<tr><td>Zero with a star</td><td>The “dummy variable method”</td></tr>
+<tr><td>Guessing from height</td><td>Imputation</td></tr>
+<tr><td>Checking whether January fits</td><td>The test that comes with the new method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the sledding hill, the scale broke by chance. In surveys, people may keep silent for a reason. If the gaps depend on the outcome itself, none of the methods compared here is safe.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Jason Abrevaya and Stephen Donald looked at four leading journals. Nearly 40 percent of the papers with data had gaps. About 70 percent of those dropped the people concerned. About 20 percent wrote a zero and added a marker. Another 20 percent filled in guesses.</p>
+<h3>What they did</h3><p>Dropping people is safe in many cases, but wastes data. The zero with a marker keeps everybody. Yet it gives wrong answers even when the gaps are pure chance, unless the missing fact is unrelated to all the others.</p>
+<h3>What they found</h3><p>The authors propose to use all the information at once. People with complete data teach us how the facts hang together. People with gaps still show how the outcome moves with what is known about them.</p>
+<h3>Why it matters</h3><p>Each piece gets a weight that fits its precision. The result is at least as precise as dropping people. A test shows whether the needed assumption fits the data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method, called GMM, looks for values that satisfy several conditions as well as possible. There are three sets of them. Two use the complete data, and one uses the people with gaps.</p>
+<p>There are more conditions than unknowns. That is why the method can check itself.</p>
+<p>The key assumption is that the facts are linked in the same way for people with and without gaps. For example, at the same level of education, people without a test score must not have systematically different scores.</p>
+<p>The authors compare four methods in 1,000 simulated samples of 400 people, with half of the values missing.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = (effect of the missing fact × its best guess) + effects of known facts + error</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>i</sub> = z<sub>i</sub>′(γα + β) + η<sub>i</sub>   when x<sub>i</sub> is missing</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y</td><td>Outcome</td><td>How far the sled went</td></tr>
+<tr><td>x</td><td>The fact that is sometimes missing</td><td>Weight</td></tr>
+<tr><td>z</td><td>Facts that are always known</td><td>Height</td></tr>
+<tr><td>α</td><td>Effect of x</td><td>What weight does</td></tr>
+<tr><td>β</td><td>Effects of z</td><td>What height does</td></tr>
+<tr><td>γ</td><td>How z predicts x</td><td>Guessing weight from height</td></tr>
+<tr><td>η</td><td>What is left over, including the error of the guess</td><td>Why such cards count less</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: α. In the simulation its error was about a tenth smaller than when people with gaps were dropped.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the effect of the missing fact?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average squared error in the simulation; shorter is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">Zero with a marker</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.073</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Dropping people</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>0.035</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older guessing method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>0.035</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42%"></i><span>0.031</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: using all conditions together is at least as precise as dropping the people with gaps, and often better.</li>
+<li>The zero with a marker was off by 0.61 for one effect whose true value was 1. The other methods were off by about 0.01 or less.</li>
+<li>Even in cases where the marker method is right on average, it can be less precise than simply dropping people.</li>
+<li>For the effects of the known facts, the new method’s error was 5 to 10 percent smaller than with dropping people or older guessing.</li>
+<li>Filling in guesses and then running an ordinary regression can be worse than dropping people.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper treats only one fact with gaps.</li>
+<li>It does not cover gaps that depend on the outcome.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gain in precision in the simulation was modest. In other data it may be larger or close to zero.</li>
+<li>The method was not tried on real data in this article.</li>
+<li>We read the author manuscript on PubMed Central, not the printed article. We did not read the online appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Missing data</dt><dd style="margin:0 0 18px">Facts that are not known for some people in the data.</dd>
+<dt style="font-weight:600">Regressor</dt><dd style="margin:0 0 18px">A fact used to explain an outcome.</dd>
+<dt style="font-weight:600">Dummy variable method</dt><dd style="margin:0 0 18px">Writing zero for a missing fact and adding a marker for the gap.</dd>
+<dt style="font-weight:600">Imputation</dt><dd style="margin:0 0 18px">Filling a gap with a guess from other facts.</dd>
+<dt style="font-weight:600">GMM</dt><dd style="margin:0 0 18px">A method that finds the values that best satisfy a list of conditions.</dd>
+<dt style="font-weight:600">Overidentification test</dt><dd style="margin:0 0 18px">A check that is possible when there are more conditions than unknowns.</dd>
+<dt style="font-weight:600">Consistent</dt><dd style="margin:0 0 18px">Coming closer to the truth as the data grow.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abrevaya, J., & Donald, S. G. (2017). A GMM approach for dealing with missing data on regressors. Review of Economics and Statistics, 99(4), 657–662. https://doi.org/10.1162/rest_a_00645</div>
+<div class="cite" data-cite="bib">@article{abrevaya2017gmm,
+  author  = {Abrevaya, Jason and Donald, Stephen G.},
+  title   = {A {GMM} Approach for Dealing with Missing Data on Regressors},
+  journal = {Review of Economics and Statistics},
+  volume  = {99},
+  number  = {4},
+  pages   = {657--662},
+  year    = {2017},
+  doi     = {10.1162/rest_a_00645}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_00645" style="overflow-wrap:anywhere">10.1162/rest_a_00645</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a computer picks which facts to use?</p><a href="../TA-0769/"><b>Omitted Variable Bias of Lasso-Based Inference Methods: A Finite Sample Analysis</b></a><p style="font-size:17px;margin-top:4px">Leaving out middling facts can push a result far off. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a simple regression really measure?</p><a href="../TA-0737/"><b>Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights</b></a><p style="font-size:17px;margin-top:4px">It leans toward the smaller of two groups. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
