@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite-Sample Optimal Estimation and Inference on Average Treatment Effects Under Unconfoundedness | The Analogist</title>
+<meta name="description" content="To judge a training program one compares participants with people who are as similar as possible. They are never quite the same. This paper puts that remaining difference honestly into the margin of error.">
+<meta property="og:title" content="Finite-Sample Optimal Estimation and Inference on Average Treatment Effects Under Unconfoundedness | The Analogist">
+<meta property="og:description" content="To judge a training program one compares participants with people who are as similar as possible. They are never quite the same. This paper puts that remaining difference honestly into the margin of error.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof and data on 185 trained men and 2,490 others in the United States</p><h1>Finite-Sample Optimal Estimation and Inference on Average Treatment Effects Under Unconfoundedness</h1><p>Timothy B. Armstrong and Michal Kolesár. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16907" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0423</p></div></section>
+<section class="line1">In one line: to judge a training program one compares participants with people who are as similar as possible. They are never quite the same. This paper puts that remaining difference honestly into the margin of error.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>No twin house</h2>
+<p>The first winter after the attic had been lined, Mirela’s house used eleven stacks of firewood.</p>
+<p>“So how much did it save?” asked her neighbor Costin, who was thinking of doing the same.</p>
+<p>“I’d need the same house without lining.”</p>
+<p>“The Radus’ is nearly the same. They used fourteen.”</p>
+<p>“Theirs has one room more.”</p>
+<p>“And the school house?”</p>
+<p>“Used thirteen. But it’s in the wind.”</p>
+<p>They wrote down both and took the middle. Two and a half stacks saved.</p>
+<p>“Good,” said Costin and stood up.</p>
+<p>“Sit down. How much can one more room cost at most?”</p>
+<p>He thought. “Two stacks. More than that nobody has ever needed.”</p>
+<p>“And the wind?”</p>
+<p>“One, perhaps.”</p>
+<p>She wrote both next to the number. “Then it may be that the attic saved one stack. Or four. And in that I haven’t even counted that some days one simply forgets the stove.”</p>
+<p>Costin looked at the paper for a long time. The number in the middle was the same as before. Only the edges had moved apart.</p>
+<p>“If you tell me a room can’t cost more than one,” said Mirela, “they move closer again. But you have to say it before we count.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The lined attic</td><td>The program, here job training</td></tr>
+<tr><td>The Radus’ house and the school house</td><td>Similar people without the program</td></tr>
+<tr><td>One room more, more wind</td><td>Remaining differences between them</td></tr>
+<tr><td>“Two stacks at most”</td><td>An assumed limit on how much a difference can matter</td></tr>
+<tr><td>The edges move apart</td><td>A wider, honest range</td></tr>
+<tr><td>“Before we count”</td><td>The limit cannot be read from the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mirela takes a plain average of two houses. The method chooses the weights itself, so that bias and chance together become as small as possible.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Often there is no experiment. Then one compares participants with similar people who did not take part. This only works if all important differences were measured.</p>
+<h3>What they did</h3><p>Even then, no one has an exact double. Usual margins of error assume that the resulting bias is so small that it can be ignored. With several traits this is often wrong.</p>
+<h3>What they found</h3><p>Armstrong and Kolesár ask the researcher to say openly how much a difference in a trait can matter at most. From this they calculate the largest possible bias and include it. They also find the weights that give the shortest honest range.</p>
+<h3>Why it matters</h3><p>For a well-known training program in the 1970s the estimate is a gain of 960 dollars a year. The honest range runs from a loss of 2,330 to a gain of 4,250. A real experiment had found 1,790. The comparison data alone cannot settle the question.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The estimate is a weighted sum of outcomes. Participants are compared with a few similar non-participants each.</p>
+<p>For given weights a computer finds the worst bias that the assumed limit allows.</p>
+<p>The weights are chosen so that this bias and the chance error are small together. More comparison people reduce chance but are less similar.</p>
+<p>The margin of error is then multiplied by a number larger than the usual 1.96.</p>
+<p>The key assumption: all traits that affect both participation and earnings are measured, and the limit is right.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">range = estimate ± critical value × standard error, where the critical value grows with (largest bias ÷ standard error)</p>
+<p style="max-width:66ch;margin-bottom:24px">L̂ ± cv<sub>α</sub>( bias / se ) × se, &nbsp; with | f(x, d) − f(x̃, d) | ≤ C ‖x − x̃‖</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L̂</td><td>Estimated effect</td><td>Two and a half stacks</td></tr>
+<tr><td>se</td><td>Standard error, from chance</td><td>Forgetting the stove</td></tr>
+<tr><td>bias</td><td>Largest bias that the limit allows</td><td>One more room, more wind</td></tr>
+<tr><td>cv</td><td>Critical value, 1.96 without bias</td><td>How far the edges move apart</td></tr>
+<tr><td>C</td><td>Assumed limit on how much differences matter</td><td>“Two stacks at most”</td></tr>
+<tr><td>x</td><td>Measured traits, such as age or past pay</td><td>Rooms, wind</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the critical value. In the training example the largest bias is 1.63 and the standard error 1.01, in thousands of dollars. This gives a critical value of 3.27 in place of 1.96. The range becomes two thirds wider.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The same estimate, two margins of error</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect of training on yearly earnings in 1978, thousand dollars. Plus or minus for a 95% range. The first value is our calculation from the paper’s standard error.</p>
+<div class="dbar"><span style="flex:0 0 9em">Bias ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>± 1.98</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bias included</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>± 3.29</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with a stated limit on how much traits can matter, one can give ranges that are honest even in small samples, and nearly as short as possible.</li>
+<li>No cleverer method can do much better. The typical error could fall by at most 10.6%, and in the training example the ranges are over 97% as short as any honest one.</li>
+<li>With more than two continuous traits, usual margins of error need extra assumptions about smoothness. More data alone do not help.</li>
+<li>If the limit is very loose, the best method is a simple old one: compare each person with the single most similar one.</li>
+<li>In the training example the possible bias of 1,630 dollars is larger than the standard error of 1,010 dollars.</li>
+<li>The estimate itself is stable. For most limits it lies between 940 and 1,140 dollars.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The limit cannot be learned from the data. The authors advise showing results for several limits.</li>
+<li>If an important trait was not measured, the range can still be wrong.</li>
+<li>With unknown spread of the outcomes the guarantee holds only in large samples.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The chosen limits for age, schooling and past pay are judgments. Other experts might choose others.</li>
+<li>The data concern one group of men in the 1970s.</li>
+<li>We read the main text of the January 2021 arXiv version, not the proofs and the supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment effect</dt><dd style="margin:0 0 18px">The change in the outcome that a program causes.</dd>
+<dt style="font-weight:600">Unconfoundedness</dt><dd style="margin:0 0 18px">All differences that matter have been measured.</dd>
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Comparing each participant with similar non-participants.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that does not average out.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">The usual size of the chance error.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The number of standard errors one goes to each side.</dd>
+<dt style="font-weight:600">Overlap</dt><dd style="margin:0 0 18px">For each kind of participant there are similar non-participants.</dd>
+<dt style="font-weight:600">Lipschitz constant</dt><dd style="margin:0 0 18px">A limit on how steep a relation can be.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Showing how results change with the assumptions.</dd>
+<dt style="font-weight:600">Finite sample</dt><dd style="margin:0 0 18px">Data of a given size, not an endless amount.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Armstrong, T. B., & Kolesár, M. (2021). Finite-sample optimal estimation and inference on average treatment effects under unconfoundedness. Econometrica, 89(3), 1141–1177. https://doi.org/10.3982/ecta16907</div>
+<div class="cite" data-cite="bib">@article{armstrong2021finite,
+  author  = {Armstrong, Timothy B. and Koles{\'a}r, Michal},
+  title   = {Finite-Sample Optimal Estimation and Inference on Average Treatment Effects Under Unconfoundedness},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {3},
+  pages   = {1141--1177},
+  year    = {2021},
+  doi     = {10.3982/ecta16907}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16907" style="overflow-wrap:anywhere">10.3982/ecta16907</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does comparing with the nearest neighbor work?</p><a href="../TA-0377/"><b>Estimation Based on Nearest Neighbor Matching: From Density Ratio to Average Treatment Effect</b></a><p style="font-size:17px;margin-top:4px">It studies the simple old method with more neighbors. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can one correct for differences?</p><a href="../TA-0246/"><b>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</b></a><p style="font-size:17px;margin-top:4px">It weights people by their chance of taking part. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
