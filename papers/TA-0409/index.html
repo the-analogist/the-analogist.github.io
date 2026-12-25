@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussian Transforms Modeling and the Estimation of Distributional Regression Functions | The Analogist</title>
+<meta name="description" content="An average says little about who earns very little or very much. This paper offers a simple way to estimate the whole spread of wages for any level of education, without the contradictions that other methods can produce.">
+<meta property="og:title" content="Gaussian Transforms Modeling and the Estimation of Distributional Regression Functions | The Analogist">
+<meta property="og:description" content="An average says little about who earns very little or very much. This paper offers a simple way to estimate the whole spread of wages for any level of education, without the contradictions that other methods can produce.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, A new statistical method, with proofs, tried on wages of women and men in the United States</p><h1>Gaussian Transforms Modeling and the Estimation of Distributional Regression Functions</h1><p>Richard H. Spady and Sami Stouli. <i>Econometrica</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta19153" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0409</p></div></section>
+<section class="line1">In one line: an average says little about who earns very little or very much. This paper offers a simple way to estimate the whole spread of wages for any level of education, without the contradictions that other methods can produce.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The elastic band and the sunflowers</h2>
+<p>Along the wall in the garden shed ran a wide elastic band. At even distances Aunt Jorunn had marked it: few, some, many, some, few.</p>
+<p>“That’s how it should look when I hold the sunflowers against it,” she said. “Most in the middle, few at the ends.”</p>
+<p>But the flowers behind the shed did not do that. Half of them stood close together at the height of a child, and a dozen towered over the roof.</p>
+<p>“Then the band is wrong,” said Arvid.</p>
+<p>“No, only not stretched right.” She pulled it long at the top and pinned it, and let it go slack at the bottom, until the marks fit the flowers.</p>
+<p>“And for the ones by the wall?”</p>
+<p>“Pinned differently. They get more sun. There the band is longer all over.”</p>
+<p>Arvid pinned too. At one place he made a loop, so that the band ran down a bit and then up again.</p>
+<p>“Not that,” said Jorunn. “At the loop, two meters would be further down than one meter ninety. Pull it as you like. But it always has to go up.”</p>
+<p>He took the loop out.</p>
+<p>At the end every bed had its own set of pins, and it was the same band everywhere.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Marks: few, some, many</td><td>The bell curve</td></tr>
+<tr><td>Heights of the flowers</td><td>Wages</td></tr>
+<tr><td>Stretching and pinning</td><td>The transformation that is estimated</td></tr>
+<tr><td>Sun by the wall</td><td>Traits such as education</td></tr>
+<tr><td>The loop</td><td>A contradiction: probabilities that run backward</td></tr>
+<tr><td>“It always has to go up”</td><td>The condition built into the method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jorunn pins by eye. The method has exactly one best way of pinning and finds it by calculation.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often want more than averages. How do low, middle and high wages differ between people with little and much education? For this one needs the whole distribution, separately for each group.</p>
+<h3>What they did</h3><p>Existing methods estimate it point by point. The pieces then sometimes contradict each other. It can come out, for example, that more people earn less than 900 dollars than less than 1,000.</p>
+<h3>What they found</h3><p>Spady and Stouli look for a stretching of the wage scale that turns the wages of each group into a bell curve. The rule for finding it excludes contradictions from the start and has only one best answer.</p>
+<h3>Why it matters</h3><p>Applied to nearly 200,000 employees in the United States, the method shows how the wage gap between women and men varies. In the legal profession it is there at all levels of education for middle and high wages, and it spreads out after 16 years of schooling.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each person, wage and traits are turned into a single number. In each group this number should follow a bell curve.</p>
+<p>The number is a sum of simple building blocks of wage and traits, each with a weight. The weights are chosen so that the observed data are as likely as possible.</p>
+<p>One part of the formula becomes infinitely bad as soon as the stretching runs backward. So such solutions cannot win.</p>
+<p>If the building blocks cannot match the truth exactly, the method still finds the closest distribution of its kind.</p>
+<p>The key assumption: observations are independent. For the wage data the authors use white full-time employees aged 25 to 65 in metropolitan areas, in 41 pairs of industry and occupation.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">stretched wage = weighted sum of building blocks of wage and traits, which always rises with the wage and follows a bell curve</p>
+<p style="max-width:66ch;margin-bottom:24px">e = b′T(X, Y), &nbsp; b′t(X, Y) &gt; 0, &nbsp; e given X ~ N(0, 1)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>Outcome</td><td>Height of a flower, or a wage</td></tr>
+<tr><td>X</td><td>Traits</td><td>Sun, or years of schooling</td></tr>
+<tr><td>T(X, Y)</td><td>Building blocks</td><td>Places where one can pin</td></tr>
+<tr><td>b</td><td>Weights</td><td>How far the band is pulled there</td></tr>
+<tr><td>t(X, Y)</td><td>How fast the building blocks rise with Y</td><td>The band goes up, with no loops</td></tr>
+<tr><td>e</td><td>Stretched value</td><td>Mark on the band</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is b′t: it must be above zero everywhere. If e is 0, a person is exactly in the middle of their group. If e is 1, about 84% of the group earn less. This holds for every bell curve with average 0 and spread 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the rule has exactly one best solution, and it never leads to contradictory probabilities, even if the model is not quite right.</li>
+<li>If the model is right, no other regular method uses the data better.</li>
+<li>Distribution, density and wage levels all follow from one single estimate.</li>
+<li>Example legal profession in the service industry: with 12 or 16 years of schooling most wages lie close together. With 19 or 20 years they are far apart and form two peaks.</li>
+<li>The wage gap there is clearly present in the middle and above, at all levels of schooling. Up to 16 years it stays about the same, then it differs strongly between lower and higher wages.</li>
+<li>In the authors’ simulations the method is more precise than common alternatives.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How many building blocks one should use is still an open question for further work.</li>
+<li>Cases in which a trait such as schooling is itself influenced by unobserved causes are not covered yet.</li>
+<li>Outliers without bounds, with infinite variance, are not allowed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The wage gap here is a description. It does not say how much is due to discrimination.</li>
+<li>Only white full-time employees are included, so the numbers do not hold for all.</li>
+<li>We read the main text of the April 2025 arXiv version, not the supplement with simulations.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Distribution</dt><dd style="margin:0 0 18px">How often which values occur.</dd>
+<dt style="font-weight:600">Conditional</dt><dd style="margin:0 0 18px">For a given group, such as people with 16 years of schooling.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">The value below which a certain share lies. The median is the 50% quantile.</dd>
+<dt style="font-weight:600">Density</dt><dd style="margin:0 0 18px">A curve that shows where values crowd together.</dd>
+<dt style="font-weight:600">Gaussian</dt><dd style="margin:0 0 18px">Shaped like a bell curve.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the numbers that make the observed data most likely.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Always rising, never turning back.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">The model does not match the truth exactly.</dd>
+<dt style="font-weight:600">Spline</dt><dd style="margin:0 0 18px">A smooth curve put together from pieces.</dd>
+<dt style="font-weight:600">Gender wage gap</dt><dd style="margin:0 0 18px">Difference between the wages of men and women.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Spady, R. H., & Stouli, S. (2025). Gaussian transforms modeling and the estimation of distributional regression functions. Econometrica, 93(5), 1885–1913. https://doi.org/10.3982/ecta19153</div>
+<div class="cite" data-cite="bib">@article{spady2025gaussian,
+  author  = {Spady, Richard H. and Stouli, Sami},
+  title   = {{Gaussian} Transforms Modeling and the Estimation of Distributional Regression Functions},
+  journal = {Econometrica},
+  volume  = {93},
+  number  = {5},
+  pages   = {1885--1913},
+  year    = {2025},
+  doi     = {10.3982/ecta19153}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta19153" style="overflow-wrap:anywhere">10.3982/ecta19153</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one repair contradictory curves?</p><a href="../TA-0373/"><b>Quantile and Probability Curves Without Crossing</b></a><p style="font-size:17px;margin-top:4px">It sorts them into the right order afterward. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">For whom is the pay gap largest?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">It ranks people by the size of the gap. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
