@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust Aggregation of Correlated Information | The Analogist</title>
+<meta name="description" content="If you do not know how your sources are linked, more opinions may not make a yes-or-no choice any safer. Pick the best source for each question, and let the others go.">
+<meta property="og:title" content="Robust Aggregation of Correlated Information | The Analogist">
+<meta property="og:description" content="If you do not know how your sources are linked, more opinions may not make a yes-or-no choice any safer. Pick the best source for each question, and let the others go.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical argument about decisions with several sources of information</p><h1>Robust Aggregation of Correlated Information</h1><p>Henrique de Oliveira, Yuhta Ishii, Xiao Lin. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag117" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0562</p></div></section>
+<section class="line1">In one line: if you do not know how your sources are linked, more opinions may not make a yes-or-no choice any safer. Pick the best source for each question, and let the others go.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two opinions on a camper van</h2>
+<p>Tilda had until six o’clock to decide about the camper van.</p>
+<p>“I asked Kjell and Berit to look at it,” she said to Ove. “Kjell says it’s good. Berit says it’s rust with curtains.”</p>
+<p>“Kjell likes everything.”</p>
+<p>“Not quite. When a car’s good, he nearly always says so. He’s fond of half the bad ones too. Berit’s the other way round. She finds nine out of ten bad ones, but she also turns down half of the good.”</p>
+<p>“So put the two together.”</p>
+<p>“How? Did they lie under the van together? Did Berit see something Kjell missed, or did he see it and laugh? If I count it wrong, I’m worse off than with one of them.”</p>
+<p>Ove thought about it. “A good van would save you a fortune. A bad one costs you a bit less than that.”</p>
+<p>“Then I need the one who doesn’t miss the good ones. Kjell.”</p>
+<p>She phoned the seller. Afterwards she kept the phone in her hand.</p>
+<p>“The garage has one free week in May,” she said. “If the van’s bad, I’ll need it. If it’s good, I’ll pay for an empty week.”</p>
+<p>“And what does Kjell say?”</p>
+<p>“For that I’m not asking Kjell,” said Tilda, and booked the garage.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Whether the van is good or bad</td><td>The state of the world</td></tr>
+<tr><td>Kjell and Berit</td><td>Two information sources</td></tr>
+<tr><td>Knowing how often each is right</td><td>Knowing each source on its own</td></tr>
+<tr><td>Not knowing if they saw the same things</td><td>Unknown correlation</td></tr>
+<tr><td>Buying on Kjell’s word alone</td><td>The best-source strategy</td></tr>
+<tr><td>Kjell for the van, Berit for the garage</td><td>One best source for each separate decision</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tilda argues from feeling. The authors compare every possible way in which the sources could be linked and ask which plan does best in the worst case.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>We often ask several people before we decide. But their opinions may be linked: two doctors may look at the same test. How strongly they are linked is usually hard to know.</p>
+<h3>What they did</h3><p>The authors study a careful decision maker. This person knows how reliable each source is alone, but not how the sources are linked. The goal is the plan with the best guaranteed result, whatever the link turns out to be.</p>
+<h3>What they found</h3><p>With two possible situations and two possible actions, the answer is simple. Follow the best single source and ignore the rest. With more actions, split the choice into small two-way choices. Then use the best source for each. With more situations, a similar rule of splitting holds.</p>
+<h3>Why it matters</h3><p>So ignoring free information can be sensible. And a source that is excellent at one question can be worth more than one that is fairly good at all.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper without data. It describes a choice with a list of situations, actions and gains.</p>
+<p>The decision maker plans for the worst: for every plan, imagine the link between sources that hurts most.</p>
+<p>For two situations, the authors show that one worst link exists for all decisions at once. This makes the problem easy to split.</p>
+<p>For three or more situations, no such single worst link exists. They use a geometric argument instead.</p>
+<p>We read the main text and the proof of the simplest result. We did not check the long proofs in the appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">guaranteed gain from one source = chance of the first situation × average gain there + chance of the second situation × average gain there</p>
+<p style="max-width:66ch;margin-bottom:24px">½ · [0.9 · 30 + 0.5 · (−20)] = 8.5</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>½</td><td>Chance of each illness (Covid or flu) in the authors’ example</td><td>Chance that the van is good</td></tr>
+<tr><td>0.9 and 0.5</td><td>How often the first symptom, a cough, appears with Covid and with flu</td><td>How often Kjell says “good” for good and bad vans</td></tr>
+<tr><td>30</td><td>Gain if the treatment is given to a Covid patient</td><td>What a good van saves</td></tr>
+<tr><td>−20</td><td>Loss if it is given to a flu patient</td><td>What a bad van costs</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">These numbers are the authors’ invented example. Using the second symptom, fever, guarantees 6.5. No mixture of the two symptoms can guarantee more than 8.5.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Guaranteed gain with two treatments to decide on</h2>
+<p style="max-width:66ch;margin-bottom:18px">The authors’ invented example. One treatment helps against Covid, the other against flu.</p>
+<div class="dbar"><span style="flex:0 0 9em">One symptom for both decisions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:88%"></i><span>15</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best symptom for each decision</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with two situations and two actions, no plan guarantees more than following the best single source.</li>
+<li>Usually this is also the only best plan. Mixing in a second source then lowers the guarantee.</li>
+<li>With more actions, using several sources can help, each for its own part of the choice. In the example with two treatments, the guarantee rises from 15 to 17.</li>
+<li>With two situations, you never need more sources than the number of actions minus one. It does not matter how many are on offer.</li>
+<li>A source that is never the single best for any decision can be ignored safely.</li>
+<li>With two situations, there is a best plan that respects agreement. If all sources point to the same action, it takes that action.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If the links between some sources are partly known in overlapping groups, the results do not carry over directly.</li>
+<li>With three or more situations, hearing only recommendations can be worse than seeing the information behind them.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The plan guards against the worst case. If you know that your sources are independent, using all of them can be better.</li>
+<li>The paper mentions that few cancer patients ask for a second opinion. It does not test whether its theory is the reason.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How strongly two things tend to go together.</dd>
+<dt style="font-weight:600">Information source</dt><dd style="margin:0 0 18px">Anything that gives a signal about the true situation, such as a test or an expert.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Working well even if some assumptions are wrong.</dd>
+<dt style="font-weight:600">Worst-case guarantee</dt><dd style="margin:0 0 18px">The least you will get on average, whatever the unknown link is.</dd>
+<dt style="font-weight:600">Best-source strategy</dt><dd style="margin:0 0 18px">Choosing the most useful single source and ignoring the others.</dd>
+<dt style="font-weight:600">Separable problem</dt><dd style="margin:0 0 18px">A decision made of smaller decisions whose gains simply add up.</dd>
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">Uncertainty where you cannot even say how likely things are.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">de Oliveira, H., Ishii, Y., & Lin, X. (2026). Robust aggregation of correlated information. Review of Economic Studies. Advance online publication. https://doi.org/10.1093/restud/rdag117</div>
+<div class="cite" data-cite="bib">@article{deoliveira2026robust,
+  author  = {de Oliveira, Henrique and Ishii, Yuhta and Lin, Xiao},
+  title   = {Robust Aggregation of Correlated Information},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/restud/rdag117}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag117" style="overflow-wrap:anywhere">10.1093/restud/rdag117</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Will people who keep listening to each other ever agree?</p><a href="../TA-0497/"><b>Consensus and Disagreement: Information Aggregation under (Not So) Naive Learning</b></a><p style="font-size:17px;margin-top:4px">It studies groups who average the opinions around them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When you can look at only one thing at a time, where should you look?</p><a href="../TA-0266/"><b>Optimal Dynamic Allocation of Attention</b></a><p style="font-size:17px;margin-top:4px">It asks how to divide attention between sources. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
