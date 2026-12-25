@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games | The Analogist</title>
+<meta name="description" content="To learn from data how rivals think, a common shortcut looks at one firm at a time. When competition is strong it can settle on a wrong answer. Looking at all firms together fixes that.">
+<meta property="og:title" content="Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games | The Analogist">
+<meta property="og:description" content="To learn from data how rivals think, a common shortcut looks at one firm at a time. When competition is strong it can settle on a wrong answer. Looking at all firms together fixes that.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs, computer simulations, and yearly data on warehouse club stores in about 1,600 United States counties</p><h1>Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games</h1><p>Adam Dearing, Jason R. Blevins. <i>Review of Economic Studies</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdae050" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0561</p></div></section>
+<section class="line1">In one line: to learn from data how rivals think, a common shortcut looks at one firm at a time. When competition is strong it can settle on a wrong answer. Looking at all firms together fixes that.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The banjo with the soft neck</h2>
+<p>Runa brought her grandfather’s banjo to the workshop and put it down harder than she meant to.</p>
+<p>“It’s broken. I tune the first string, then the second, and by the fifth the first one’s wrong again. So I start over. I’ve been doing that since breakfast.”</p>
+<p>Gerrit turned a peg and watched the neck. It bent a little, and the other four strings went flat.</p>
+<p>“Do you have another banjo?” he asked.</p>
+<p>“The one from school. I do exactly the same with that one, and after four rounds it’s fine.”</p>
+<p>“That one’s got a stiff neck. The strings hardly notice each other. On this one, each string pulls on all the rest.”</p>
+<p>He plucked the five strings and wrote down how far off each one was. After that he turned every peg once and wrote down what the others did. It took him a quarter of an hour, and he didn’t tune anything.</p>
+<p>“Now we’ll turn all five,” he said. “This one goes too high on purpose, because the others will pull it back down.”</p>
+<p>It sounded terrible until the last peg. Then it was nearly right. He did it once more, with tiny turns, and handed it to her.</p>
+<p>Runa played half a song. “And if I do it your way on the school banjo?”</p>
+<p>“Works too. You’ll just have spent a quarter of an hour writing.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The five strings</td><td>Rival firms whose choices affect each other</td></tr>
+<tr><td>One string at a time, again and again</td><td>The older step-by-step estimation method</td></tr>
+<tr><td>A stiff neck</td><td>Weak competition between firms</td></tr>
+<tr><td>A soft neck</td><td>Strong competition between firms</td></tr>
+<tr><td>The notes on how each peg moves the others</td><td>The calculation of how all firms’ choices are linked</td></tr>
+<tr><td>Turning all five pegs together</td><td>The authors’ new method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gerrit can hear when a string is right. Researchers cannot, so a method that settles on a wrong answer gives no warning.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Shops decide whether to open in a town while thinking about rivals and the future. Economists use data on such choices to estimate hidden things, such as the cost of opening or the harm a rival does. Solving the full game for each guess takes too long, so they use shortcuts.</p>
+<h3>What they did</h3><p>A popular shortcut treats each firm as reacting to the others and repeats this in rounds. With strong competition, it can end at a wrong answer. The authors build a shortcut that updates all firms together.</p>
+<h3>What they found</h3><p>They prove that each round is as precise as the best standard method in large samples. More rounds bring it quickly to that method’s own answer. In simulations with strong competition, the older method failed every time and the new one never did.</p>
+<h3>Why it matters</h3><p>For warehouse clubs in the United States, the estimates say that the cost of opening matters far more than rivals.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors describe a game in which firms choose each year whether to be active in a market. Each firm also has private reasons that rivals and researchers cannot see.</p>
+<p>They then prove what their method does in large samples. We did not check these proofs.</p>
+<p>The simulations have five firms, 160 possible market situations and 1,000 repeated samples for each case. Only the strength of competition changes between the three main cases.</p>
+<p>The real data cover Sam’s Club, Costco and BJ’s from 2009 to 2021, in counties with 20,000 to 600,000 people.</p>
+<p>The main assumption is that all the data come from one stable pattern of play, even if the game allows several.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">yearly profit of an open store = basic profit of the chain + gain from market size − loss from rivals − cost of opening, if the store is new</p>
+<p style="max-width:66ch;margin-bottom:24px">u = θ<sub>FC</sub> + θ<sub>RS</sub> · s − θ<sub>RN</sub> · ln(1 + rivals) − θ<sub>EC</sub> · new</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>FC</sub></td><td>The basic level for each chain, below zero because running a store costs money</td><td>Where a string starts</td></tr>
+<tr><td>θ<sub>RS</sub>, s</td><td>Gain from a larger market; s is the size class from 1 to 5</td><td>No match in the story</td></tr>
+<tr><td>θ<sub>RN</sub></td><td>How much rivals reduce profit</td><td>How soft the neck is</td></tr>
+<tr><td>ln(1 + rivals)</td><td>A number that grows with the count of rivals, but more slowly each time</td><td>How many other strings pull</td></tr>
+<tr><td>θ<sub>EC</sub></td><td>One-time cost of opening a store</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For warehouse clubs, the loss from rivals is estimated at 0.137 and the cost of opening at 8.855. By our calculation, a first rival lowers yearly profit by about 0.095. These units have no dollar meaning.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often the older method failed to settle</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of 1,000 simulated samples of 1,600 markets. The new method settled every time.</p>
+<div class="dbar"><span style="flex:0 0 9em">Weak competition</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Medium competition</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>61.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Strong competition</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new method gives estimates as precise as the best standard method in large samples, after any number of rounds. It works even where the older one breaks down.</li>
+<li>With medium competition, the older method failed to settle in 612 of 1,000 simulated samples. With strong competition it failed in all 1,000.</li>
+<li>Under strong competition, the older method put the effect of rivals near 2.6. The true value was 4.</li>
+<li>The new method was slower for each round, but needed only a few. After three rounds there was little left to gain.</li>
+<li>In the model, warehouse clubs that ignored rivals would leave almost as many counties without a store: 1,156 instead of 1,165. Counties with three clubs would rise from about 11 to 34.</li>
+<li>Average profits would grow by only 1.9% to 2.5%. The authors conclude that costs, more than rivals, decide where clubs open.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not deal with lasting differences between markets that researchers cannot see.</li>
+<li>For the warehouse clubs, the older method gives very similar results, because competition is weak there.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Very large counties are left out, and those may be where rivals matter most.</li>
+<li>We read the April 2024 version on arXiv, not the final journal pages.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic game</dt><dd style="margin:0 0 18px">A situation where several players choose again and again and think about the future.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A pattern of play in which no player gains by changing only their own plan.</dd>
+<dt style="font-weight:600">Estimator</dt><dd style="margin:0 0 18px">A rule that turns data into a guess about an unknown number.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the values that make the observed data most likely.</dd>
+<dt style="font-weight:600">Iteration</dt><dd style="margin:0 0 18px">One round of a calculation that is repeated to improve the answer.</dd>
+<dt style="font-weight:600">Convergence</dt><dd style="margin:0 0 18px">When more rounds no longer change the answer.</dd>
+<dt style="font-weight:600">Entry cost</dt><dd style="margin:0 0 18px">What a firm pays once to start in a market.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">A “what if” calculation with a model.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dearing, A., & Blevins, J. R. (2025). Efficient and convergent sequential pseudo-likelihood estimation of dynamic discrete games. Review of Economic Studies, 92(2), 981–1021. https://doi.org/10.1093/restud/rdae050</div>
+<div class="cite" data-cite="bib">@article{dearing2025efficient,
+  author  = {Dearing, Adam and Blevins, Jason R.},
+  title   = {Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games},
+  journal = {Review of Economic Studies},
+  volume  = {92},
+  number  = {2},
+  pages   = {981--1021},
+  year    = {2025},
+  doi     = {10.1093/restud/rdae050}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdae050" style="overflow-wrap:anywhere">10.1093/restud/rdae050</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do rival airlines influence each other’s choices?</p><a href="../TA-0529/"><b>Coordinated Capacity Reductions and Public Communication in the Airline Industry</b></a><p style="font-size:17px;margin-top:4px">It looks at what airlines say in public and how many seats they offer. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer rival help to estimate a hard model?</p><a href="../TA-0327/"><b>An Adversarial Approach to Structural Estimation</b></a><p style="font-size:17px;margin-top:4px">It is another way around calculations that take too long. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
