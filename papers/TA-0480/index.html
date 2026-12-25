@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast Hedging and Calibration | The Analogist</title>
+<meta name="description" content="A forecaster can build a fine record without knowing the future, by letting each new forecast make up for old errors.">
+<meta property="og:title" content="Forecast Hedging and Calibration | The Analogist">
+<meta property="og:description" content="A forecaster can build a fine record without knowing the future, by letting each new forecast make up for old errors.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model with proofs</p><h1>Forecast Hedging and Calibration</h1><p>Dean P. Foster and Sergiu Hart. <i>Journal of Political Economy</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/716559" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0480</p></div></section>
+<section class="line1">In one line: a forecaster can build a fine record without knowing the future, by letting each new forecast make up for old errors.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The postmistress who guessed the boat</h2>
+<p>The mail boat to the island was often late. Every evening Runa, the postmistress, chalked up the chance that it would be late the next day. She only ever wrote whole tenths.</p>
+<p>After two years a journalist came. “When you write seven tenths, the boat is late seven times out of ten,” he said. “I checked. Do you study the tides?”</p>
+<p>“I can’t tell a high tide from a puddle,” said Runa.</p>
+<p>She fetched a notebook. It had one page for each tenth.</p>
+<p>“On the days I wrote six tenths, the boat was late too often. On the days I wrote seven, not often enough. So tomorrow I write one or the other.”</p>
+<p>“Which one?”</p>
+<p>“I draw a card. The page that’s further off gets fewer of the cards.”</p>
+<p>“And if the boat is late?”</p>
+<p>“Then one page gets better or the other gets worse. On average it cancels out, late or not.”</p>
+<p>The journalist closed his pen. “So you know nothing about the boat.”</p>
+<p>“Nothing,” said Runa. “But I know my own mistakes very well.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The late boat</td><td>Any yes-or-no event, such as rain</td></tr>
+<tr><td>The tenths on the board</td><td>Forecasts on a fixed grid</td></tr>
+<tr><td>A page for each tenth</td><td>The past error of each forecast value</td></tr>
+<tr><td>Six or seven, by drawing a card</td><td>Random choice between two neighboring forecasts</td></tr>
+<tr><td>Runa’s fine record</td><td>Calibration</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Runa’s boat does not care what she writes. The method also works against someone who knows her rule and wants to spoil her record. But that person must decide before the card is drawn.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a forecaster says 70%, it should rain on about 70% of those days. This is called calibration. It is known that a forecaster can reach it with any weather at all, but the proofs were many and some were hard.</p>
+<h3>What they did</h3><p>Foster and Hart show one simple idea behind them. Choose each forecast so that new errors tend to cancel old ones. They call this forecast hedging.</p>
+<h3>What they found</h3><p>For yes-or-no events they get a rule simpler than those known before. It picks between two neighboring numbers. If forecasts come in tenths, the average error falls to 5 percentage points or less in the long run.</p>
+<h3>Why it matters</h3><p>A good record of this kind does not prove knowledge of the future. But it makes forecasts easy to use, because 70% means the same everywhere. When players of a game all respond to one shared forecast of this kind, their play comes close to a stable outcome.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper without data. A forecaster sees all past events and forecasts and names a number for the next period. The events can follow any pattern, even one chosen to make the forecaster look bad.</p>
+<p>The authors measure the gap between forecasts and what happened, and choose a forecast that does not let this gap grow on average.</p>
+<p>With random forecasts they use a famous theorem on two-person games. For forecasts without chance they count nearby forecasts together and use a theorem on fixed points.</p>
+<p>The key assumption for random forecasts is that the event is settled before the random draw is known.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of lower number × its past error + chance of higher number × its past error = 0</p>
+<p style="max-width:66ch;margin-bottom:24px">p₁ · e(y₁) + p₂ · e(y₂) = 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y₁, y₂</td><td>Two neighboring forecasts</td><td>Six tenths and seven tenths</td></tr>
+<tr><td>e(y)</td><td>How often the event happened on days with forecast y, minus y</td><td>What Runa’s page shows</td></tr>
+<tr><td>p₁, p₂</td><td>The chance of using each forecast</td><td>How many cards each page gets</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: on 60% days it rained 64% of the time, on 70% days 62%. The errors are +4 and −8 points. Then 60% gets a chance of 2/3 and 70% a chance of 1/3, since 2/3 × 4 − 1/3 × 8 = 0.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the known results on calibration all follow from the same argument, forecast hedging.</li>
+<li>The simple rule for yes-or-no events has a long-run error of at most half the distance between two neighboring forecasts. No rule on such a grid can promise less.</li>
+<li>If nearby forecasts are counted together, the forecaster needs no chance at all. The forecast may then be published before the event is decided.</li>
+<li>Suppose all players respond almost optimally to such a shared forecast. In the long run, play is then close to a Nash equilibrium in nearly all periods.</li>
+<li>With the older kind of calibrated forecasts, only the average of play settles, and into a weaker type of equilibrium.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Calibration alone does not make a forecaster accurate. Stricter scores also reward telling rainy days from dry ones.</li>
+<li>Without chance, no forecaster can be calibrated in the strict sense against every possible pattern.</li>
+<li>The authors do not claim that real forecasters follow this rule on purpose.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The results are about the long run. The paper does not say how many days a user would need.</li>
+<li>A decision maker who trusts a calibrated forecast may still miss gains that a better informed forecast would bring.</li>
+<li>We read the main text of the arXiv version dated September 2021. We skipped some proofs and most of the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">On days with a forecast of x%, the event happens about x% of the time.</dd>
+<dt style="font-weight:600">Forecast hedging</dt><dd style="margin:0 0 18px">Choosing a forecast so that its likely errors offset past ones.</dd>
+<dt style="font-weight:600">Grid</dt><dd style="margin:0 0 18px">The fixed list of numbers a forecaster may use.</dd>
+<dt style="font-weight:600">Minimax theorem</dt><dd style="margin:0 0 18px">In a two-person game of pure conflict, each side has a best safe plan, perhaps with chance.</dd>
+<dt style="font-weight:600">Fixed point</dt><dd style="margin:0 0 18px">A point that a rule sends back to itself.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A situation in which no player gains by changing only their own choice.</dd>
+<dt style="font-weight:600">Correlated equilibrium</dt><dd style="margin:0 0 18px">A similar idea in which players’ choices may be linked by a common signal.</dd>
+<dt style="font-weight:600">Continuous calibration</dt><dd style="margin:0 0 18px">A softer form that counts nearby forecasts together.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Foster, D. P., & Hart, S. (2021). Forecast hedging and calibration. Journal of Political Economy, 129(12), 3447–3490. https://doi.org/10.1086/716559</div>
+<div class="cite" data-cite="bib">@article{foster2021forecast,
+  author  = {Foster, Dean P. and Hart, Sergiu},
+  title   = {Forecast Hedging and Calibration},
+  journal = {Journal of Political Economy},
+  volume  = {129},
+  number  = {12},
+  pages   = {3447--3490},
+  year    = {2021},
+  doi     = {10.1086/716559}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/716559" style="overflow-wrap:anywhere">10.1086/716559</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a prediction rule resist people who try to trick it?</p><a href="../TA-0233/"><b>Manipulation-Robust Prediction</b></a><p style="font-size:17px;margin-top:4px">It builds predictions for a world in which people react to them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which patterns of beliefs can honest information create?</p><a href="../TA-0479/"><b>Feasible Joint Posterior Beliefs</b></a><p style="font-size:17px;margin-top:4px">It looks at groups instead of one forecaster. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

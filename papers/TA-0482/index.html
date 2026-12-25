@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preference Discovery in University Admissions | The Analogist</title>
+<meta name="description" content="Applicants often do not know what they want until an offer makes it worth finding out.">
+<meta property="og:title" content="Preference Discovery in University Admissions | The Analogist">
+<meta property="og:description" content="Applicants often do not know what they want until an offer makes it worth finding out.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Data on German university admissions, a survey and computer simulations</p><h1>Preference Discovery in University Admissions: The Case for Dynamic Multioffer Mechanisms</h1><p>Julien Grenet, YingHua He and Dorothea Kübler. <i>Journal of Political Economy</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/718983" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0482</p></div></section>
+<section class="line1">In one line: applicants often do not know what they want until an offer makes it worth finding out.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three letters from guest farms</h2>
+<p>Pia wanted to spend the summer working on a farm, and she had written to three. Asked which she liked best, she said the one with the horses. She had never seen any of them.</p>
+<p>On Tuesday a letter came from the farm by the marsh. “You have the place if you want it. Tell us by the end of the month.”</p>
+<p>“But that was your last choice,” said her brother Ole.</p>
+<p>“It was.” Pia had already spread the map out on the floor. That evening she rang a girl who had worked there. On Saturday she took the bus and had a look at the beds.</p>
+<p>The horse farm wrote ten days later. It had a place for her too.</p>
+<p>“There you are,” said Ole. “Horses.”</p>
+<p>“The marsh farm lets you drive the hay boat,” said Pia. “And the cook sings.”</p>
+<p>“And what’s it like with the horses?”</p>
+<p>Pia shrugged. “I don’t know. I never looked.”</p>
+<p>She posted her answer to the marsh farm the same afternoon.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The three farms</td><td>University programs</td></tr>
+<tr><td>The horse farm at the top of the list</td><td>A ranking made before knowing much</td></tr>
+<tr><td>The letter on Tuesday</td><td>An early offer, which cannot be taken back</td></tr>
+<tr><td>The phone call and the bus trip</td><td>The cost of learning about a program</td></tr>
+<tr><td>The marsh farm wins</td><td>The early-offer effect</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Pia might have been just as happy with the horses. The study cannot see happiness. It sees that offers which came early, for reasons unrelated to quality, were accepted more often.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many countries assign students to universities with a computer. Students hand in a ranking, and each gets one offer. This works well if students know what they want. Do they?</p>
+<h3>What they did</h3><p>Grenet, He and Kübler study a German system in which offers arrive over several weeks and can be kept until the end. The day depends mostly on how fast an admissions office works.</p>
+<h3>What they found</h3><p>An early offer raised the chance that a student accepted that program by 8.7 percentage points. For the very first offer it was 11.8 points. In a survey, 61% of students with an offer spent more time finding out about the universities that had made one.</p>
+<h3>Why it matters</h3><p>The authors propose to send all early offers on one fixed day and to run the computer match afterwards. In their simulations, 72% of students do better than with the usual single-offer system, and 21% do worse.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data cover the winter term 2015–16. The main sample has 21,711 students with at least two programs that would have taken them, 66,263 such programs in all.</p>
+<p>The authors compare programs within the same student: those with an early offer and those that would have come later. They take into account the program itself, the distance and how the program ranked the student.</p>
+<p>The key assumption is that early offers are not better offers. Very early ones came from slightly less wanted programs, and students had not ranked them higher at the start.</p>
+<p>They check other explanations, such as a head start in the search for a room. The effect is just as large among students who applied only near home.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a program = its general appeal + bonus for an early offer − cost of distance + the rest</p>
+<p style="max-width:66ch;margin-bottom:24px">U = θ + δ × Early + γ × distance + ε</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>U</td><td>How much a student values a program when deciding</td><td>How much Pia wants a farm</td></tr>
+<tr><td>θ</td><td>What makes the program attractive to all</td><td>Horses</td></tr>
+<tr><td>δ</td><td>The bonus for an early offer</td><td>The letter on Tuesday</td></tr>
+<tr><td>γ</td><td>The effect of distance, which is negative</td><td>The bus trip</td></tr>
+<tr><td>ε</td><td>Personal reasons that we cannot see</td><td>A cook who sings</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Shortened: the paper adds more factors. The early bonus is worth as much as moving the university 61 km closer. For the first offer it is 79 km. The average distance is 126 km.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much an offer raises the chance of acceptance</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percentage points, compared with an offer in the last phase. Our drawing from Table 3, column 5.</p>
+<div class="dbar"><span style="flex:0 0 9em">First early offer</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>11.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Later early offer</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:74%"></i><span>8.7</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: early offers are accepted more often, although they are not better and do not expire.</li>
+<li>The first early offer has the largest effect, 11.8 percentage points (standard error 2.1). For other early offers it is 8.7 (standard error 1.6).</li>
+<li>Early offers also move a program up in the student’s final ranking.</li>
+<li>In the survey, 30% of students with several applications had no clear ranking when they applied, because they still needed information.</li>
+<li>Students waited nine days on average before they accepted. This speaks against a quick reaction out of relief.</li>
+<li>In simulations, the proposed system beats the current German one for 42% of students, while 37% do worse.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>People may also value something more once they hold it. The authors cannot rule out that this plays a part.</li>
+<li>The simulations rest on simplifying assumptions. For example, students look closely at half of their programs.</li>
+<li>Students in the survey chose to answer it.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The study does not show whether students were later happier or did better in their studies.</li>
+<li>The system covers programs with more applicants than places, and medicine is not included.</li>
+<li>We read the main text of the June 2021 version on arXiv, which has an older title. We did not read the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching market</dt><dd style="margin:0 0 18px">A market in which both sides must choose each other, such as students and universities.</dd>
+<dt style="font-weight:600">Centralized admission</dt><dd style="margin:0 0 18px">One office collects rankings and works out all places at once.</dd>
+<dt style="font-weight:600">Gale-Shapley algorithm</dt><dd style="margin:0 0 18px">A step-by-step rule of offers and refusals that leads to a stable match.</dd>
+<dt style="font-weight:600">Feasible program</dt><dd style="margin:0 0 18px">A program that would have offered the student a place.</dd>
+<dt style="font-weight:600">Quasi-experiment</dt><dd style="margin:0 0 18px">A situation in real life that sorts people almost as if by chance.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">A way to remove everything that stays the same about a program.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The difference between two percentages, such as from 30% to 40%.</dd>
+<dt style="font-weight:600">Endowment effect</dt><dd style="margin:0 0 18px">People value a thing more because they already have it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Grenet, J., He, Y., & Kübler, D. (2022). Preference discovery in university admissions: The case for dynamic multioffer mechanisms. Journal of Political Economy, 130(6), 1427–1476. https://doi.org/10.1086/718983</div>
+<div class="cite" data-cite="bib">@article{grenet2022preference,
+  author  = {Grenet, Julien and He, YingHua and K{\"u}bler, Dorothea},
+  title   = {Preference Discovery in University Admissions: The Case for Dynamic Multioffer Mechanisms},
+  journal = {Journal of Political Economy},
+  volume  = {130},
+  number  = {6},
+  pages   = {1427--1476},
+  year    = {2022},
+  doi     = {10.1086/718983}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/718983" style="overflow-wrap:anywhere">10.1086/718983</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do lotteries in school admissions help research?</p><a href="../TA-0345/"><b>Breaking Ties: Regression Discontinuity Design Meets Market Design</b></a><p style="font-size:17px;margin-top:4px">It uses the match in New York City to compare schools. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do applicants need to show their test scores?</p><a href="../TA-0228/"><b>Test-Optional Admissions</b></a><p style="font-size:17px;margin-top:4px">It looks at what colleges learn when tests are optional. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
