@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Inference for Spatial Treatments | The Analogist</title>
+<meta name="description" content="What does a new shop, school or power plant do to its surroundings? Many studies compare places close by with places a little farther off. This paper proposes something else: compare with places where it could just as well have been built. In the test, a grocery store helps the restaurant next door, and hardly anyone else.">
+<meta property="og:title" content="Causal Inference for Spatial Treatments | The Analogist">
+<meta property="og:description" content="What does a new shop, school or power plant do to its surroundings? Many studies compare places close by with places a little farther off. This paper proposes something else: compare with places where it could just as well have been built. In the test, a grocery store helps the restaurant next door, and hardly anyone else.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Urban and transport" style="color:var(--mute)">Urban and transport</a>, Mathematical proof, plus phone data on visits to 752 restaurants near San Francisco in April 2020</p><h1>Causal Inference for Spatial Treatments</h1><p>Michael Pollmann. <i>Econometrica</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta21571" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0384</p></div></section>
+<section class="line1">In one line: what does a new shop, school or power plant do to its surroundings? Many studies compare places close by with places a little farther off. This paper proposes something else: compare with places where it could just as well have been built. In the test, a grocery store helps the restaurant next door, and hardly anyone else.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The fountains that were not built</h2>
+<p>The mayor had sat on a bench at the new fountain on Rose Square and counted. Every bench was taken.</p>
+<p>“And two streets on they are half empty,” he told the council. “That is the fountain.”</p>
+<p>Two streets on is the bus depot, thought Signe, who took the minutes. Nobody sat there before the fountain either.</p>
+<p>In the evening she looked for the old plan. Twelve squares had been on the list. All had trees, all had a café. Then the money ran out after six, and it was simply the first six whose pipes were ready. Who had pipes ready was chance.</p>
+<p>So she took her lunch to the other squares, the six where nothing had come. She sat down where the fountain would have stood and counted the benches around it. Then she did the same at the real ones, with her sandwich, always at noon.</p>
+<p>On the nearest benches there was a difference, and a big one. From the third row on there was none. People wanted to hear the water, it seemed, or put a hand in. For that nobody walks far.</p>
+<p>“So it works,” said the mayor.</p>
+<p>“Up to the third bench,” said Signe, and wrote it in the minutes like that.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The new fountain</td><td>A treatment at one spot on the map</td></tr>
+<tr><td>Full benches beside it</td><td>Outcomes nearby</td></tr>
+<tr><td>Benches two streets on</td><td>The usual comparison: the outer ring</td></tr>
+<tr><td>The bus depot</td><td>The outer ring is a different kind of place</td></tr>
+<tr><td>Six squares where nothing was built</td><td>Counterfactual locations</td></tr>
+<tr><td>Up to the third bench</td><td>The effect depends on distance</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Signe finds a list in the archive. Researchers seldom have one. In the paper, a computer looks at maps and finds the places where a store could just as well have been.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Much of what economists study happens at one spot: a factory, a clinic, a bus stop. Who lives close is affected, who lives farther off is not. The usual comparison of near and far has a flaw, because far places are often different places.</p>
+<h3>What they did</h3><p>Pollmann asks how the ideal experiment would look. One would draw lots among suitable spots. So the right comparison is with people who live just as close to a spot that was not drawn. The paper gives formulas for the effect and its margin of error.</p>
+<h3>What they found</h3><p>As a test, it compares restaurants near 167 grocery stores with restaurants near 162 spots that a computer took for grocery stores. Up to about 40 meters away, restaurants had more than twice as many visitors. Farther off, no clear effect was left.</p>
+<h3>Why it matters</h3><p>The method can be used for schools, vaccination centers or power plants, wherever addresses are known.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>If the place is random, it is simple. Take everyone at distance d from a real store and everyone at distance d from an empty spot, weight them properly, and subtract.</p>
+<p>If the place was not random, the empty spots must be found. A neural network of the kind used for photos looks at maps of businesses. It learns what the surroundings of a grocery store look like. Spots that it takes for a grocery store, though there is none, become the comparison.</p>
+<p>The key assumption: among spots whose surroundings look the same, it was chance where the store ended up. In support, the paper shows that the neighborhoods match, even for dentists and garages, which the network did not see separately.</p>
+<p>The margin of error also comes from the lottery idea. It says how much the result would vary if the stores had been placed differently.</p>
+<p>The visits come from smartphone data for the week of April 13, 2020, when people in the area were told to stay at home.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect at distance d = average outcome at distance d from real places − weighted average outcome at distance d from places not chosen</p>
+<p style="max-width:66ch;margin-bottom:24px">τ̂(d) = mean<sub>real</sub>(Y | d) − mean<sub>not chosen</sub>(Y | d), weights π<sub>s</sub> / (1 − π<sub>s</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>d</td><td>Distance from the place</td><td>up to 40 meters</td></tr>
+<tr><td>Y</td><td>Outcome nearby</td><td>Visits per restaurant and week</td></tr>
+<tr><td>π<sub>s</sub></td><td>Chance that place s is chosen</td><td>0.5 if half of all suitable spots get a store</td></tr>
+<tr><td>τ̂(d)</td><td>Effect at this distance</td><td>14.9 more recorded visits</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The formula is shortened. At a chance of 0.5 the weight is 1. At 0.8 it is 4, because such an empty spot is rare and resembles the real ones most. That is our example. The number that matters is π: if it is guessed wrongly, one compares unlike places.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many more visitors does a restaurant have?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated increase by distance from a grocery store, April 2020. Only the first value differs clearly from zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">Up to 40 m</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>+166%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">40 to 80 m</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35.5%"></i><span>+59%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">80 to 120 m</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22.3%"></i><span>+37%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">120 to 160 m</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8.4%"></i><span>+14%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: comparing with places that were not chosen gives the right effect on average, and its margin of error can be calculated simply.</li>
+<li>Right next to a grocery store, restaurants had 158% to 193% more recorded visits, depending on the calculation. The margin of error is wide.</li>
+<li>From about 40 meters on, no effect can be told from zero.</li>
+<li>The usual comparison of inner and outer ring depends strongly on which outer ring one picks.</li>
+<li>In the usual comparison, restaurants on the outer ring are often close to another store. So one no longer measures the effect of one more store.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If stores tend to be built near each other or avoid each other, the simple margin of error is not right.</li>
+<li>The conversion into percent has known weaknesses, because some restaurants had no recorded visits.</li>
+<li>A figure without an effect at greater distances does not prove that there is none.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The numbers are from one region in one unusual week. The paper names a study of store openings that finds effects about half as large.</li>
+<li>If something matters that is on no map, the comparison can still mislead.</li>
+<li>We read the main text of the arXiv version of April 2026, but not the proofs and the long online appendix. Miles were converted into meters by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Spatial treatment</dt><dd style="margin:0 0 18px">Something that happens at one place and affects its surroundings.</dd>
+<dt style="font-weight:600">Counterfactual location</dt><dd style="margin:0 0 18px">A place where it could just as well have happened.</dd>
+<dt style="font-weight:600">Inner and outer ring</dt><dd style="margin:0 0 18px">People close by and people a bit farther off.</dd>
+<dt style="font-weight:600">Design-based</dt><dd style="margin:0 0 18px">The margin of error comes from chance in the assignment.</dd>
+<dt style="font-weight:600">Inverse probability weighting</dt><dd style="margin:0 0 18px">Rare cases get more weight.</dd>
+<dt style="font-weight:600">Neural network</dt><dd style="margin:0 0 18px">A learning program with many small steps.</dd>
+<dt style="font-weight:600">Balance</dt><dd style="margin:0 0 18px">The groups compared are alike in what can be seen.</dd>
+<dt style="font-weight:600">Foot traffic</dt><dd style="margin:0 0 18px">How many people come by.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Pollmann, M. (2026). Causal inference for spatial treatments. Econometrica, 94(5), 1529–1561. https://doi.org/10.3982/ecta21571</div>
+<div class="cite" data-cite="bib">@article{pollmann2026causal,
+  author  = {Pollmann, Michael},
+  title   = {Causal Inference for Spatial Treatments},
+  journal = {Econometrica},
+  volume  = {94},
+  number  = {5},
+  pages   = {1529--1561},
+  year    = {2026},
+  doi     = {10.3982/ecta21571}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta21571" style="overflow-wrap:anywhere">10.3982/ecta21571</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a factory do to its neighbors?</p><a href="../TA-0063/"><b>Environmental Health Risks and Housing Values: Evidence from 1,600 Toxic Plant Openings and Closings</b></a><p style="font-size:17px;margin-top:4px">House prices and health near toxic plants. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if one shop’s luck depends on another’s?</p><a href="../TA-0351/"><b>Causal Inference Under Approximate Neighborhood Interference</b></a><p style="font-size:17px;margin-top:4px">Measuring effects when neighbors affect each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
