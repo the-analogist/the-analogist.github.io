@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional Inference With a Functional Nuisance Parameter | The Analogist</title>
+<meta name="description" content="Economists often compare one proposed value with the best-fitting value. But how large a gap is suspicious? This paper shows how to find out from the data themselves, even when the data say little.">
+<meta property="og:title" content="Conditional Inference With a Functional Nuisance Parameter | The Analogist">
+<meta property="og:description" content="Economists often compare one proposed value with the best-fitting value. But how large a gap is suspicious? This paper shows how to find out from the data themselves, even when the data say little.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, computer simulation and long yearly data from the United States</p><h1>Conditional Inference With a Functional Nuisance Parameter</h1><p>Isaiah Andrews and Anna Mikusheva. <i>Econometrica</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta12868" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0424</p></div></section>
+<section class="line1">In one line: economists often compare one proposed value with the best-fitting value. But how large a gap is suspicious? This paper shows how to find out from the data themselves, even when the data say little.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Drawn from the pump bench</h2>
+<p>In the guesthouse hung a pencil drawing of the bay. The landlord swore that it was made from the bench by the pump.</p>
+<p>Two guests went out with it. From the bench the cape stood a finger’s width too far left. They walked on along the shore and held up the drawing every ten steps. By the old net shed it fitted almost exactly.</p>
+<p>“So the landlord is wrong,” said Elio.</p>
+<p>Ruth looked along the shore. “It all looks the same here. Sand, reeds, sand. If you try a hundred places, one of them will always fit better by chance.”</p>
+<p>“And how much better would it have to be?”</p>
+<p>“That depends on the shore. By the harbor, with the tower and the cranes, every step changes the picture. There a finger’s width would tell you something.”</p>
+<p>They sat down on the bench. Ruth drew the bay from there herself, five times, quickly and with a cold hand. Then they went along the shore with each drawing.</p>
+<p>Three of the five fitted better somewhere else, two of them by more than a finger’s width.</p>
+<p>“And those I drew here,” she said.</p>
+<p>Elio hung the picture back on its nail.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bench by the pump</td><td>The value to be tested</td></tr>
+<tr><td>The net shed</td><td>The value that fits best</td></tr>
+<tr><td>The gap between the two</td><td>The test statistic</td></tr>
+<tr><td>The shape of the shore</td><td>The unknown function that describes how fit changes</td></tr>
+<tr><td>Five new drawings from the bench</td><td>Simulated data under the claim</td></tr>
+<tr><td>The harbor with the tower</td><td>Data that pin the value down well</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ruth can walk along the real shore. The researcher sees it only through noisy data and first has to separate shore and noise.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How averse to risk are people? A model answers this with conditions that should hold on average at the true value. To test a proposed value one can compare its fit with the best fit anywhere.</p>
+<h3>What they did</h3><p>The trouble is the yardstick. How big a gap arises by chance depends on how the fit behaves at all other values. This is unknown, and with little information it cannot even be estimated well.</p>
+<h3>What they found</h3><p>Andrews and Mikusheva split the data into two parts. One carries only the noise at the proposed value. The other holds everything about the rest. They keep the second part fixed, draw the noise anew many times and read off the yardstick.</p>
+<h3>Why it matters</h3><p>The test keeps its promised error rate whether the data say much or little. When they say much, nothing is lost. For yearly US data the test leaves a much smaller set of possible values than earlier ones.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a set of conditions that hold on average only at the true value. For each candidate value one measures how badly they fail.</p>
+<p>The statistic is the misfit at the proposed value minus the smallest misfit anywhere.</p>
+<p>From the measured curve one removes the part that moves together with the noise at the proposed value. What is left does not depend on that noise.</p>
+<p>New noise is drawn, added back, and the statistic computed again. The top 5% of these values set the limit.</p>
+<p>The key assumption: in large samples the noise is normal, and its spread can be estimated well. Nothing is assumed about how well the data pin down the value.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gap = misfit at the proposed value − smallest misfit at any value</p>
+<p style="max-width:66ch;margin-bottom:24px">QLR = g(θ<sub>0</sub>)′ Σ(θ<sub>0</sub>,θ<sub>0</sub>)<sup>−1</sup> g(θ<sub>0</sub>) − min<sub>θ</sub> g(θ)′ Σ(θ,θ)<sup>−1</sup> g(θ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>0</sub></td><td>Proposed value</td><td>The bench</td></tr>
+<tr><td>θ</td><td>Any other candidate value</td><td>Places along the shore</td></tr>
+<tr><td>g(θ)</td><td>Average failure of the conditions at θ, scaled by sample size</td><td>How far the picture is off</td></tr>
+<tr><td>Σ</td><td>Spread and joint movement of the noise</td><td>Ruth’s cold hand</td></tr>
+<tr><td>QLR</td><td>Quasi-likelihood ratio, the gap</td><td>How much better the net shed fits</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the limit for QLR. With very informative data and one unknown it is the usual 3.84 for a 5% test, a standard value that we add here. With weak data the limit is computed anew for each data set.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many values each method leaves open</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of all considered pairs of patience and risk aversion inside the 90% region, in percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test (QLR)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11.7%"></i><span>0.64</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">S test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78.8%"></i><span>4.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">K test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81.1%"></i><span>4.43</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">JK test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.46</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the gap to the best fit can be tested reliably without any assumption about how well the data pin down the unknown value.</li>
+<li>If the data are informative, the new test is as sharp as the usual one in large samples.</li>
+<li>In simulations with 1,000 observations a 5% test was wrong in 4.99 to 5.62% of cases, whether the information was weak or strong.</li>
+<li>Some older tests lose strength just when the proposed value is far off. The new one does not.</li>
+<li>In the US data the joint 90% region covers 0.64% of the considered values. Other tests leave between 4.3 and 5.46%.</li>
+<li>For risk aversion alone the range is −1.3 to 1.9. One older test also allows 8 to 12.3. Another is slightly shorter than the new one, with 3.1 in place of 3.2.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Other unknowns that are not being tested must be well pinned down. Otherwise one has to test all combinations.</li>
+<li>The method does not cover every statistic. In many models the common Wald test is excluded.</li>
+<li>The error rate is guaranteed for large samples.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The range for risk aversion includes negative values, so the yearly data still say little about its size.</li>
+<li>The simple consumption model may itself be wrong. The test takes it as given.</li>
+<li>We read the September 2014 arXiv version. The published article may differ in details.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hypothesis test</dt><dd style="margin:0 0 18px">A check whether data fit a claimed value.</dd>
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">A formula whose average is zero at the true value.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">The data hardly distinguish between different values.</dd>
+<dt style="font-weight:600">Nuisance parameter</dt><dd style="margin:0 0 18px">Something unknown that is not of interest but gets in the way.</dd>
+<dt style="font-weight:600">Sufficient statistic</dt><dd style="margin:0 0 18px">A part of the data that holds all information about something.</dd>
+<dt style="font-weight:600">Conditional test</dt><dd style="margin:0 0 18px">A test whose limit is found with part of the data held fixed.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The limit above which a claim is rejected.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance of rejecting a wrong claim.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values that the test does not reject.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much someone dislikes uncertainty.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andrews, I., & Mikusheva, A. (2016). Conditional inference with a functional nuisance parameter. Econometrica, 84(4), 1571–1612. https://doi.org/10.3982/ecta12868</div>
+<div class="cite" data-cite="bib">@article{andrews2016conditional,
+  author  = {Andrews, Isaiah and Mikusheva, Anna},
+  title   = {Conditional Inference With a Functional Nuisance Parameter},
+  journal = {Econometrica},
+  volume  = {84},
+  number  = {4},
+  pages   = {1571--1612},
+  year    = {2016},
+  doi     = {10.3982/ecta12868}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta12868" style="overflow-wrap:anywhere">10.3982/ecta12868</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can weak data still tell us?</p><a href="../TA-0420/"><b>Theory of Weak Identification in Semiparametric Models</b></a><p style="font-size:17px;margin-top:4px">It gives a general theory of weak information. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one decide with weak data?</p><a href="../TA-0411/"><b>Optimal Decision Rules for Weak GMM</b></a><p style="font-size:17px;margin-top:4px">It looks for good decision rules in the same setting. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
