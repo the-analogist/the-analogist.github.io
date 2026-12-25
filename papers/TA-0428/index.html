@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonparametric Stochastic Discount Factor Decomposition | The Analogist</title>
+<meta name="description" content="What is a payment worth today that comes only in many years? This paper shows how to read the rules for very distant payments out of data, without fixing in advance how the economy moves.">
+<meta property="og:title" content="Nonparametric Stochastic Discount Factor Decomposition | The Analogist">
+<meta property="og:description" content="What is a payment worth today that comes only in many years? This paper shows how to read the rules for very distant payments out of data, without fixing in advance how the economy moves.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, computer simulation and quarterly data for the United States, 1947 to 2016</p><h1>Nonparametric Stochastic Discount Factor Decomposition</h1><p>Timothy M. Christensen. <i>Econometrica</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta11600" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0428</p></div></section>
+<section class="line1">In one line: what is a payment worth today that comes only in many years? This paper shows how to read the rules for very distant payments out of data, without fixing in advance how the economy moves.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A note for the great-grandchildren</h2>
+<p>In the valley the mill gave out notes. Each was good for one hundred measures of flour, but only after next year’s harvest.</p>
+<p>After a good summer people paid ninety measures for one. After a poor summer they paid eighty, because flour was needed now.</p>
+<p>One day the miller found a note that his father had written. It was payable in thirty years.</p>
+<p>“What’s that worth?” asked his daughter.</p>
+<p>“Nobody has ever sold such a thing.”</p>
+<p>She took the slate. “A two-year note becomes a one-year note next year. And what those cost we know.” She worked it out: seventy-nine after a good summer, sixty-nine after a poor one. Then for three years: sixty-nine, and sixty.</p>
+<p>“You’ll be sitting there till midnight,” said the miller.</p>
+<p>“No. Look. After the first few years it’s always the same. Each further year takes away about an eighth. And whether we have had a good summer or a poor one always makes the same difference, about one seventh.”</p>
+<p>“So two numbers are enough?”</p>
+<p>“Two numbers, if the notes are far enough away.”</p>
+<p>The miller put his father’s note back into the drawer.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A one-year note</td><td>A payment in the next period</td></tr>
+<tr><td>After a good or a poor summer</td><td>The state of the economy</td></tr>
+<tr><td>Ninety or eighty measures</td><td>Today’s prices, set by the discount factor</td></tr>
+<tr><td>Working back year by year</td><td>Applying the pricing rule again and again</td></tr>
+<tr><td>An eighth less per year</td><td>The long-run yield</td></tr>
+<tr><td>The same difference between summers</td><td>The function that says how the state matters for distant prices</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the valley there are two kinds of summer, and everyone knows the prices. In the data the state changes smoothly, and the pricing rule itself must first be estimated.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Prices of stocks and bonds depend on how people weigh money in good and bad times. This weight is called the discount factor. It has a lasting part, which decides about distant payments, and a passing part.</p>
+<h3>What they did</h3><p>So far one could only give limits for how large the two parts are, or had to assume exactly how the economy moves.</p>
+<h3>What they found</h3><p>Christensen works out both parts directly from data. The pricing rule is turned into a table of numbers. One key number of this table gives the long-run yield, and the vector that belongs to it gives the influence of the current state.</p>
+<h3>Why it matters</h3><p>For the United States the lasting part is by far the larger. It would explain an extra return of about 2% per quarter over very long bonds. It is high in recessions. But the range of uncertainty is wide, above all for how much people dislike risk.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The state of the economy is the growth of consumption and of dividends per person in each quarter.</p>
+<p>The pricing rule comes from a model with one typical household. Its patience and dislike of risk are chosen so that seven asset returns fit.</p>
+<p>All unknown curves are built from 15 simple functions. This turns the problem into finding the largest eigenvalue of a matrix, a standard task.</p>
+<p>Error ranges come from drawing the data anew 1,000 times in blocks.</p>
+<p>The key assumption: the state can be observed and holds everything that matters for prices. Its movements follow fixed rules.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">today’s price of a payment φ that depends on tomorrow’s state = ρ × φ at today’s state</p>
+<p style="max-width:66ch;margin-bottom:24px">E[ m(X<sub>t</sub>, X<sub>t+1</sub>) φ(X<sub>t+1</sub>) | X<sub>t</sub> = x ] = ρ φ(x)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>X<sub>t</sub></td><td>State of the economy at time t</td><td>Good or poor summer</td></tr>
+<tr><td>m</td><td>Discount factor between two dates</td><td>What flour now is worth against flour later</td></tr>
+<tr><td>φ(x)</td><td>How the state affects prices of distant payments</td><td>The difference of one seventh</td></tr>
+<tr><td>ρ</td><td>What is left of the value after one more period</td><td>Seven eighths</td></tr>
+<tr><td>−log ρ</td><td>Long-run yield</td><td>About an eighth per year</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is ρ. For the United States the estimate is 0.9812 per quarter. So each further quarter lowers the value of a distant payment by about 1.9%. The author finds this too high compared with real bonds.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the lasting and the passing part of the discount factor can be computed quarter by quarter from data, and the error of the key numbers is known in large samples.</li>
+<li>If the discount factor is known, no other method can be more precise about the long-run yield in large samples.</li>
+<li>The lasting part is large. The estimate corresponds to about 1.93% extra return per quarter, but the 90% range goes from 0 to 3.8%.</li>
+<li>The lasting part moves against the economy. Its correlation with growth in output is −0.39. For the passing part it is 0.05.</li>
+<li>The estimate for dislike of risk is 24.5, with a 90% range from 0.7 to 44.8. This is very imprecise.</li>
+<li>With strong dislike of risk both parts can move together. Two common simple models always give the opposite. So sudden changes and curved relations may matter for distant payments.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The long-run yield of 1.9% per quarter is higher than realistic.</li>
+<li>The finding that the two parts can move together is imprecise.</li>
+<li>The state of the economy must be observable. The author expects that hidden states can be added.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Everything rests on one typical household. Differences between rich and poor households play no role.</li>
+<li>Seventy years contain few periods of truly long horizons, so statements about distant payments rest on the model.</li>
+<li>We read the main text of the May 2017 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">The weight that turns a future payment into a price today.</dd>
+<dt style="font-weight:600">Permanent component</dt><dd style="margin:0 0 18px">The lasting part, which rules prices of distant payments.</dd>
+<dt style="font-weight:600">Transitory component</dt><dd style="margin:0 0 18px">The passing part, linked to the return on very long bonds.</dd>
+<dt style="font-weight:600">Eigenvalue</dt><dd style="margin:0 0 18px">A number by which a rule stretches or shrinks one special pattern.</dd>
+<dt style="font-weight:600">Eigenfunction</dt><dd style="margin:0 0 18px">The pattern that keeps its shape under the rule.</dd>
+<dt style="font-weight:600">Long-run yield</dt><dd style="margin:0 0 18px">The average return on payments that lie very far ahead.</dd>
+<dt style="font-weight:600">Recursive preferences</dt><dd style="margin:0 0 18px">A model that treats patience and dislike of risk separately.</dd>
+<dt style="font-weight:600">Entropy</dt><dd style="margin:0 0 18px">Here a measure of how strongly the discount factor varies.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without fixing the shape of a relation in advance.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Christensen, T. M. (2017). Nonparametric stochastic discount factor decomposition. Econometrica, 85(5), 1501–1536. https://doi.org/10.3982/ecta11600</div>
+<div class="cite" data-cite="bib">@article{christensen2017nonparametric,
+  author  = {Christensen, Timothy M.},
+  title   = {Nonparametric Stochastic Discount Factor Decomposition},
+  journal = {Econometrica},
+  volume  = {85},
+  number  = {5},
+  pages   = {1501--1536},
+  year    = {2017},
+  doi     = {10.3982/ecta11600}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta11600" style="overflow-wrap:anywhere">10.3982/ecta11600</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How well do data show dislike of risk?</p><a href="../TA-0424/"><b>Conditional Inference With a Functional Nuisance Parameter</b></a><p style="font-size:17px;margin-top:4px">It gets a range for it from similar yearly data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How is a richer model of asset prices estimated?</p><a href="../TA-0417/"><b>A Sieve-SMM Estimator for Dynamic Models</b></a><p style="font-size:17px;margin-top:4px">It lets simulated data imitate real data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo Confidence Sets for Identified Sets | The Analogist</title>
+<meta name="description" content="Large models often leave open whether the data can pin down their numbers at all. This paper gives simple ranges that stay honest in either case.">
+<meta property="og:title" content="Monte Carlo Confidence Sets for Identified Sets | The Analogist">
+<meta property="og:description" content="Large models often leave open whether the data can pin down their numbers at all. This paper gives simple ranges that stay honest in either case.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=International" style="color:var(--mute)">International</a>, Mathematical proof, computer simulation, and data on air routes and on trade between countries</p><h1>Monte Carlo Confidence Sets for Identified Sets</h1><p>Xiaohong Chen, Timothy M. Christensen and Elie Tamer. <i>Econometrica</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta14525" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0429</p></div></section>
+<section class="line1">In one line: large models often leave open whether the data can pin down their numbers at all. This paper gives simple ranges that stay honest in either case.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twenty closed doors</h2>
+<p>The council wanted to know whether the lower town should get a street lamp. Rosa was sent to ask a hundred households.</p>
+<p>Forty were for it, forty against. Twenty did not open.</p>
+<p>“So between forty and sixty percent,” she reported.</p>
+<p>“That’s a wide range,” said the clerk. “I’ll do it as always and cut off a little at each end. Forty-two to fifty-eight.”</p>
+<p>“Why?”</p>
+<p>“The ends are unlikely. It would be odd if all twenty were for it.”</p>
+<p>“Odd, but possible. Behind those doors live the bakers from Mill Lane. They sleep in the daytime. They walk to work in the dark, all of them.”</p>
+<p>The clerk held his pen above the paper. “Then I leave the range as it is.”</p>
+<p>“No. Make it wider.”</p>
+<p>“Wider?”</p>
+<p>“I asked only a hundred households. With another hundred it might have been thirty-seven and sixty-two. That’s where you have to add something, on the outside. What you wanted to do was cut on the inside.”</p>
+<p>He crossed out his numbers and wrote new ones, and beside them, in small letters, “twenty not at home”.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Twenty closed doors</td><td>What the data cannot reveal</td></tr>
+<tr><td>Forty to sixty percent</td><td>The identified set</td></tr>
+<tr><td>Cutting off the ends</td><td>Ranges taken from quantiles of simulated values</td></tr>
+<tr><td>The bakers of Mill Lane</td><td>A true value at the edge of the set</td></tr>
+<tr><td>Another hundred households</td><td>Sampling error</td></tr>
+<tr><td>Adding on the outside</td><td>The new confidence sets</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Rosa sees at once what is missing. In a model with dozens of numbers nobody can see it. There the method finds the width by simulation.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economic models can have dozens of unknown numbers. Often no one can say whether the data fix each of them, or only a set of possible values. Usual ranges assume that they are fixed.</p>
+<h3>What they did</h3><p>A popular computer method draws many plausible values and reports the middle 95% of them. If the data allow a whole set, this cuts off its edges.</p>
+<h3>What they found</h3><p>Chen, Christensen and Tamer use the same draws differently. They look at how well each drawn value fits the data, and take the limit from there. Every value that fits at least as well belongs to the range. For a single number an even simpler version needs no draws at all.</p>
+<h3>Why it matters</h3><p>In a simulation, ranges that promise 90% contain the whole set in about 92% of cases. The popular method manages 41%. The authors apply theirs to a model of airlines with 17 unknown numbers and to one of world trade with 46.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A criterion measures how well each combination of numbers fits the data, for example the likelihood.</p>
+<p>A standard program draws 10,000 combinations, more often where the fit is good.</p>
+<p>For each draw one computes the loss of fit against the best one. The limit is, say, the 95% point of these losses.</p>
+<p>For one number out of many, the best fit over all the others is used.</p>
+<p>The key assumption: the criterion weighs the data in the best way. The authors call this an optimal criterion.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">loss of fit at θ = 2 × sample size × (best fit − fit at θ); the range holds all θ whose loss is below the limit</p>
+<p style="max-width:66ch;margin-bottom:24px">Q<sub>n</sub>(θ) = 2n [ L<sub>n</sub>(θ̂) − L<sub>n</sub>(θ) ] ≤ ξ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>A combination of all unknown numbers</td><td>Share in favor, among open and closed doors</td></tr>
+<tr><td>L<sub>n</sub>(θ)</td><td>Fit to the data, on average per observation</td><td>How well a guess matches the answers</td></tr>
+<tr><td>θ̂</td><td>A combination that fits best</td><td>Any share from forty to sixty percent</td></tr>
+<tr><td>n</td><td>Sample size</td><td>A hundred households</td></tr>
+<tr><td>Q<sub>n</sub>(θ)</td><td>Loss of fit</td><td>How far outside a guess lies</td></tr>
+<tr><td>ξ</td><td>Limit, found from the draws</td><td>How much Rosa adds</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is ξ. For a single number the simple version takes it from the usual chi-square table. For a 95% range this is 3.84, a standard value that we add here. All values inside the set have a loss near zero, so none of them is cut off.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Promised: 90%</h2>
+<p style="max-width:66ch;margin-bottom:18px">How often a range contains the whole set of possible values. Survey example with missing answers, 1,000 observations.</p>
+<div class="dbar"><span style="flex:0 0 9em">Middle of the draws</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40.5%"></i><span>40.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91.7%"></i><span>91.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Edge of the full region</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97.3%"></i><span>97.3%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new ranges contain the whole set of possible values with the promised certainty in large samples, whether or not the data fix the numbers.</li>
+<li>If the data do fix them, the new ranges are as good as the usual ones.</li>
+<li>The popular method is only right when the numbers are fixed. In the survey example it reaches 41% in place of 90%.</li>
+<li>For 7,882 US air routes the ranges show clear rivalry: −1.60 to −1.18 for large airlines and −1.53 to −1.22 for low-cost ones.</li>
+<li>About some questions the same data say nothing. For two kinds of route the range for who enters when only one can goes from 0 to 1.</li>
+<li>For trade between countries in 1986 distance clearly lowers trade. But evidence that a shared legal system or currency raises it is much weaker than in an earlier study.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Models where unknown curves appear, or hidden states over time, are not yet covered.</li>
+<li>If some numbers lie at the edge of what is allowed, the ranges are wider than needed.</li>
+<li>The model itself must be right. Wrong models are left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Making a large number of draws and searching for the best fit takes effort in big models.</li>
+<li>In the trade model the results depend on the assumed normal errors, as the authors note.</li>
+<li>We read the first part, the applications and the main theorems’ setting in the September 2017 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that would remain possible even with endless data.</dd>
+<dt style="font-weight:600">Partially identified</dt><dd style="margin:0 0 18px">The set contains more than one value.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">Values that contain the truth with a stated certainty.</dd>
+<dt style="font-weight:600">Likelihood</dt><dd style="margin:0 0 18px">How probable the observed data are under given numbers.</dd>
+<dt style="font-weight:600">Quasi-posterior</dt><dd style="margin:0 0 18px">A distribution that puts more weight on values that fit well.</dd>
+<dt style="font-weight:600">Monte Carlo</dt><dd style="margin:0 0 18px">Computing with many random draws.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">The value below which a given share lies.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often a range really contains the truth.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">The weight given to each value before seeing data.</dd>
+<dt style="font-weight:600">Entry game</dt><dd style="margin:0 0 18px">Firms decide whether to serve a market while watching each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, X., Christensen, T. M., & Tamer, E. (2018). Monte Carlo confidence sets for identified sets. Econometrica, 86(6), 1965–2018. https://doi.org/10.3982/ecta14525</div>
+<div class="cite" data-cite="bib">@article{chen2018monte,
+  author  = {Chen, Xiaohong and Christensen, Timothy M. and Tamer, Elie},
+  title   = {Monte Carlo Confidence Sets for Identified Sets},
+  journal = {Econometrica},
+  volume  = {86},
+  number  = {6},
+  pages   = {1965--2018},
+  year    = {2018},
+  doi     = {10.3982/ecta14525}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta14525" style="overflow-wrap:anywhere">10.3982/ecta14525</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can one get a range for one number?</p><a href="../TA-0427/"><b>Confidence Intervals for Projections of Partially Identified Parameters</b></a><p style="font-size:17px;margin-top:4px">It uses the same airline data with another method. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the assumptions contradict the data?</p><a href="../TA-0364/"><b>Salvaging Falsified Instrumental Variable Models</b></a><p style="font-size:17px;margin-top:4px">It relaxes assumptions just enough. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
