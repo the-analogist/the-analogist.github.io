@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multinomial Logit Processes and Preference Discovery | The Analogist</title>
+<meta name="description" content="Under time pressure we often pick by habit or by chance. With more time we get closer to what we like. The paper shows how choices at different deadlines can reveal what a person likes, and how much.">
+<meta property="og:title" content="Multinomial Logit Processes and Preference Discovery | The Analogist">
+<meta property="og:description" content="Under time pressure we often pick by habit or by chance. With more time we get closer to what we like. The paper shows how choices at different deadlines can reveal what a person likes, and how much.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A mathematical model with proofs, and computer runs based on an earlier snack experiment</p><h1>Multinomial Logit Processes and Preference Discovery: Inside and Outside the Black Box</h1><p>Simone Cerreia-Vioglio, Fabio Maccheroni, Massimo Marinacci and Aldo Rustichini. <i>Review of Economic Studies</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac046" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0539</p></div></section>
+<section class="line1">In one line: under time pressure we often pick by habit or by chance. With more time we get closer to what we like. The paper shows how choices at different deadlines can reveal what a person likes, and how much.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Before the whistle</h2>
+<p>Wanda sold cake at the station, plum on the left and poppy seed on the right.</p>
+<p>“People don’t know what they want,” she said. “Yesterday poppy, today plum. The very same people.”</p>
+<p>Isidor swept the platform and saw everything. “When do they come?”</p>
+<p>“When do they come? When the train is about to leave.”</p>
+<p>“Not all of them. Some are early.” He had kept a list on the back of a timetable, out of boredom. “Those who hear the whistle grab plum. Seven in ten. It’s on the side where they come up the stairs.”</p>
+<p>“So they like plum.”</p>
+<p>“Now the ones with two minutes. Plum, five in ten. With ten minutes, hardly anyone.”</p>
+<p>Wanda looked at the left tray. “Then it’s the poppy seed they like?”</p>
+<p>“That’s how I’d read it. The stairs choose first. Then slowly the people do.”</p>
+<p>“And at two minutes, when it was five and five? I would have said they don’t care.”</p>
+<p>“You’d have been wrong. Don’t look at how many take poppy. Look at how many more take it than when they had no time at all.”</p>
+<p>The whistle blew. A man came up the stairs two at a time, took plum, and paid without looking. Halfway along the platform he stopped and looked down at what he had.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Plum and poppy seed</td><td>The options</td></tr>
+<tr><td>The side where the stairs end</td><td>The first bias, before any thought</td></tr>
+<tr><td>Whistle, two minutes, ten minutes</td><td>The deadline</td></tr>
+<tr><td>How many more take poppy seed</td><td>The evidence gained by thinking, which reveals the taste</td></tr>
+<tr><td>“The very same people.”</td><td>Choices that look random but have a stable taste behind them</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Isidor’s cakes differ in one bias and one taste. The model covers any number of options, and says that time changes only one number, the amount of noise.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People choose differently on different days, even from the same shelf. One reason is time. With a short deadline a person cannot study every option. The choice is then partly habit, partly luck and partly taste.</p>
+<h3>What they did</h3><p>Economists often describe such choices with a formula called softmax, or logit. The authors ask two questions about it. Can we test it by watching people? And could a brain really work this way?</p>
+<h3>What they found</h3><p>From the outside, they prove that the formula holds exactly when choices follow a few simple rules. The main one is that more time must never reverse which preference looks stronger. If the rules hold, the data reveal taste, first bias and noise separately.</p>
+<h3>Why it matters</h3><p>From the inside, they build a simple step-by-step process. A person looks at two options, gathers noisy evidence, keeps the winner and moves to the next. In computer runs with deadlines of 4 and 12 seconds, this process gives nearly the same choices as the formula.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part uses rules called axioms. The authors prove that the rules and the formula say the same thing.</p>
+<p>The second part combines two known models. One describes how the eye wanders between options. The other describes how evidence builds up until one of two options wins.</p>
+<p>The computer runs use a set of eight snacks and values measured in an earlier study of snack choices. Each setting is run 10,000 times.</p>
+<p>The deadline must be set from outside. The model does not cover people who decide for themselves how long to think.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of picking an option = its pull ÷ the sum of the pulls of all options</p>
+<p style="max-width:66ch;margin-bottom:24px">p<sub>t</sub>(a, A) = e<sup>u(a)/λ(t) + α(a)</sup> / Σ<sub>b</sub> e<sup>u(b)/λ(t) + α(b)</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>p<sub>t</sub>(a, A)</td><td>Chance of picking option a from set A in time t</td><td>Share who take poppy seed</td></tr>
+<tr><td>u(a)</td><td>How much the person really likes a</td><td>How good the poppy cake is to them</td></tr>
+<tr><td>α(a)</td><td>First bias toward a</td><td>The side near the stairs</td></tr>
+<tr><td>λ(t)</td><td>Noise, which falls when there is more time</td><td>How rushed they are</td></tr>
+<tr><td>t</td><td>Time until the deadline</td><td>Minutes before the whistle</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The noise λ matters most. Take two options without bias, one better by 2 units (our numbers). With λ = 2 the better one is picked 73% of the time. With λ = 0.5 it is 98%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often the better of two options is picked</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example, calculated from the formula, for two options without bias that differ by 2 units.</p>
+<div class="dbar"><span style="flex:0 0 9em">No time to think</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Noise 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>73%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Noise 1</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:88%"></i><span>88%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Noise 0.5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the formula holds exactly when choices at each deadline follow the classic rules of Luce, and more time never reverses the order of strength of preferences.</li>
+<li>The right sign of a taste is change. An option is preferred if its share grows when people get time to think, even if its share is still below half.</li>
+<li>Mistakes become rarer with time if and only if noise falls with time. With unlimited time the model becomes the textbook one: people always pick the best.</li>
+<li>The brain-like process settles on the same formula. Each part has a partner: neural value and taste, starting point and bias, evidence needed and noise.</li>
+<li>In the computer runs, eight snacks and a few seconds are already enough for a very close match.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The process itself still needs careful experiments. The authors’ runs are a first check on a computer.</li>
+<li>Very long deadlines may also harm choices, through delay or tiredness. The model with falling noise leaves this out.</li>
+<li>The formula is one special case. Other links between taste, bias and choice are possible.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The formula has a known weak point. Adding a near copy of one option does not cut the share of its twin more than that of others, though in life it often does.</li>
+<li>To use the test, one needs the same choice repeated many times under several deadlines.</li>
+<li>We worked from the January 2021 version on arXiv and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Softmax or logit</dt><dd style="margin:0 0 18px">A formula that turns values into chances of being picked.</dd>
+<dt style="font-weight:600">Stochastic choice</dt><dd style="margin:0 0 18px">Choice that differs from time to time, described by chances.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">A pull toward one option before any thought.</dd>
+<dt style="font-weight:600">Noise</dt><dd style="margin:0 0 18px">What makes a person err about their own taste.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple rule from which other results follow.</dd>
+<dt style="font-weight:600">Odds</dt><dd style="margin:0 0 18px">The chance of one outcome divided by the chance of the other.</dd>
+<dt style="font-weight:600">Drift diffusion model</dt><dd style="margin:0 0 18px">A model in which evidence builds up, with noise, until one side wins.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cerreia-Vioglio, S., Maccheroni, F., Marinacci, M., & Rustichini, A. (2023). Multinomial logit processes and preference discovery: Inside and outside the black box. Review of Economic Studies, 90(3), 1155–1194. https://doi.org/10.1093/restud/rdac046</div>
+<div class="cite" data-cite="bib">@article{cerreiavioglio2023multinomial,
+  author  = {Cerreia-Vioglio, Simone and Maccheroni, Fabio and Marinacci, Massimo and Rustichini, Aldo},
+  title   = {Multinomial Logit Processes and Preference Discovery: Inside and Outside the Black Box},
+  journal = {Review of Economic Studies},
+  volume  = {90},
+  number  = {3},
+  pages   = {1155--1194},
+  year    = {2023},
+  doi     = {10.1093/restud/rdac046}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac046" style="overflow-wrap:anywhere">10.1093/restud/rdac046</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does the time someone takes tell us?</p><a href="../TA-0461/"><b>Time Will Tell: Recovering Preferences When Choices Are Noisy</b></a><p style="font-size:17px;margin-top:4px">It reads tastes from how fast people answer. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is a faster choice a worse one?</p><a href="../TA-0249/"><b>Speed, Accuracy, and the Optimal Timing of Choices</b></a><p style="font-size:17px;margin-top:4px">It studies the balance between speed and accuracy. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
