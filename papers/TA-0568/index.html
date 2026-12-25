@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the Iterated Estimation of Dynamic Discrete Choice Games | The Analogist</title>
+<meta name="description" content="To learn how firms react to each other, researchers often repeat the same calculation many times. This paper shows that one round is enough if each piece of data gets the right weight.">
+<meta property="og:title" content="On the Iterated Estimation of Dynamic Discrete Choice Games | The Analogist">
+<meta property="og:description" content="To learn how firms react to each other, researchers often repeat the same calculation many times. This paper shows that one round is enough if each piece of data gets the right weight.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs and a computer experiment with two firms that decide each period whether to be in a market</p><h1>On the Iterated Estimation of Dynamic Discrete Choice Games</h1><p>Federico A. Bugni, Jackson Bunting. <i>Review of Economic Studies</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdaa032" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0568</p></div></section>
+<section class="line1">In one line: to learn how firms react to each other, researchers often repeat the same calculation many times. This paper shows that one round is enough if each piece of data gets the right weight.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The map of the maze</h2>
+<p>The farmer wanted a map of the maze in the maize field. Lotte got the job, and she had done nineteen maps already.</p>
+<p>“I walk it with the old map in my hand,” she told Henk. “Then I draw a new one. Then I walk it with the new one.”</p>
+<p>“Does it get better?”</p>
+<p>“On Monday it did. On Tuesday it got worse, and since then it’s been going up and down.” She put number nineteen on the pile. “One more, maybe.”</p>
+<p>Henk looked at the first sheet, with all the step counts in small writing. “This path here. Was it muddy?”</p>
+<p>“Terribly. I slid half the way.”</p>
+<p>“And this one’s gravel.”</p>
+<p>“Gravel’s easy. I’d swear to those steps.”</p>
+<p>“But you’ve drawn them as if they were equally good.” He took a pencil. “If the two don’t fit together, you’ve been bending both. I’d bend the mud.”</p>
+<p>It took him an hour, because he asked about every single path. Then there was one map.</p>
+<p>Lotte compared it with her pile. She walked the maze once more with Henk’s map and drew what she found.</p>
+<p>“Well?” he asked.</p>
+<p>“It’s the same map,” said Lotte. She sounded almost disappointed. “I could walk it twenty times now, and it would stay the same.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Walking the maze with the last map</td><td>One more round of the calculation</td></tr>
+<tr><td>Step counts</td><td>Observed choices of the firms</td></tr>
+<tr><td>Mud and gravel</td><td>Imprecise and precise parts of the data</td></tr>
+<tr><td>Bending the mud, not the gravel</td><td>The best weights</td></tr>
+<tr><td>The map no longer changes</td><td>More rounds bring no gain in large samples</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Lotte can see whether a path is muddy. A researcher must estimate from the same data which parts are precise. In small samples these weights can be poor, and then more rounds may still help.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Firms decide again and again whether to stay in a market, and each one watches the others. To find out how much competition costs them, researchers estimate models of such games.</p>
+<h3>What they did</h3><p>These models are hard to compute. A common way starts with a first guess about how firms behave, estimates the model, improves the guess, and repeats. But how many rounds are best?</p>
+<h3>What they found</h3><p>The authors show that there is no general answer for the usual method. In one example more rounds make it more precise, in another less, and in a third it goes up and down.</p>
+<h3>Why it matters</h3><p>A second method gives every part of the data its best weight. With it, the number of rounds does not matter in large samples. One round is as good as any number, and never less precise than the usual method.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The setting is a game in which players choose between a few actions in each period. The researcher sees choices and market conditions, but not the players’ private reasons.</p>
+<p>The authors derive the precision of the estimates for every number of rounds. They assume that the sample grows large while the number of rounds stays fixed.</p>
+<p>They assume that all data come from one and the same equilibrium, and that the data can in principle reveal the model’s values.</p>
+<p>They check the theory with 10,000 artificial datasets for each case, with 500, 1,000 or 2,000 markets.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choices = best reply to (the model’s values, beliefs about everybody’s choices)</p>
+<p style="max-width:66ch;margin-bottom:24px">P* = Ψ(α*, P*)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P*</td><td>How likely each firm is to choose each action</td><td>The true maze</td></tr>
+<tr><td>Ψ</td><td>The best reply to given beliefs</td><td>Drawing a new map from the old one</td></tr>
+<tr><td>α*</td><td>The values to be found, such as the cost of a rival</td><td>The lengths of the paths</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the first example, the usual method’s variance falls from about 122 to 99 between round 1 and round 20. With best weights it is about 89 from the first round. Lower is better. The formula is shortened here.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with the best weights, the precision in large samples is the same after one round or after many.</li>
+<li>This method is at least as precise as the usual one, whatever number of rounds the usual one takes.</li>
+<li>For the usual method, more rounds can help or hurt. In the second example its variance rises from about 84 to 88.</li>
+<li>The computer experiment mostly agrees. With 2,000 markets in the first example, the best-weight variance is 91.43 after one round and 90.23 after twenty.</li>
+<li>With only 500 markets the first rounds still matter. In the second example, the usual method was even more precise at first: 87.34 against 111.01.</li>
+<li>The best weights cost time. One round took roughly a third longer than twenty rounds of the usual method.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results hold for large samples. In small ones, errors in the first guess and in the weights can matter.</li>
+<li>The experiments use samples that are large for the size of the model. Many real studies have far fewer observations.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test uses a small game with two firms. In big models the weights may be much harder to compute.</li>
+<li>We read the arXiv version and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic game</dt><dd style="margin:0 0 18px">A situation in which several players decide again and again and think about the future.</dd>
+<dt style="font-weight:600">Estimator</dt><dd style="margin:0 0 18px">A rule that turns data into a guess about an unknown value.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">How much a guess changes from sample to sample. Lower means more precise.</dd>
+<dt style="font-weight:600">Iteration</dt><dd style="margin:0 0 18px">Repeating a calculation, each time starting from the last result.</dd>
+<dt style="font-weight:600">Weight matrix</dt><dd style="margin:0 0 18px">A table that says how much each part of the data counts.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A situation in which every player’s choice is the best reply to the others.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">A test with artificial data whose true values are known.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bugni, F. A., & Bunting, J. (2021). On the iterated estimation of dynamic discrete choice games. Review of Economic Studies, 88(3), 1031–1073. https://doi.org/10.1093/restud/rdaa032</div>
+<div class="cite" data-cite="bib">@article{bugni2021iterated,
+  author  = {Bugni, Federico A. and Bunting, Jackson},
+  title   = {On the Iterated Estimation of Dynamic Discrete Choice Games},
+  journal = {Review of Economic Studies},
+  volume  = {88},
+  number  = {3},
+  pages   = {1031--1073},
+  year    = {2021},
+  doi     = {10.1093/restud/rdaa032}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdaa032" style="overflow-wrap:anywhere">10.1093/restud/rdaa032</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the same kind of game be solved faster?</p><a href="../TA-0561/"><b>Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games</b></a><p style="font-size:17px;margin-top:4px">It uses a better sequence of steps and a real example with warehouse clubs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we weigh data when the information is weak?</p><a href="../TA-0411/"><b>Optimal Decision Rules for Weak GMM</b></a><p style="font-size:17px;margin-top:4px">It studies good decisions in a related method. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
