@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Adaptive Size-Exact Testing for Full-Vector and Subvector Inference in Moment Inequality Models | The Analogist</title>
+<meta name="description" content="To test a theory that sets limits, measure how far the data fall outside them and count the limits that press; no heavy computing is needed.">
+<meta property="og:title" content="Simple Adaptive Size-Exact Testing for Full-Vector and Subvector Inference in Moment Inequality Models | The Analogist">
+<meta property="og:description" content="To test a theory that sets limits, measure how far the data fall outside them and count the limits that press; no heavy computing is needed.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new statistical test, proved in theory and tried in computer simulations</p><h1>Simple Adaptive Size-Exact Testing for Full-Vector and Subvector Inference in Moment Inequality Models</h1><p>Gregory Cox and Xiaoxia Shi. <i>Review of Economic Studies</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac015" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0516</p></div></section>
+<section class="line1">In one line: to test a theory that sets limits, measure how far the data fall outside them and count the limits that press; no heavy computing is needed.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The cow on the wrong side of the fence</h2>
+<p>Olga the cow wore a collar that sent her position to a phone. It wasn’t a very good collar. It could be wrong by a few meters in any direction.</p>
+<p>One morning the phone showed her six and a half meters outside the pasture.</p>
+<p>“She’s broken out,” said Marit, and reached for her boots.</p>
+<p>“Where along the fence?” asked her grandfather.</p>
+<p>“Does it matter?”</p>
+<p>“If she’s past the middle of the long side, there’s only one way to make that mistake. The collar has to be wrong straight out, and by a lot. Then I’d go and look.” He turned the phone around. “But this is the corner.”</p>
+<p>Marit saw it. At a corner, the collar could be off to the north and off to the east as well. Two small mistakes would add up to one long one.</p>
+<p>“So at the corner I give her more room,” she said.</p>
+<p>“A bit more. And the other two fences?”</p>
+<p>“They’re half a kilometer away. They’ve got nothing to do with it.”</p>
+<p>He finished his coffee. She put the boots back, but she kept the phone on the table, and at ten she walked up anyway.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The pasture</td><td>All values that the theory allows</td></tr>
+<tr><td>Olga’s dot on the phone</td><td>The estimate from the data, with noise</td></tr>
+<tr><td>Meters outside the fence</td><td>The test number: distance from the allowed zone</td></tr>
+<tr><td>Middle of a side or corner</td><td>How many limits press at the nearest allowed point</td></tr>
+<tr><td>The two far fences</td><td>Limits that are clearly satisfied and can be ignored</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A pasture has few corners. Real models can have dozens of limits in many dimensions. The corners are then hard to picture, but the counting rule still works.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models in economics give only limits, not exact values. For example, a firm that sells a product must expect to earn at least its cost. To find which parameter values fit all limits, researchers test thousands or millions of values one by one. Common tests need a long computer simulation at each value.</p>
+<h3>What they did</h3><p>Gregory Cox and Xiaoxia Shi propose a test without any simulation. It measures how far the estimate lies outside the allowed zone. Then it counts the limits that hold exactly at the nearest allowed point. That count picks the bar from a standard table.</p>
+<h3>What they found</h3><p>They prove that the test has the promised error rate with bell-shaped data and known noise. In large samples this holds more generally. In simulations it was about 200 to 400 times faster than two leading tests, and about as good at finding false theories.</p>
+<h3>Why it matters</h3><p>A second version studies one parameter while others stay unknown. Large models become practical to test.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The test finds the point inside the allowed zone that is closest to the estimate. Distances are measured in units of noise.</p>
+<p>Limits that hold with equality at that point are called active. The bar comes from the chi-squared distribution, with the number of independent active limits as its setting.</p>
+<p>This rule is slightly too careful when only one limit is active. A small correction lowers the bar, depending on how far away the next limit is.</p>
+<p>The key assumption: averages in the data are close to bell-shaped, and their noise can be estimated well.</p>
+<p>The second version needs the extra unknown parameters to enter in a straight-line way. The authors test it on artificial data about rare events, such as a homicide rate in a county.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">reject the theory if (distance outside the zone)² is larger than the chi-squared cut-off for the number of active limits</p>
+<p style="max-width:66ch;margin-bottom:24px">T > χ²<sub>r, 1−α</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>T</td><td>Squared distance from the zone, in units of noise</td><td>How far out Olga’s dot is</td></tr>
+<tr><td>r</td><td>Number of independent active limits</td><td>One at a side, two at a corner</td></tr>
+<tr><td>α</td><td>Accepted rate of false alarms</td><td>How often Marit runs out for nothing</td></tr>
+<tr><td>χ²</td><td>A standard distribution for squared noise</td><td>How far a bad collar may err</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">At the 5% level, the cut-off is 3.84 for one active limit and 5.99 for two. The distances are the square roots, 1.96 and 2.45. If the collar’s noise is 3 meters, that means 5.9 meters at a side and 7.3 at a corner. A dot 6.5 meters out is alarming only at the side. (Example ours.) With far-off corners, the corrected bar at a side drops to 1.64.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long does each test take?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computing time relative to the new test. Simulation with 10 unrelated limits and 100 observations.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two-step bootstrap test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>213</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Test with optimal selection</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>405</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a bar from a standard table, chosen by counting active limits, gives a valid test. With the correction, its error rate is exact in the basic bell-shaped case.</li>
+<li>Limits that are clearly satisfied stop mattering by themselves. The researcher does not have to choose which ones to drop.</li>
+<li>If only one limit is close, the test becomes the best possible one for that single limit.</li>
+<li>In simulations with 10 limits and 100 observations, false alarms reached 7.6% in one design when the noise had to be estimated.</li>
+<li>The version for one parameter ran 5,000 tests with 96 limits in 2.2 hours. A direct method would have needed about 300 hours.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With many limits and a small sample, the noise is hard to estimate and false alarms rise.</li>
+<li>The second version works only if the other unknown parameters enter in a straight-line way, with coefficients that depend on outside factors.</li>
+<li>In one group of designs, with positively related limits, a competing test was a little stronger.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The tests were tried on artificial data only.</li>
+<li>Speed was measured against tests with 1,000 and 499 simulated draws per value. More draws would make them slower still.</li>
+<li>We worked from the August 2020 version on arXiv. The published article appeared later and may differ. We read the main text, not every proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Moment inequality</dt><dd style="margin:0 0 18px">A limit on an average, such as “not above zero”.</dd>
+<dt style="font-weight:600">Active inequality</dt><dd style="margin:0 0 18px">A limit that holds exactly at the nearest allowed point.</dd>
+<dt style="font-weight:600">Chi-squared distribution</dt><dd style="margin:0 0 18px">The distribution of a sum of squared bell-shaped errors.</dd>
+<dt style="font-weight:600">Degrees of freedom</dt><dd style="margin:0 0 18px">The number that selects one chi-squared table.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The bar a test number must pass.</dd>
+<dt style="font-weight:600">Tuning parameter</dt><dd style="margin:0 0 18px">A setting that the researcher must choose by hand.</dd>
+<dt style="font-weight:600">Nuisance parameter</dt><dd style="margin:0 0 18px">An unknown number that we need but do not care about.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cox, G., & Shi, X. (2023). Simple adaptive size-exact testing for full-vector and subvector inference in moment inequality models. Review of Economic Studies, 90(1), 201–228. https://doi.org/10.1093/restud/rdac015</div>
+<div class="cite" data-cite="bib">@article{cox2023simple,
+  author  = {Cox, Gregory and Shi, Xiaoxia},
+  title   = {Simple Adaptive Size-Exact Testing for Full-Vector and Subvector Inference in Moment Inequality Models},
+  journal = {Review of Economic Studies},
+  volume  = {90},
+  number  = {1},
+  pages   = {201--228},
+  year    = {2023},
+  doi     = {10.1093/restud/rdac015}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac015" style="overflow-wrap:anywhere">10.1093/restud/rdac015</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if there are thousands of limits?</p><a href="../TA-0512/"><b>Inference on Causal and Structural Parameters using Many Moment Inequalities</b></a><p style="font-size:17px;margin-top:4px">It tests very long lists of limits by looking at the worst one. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where do such limits come from?</p><a href="../TA-0511/"><b>Set Identification in Models with Multiple Equilibria</b></a><p style="font-size:17px;margin-top:4px">It turns games with several outcomes into limits on the data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

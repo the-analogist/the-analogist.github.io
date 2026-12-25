@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference with Many Weak Instruments | The Analogist</title>
+<meta name="description" content="Many faint natural experiments can together be strong evidence, and the paper gives a simple check to tell when they are.">
+<meta property="og:title" content="Inference with Many Weak Instruments | The Analogist">
+<meta property="og:description" content="Many faint natural experiments can together be strong evidence, and the paper gives a simple check to tell when they are.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, New tests, tried on a famous study of schooling and wages with 329,509 men</p><h1>Inference with Many Weak Instruments</h1><p>Anna Mikusheva and Liyang Sun. <i>Review of Economic Studies</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdab097" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0515</p></div></section>
+<section class="line1">In one line: many faint natural experiments can together be strong evidence, and the paper gives a simple check to tell when they are.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One hundred and eighty tents</h2>
+<p>At the summer camp there were a hundred and eighty tents, three children in each. Ruta wanted to know whether it mattered which tent you were given. Did some tents practice their knots more than others?</p>
+<p>She compared every child with the average of their tent. “It matters a lot,” she told her uncle Ib. “Children are just like their tents.”</p>
+<p>Ib was peeling potatoes. “With three in a tent,” he said, “each child is a third of the average. You’re comparing them with themselves.”</p>
+<p>So she did it again. This time she compared each child with only the other two.</p>
+<p>The likeness almost vanished. In any one tent you’d never have noticed it.</p>
+<p>“So it’s nothing,” said Ruta.</p>
+<p>“How many tents lean the right way?”</p>
+<p>“A hundred and fifteen.”</p>
+<p>Ib stopped peeling. “If it were nothing, it’d be about ninety. Maybe a hundred, on a lucky day.”</p>
+<p>Ruta looked at her long, dull list again. No tent said anything much. But they were all muttering the same thing.</p>
+<p>“Right,” she said. “Then I can use the tents.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The tents</td><td>Instruments: many small, accidental differences between groups</td></tr>
+<tr><td>How much a child practices</td><td>The cause of interest, such as years of school</td></tr>
+<tr><td>Comparing a child with a group that includes them</td><td>The bias of the usual method</td></tr>
+<tr><td>Leaving the child out</td><td>The jackknife</td></tr>
+<tr><td>A hundred and fifteen of a hundred and eighty</td><td>The new check for strength</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ruta only asks whether tents change practice. The paper goes one step further: does practice then change the outcome, such as wages? It also covers the case where the check fails and the usual margins of error cannot be trusted.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often use accidents of life as natural experiments. Birth dates, for example, slightly change how long people stay in school. Such accidents are called instruments. Some studies use hundreds of them, each very weak. The usual strength check then often says that the evidence is worthless.</p>
+<h3>What they did</h3><p>Anna Mikusheva and Liyang Sun ask how strong many weak instruments must be. They compare total strength with the square root of the number of instruments. They also build a new check and a new test. Both leave out each person’s own data when judging that person.</p>
+<h3>What they found</h3><p>They prove that no method can work reliably when total strength is too low by this measure. Above it, their test can. In a famous study of schooling and wages, the old check gives 2.43, far below the usual limit of 10. The new check gives 13.42, far above its limit of 4.14. That evidence was strong after all.</p>
+<h3>Why it matters</h3><p>Researchers get a clear recipe. Check first, then report the simple result or a safer, wider one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>An instrument should change the cause of interest but have no other link to the outcome. The paper assumes this holds.</p>
+<p>The usual estimate, two-stage least squares, is badly biased with many instruments. A person’s own data help to predict that same person.</p>
+<p>The jackknife estimate removes this. Each person is predicted from the others only.</p>
+<p>The new check is a jackknife version of the usual F statistic. If it passes 4.14, a standard jackknife result can be reported. Otherwise the authors’ robust test gives a range that is safe even with weak instruments.</p>
+<p>The method allows the noise to differ from person to person. It needs independent observations and no group that dominates.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">needed strength: total signal of all instruments must be large compared with the square root of their number</p>
+<p style="max-width:66ch;margin-bottom:24px">μ² / √K → large</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>μ²</td><td>Total signal: how much the instruments move the cause, with own data left out</td><td>How alike tent mates are, over all tents</td></tr>
+<tr><td>K</td><td>Number of instruments</td><td>180 tents</td></tr>
+<tr><td>√K</td><td>How much the total would wobble by luck</td><td>“Maybe a hundred, on a lucky day”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The old F check divides by K instead of √K. For K = 180, √K is only about 13.4. So a total signal can look tiny per instrument and still stand far above luck.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Two checks of the same evidence</h2>
+<p style="max-width:66ch;margin-bottom:18px">Schooling and wages, 180 instruments. Each number should pass its own limit: 10 for the old check, 4.14 for the new one.</p>
+<div class="dbar"><span style="flex:0 0 9em">Old check (limit 10)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>2.43</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New check (limit 4.14)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>13.42</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with many instruments, evidence is usable only if total strength is large compared with the square root of their number. Below that, no method can always tell two different effects apart.</li>
+<li>With 180 instruments, the simple 95% range for one more year of school is a rise in wages of about 7% to 13%. The robust range is about 1% to 20%.</li>
+<li>With 1,530 instruments, the new check gives 6.17. The robust range is then wider and includes zero.</li>
+<li>In simulated data with strong instruments, the usual method wrongly rejected the truth in 96.6% of cases. The new test did so in 5.1%, close to the target of 5%.</li>
+<li>Choosing between the two ranges after the check has a cost, but it is limited. In simulations, the false alarm rate was at most 7.2%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>After passing the check at 4.14, the real error rate may be up to 10% instead of 5%. The whole procedure is guaranteed only up to 15%. A stricter limit of 9.98 gives 5% overall.</li>
+<li>With weak instruments, the robust range can be endless. This happened in about half of the weakest simulated samples in one table.</li>
+<li>The theory requires the number of instruments to grow with the sample.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The check measures strength only. It cannot tell whether an instrument is valid, for example whether birth season affects wages in other ways.</li>
+<li>We turned effects on log wages into rough percentages.</li>
+<li>We worked from the arXiv version of October 2021.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside event that changes the cause we study, but affects the outcome in no other way.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">An instrument that hardly changes the cause.</dd>
+<dt style="font-weight:600">Two-stage least squares</dt><dd style="margin:0 0 18px">The usual method for using instruments.</dd>
+<dt style="font-weight:600">Jackknife</dt><dd style="margin:0 0 18px">Leaving out one observation at a time.</dd>
+<dt style="font-weight:600">F statistic</dt><dd style="margin:0 0 18px">A number that shows how clearly the instruments move the cause.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">A systematic error that does not cancel out on average.</dd>
+<dt style="font-weight:600">Heteroscedasticity</dt><dd style="margin:0 0 18px">Noise that differs in size between people or groups.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mikusheva, A., & Sun, L. (2022). Inference with many weak instruments. Review of Economic Studies, 89(5), 2663–2686. https://doi.org/10.1093/restud/rdab097</div>
+<div class="cite" data-cite="bib">@article{mikusheva2022inference,
+  author  = {Mikusheva, Anna and Sun, Liyang},
+  title   = {Inference with Many Weak Instruments},
+  journal = {Review of Economic Studies},
+  volume  = {89},
+  number  = {5},
+  pages   = {2663--2686},
+  year    = {2022},
+  doi     = {10.1093/restud/rdab097}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdab097" style="overflow-wrap:anywhere">10.1093/restud/rdab097</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What should we do with only one instrument?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">It corrects the usual margin of error for a single instrument. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where else does leaving out one person help?</p><a href="../TA-0347/"><b>Leave-Out Estimation of Variance Components</b></a><p style="font-size:17px;margin-top:4px">It uses the same trick to measure how much firms matter for pay. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
