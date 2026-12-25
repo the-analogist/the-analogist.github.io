@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Values Robust to P-Hacking | The Analogist</title>
+<meta name="description" content="Many researchers try again until a result looks significant. Then too many false findings appear. The paper shows how much stricter the bar must be so that the promised error rate holds anyway.">
+<meta property="og:title" content="Critical Values Robust to P-Hacking | The Analogist">
+<meta property="og:description" content="Many researchers try again until a result looks significant. Then too many false findings appear. The paper shows how much stricter the bar must be so that the promised error rate holds anyway.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">How science tests ideas</a>, Mathematical model, with numbers from medical research</p><h1>Critical Values Robust to P-Hacking</h1><p>Adam McCloskey and Pascal Michaillat. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2005.04141" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0751</p></div></section>
+<section class="line1">In one line: many researchers try again until a result looks significant. Then too many false findings appear. The paper shows how much stricter the bar must be so that the promised error rate holds anyway.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The coin under the cup</h2>
+<p>The mind readers’ club takes anyone who finds the coin under one of twenty cups. “With pure luck, that’s one in twenty,” said Aunt Rosalind, who runs it. “So our members can really do something.”</p>
+<p>By summer the club was full. She asked Fenja how her test had gone.</p>
+<p>“Really well. It worked on the fourth try.”</p>
+<p>“The fourth?”</p>
+<p>“You only said to come when we had found it. Jon needed seven. Mia had to go to dinner, or she’d have made it too.”</p>
+<p>Rosalind sat down. She had wanted one lucky guesser among twenty. With all those tries, it was about one in five.</p>
+<p>“Then only one try from now on?” asked Fenja.</p>
+<p>“How would I check that? You all practice at home.” She counted on her fingers. “I’ll take a hundred cups.”</p>
+<p>“But then we’ll just try longer.”</p>
+<p>“I know. A bit longer. Dinner is at six, though.” Rosalind had thought of that too. “With a hundred cups and all your tries, it comes to one in twenty again.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Finding the coin by luck</td><td>A significant result though there is no effect</td></tr>
+<tr><td>One in twenty</td><td>The usual 5% level</td></tr>
+<tr><td>Trying until it works</td><td>P-hacking</td></tr>
+<tr><td>Dinner at six</td><td>Money, time or strength runs out</td></tr>
+<tr><td>The tries at home</td><td>Experiments nobody reports</td></tr>
+<tr><td>A hundred cups</td><td>The robust critical value, like a 1% level</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story, guessing is all there is. In research, many effects are real, and then a good study usually finds them on the first try. And trying again is often not cheating. It can happen by dropping a few odd data points in good faith.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A result counts as significant if it would rarely come up by chance. The usual bar allows for a false alarm in 5% of cases. But this assumes a single test. Journals prefer significant results, so researchers have a reason to test again.</p>
+<h3>What they did</h3><p>Adam McCloskey and Pascal Michaillat build a model of a researcher who repeats an experiment until the result is significant or the means run out. From this they compute a bar that still keeps the promised error rate, even though researchers try harder when the bar rises.</p>
+<h3>What they found</h3><p>With numbers from medical research, the rule is simple: use the usual bar for one fifth of the desired level. For 5%, that means the bar for 1%. In a common two-sided test, it rises from 1.96 to 2.58.</p>
+<h3>Why it matters</h3><p>Readers could then trust the 5% again without knowing how often someone tried. Nobody would have to forbid trying things out.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a mathematical model. The researcher earns more from a significant result than from another one. So the best plan is to go on until one appears or the means are used up.</p>
+<p>From this follow the average number of tries and the rate of false alarms. The authors solve for the bar at which this rate equals the promised one.</p>
+<p>The key assumption is that each try succeeds or fails independently of the others. If tries resemble each other, as when someone drops a few data points, the bar is even stricter than needed. It still protects.</p>
+<p>One number is missing: how likely it is that an experiment can be completed. The authors take it from 16 reviews of approved medical studies. About 80% of the studies with a known fate were completed.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">stricter level = desired level ÷ average number of tries under the new bar</p>
+<p style="max-width:66ch;margin-bottom:24px">α* = α / E(N) ≈ (1 − γ) · α</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>α</td><td>Desired rate of false alarms, often 5%</td><td>One in twenty</td></tr>
+<tr><td>α*</td><td>Level to look up in the usual table</td><td>One in a hundred</td></tr>
+<tr><td>E(N)</td><td>Average number of tries if there is no effect</td><td>How often the children guess</td></tr>
+<tr><td>γ</td><td>Chance that an experiment can be completed</td><td>That there is still time before dinner</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The second part is an approximation given in the paper. The number that matters is γ = 80%. It gives 1 − 0.8 = 0.2, so one fifth.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often would there be a false alarm?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of tests without a real effect that end up significant, at the promised 5% level and with 80% completed experiments.</p>
+<div class="dbar"><span style="flex:0 0 9em">Promised</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:24%"></i><span>5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual bar, with p-hacking</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>21%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Robust bar, with p-hacking</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:24%"></i><span>5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for each test there is a higher bar that keeps the promised error rate. This holds even if researchers try again and adapt to the bar.</li>
+<li>With the usual bar and 80% completed experiments, a researcher without a real effect makes 4.2 tries on average. False alarms rise from 5% to 21%.</li>
+<li>With the robust bar, there are even more tries, 4.8 on average. But false alarms stay at 5%.</li>
+<li>The exact bar for the two-sided test is 2.56. The rule of thumb gives 2.58.</li>
+<li>The bar depends little on the missing number. For completion rates from 70% to 90%, it lies between 2.42 and 2.79.</li>
+<li>If the effect is real and the study is large enough, there is almost no p-hacking: fewer than 1.25 tries on average.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model is simple. The appendix looks at costs, impatience and other forms of p-hacking.</li>
+<li>The 80% come from medical research. Other fields may differ.</li>
+<li>Teams with more money can try more often and would need a higher bar.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A higher bar also makes real but small effects harder to prove. The main text says little about this.</li>
+<li>The protection for dependent tries holds if the tries resemble each other. We read about this in the main text and didn’t check the proofs in the appendix.</li>
+<li>We read the arXiv version from December 2023. Its main numbers match the published abstract.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Significant</dt><dd style="margin:0 0 18px">Unlikely to come about by chance alone if there is no effect.</dd>
+<dt style="font-weight:600">P-hacking</dt><dd style="margin:0 0 18px">Trying different tests or data until a result is significant.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The bar that a test result must pass to count as significant.</dd>
+<dt style="font-weight:600">Type 1 error</dt><dd style="margin:0 0 18px">A false alarm: a test finds an effect that doesn’t exist.</dd>
+<dt style="font-weight:600">Bonferroni correction</dt><dd style="margin:0 0 18px">Dividing the allowed error rate by the number of tests.</dd>
+<dt style="font-weight:600">Optimal stopping</dt><dd style="margin:0 0 18px">The question of when it is best to quit.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">McCloskey, A., & Michaillat, P. (2026). Critical values robust to p-hacking. Review of Economics and Statistics, 108(4), 1085–1097. https://doi.org/10.1162/rest_a_01456</div>
+<div class="cite" data-cite="bib">@article{mccloskey2026critical,
+  author  = {McCloskey, Adam and Michaillat, Pascal},
+  title   = {Critical Values Robust to P-Hacking},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  volume  = {108},
+  number  = {4},
+  pages   = {1085--1097},
+  doi     = {10.1162/rest_a_01456}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01456" style="overflow-wrap:anywhere">10.1162/rest_a_01456</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can graphs mislead researchers?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">It tests how well people read charts with a jump. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does chance look suspicious?</p><a href="../TA-0748/"><b>Testing the Presence of Implicit Hiring Quotas with Application to German Universities</b></a><p style="font-size:17px;margin-top:4px">It uses the same idea on hiring at universities. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
