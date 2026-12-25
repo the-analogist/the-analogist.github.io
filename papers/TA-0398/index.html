@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonparametric Analysis of Random Utility Models | The Analogist</title>
+<meta name="description" content="Can a crowd’s shopping come from people who each know what they want, even if all want different things? One can check this without following any single person. British households pass: the small contradictions in the data could be chance.">
+<meta property="og:title" content="Nonparametric Analysis of Random Utility Models | The Analogist">
+<meta property="og:description" content="Can a crowd’s shopping come from people who each know what they want, even if all want different things? One can check this without following any single person. British households pass: the small contradictions in the data could be chance.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, computer trials, and British spending data: 26,341 households from 1975 to 1999</p><h1>Nonparametric Analysis of Random Utility Models</h1><p>Yuichi Kitamura and Jörg Stoye. <i>Econometrica</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta14478" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0398</p></div></section>
+<section class="line1">In one line: can a crowd’s shopping come from people who each know what they want, even if all want different things? One can check this without following any single person. British households pass: the small contradictions in the data could be chance.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Rides on Friday, waffles on Saturday</h2>
+<p>At the harbor fair every child got twelve coins. On Friday a ride cost one coin and a waffle three. On Saturday the prices were swapped. The children came from the same school, but each class was allowed in on one day only.</p>
+<p>Afterwards the tills were counted. On Friday, 60 of 100 children had spent the day mostly on waffles, although they were dear. On Saturday, 55 of 100 had mostly taken rides, although those were dear.</p>
+<p>“Children just have different tastes,” said the head teacher.</p>
+<p>Signe, who ran the waffle stand, was stacking plates. “If you take waffles when they’re dear, you’d take them when they’re cheap.”</p>
+<p>“Yes.”</p>
+<p>“Then nobody can be in both of your groups. Waffles when they’re dear and rides when they’re dear, that doesn’t go together.”</p>
+<p>“But they were different children.”</p>
+<p>“From the same school. If they’re alike as a group, 60 and 55 make 115. That’s fifteen too many for a hundred.”</p>
+<p>The head teacher counted on their fingers. “So some of them don’t know what they want?”</p>
+<p>“Or we’ve miscounted,” said Signe. “Or they were just hungry.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Friday’s and Saturday’s prices</td><td>Two different budgets</td></tr>
+<tr><td>Children who came on one day only</td><td>A new sample of households each year</td></tr>
+<tr><td>Different tastes</td><td>Random utility: each person has their own ranking</td></tr>
+<tr><td>60 plus 55 is more than 100</td><td>The condition for two budgets is violated</td></tr>
+<tr><td>“Or we’ve miscounted”</td><td>Chance in the sample, which the test allows for</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With two days, one addition is enough. With seven or eight budgets, there are hundreds of thousands of consistent patterns, and no simple list of rules can be written down.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists like to assume that each person has a stable ranking of what they want and picks the best they can afford. But the same person is seldom observed under many prices. What we have are different samples of people, year after year.</p>
+<h3>What they did</h3><p>Kitamura and Stoye ask whether such data could come from a crowd of consistent people, whatever their tastes. They show that only one thing counts: which share of people choose something that they could also have afforded at other prices.</p>
+<h3>What they found</h3><p>The shares must be a mix of patterns that each make sense for a single person. The authors list all these patterns by computer. Then they test whether the real shares lie close enough to such a mix.</p>
+<h3>Why it matters</h3><p>For British households the estimated shares usually do not fit exactly. But the gaps are small enough to be chance. The idea of consistent buyers is not refuted.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each year’s prices and typical spending form a budget. The authors cut each budget into patches. A patch is a set of choices that would all be affordable, or all not, under the other budgets.</p>
+<p>For each pattern of choices over all budgets, the computer checks whether one person could have made them without contradiction.</p>
+<p>The test statistic is the distance between the measured shares and the nearest mix of consistent patterns.</p>
+<p>A key difficulty is to decide how large a distance chance can produce. The authors shrink the set of permitted mixes slightly before redrawing the data.</p>
+<p>The key assumption: tastes are spread in the same way in all years. As people who spend more may also have other tastes, income is used to correct for this.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">measured shares = table of consistent patterns × how many people follow each pattern</p>
+<p style="max-width:66ch;margin-bottom:24px">π = A ν &nbsp; with &nbsp; ν ≥ 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π</td><td>Share choosing each patch</td><td>60 of 100 on Friday, 55 of 100 on Saturday</td></tr>
+<tr><td>A</td><td>Table of all consistent patterns</td><td>Up to 336,467 columns in the data</td></tr>
+<tr><td>ν</td><td>How many people follow each pattern</td><td>Unknown, never negative</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For two budgets, this boils down to one rule: the two shares in the story may add up to 100% at most. There they make 115%. The number that matters is this excess, compared with what chance could produce.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many consistent patterns are there?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Patterns of choice over the seven years 1975 to 1981 that make sense for one person, by how finely spending is divided.</p>
+<div class="dbar"><span style="flex:0 0 9em">Three kinds of goods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11.9%"></i><span>6,409</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Four kinds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:74.2%"></i><span>39,957</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Five kinds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>53,816</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a crowd of consistent people can explain the data exactly if the shares are a mix of consistent patterns. No assumption about tastes is needed.</li>
+<li>The new test keeps the chosen rate of false alarms in large samples, although the rules it checks cannot be written down one by one.</li>
+<li>In British data, the estimated shares usually contradict the theory slightly. In none of the 75 tests is the contradiction statistically significant at the 5% level. The smallest p-value is 0.13.</li>
+<li>The authors suggest a reason. If two budgets are very similar, two shares should add up to just under 1. When both are estimated, the sum often comes out slightly above.</li>
+<li>The test works with five kinds of goods, which was hard for earlier methods.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The time needed grows very quickly with the number of budgets. The authors’ way of searching helps, but there are limits.</li>
+<li>All samples are assumed to come from the same population. Slow changes in who lives in Britain are ignored.</li>
+<li>The method does not say how to predict demand under new prices.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Passing the test does not prove that people choose consistently. The test may have too little power for small contradictions.</li>
+<li>The data include only households with a car and at least one child.</li>
+<li>We read the main text of the May 2018 version on arXiv, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Utility</dt><dd style="margin:0 0 18px">A ranking of what someone likes, written in numbers.</dd>
+<dt style="font-weight:600">Random utility</dt><dd style="margin:0 0 18px">Everyone has their own ranking, spread over the population.</dd>
+<dt style="font-weight:600">Budget</dt><dd style="margin:0 0 18px">All one can buy with a given sum at given prices.</dd>
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">What one picks shows what one likes better than the rest.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">Can be explained by consistent choices.</dd>
+<dt style="font-weight:600">Cross-section</dt><dd style="margin:0 0 18px">Different people observed at one point in time.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a formula for tastes.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely such a gap or a larger one is by chance.</dd>
+<dt style="font-weight:600">Cone</dt><dd style="margin:0 0 18px">A set that holds all mixes of given directions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kitamura, Y., & Stoye, J. (2018). Nonparametric analysis of random utility models. Econometrica, 86(6), 1883–1909. https://doi.org/10.3982/ecta14478</div>
+<div class="cite" data-cite="bib">@article{kitamura2018nonparametric,
+  author  = {Kitamura, Yuichi and Stoye, J{\"o}rg},
+  title   = {Nonparametric Analysis of Random Utility Models},
+  journal = {Econometrica},
+  volume  = {86},
+  number  = {6},
+  pages   = {1883--1909},
+  year    = {2018},
+  doi     = {10.3982/ecta14478}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta14478" style="overflow-wrap:anywhere">10.3982/ecta14478</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can such tests grow even larger?</p><a href="../TA-0395/"><b>Inference for Large-Scale Linear Systems With Known Coefficients</b></a><p style="font-size:17px;margin-top:4px">It handles the same kind of question with far more unknowns. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one learn tastes from choices?</p><a href="../TA-0388/"><b>Recovering Preferences From Finite Data</b></a><p style="font-size:17px;margin-top:4px">It asks what a limited number of choices can reveal. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
