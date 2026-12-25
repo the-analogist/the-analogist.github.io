@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Design | The Analogist</title>
+<meta name="description" content="Must a computer rule get worse to become fairer? That depends on whether its information can serve each group well.">
+<meta property="og:title" content="Algorithm Design | The Analogist">
+<meta property="og:description" content="Must a computer rule get worse to become fairer? That depends on whether its information can serve each group well.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model, applied to two sets of hospital data</p><h1>Algorithm Design: A Fairness-Accuracy Frontier</h1><p>Annie Liang, Jay Lu, Xiaosheng Mu and Kyohei Okumura. <i>Journal of Political Economy</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/739826" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0464</p></div></section>
+<section class="line1">In one line: must a computer rule get worse to become fairer? That depends on whether its information can serve each group well.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two villages, one weather note</h2>
+<p>Every morning Hedda pinned up one note for both villages: “Rain today” or “Dry today.” Her only barometer hung in Upper Linn.</p>
+<p>For Upper Linn the note was wrong on two days a month. For Lower Linn it was wrong on five.</p>
+<p>“That’s unfair,” said the baker from Lower Linn.</p>
+<p>“I could make it fair,” said Hedda. “On some mornings I write nonsense. Then it’s wrong on six days for both of you.”</p>
+<p>The baker laughed, and then stopped laughing. “Who would want that?”</p>
+<p>“Someone who minds the gap more than wet laundry. With this one barometer there is no other way to close it.”</p>
+<p>In spring a second barometer was hung up in Lower Linn. Now Hedda could lean toward one village or the other.</p>
+<p>“So no nonsense?” asked the baker.</p>
+<p>“There’s no reason for it any more. If you want it more even, I listen more to your barometer. Upper Linn loses a little, and you gain.”</p>
+<p>“And if you were allowed to write on the note which village it is for?”</p>
+<p>“Then I’d write two,” said Hedda.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The note</td><td>A computer rule that decides about people</td></tr>
+<tr><td>Wrong days</td><td>Error for each group</td></tr>
+<tr><td>Barometer only in Upper Linn</td><td>Group-skewed information</td></tr>
+<tr><td>A barometer in each village</td><td>Group-balanced information</td></tr>
+<tr><td>Nonsense on some mornings</td><td>More fairness at the cost of both groups</td></tr>
+<tr><td>Two notes</td><td>A rule that may use group membership</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Wet laundry dries again. In hospitals or courts a wrong decision can do lasting harm, and people disagree about what is fair.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Computer rules help decide on treatment, credit and jobs. Often they make more mistakes for one group than for another. Must accuracy be given up to close that gap?</p>
+<h3>What they did</h3><p>Liang, Lu, Mu and Okumura draw a frontier: all results that cannot be improved in accuracy and fairness at once. They then ask which information shapes it, and what happens if one person controls the information and another writes the rule.</p>
+<h3>What they found</h3><p>It comes down to one property. If each group can be served better than the other by some rule, the information is balanced. Then making things worse for everyone can never be defended as fairness. If one group always does better, the information is skewed, and such a step may be the only way to a smaller gap.</p>
+<h3>Why it matters</h3><p>Bans on information look different in this light. If a rule may use group membership, then leaving out other useful information helps nobody, whatever weight they give to fairness.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has two groups, a yes-or-no decision and a measure of how bad each mistake is.</p>
+<p>More accurate means fewer mistakes in both groups. Fairer means a smaller gap between them.</p>
+<p>A second part has a regulator who can blur or ban information. Someone else, who cares only about accuracy, then picks the rule.</p>
+<p>The authors apply this to 48,784 patient records and to 101,766 records on diabetes care. Each result is tested on data that was not used for learning.</p>
+<p>The key assumption: the gap between error rates is a good measure of unfairness. The authors show the main result also holds if one compares ratios.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a rule = − weight × mistakes in group r − weight × mistakes in group b − weight × gap between them</p>
+<p style="max-width:66ch;margin-bottom:24px">w = −γ<sub>r</sub>e<sub>r</sub> − γ<sub>b</sub>e<sub>b</sub> − γ<sub>f</sub>|e<sub>r</sub> − e<sub>b</sub>|</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>e<sub>r</sub>, e<sub>b</sub></td><td>Error in each group</td><td>Wrong days in each village</td></tr>
+<tr><td>γ<sub>r</sub>, γ<sub>b</sub></td><td>How much each group’s mistakes count</td><td>Dry laundry in Upper and Lower Linn</td></tr>
+<tr><td>γ<sub>f</sub></td><td>How much the gap counts</td><td>How much the baker minds the difference</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is γ<sub>f</sub>. If one changes the three weights, one gets every point of the frontier. With balanced information, even a very large γ<sub>f</sub> never leads to more mistakes for both groups.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Mistakes with the best rule for Black patients</h2>
+<p style="max-width:66ch;margin-bottom:18px">First set of data, in percent of patients. The bars begin at zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">Black patients</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>4.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">White patients</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>1.9</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: whether fairness can demand more mistakes for everyone depends only on whether the information is skewed.</li>
+<li>In the first set of data it is skewed. Even with the best rule for Black patients, the error is 4.2% for them and 1.9% for White patients.</li>
+<li>In the diabetes data the best rules for women and for men give nearly the same error, about 39%. There is hardly any conflict.</li>
+<li>If information is clearly balanced, a ban on group membership is worse for every regulator who can blur information instead.</li>
+<li>If membership may be used, a ban on any other useful information is also worse for all of them. If it may not, a ban on test scores, for example, can make sense for some.</li>
+<li>Whoever controls only the information can often reach the same result as someone who writes the rule. In the first set of data this fails for those who care most about fairness.</li>
+<li>Separate rules for each group hardly help those who look only at accuracy or only at the gap. They help people who care about both.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has two groups and two possible decisions. Some results need these limits.</li>
+<li>It takes the true distribution of the data as known, but in practice there is only a sample.</li>
+<li>Limited places, as at a university, are treated only briefly.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Equal error rates are one idea of fairness among several. Past injustice can be in the data themselves.</li>
+<li>The hospital examples are illustrations, and other data may look different.</li>
+<li>We read the main text of the May 2024 version on arXiv, not the proofs. The published version may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">Here, a rule that turns information about a person into a decision.</dd>
+<dt style="font-weight:600">Frontier</dt><dd style="margin:0 0 18px">All results that cannot be improved in one respect without a loss in another.</dd>
+<dt style="font-weight:600">Group-balanced</dt><dd style="margin:0 0 18px">Each group has a rule that serves it better than the other group.</dd>
+<dt style="font-weight:600">Group-skewed</dt><dd style="margin:0 0 18px">One group has fewer mistakes, whichever group the rule is made for.</dd>
+<dt style="font-weight:600">Pareto-dominated</dt><dd style="margin:0 0 18px">Worse for at least one group and better for none.</dd>
+<dt style="font-weight:600">Garbling</dt><dd style="margin:0 0 18px">Making information less exact before it is passed on.</dd>
+<dt style="font-weight:600">Covariate</dt><dd style="margin:0 0 18px">A piece of information about a person that the rule may use.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Liang, A., Lu, J., Mu, X., & Okumura, K. (2026). Algorithm design: A fairness-accuracy frontier. Journal of Political Economy, 134(5), 1401–1467. https://doi.org/10.1086/739826</div>
+<div class="cite" data-cite="bib">@article{liang2026algorithm,
+  author  = {Liang, Annie and Lu, Jay and Mu, Xiaosheng and Okumura, Kyohei},
+  title   = {Algorithm Design: A Fairness-Accuracy Frontier},
+  journal = {Journal of Political Economy},
+  volume  = {134},
+  number  = {5},
+  pages   = {1401--1467},
+  year    = {2026},
+  doi     = {10.1086/739826}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/739826" style="overflow-wrap:anywhere">10.1086/739826</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when colleges stop asking for test scores?</p><a href="../TA-0228/"><b>Test-Optional Admissions</b></a><p style="font-size:17px;margin-top:4px">It looks at admissions with less information. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one tell what a computer hiring rule is learning?</p><a href="../TA-0041/"><b>Hiring as Exploration</b></a><p style="font-size:17px;margin-top:4px">It tests rules that pick people for job interviews. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

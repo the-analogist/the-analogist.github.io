@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of Hedonic Equilibrium and Nonseparable Simultaneous Equations | The Analogist</title>
+<meta name="description" content="What are better air or more space worth to people? Under clear conditions, one market with its prices and choices can tell.">
+<meta property="og:title" content="Identification of Hedonic Equilibrium and Nonseparable Simultaneous Equations | The Analogist">
+<meta property="og:description" content="What are better air or more space worth to people? Under clear conditions, one market with its prices and choices can tell.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs about markets where goods differ in several ways</p><h1>Identification of Hedonic Equilibrium and Nonseparable Simultaneous Equations</h1><p>Victor Chernozhukov, Alfred Galichon, Marc Henry and Brendan Pass. <i>Journal of Political Economy</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/712447" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0466</p></div></section>
+<section class="line1">In one line: what are better air or more space worth to people? Under clear conditions, one market with its prices and choices can tell.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The blanket stall</h2>
+<p>Ragna’s stall had blankets in every mixture of warm and soft, each with its own price. By evening most were gone.</p>
+<p>“The woman in the green hat,” said Ivo, who was helping out. “What would she have paid for a softer one?”</p>
+<p>“One step softer cost four coins more. She had it in her hand and put it back.” Ragna rolled up an awning. “One step rougher would have saved her four, and she didn’t want that either. So a step is worth about four to her.”</p>
+<p>“And for the softest one of all?”</p>
+<p>“For that I have to look at the others. It went to the man with the cart. If she loved softness even more than he does, the two would have been better off the other way round.”</p>
+<p>“So the blankets tell you who likes what.”</p>
+<p>“All of them together do. The price tags alone would not.” She locked the cash box. “And I have to know one thing beforehand: how tastes are spread in this town. The stall can’t tell me that.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Warm and soft</td><td>Several qualities of a good</td></tr>
+<tr><td>Price tags</td><td>The price as a function of quality</td></tr>
+<tr><td>One step softer for four coins</td><td>Marginal willingness to pay</td></tr>
+<tr><td>No swap makes both better off</td><td>Cyclical monotonicity</td></tr>
+<tr><td>How tastes are spread</td><td>The assumed distribution of unseen tastes</td></tr>
+<tr><td>One evening at one stall</td><td>Data from a single market</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ragna sees each customer. A researcher sees only blankets, prices and a few facts about buyers. The proofs also need a very large number of buyers.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Homes differ in size, air and noise. Prices show what a little more of each costs. They do not show what a person would pay for a home quite unlike their own, because people with other tastes live there.</p>
+<h3>What they did</h3><p>Chernozhukov, Galichon, Henry and Pass ask when tastes can still be worked out from a single market. Earlier work had solved this for goods with one quality. They extend it to several qualities and several unseen tastes.</p>
+<h3>What they found</h3><p>The idea is an ordering. In a market where nobody gains by swapping, each quality is chosen by just one kind of taste. If one assumes how tastes are spread, only one match between tastes and goods fits. From it and the prices follows the value of each quality.</p>
+<h3>Why it matters</h3><p>This gives work on housing, jobs or clean air a firmer base. It also shows exactly which assumption has to come from outside the data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has many buyers and sellers who take prices as given. Prices and the goods on offer arise in the market itself.</p>
+<p>Buyers differ in things a researcher sees, such as age, and in tastes that nobody sees.</p>
+<p>The proofs use optimal transport, the mathematics of matching two large groups in the best way.</p>
+<p>A difficult step is to show that prices are smooth enough for steps in price to have a meaning. The authors prove this under mild conditions.</p>
+<p>The key assumption: the distribution of unseen tastes is fixed beforehand. The authors say this cannot be avoided with only one market and this method.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">rise in price for a bit more quality = its value to people like this buyer + the buyer’s own taste for it</p>
+<p style="max-width:66ch;margin-bottom:24px">∇p(z) = ∇<sub>z</sub>Ū(x, z) + ε(x, z)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>z</td><td>The qualities of the good</td><td>How warm and how soft</td></tr>
+<tr><td>p(z)</td><td>Its price</td><td>The price tag</td></tr>
+<tr><td>x</td><td>What one sees of the buyer</td><td>A woman in a green hat</td></tr>
+<tr><td>Ū(x, z)</td><td>Value for people of type x</td><td>What such customers usually like</td></tr>
+<tr><td>ε(x, z)</td><td>The taste of whoever buys z</td><td>Her own love of softness</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the paper’s leading special case. In our story the step in price is four coins. If people like her usually value it at three, then one coin comes from her own taste.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with several qualities, one market is enough to work out what each quality is worth at the margin.</li>
+<li>It holds without assuming a formula for the part of the value that depends on what one sees of a buyer.</li>
+<li>Two buyers who look alike on paper and choose the same good must have the same unseen taste.</li>
+<li>If each taste belongs to one quality, the solution comes from a convex problem, which computers can solve well.</li>
+<li>If people differ in fewer tastes than goods have qualities, one learns the value only near the goods that are really bought.</li>
+<li>With several markets, the distribution of tastes can be learned in part.</li>
+<li>The same idea helps with systems of equations in which unseen influences do not simply add up.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The distribution of unseen tastes must be assumed when there is only one market.</li>
+<li>How many different tastes the model has is a choice, and the authors call it somewhat arbitrary.</li>
+<li>The results with several markets are still incomplete.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper contains no data and no worked estimate.</li>
+<li>It assumes a market in balance, where moving or switching costs nothing.</li>
+<li>We read the main text of the February 2021 version on arXiv, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hedonic model</dt><dd style="margin:0 0 18px">A model in which the price of a good depends on its qualities.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Showing that data could reveal a quantity if there were enough of them.</dd>
+<dt style="font-weight:600">Marginal willingness to pay</dt><dd style="margin:0 0 18px">What someone would give for a little more of something.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences between people that are not in the data.</dd>
+<dt style="font-weight:600">Optimal transport</dt><dd style="margin:0 0 18px">Mathematics of moving or matching things at the lowest cost.</dd>
+<dt style="font-weight:600">Single crossing</dt><dd style="margin:0 0 18px">A condition under which those who like quality more also buy more of it.</dd>
+<dt style="font-weight:600">Twist condition</dt><dd style="margin:0 0 18px">The version of single crossing for several qualities.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Galichon, A., Henry, M., & Pass, B. (2021). Identification of hedonic equilibrium and nonseparable simultaneous equations. Journal of Political Economy, 129(3), 842–870. https://doi.org/10.1086/712447</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2021identification,
+  author  = {Chernozhukov, Victor and Galichon, Alfred and Henry, Marc and Pass, Brendan},
+  title   = {Identification of Hedonic Equilibrium and Nonseparable Simultaneous Equations},
+  journal = {Journal of Political Economy},
+  volume  = {129},
+  number  = {3},
+  pages   = {842--870},
+  year    = {2021},
+  doi     = {10.1086/712447}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/712447" style="overflow-wrap:anywhere">10.1086/712447</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who marries whom, and what does it tell us?</p><a href="../TA-0460/"><b>Personality Traits and the Marriage Market</b></a><p style="font-size:17px;margin-top:4px">It uses a related idea of matching for personality. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do house prices say about polluting factories?</p><a href="../TA-0063/"><b>Environmental Health Risks and Housing Values: Evidence from 1,600 Toxic Plant Openings and Closings</b></a><p style="font-size:17px;margin-top:4px">It measures how plants change the value of homes nearby. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
