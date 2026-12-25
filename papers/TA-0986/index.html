@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the price responsiveness of gasoline demand | The Analogist</title>
+<meta name="description" content="When fuel costs more, who drives less? A simple formula gives everyone the same answer. A free curve gives nonsense in places. This paper keeps the free curve but makes it obey one rule of economic theory. In US data, families with middle incomes then react the most.">
+<meta property="og:title" content="Measuring the price responsiveness of gasoline demand | The Analogist">
+<meta property="og:description" content="When fuel costs more, who drives less? A simple formula gives everyone the same answer. A free curve gives nonsense in places. This paper keeps the free curve but makes it obey one rule of economic theory. In US data, families with middle incomes then react the most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Energy" style="color:var(--mute)">Energy; Microeconomics</a>, Who cuts back most when fuel gets dearer?</p><h1>Measuring the price responsiveness of gasoline demand: Economic shape restrictions and nonparametric demand estimation</h1><p>Richard Blundell, Joel L. Horowitz and Matthias Parey. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/03/01/Measuring-the-price-responsiveness-of-gasoline-demand-Economic-shape-restrictions-and-nonparametric-demand-estimation" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0986</p></div></section>
+<section class="line1">In one line: when fuel costs more, who drives less? A simple formula gives everyone the same answer. A free curve gives nonsense in places. This paper keeps the free curve but makes it obey one rule of economic theory. In US data, families with middle incomes then react the most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Children don’t shrink</h2>
+<p>On the first of every month Traudl puts a book on her grandson’s head and makes a pencil mark on the doorframe. In December there are twelve marks.</p>
+<p>Uncle Ansgar brings a ruler. He draws a straight line through all of them. “Three millimeters a month,” he says. “Every month the same.”</p>
+<p>“Then why were his trousers fine in April and too short in August?” asks Traudl.</p>
+<p>Ansgar has no answer to that.</p>
+<p>His nephew Jonte joins the marks freely, from one to the next. The line wobbles. In March he is four millimeters shorter than in February.</p>
+<p>“I shrank,” says Jonte.</p>
+<p>“Nobody shrinks at seven,” says Traudl. “In February you had thick socks on. Or I held the book crooked.”</p>
+<p>She takes the eraser. She trusts some marks a little less and others a little more, only as much as she must, until the line never goes down.</p>
+<p>Now they can see it. Hardly anything happens until May. Then comes a steep piece in the middle of the year. In autumn it goes flat again.</p>
+<p>“August,” says Jonte, and points.</p>
+<p>Ansgar puts the ruler back in his jacket.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The pencil marks</td><td>Fuel use, price and income of families</td></tr>
+<tr><td>Thick socks, a crooked book</td><td>Random noise in the data</td></tr>
+<tr><td>The straight line</td><td>A formula with one reaction for everyone</td></tr>
+<tr><td>The free, wobbly line</td><td>A flexible curve without rules</td></tr>
+<tr><td>“Nobody shrinks”</td><td>A rule of consumer theory</td></tr>
+<tr><td>The steep piece in the middle</td><td>Middle incomes react most</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A child’s height depends on time alone. Fuel demand depends on price and income together, so the rule in the paper is harder to state. Jonte’s growth can also be checked with a tape measure. The true demand curve can’t.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How much a fuel tax costs people depends on how strongly they react to prices. Researchers often use a formula that fixes the shape of this reaction in advance. If the shape is wrong, the answer is wrong too.</p>
+<h3>What they did</h3><p>Richard Blundell, Joel Horowitz and Matthias Parey let the data choose the shape. With only a few thousand families, such a curve wobbles and even slopes the wrong way in places. So they add one rule: if people are paid back for a price rise, they still don’t buy more. Each family’s weight in the estimate changes as little as possible until the rule holds.</p>
+<h3>What they found</h3><p>They use 5,254 US households from 2001. Middle-income families react more to the price than those with low or high incomes. Take a tax that raises the price from 1.215 to 1.436 dollars. The loss beyond the tax money is about 9 percent of the tax for the middle group. It is about 4 percent for the other two.</p>
+<h3>Why it matters</h3><p>The simple formula gives about 4 percent for all three and misses the difference. A rule from theory can take the place of more data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Data: the US National Household Travel Survey of 2001. The families have at least two adults and a child under 16, and the main respondent is white. This keeps the group similar.</p>
+<p>Fuel use is explained by the average price in the county and by household income.</p>
+<p>Three incomes are compared: 42,500, 57,500 and 72,500 dollars a year.</p>
+<p>Key assumption: apart from price and income, what drives fuel use is unrelated to both. The authors test this for the price, with the distance to the Gulf of Mexico, where much fuel comes from. The test finds no problem (p = 0.692).</p>
+<p>Check: Canadian fuel diaries from 1994 to 1996 and a second US price source show a similar pattern.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">change in demand with the price + demand × change in demand with income must not be above zero</p>
+<p style="max-width:66ch;margin-bottom:24px">∂g(p, y)/∂p + g(p, y) · ∂g(p, y)/∂y ≤ 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g(p, y)</td><td>Fuel demand at price p and income y</td><td>The curve on the doorframe</td></tr>
+<tr><td>∂g/∂p</td><td>How demand moves with the price</td><td>No match in the story</td></tr>
+<tr><td>∂g/∂y</td><td>How demand moves with income</td><td>No match in the story</td></tr>
+<tr><td>≤ 0</td><td>The rule: never above zero</td><td>“Nobody shrinks”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The sum is the reaction to a price rise after people were paid back for it. The rule is called the Slutsky condition. Without it, the free curve broke the rule in parts of these data.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Loss beyond the tax money</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of the tax raised, by income, with the rule from theory.</p>
+<div class="dbar"><span style="flex:0 0 9em">Low income</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:43%"></i><span>3.9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Middle income</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">High income</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>4.3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: middle-income households react most to the fuel price, and those above and below react less.</li>
+<li>With a simple formula, a price rise of 1 percent cuts demand by 0.92 percent. After controls for city size and density it is 0.50 percent.</li>
+<li>Split into three groups, the same formula gives 1.32 percent for the middle, 0.44 for low and 0.23 for high incomes. The last two can’t be told apart from zero.</li>
+<li>Without the rule, the estimated loss for high incomes is only 1.7 percent of the tax. With the rule it is 4.3 percent.</li>
+<li>In Canada the losses are 5.8 (low), 11.1 (middle) and 9.4 percent (high).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not try to explain why the middle group reacts most.</li>
+<li>Prices are county averages, and incomes are known only in brackets.</li>
+<li>The number of cars a family owns is taken as given.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Uncertainty is large. For the free curve, the range for the middle group’s loss runs from below zero to 13 percent.</li>
+<li>The families studied are a narrow group, so other households may behave differently.</li>
+<li>Fuel prices in 2001 were low compared with later years.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without fixing the shape of the curve in advance.</dd>
+<dt style="font-weight:600">Price elasticity</dt><dd style="margin:0 0 18px">Percent change in demand when the price rises by 1 percent.</dd>
+<dt style="font-weight:600">Slutsky condition</dt><dd style="margin:0 0 18px">If paid back for a price rise, people do not buy more of the good.</dd>
+<dt style="font-weight:600">Deadweight loss</dt><dd style="margin:0 0 18px">What people lose from a tax beyond the money the state gets.</dd>
+<dt style="font-weight:600">Shape restriction</dt><dd style="margin:0 0 18px">A rule the estimated curve must follow.</dd>
+<dt style="font-weight:600">Exogenous</dt><dd style="margin:0 0 18px">Not driven by the hidden causes of the outcome.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Blundell, R., Horowitz, J. L., & Parey, M. (2012). Measuring the price responsiveness of gasoline demand: Economic shape restrictions and nonparametric demand estimation. Quantitative Economics, 3(1), 29–51. https://doi.org/10.3982/qe91</div>
+<div class="cite" data-cite="bib">@article{blundell2012measuring,
+  author  = {Blundell, Richard and Horowitz, Joel L. and Parey, Matthias},
+  title   = {Measuring the Price Responsiveness of Gasoline Demand: Economic Shape Restrictions and Nonparametric Demand Estimation},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {1},
+  pages   = {29--51},
+  doi     = {10.3982/qe91}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe91" style="overflow-wrap:anywhere">10.3982/qe91</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we only know the average price in the area?</p><a href="../TA-0785/"><b>Estimation of a Heterogeneous Demand Function with Berkson Errors</b></a><p style="font-size:17px;margin-top:4px">The same fuel question, with rough price data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can we be about a whole demand curve?</p><a href="../TA-0922/"><b>Optimal Sup-Norm Rates and Uniform Inference on Nonlinear Functionals of Nonparametric IV Regression</b></a><p style="font-size:17px;margin-top:4px">It draws honest bands around curves like this one. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

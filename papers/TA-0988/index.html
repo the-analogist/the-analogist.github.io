@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating spillovers using panel data, with an application to the classroom | The Analogist</title>
+<meta name="description" content="Do strong classmates lift your grades, or do strong students just end up together? This paper judges each student by all their grades in all their groups. At the University of Maryland, good classmates help a little. They help most in the social sciences and least in math and science.">
+<meta property="og:title" content="Estimating spillovers using panel data, with an application to the classroom | The Analogist">
+<meta property="og:description" content="Do strong classmates lift your grades, or do strong students just end up together? This paper judges each student by all their grades in all their groups. At the University of Maryland, good classmates help a little. They help most in the social sciences and least in math and science.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education; Labor</a>, Do good classmates raise your grade?</p><h1>Estimating spillovers using panel data, with an application to the classroom</h1><p>Peter Arcidiacono, Gigi Foster, Natalie Goodpaster and Josh Kinsler. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/11/01/Estimating-spillovers-using-panel-data-with-an-application-to-the-classroom" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0988</p></div></section>
+<section class="line1">In one line: do strong classmates lift your grades, or do strong students just end up together? This paper judges each student by all their grades in all their groups. At the University of Maryland, good classmates help a little. They help most in the social sciences and least in math and science.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Whose wreath is it?</h2>
+<p>In Advent the village hall opens on six evenings for tying wreaths. Everybody ties their own. A jury gives each wreath a number, and every evening people sit at a different table.</p>
+<p>Mechthild runs the hall. “The strong tables get the best numbers,” she says. “So good neighbors help.”</p>
+<p>“Or the good ones sit together,” says Cornelius.</p>
+<p>“I can check that. I look at the scissors. People with proper scissors know what they’re doing.”</p>
+<p>“My aunt uses nail scissors,” says Cornelius. “She has won twice.”</p>
+<p>He takes the slips from all six evenings home. For each person he writes down the average of their numbers. That is his first guess of what each one can do.</p>
+<p>Then he looks at the tables. After sitting beside strong people, wreaths come out slightly better than the person’s own average. So part of that average belongs to the neighbors.</p>
+<p>He takes it off again and gets new guesses. With the new guesses the tables look different. He does the sum again. And again.</p>
+<p>Around midnight the numbers stop moving.</p>
+<p>“Well?” says Mechthild the next day.</p>
+<p>“Good neighbors help. A little. Mostly it’s the one with the scissors.”</p>
+<p>“And your aunt?”</p>
+<p>“I’m sitting next to her on Friday.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A wreath’s number</td><td>A course grade</td></tr>
+<tr><td>The table</td><td>The small group (section) in a course</td></tr>
+<tr><td>The kind of scissors</td><td>Test scores and other visible signs</td></tr>
+<tr><td>The aunt with nail scissors</td><td>Ability that the data do not show</td></tr>
+<tr><td>Six evenings, new tables</td><td>Many courses with new classmates</td></tr>
+<tr><td>Doing the sum until nothing moves</td><td>The authors’ step-by-step method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Cornelius has a few dozen people. The authors have more than 18,000 students, and that is why they need steps in place of one big calculation. Their model also removes differences between courses, such as strict grading. The village has just one jury.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Everyone would like to know if good classmates help. It is hard to measure for two reasons. Strong students often choose the same classes. And much of what makes a good classmate is not in any record.</p>
+<h3>What they did</h3><p>Peter Arcidiacono, Gigi Foster, Natalie Goodpaster and Josh Kinsler give each student a hidden ability number, worked out from all grades in all groups. A classmate’s influence runs through that same number. They prove that the size of the influence is estimated correctly even with few grades per student. A step-by-step method makes it possible to compute.</p>
+<h3>What they found</h3><p>They use 246,831 grades of 18,511 students at the University of Maryland from 1999 to 2001. Suppose the average ability of the group is one point higher. Then a grade rises by 0.20 points in social sciences, 0.16 in humanities and 0.05 in math and science.</p>
+<h3>Why it matters</h3><p>Compared with one’s own ability the effect is small, about 3 to 9 percent as large. Usual methods can miss in both directions. In math and science they give an effect more than four times too big.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Data: grades from six terms, spring 1999 to fall 2001, for students who lived on campus at least once in that time.</p>
+<p>A group is a section, the part of a course that meets regularly in a small circle.</p>
+<p>Each student gets a separate ability number for humanities, social sciences, and math and science.</p>
+<p>Every course gets its own number too, so strict and generous grading drops out.</p>
+<p>Key assumption: what helps your own grade also helps your classmates, in the same proportions. The effect also adds up in a straight line.</p>
+<p>Check: with simulated data of 10,000 students, the method finds the true effect of 0.15 with or without sorting.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">grade = own ability + influence × average ability of the others in the group + course effect + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>itnc</sub> = α<sub>i</sub> + (γ / M<sub>tn</sub>) Σ<sub>j</sub> α<sub>j</sub> + δ<sub>tc</sub> + ε<sub>itnc</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>itnc</sub></td><td>Grade of student i</td><td>A wreath’s number</td></tr>
+<tr><td>α<sub>i</sub></td><td>The student’s own ability</td><td>What a person can do alone</td></tr>
+<tr><td>α<sub>j</sub></td><td>Ability of classmate j</td><td>What the neighbor can do</td></tr>
+<tr><td>M<sub>tn</sub></td><td>Number of classmates in the group</td><td>People at the table</td></tr>
+<tr><td>γ</td><td>Strength of the influence</td><td>What Cornelius looks for</td></tr>
+<tr><td>δ<sub>tc</sub></td><td>What the whole course shares</td><td>The jury’s mood</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">γ is 0.196 in social sciences, 0.161 in humanities and 0.048 in math and science. The step-by-step method is sure to work if γ stays below 0.4.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strongly classmates count</h2>
+<p style="max-width:66ch;margin-bottom:18px">Rise in the grade if the group’s average ability is one point higher.</p>
+<div class="dbar"><span style="flex:0 0 9em">Social sciences</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.20</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Humanities</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.16</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Math and science</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>0.05</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: classmates have a small but clear effect on grades. It is largest in social sciences and smallest in math and science.</li>
+<li>In social sciences, a typical step up in classmates’ ability is worth about 9 percent of such a step in one’s own. In math and science it is 3 percent.</li>
+<li>If the influence may differ between students, these shares are 10.5 and 3.5 percent.</li>
+<li>Students sort more by ability that records do not show than by ability that they do show.</li>
+<li>Test scores, school grades and background explain only 13 to 36 percent of the estimated ability.</li>
+<li>In math and science, the usual approach gives an effect of 0.131 where this method gives 0.029.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can’t separate classmates’ effort from their ability. The number holds both.</li>
+<li>It does not fit choices such as smoking, where people see and copy each other directly.</li>
+<li>Estimated ability is noisy, so the part that records miss is probably overstated.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data come from one university around the year 2000.</li>
+<li>Students who dropped a course without a grade are left out, though they may have influenced others.</li>
+<li>More group work in social sciences is the authors’ possible reason for the pattern. It was not tested.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect that one person has on others nearby.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">One number per person for everything about them that stays the same.</dd>
+<dt style="font-weight:600">Selection</dt><dd style="margin:0 0 18px">People with similar traits end up in the same group.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same people observed many times.</dd>
+<dt style="font-weight:600">Consistent estimate</dt><dd style="margin:0 0 18px">It gets closer to the truth as the number of people grows.</dd>
+<dt style="font-weight:600">Standard deviation</dt><dd style="margin:0 0 18px">The size of a typical difference between people.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arcidiacono, P., Foster, G., Goodpaster, N., & Kinsler, J. (2012). Estimating spillovers using panel data, with an application to the classroom. Quantitative Economics, 3(3), 421–470. https://doi.org/10.3982/qe145</div>
+<div class="cite" data-cite="bib">@article{arcidiacono2012estimating,
+  author  = {Arcidiacono, Peter and Foster, Gigi and Goodpaster, Natalie and Kinsler, Josh},
+  title   = {Estimating Spillovers Using Panel Data, with an Application to the Classroom},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {3},
+  pages   = {421--470},
+  doi     = {10.3982/qe145}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe145" style="overflow-wrap:anywhere">10.3982/qe145</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do students hold back when classmates can see their effort?</p><a href="../TA-0058/"><b>How Does Peer Pressure Affect Educational Investments?</b></a><p style="font-size:17px;margin-top:4px">Classmates can also pull effort down. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do friends change each other, or are they alike from the start?</p><a href="../TA-0796/"><b>Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach</b></a><p style="font-size:17px;margin-top:4px">Another way to handle the hidden trait. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

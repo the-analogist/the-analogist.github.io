@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles | The Analogist</title>
+<meta name="description" content="Share prices jump far more than the economy does. This paper builds a model in which prices can hold a bubble, kept up by belief alone. In US data, changes in this belief explain almost all swings in share prices, and close to a third of the swings in output.">
+<meta property="og:title" content="A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles | The Analogist">
+<meta property="og:description" content="Share prices jump far more than the economy does. This paper builds a model in which prices can hold a bubble, kept up by belief alone. In US data, changes in this belief explain almost all swings in share prices, and close to a third of the swings in output.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Can a mood move the whole economy?</p><h1>A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles</h1><p>Jianjun Miao, Pengfei Wang and Zhiwei Xu. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/11/01/A-Bayesian-dynamic-stochastic-general-equilibrium-model-of-stock-market-bubbles-and-business-cycles" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0991</p></div></section>
+<section class="line1">In one line: share prices jump far more than the economy does. This paper builds a model in which prices can hold a bubble, kept up by belief alone. In US data, changes in this belief explain almost all swings in share prices, and close to a third of the swings in output.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bouncy castle</h2>
+<p>Dietlinde owns one bouncy castle. She rents it out for birthdays. New, it cost 5,000 euros.</p>
+<p>In spring people in the village start saying that her business is worth twice that. Nobody has counted. The hairdresser says it, and the baker nods.</p>
+<p>The man at the savings bank has heard it too. “If it’s worth ten, I can lend you more,” he says. So Dietlinde buys a slide and a second castle. She hires two students to help on Saturdays. They spend their pay at the baker’s.</p>
+<p>In summer she earns twice as much as before.</p>
+<p>“You see?” says the hairdresser. “Worth ten.”</p>
+<p>And in a way it’s true.</p>
+<p>In September, at a birthday party, a man in a gray sweater leans on the castle. “It’s only air, really,” he says.</p>
+<p>He says it to three people. By Monday the whole village has heard it.</p>
+<p>The savings bank doesn’t renew the loan. Dietlinde sells the slide. The students go home on Saturdays, and the baker makes fewer rolls.</p>
+<p>Siegbert, her brother, walks around the castle and presses his thumb into every seam. “There’s no hole,” he says.</p>
+<p>“No,” says Dietlinde. “It’s the same as in May.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>What the village says it’s worth</td><td>The share price</td></tr>
+<tr><td>The castle’s 5,000 euros</td><td>Value of the firm’s capital</td></tr>
+<tr><td>The part that is only talk</td><td>The bubble</td></tr>
+<tr><td>The bigger loan</td><td>Looser credit limits</td></tr>
+<tr><td>The slide and the students</td><td>More investment and output</td></tr>
+<tr><td>The man in the gray sweater</td><td>A shock to belief, called a sentiment shock</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the village one remark is enough. In the model, belief moves in many small steps, up as well as down. The bubble also makes up only about 14 percent of share value on average, not half. And in the model people know that a bubble may burst. Nobody is fooled.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>US share prices swing about six times as much as output. The two often rise and fall together. Usual models can’t explain this, since machines and buildings change slowly. Is there something in the price besides the firms’ real worth?</p>
+<h3>What they did</h3><p>Jianjun Miao, Pengfei Wang and Zhiwei Xu let share prices hold a bubble. It lives from a loop. If people believe a firm is worth more, lenders let it borrow more. It then invests more and really is worth more. The authors fit the model to six US series from 1975 to 2010.</p>
+<h3>What they found</h3><p>Shocks to belief explain about 98 percent of the swings in share prices. They also explain about 31 percent of the swings in output, 32 percent in consumption and 20 percent in investment. Without them, the model’s share prices are nearly flat in the internet boom and the Great Recession.</p>
+<h3>Why it matters</h3><p>With survey data on consumer mood added, the shares fall to 73 percent for share prices and 17 percent for output. Belief still matters most for shares.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Data by quarter: consumption, investment, hours, the price of investment goods, share prices, and an index of financial conditions.</p>
+<p>Six kinds of shock compete: belief, finance, two for productivity, one for the price of machines, and one for labor supply.</p>
+<p>The model is told apart by its patterns. Only a belief shock lifts share prices, investment and consumption together with such large swings in shares.</p>
+<p>Key assumption: firms can borrow only up to a limit that depends on what the market thinks they are worth. New firms may bring new bubbles.</p>
+<p>Check: versions without belief shocks or without bubbles fit worse. They must blame about 93 percent of share price swings on measurement error.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share value = value of the capital + bubble</p>
+<p style="max-width:66ch;margin-bottom:24px">P<sub>t</sub><sup>s</sup> = Q<sub>t</sub> K<sub>t+1</sub> + B<sub>t</sub><sup>a</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P<sub>t</sub><sup>s</sup></td><td>Value of all shares</td><td>What the village says it’s worth</td></tr>
+<tr><td>Q<sub>t</sub></td><td>Value of one unit of capital</td><td>Euros per castle</td></tr>
+<tr><td>K<sub>t+1</sub></td><td>Machines and buildings</td><td>Castles and slide</td></tr>
+<tr><td>B<sub>t</sub><sup>a</sup></td><td>The bubble, moved by belief</td><td>The part that is only talk</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the long run B is about 14 percent of the share value. After a typical belief shock, share prices jump by about 8 percent and output by about 0.2 percent at first.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much belief explains</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of the ups and downs due to belief shocks, main model.</p>
+<div class="dbar"><span style="flex:0 0 9em">Share prices</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>98</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Consumption</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>32</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Output</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>31</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Investment</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>20</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Hours worked</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: shocks to belief drive share prices, and they pass on to investment, consumption and output through credit limits.</li>
+<li>Productivity shocks together still explain more of output, about 49 percent. They hardly touch share prices.</li>
+<li>Hours worked follow mainly labor supply shocks, about 72 percent.</li>
+<li>If share prices are left out of the data, finance shocks seem to explain 60 percent of investment. With share prices in, it is under 1 percent.</li>
+<li>The belief series from the model moves with a well-known survey of consumer mood (correlation 0.61).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors say more work is needed on why ordinary shocks explain so little of share prices.</li>
+<li>The model has no money, inflation or central bank.</li>
+<li>The labor supply shock stands in for problems in the labor market that the model does not explain.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Nobody can observe a bubble. It is what the model needs to match the data, so another model could name it differently.</li>
+<li>A model with no bubble also exists in theory. The data decide between the two only within this family of models.</li>
+<li>The online appendix, with further tables, was not checked by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bubble</dt><dd style="margin:0 0 18px">The part of a price that rests on belief and not on the asset’s earnings.</dd>
+<dt style="font-weight:600">Sentiment shock</dt><dd style="margin:0 0 18px">A sudden change in what people believe about bubbles.</dd>
+<dt style="font-weight:600">Credit constraint</dt><dd style="margin:0 0 18px">A limit on how much a firm can borrow.</dd>
+<dt style="font-weight:600">Self-fulfilling belief</dt><dd style="margin:0 0 18px">A belief that comes true because people hold it.</dd>
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy in which people plan ahead and shocks arrive.</dd>
+<dt style="font-weight:600">Variance decomposition</dt><dd style="margin:0 0 18px">Splitting ups and downs by their causes.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">A gap between data and model that is left unexplained.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Miao, J., Wang, P., & Xu, Z. (2015). A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles. Quantitative Economics, 6(3), 599–635. https://doi.org/10.3982/qe505</div>
+<div class="cite" data-cite="bib">@article{miao2015bayesian,
+  author  = {Miao, Jianjun and Wang, Pengfei and Xu, Zhiwei},
+  title   = {A {Bayesian} Dynamic Stochastic General Equilibrium Model of Stock Market Bubbles and Business Cycles},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {3},
+  pages   = {599--635},
+  doi     = {10.3982/qe505}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe505" style="overflow-wrap:anywhere">10.3982/qe505</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did foreign savings or a US bubble cause the big trade gap?</p><a href="../TA-0836/"><b>Capital Flows, Consumption Booms and Asset Bubbles: A Behavioural Alternative to the Savings Glut Hypothesis</b></a><p style="font-size:17px;margin-top:4px">Another model in which belief moves an economy. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a bubble be the only possible outcome?</p><a href="../TA-0468/"><b>Bubble Necessity Theorem</b></a><p style="font-size:17px;margin-top:4px">Theory on when bubbles must exist. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
