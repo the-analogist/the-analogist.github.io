@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Robust Bayesian Inference on Average Treatment Effects | The Analogist</title>
+<meta name="description" content="Bayesian methods start with a hunch and correct it with data. For the effect of a program they can go wrong if those who took part differ from the rest. This paper adds two corrections, so that the margins of error can be trusted.">
+<meta property="og:title" content="Double Robust Bayesian Inference on Average Treatment Effects | The Analogist">
+<meta property="og:description" content="Bayesian methods start with a hunch and correct it with data. For the effect of a program they can go wrong if those who took part differ from the rest. This paper adds two corrections, so that the margins of error can be trusted.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, computer trials, and data on a job training program: 185 men who took part and 2,490 who did not</p><h1>Double Robust Bayesian Inference on Average Treatment Effects</h1><p>Christoph Breunig, Ruixuan Liu and Zhengfei Yu. <i>Econometrica</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta21442" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0396</p></div></section>
+<section class="line1">In one line: bayesian methods start with a hunch and correct it with data. For the effect of a program they can go wrong if those who took part differ from the rest. This paper adds two corrections, so that the margins of error can be trusted.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Seaweed on the sunny beds</h2>
+<p>When old Kaspar died, he left Ottilie his cabbage field and a notebook. In some beds he had put seaweed, in others not. She wanted to know whether the seaweed was worth hauling up from the beach.</p>
+<p>With seaweed, more beds had done well. But Kaspar had liked to put it where the sun was.</p>
+<p>“So it may have been the sun,” said her cousin.</p>
+<p>Ottilie had a hunch of her own about how cabbages grow in sun and shade. She checked it against the notebook, bed by bed, and changed it where it was wrong. In the corners where there were few beds of both kinds, the hunch hardly changed. There was nothing to change it.</p>
+<p>“And that’s where your number comes from?” asked the cousin. “From your hunch?”</p>
+<p>So she wrote a second page: how Kaspar chose his beds. Beds he would hardly ever have treated, but had, now counted for more. With this page she looked at where her first page had missed, and corrected the answer.</p>
+<p>“If the page on cabbages is a bit off,” she said, “the page on Kaspar makes up for it. And the other way round.”</p>
+<p>“And if both are wrong?”</p>
+<p>“Then I’ll haul seaweed for nothing.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Beds with and without seaweed</td><td>People in a program and those outside</td></tr>
+<tr><td>Sun</td><td>Traits that affect both joining and the outcome</td></tr>
+<tr><td>The hunch, checked with the notebook</td><td>A Bayesian estimate of outcomes</td></tr>
+<tr><td>The page on Kaspar’s choices</td><td>The chance of taking part, the propensity score</td></tr>
+<tr><td>One page makes up for the other</td><td>Double robustness</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ottilie corrects her answer once at the end. The method corrects at two points: it adjusts the hunch before the data come in, and the result afterwards.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does a job training program help? Those who take part often differ from those who do not. If one knows the relevant traits, one can compare like with like. But this needs estimates of two things: how traits shape the outcome, and how they shape taking part.</p>
+<h3>What they did</h3><p>Bayesian statistics starts with assumptions about these relationships and updates them. The result comes with a range that shows the uncertainty. Known problem: with flexible relationships, this range can be badly placed.</p>
+<h3>What they found</h3><p>Breunig, Liu and Yu correct the starting assumption with the estimated chance of taking part. Then they correct the result as well. They prove that in large samples the range has the right hit rate. One of the two relationships may be hard to estimate, if the other is easy enough.</p>
+<h3>Why it matters</h3><p>In trials modeled on real training data, the ranges hit the truth in 95% to 98% of cases. They were also shorter than those of the other methods with a similar hit rate.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The key assumption: given the observed traits, taking part is as good as random. And everyone has some chance of being in either group.</p>
+<p>The hunch about outcomes is a Gaussian process, a flexible assumption about smooth curves. It is shifted by a term based on the chance of taking part.</p>
+<p>After updating, each draw of the effect is corrected by how far the predictions miss the real outcomes.</p>
+<p>The proof shows that the result behaves like the best classical estimate in large samples.</p>
+<p>The trials use 1,000 artificial samples modeled on a US training program. The question was whether the men had a job in 1978. People with a very high or low chance of taking part were left out, with three different limits.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">corrected effect = effect from the updated hunch − estimated error</p>
+<p style="max-width:66ch;margin-bottom:24px">τ̌ = τ − b̂</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>Effect after updating, one draw</td><td>What the seaweed does by the first page</td></tr>
+<tr><td>b̂</td><td>Estimated error of this draw</td><td>What the second page adds</td></tr>
+<tr><td>τ̌</td><td>Corrected effect</td><td>Ottilie’s final answer</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is done for thousands of draws; the authors use 5,000. Their middle 95% form the range. The number that matters is b̂: with zero correction, one is back to a method that corrects the hunch only.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide is the range?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average width of the 95% range in the trials, with chances of taking part between 5% and 95%. Narrower is better if the hit rate is right.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56.2%"></i><span>0.221</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Corrected hunch only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64.6%"></i><span>0.254</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Matching</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82.2%"></i><span>0.323</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Double machine learning</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.393</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with both corrections, the Bayesian range is also a valid classical confidence interval in large samples.</li>
+<li>The two relationships can make up for each other. If one is rough, the other must be all the smoother.</li>
+<li>In the trials, the ranges contained the truth in 95.2% to 98.3% of cases. Without corrections it was between 68.3% and 91.1%.</li>
+<li>Applied to the real training data, the method puts the effect on employment at 12.1 to 18.4 percentage points, depending on who is left out.</li>
+<li>A true experiment with the same program gave 11.1 points, with a range from 2.6 to 19.6. With the mildest limit, the new method’s range runs from −3.1 to 25.0 points, so it also allows for no effect.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Without leaving out people with extreme chances, all double robust methods did poorly in extra trials, including this one.</li>
+<li>The main proof is for yes-or-no outcomes. The extensions to others are sketched.</li>
+<li>The proof uses separate data for the first estimates. In practice the authors use the same data twice.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>If an important trait was not recorded, no correction helps.</li>
+<li>The trials imitate one data set, so other settings may turn out differently.</li>
+<li>We read the February 2025 arXiv version up to the extensions, not the supplement with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian statistics</dt><dd style="margin:0 0 18px">Starts with an assumption and updates it with data.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">The assumption before seeing the data.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What one believes after seeing the data.</dd>
+<dt style="font-weight:600">Credible interval</dt><dd style="margin:0 0 18px">A Bayesian range for an unknown quantity.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of taking part, given one’s traits.</dd>
+<dt style="font-weight:600">Double robust</dt><dd style="margin:0 0 18px">Weakness in one of two estimates can be offset by the other.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">Mean effect of a program over all people.</dd>
+<dt style="font-weight:600">Gaussian process</dt><dd style="margin:0 0 18px">A flexible assumption about unknown smooth curves.</dd>
+<dt style="font-weight:600">Hit rate (coverage)</dt><dd style="margin:0 0 18px">How often a range contains the truth.</dd>
+<dt style="font-weight:600">Trimming</dt><dd style="margin:0 0 18px">Leaving out people who have hardly any counterpart.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Breunig, C., Liu, R., & Yu, Z. (2025). Double robust Bayesian inference on average treatment effects. Econometrica, 93(2), 539–568. https://doi.org/10.3982/ecta21442</div>
+<div class="cite" data-cite="bib">@article{breunig2025double,
+  author  = {Breunig, Christoph and Liu, Ruixuan and Yu, Zhengfei},
+  title   = {Double Robust Bayesian Inference on Average Treatment Effects},
+  journal = {Econometrica},
+  volume  = {93},
+  number  = {2},
+  pages   = {539--568},
+  year    = {2025},
+  doi     = {10.3982/ecta21442}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta21442" style="overflow-wrap:anywhere">10.3982/ecta21442</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does the classical version work?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">It combines two estimates in much the same way. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one compare like with like?</p><a href="../TA-0246/"><b>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</b></a><p style="font-size:17px;margin-top:4px">A basic paper on using the chance of taking part. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
