@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioural Causal Inference | The Analogist</title>
+<meta name="description" content="People often mistake “it goes together” for “it causes”. This paper shows when such mistakes disappear by themselves, and when people keep each other’s mistakes alive.">
+<meta property="og:title" content="Behavioural Causal Inference | The Analogist">
+<meta property="og:description" content="People often mistake “it goes together” for “it causes”. This paper shows when such mistakes disappear by themselves, and when people keep each other’s mistakes alive.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, A mathematical model of people who learn from what usually happens together</p><h1>Behavioural Causal Inference</h1><p>Ran Spiegler. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdaf050" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0580</p></div></section>
+<section class="line1">In one line: people often mistake “it goes together” for “it causes”. This paper shows when such mistakes disappear by themselves, and when people keep each other’s mistakes alive.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bow tie</h2>
+<p>Lars and Nele shared an ice cream van and took turns at the window. In the drawer were a red bow tie and a notebook. The bow tie scratched terribly.</p>
+<p>“But it works,” said Lars. He opened the notebook. “I only looked at sunny days. With the tie we often sold out. Without it, not once.”</p>
+<p>“It’s the same with me,” said Nele. “Only I looked at the school holidays. With the tie we often sold out. Without it, never.”</p>
+<p>So Lars wore the tie whenever the sun was shining, and Nele wore it in the holidays. Both had red marks on their necks.</p>
+<p>In August their aunt came by and wanted a lemon ice. She read the notebook while it dripped on her sleeve.</p>
+<p>“What about sunny days when there was school?” she asked.</p>
+<p>Lars turned the pages. “We didn’t sell out then.”</p>
+<p>“And who wore the tie?”</p>
+<p>“I did. Nele didn’t.” He turned another page, and then one back. “We didn’t sell out with it either.”</p>
+<p>“And rainy days in the holidays?”</p>
+<p>Nele took the notebook out of his hand and read for a while. Then she put a finger under her collar and pulled the bow tie down a little.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Wearing the bow tie</td><td>An action that costs something and has no effect</td></tr>
+<tr><td>Selling out</td><td>The result people care about</td></tr>
+<tr><td>Sunshine and school holidays</td><td>The true causes, both needed</td></tr>
+<tr><td>Lars looks only at the weather</td><td>One person controls for one cause</td></tr>
+<tr><td>Nele looks only at the calendar</td><td>Another person controls for another cause</td></tr>
+<tr><td>The aunt looks at both</td><td>Correct controls</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Real people would perhaps try a day without the tie on purpose. In the model they only read what is already in the notebook.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Should I wear a mask? Which subject should I study? People answer such questions by looking at what happened to others. They compare similar cases, but they often leave out something important.</p>
+<h3>What they did</h3><p>The author models people who differ in the facts they take into account. Everyone acts on their own conclusion. Their actions then become part of the data from which others learn.</p>
+<h3>What they found</h3><p>Sometimes this protects them. If some people know everything that others react to, and so on down the line, all false conclusions vanish. If two people look at different facts, their mistakes can support each other without limit.</p>
+<h3>Why it matters</h3><p>More data does not help against this kind of mistake. What matters is how the knowledge of different people fits together.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>In the model people choose between two actions. In the main case the action has no effect at all on the result.</p>
+<p>Each person compares results with and without the action, while holding some facts fixed. Researchers call this controlling for a variable.</p>
+<p>The author looks for stable states, in which everyone does what seems best given the data that all of them produce.</p>
+<p>Then the question is how large the damage can be in the worst stable state.</p>
+<p>The key assumption is that people take the comparison at face value. They do not suspect that a fact is missing.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">imagined effect = share of successes with the action − share of successes without it</p>
+<p style="max-width:66ch;margin-bottom:24px">Δ = 2q / (1 + q) − 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Δ</td><td>Effect that one person believes in</td><td>What Lars thinks the bow tie does</td></tr>
+<tr><td>q</td><td>Chance that the second cause is present when the first one is</td><td>Chance of holidays on a sunny day</td></tr>
+<tr><td>0</td><td>Successes without the action</td><td>Sunny days without the tie, never sold out</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This comes from the paper’s example with two people who act equally often. If q is one half, Δ is 2/3. Lars believes that the tie raises the chance of selling out by 67 points out of 100. The true effect is zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if people’s knowledge is ordered in the right way, false beliefs do no harm in any stable state. This holds when everyone has the same taste.</li>
+<li>If the knowledge is not ordered, the damage can be as large as if there were no limit at all.</li>
+<li>Two causes that have nothing to do with each other are enough. The action itself makes them look connected.</li>
+<li>When tastes differ and knowledge is ordered, there is still a limit in an important case. People choose wrongly at most one time in four.</li>
+<li>In an example about a pandemic, people who reason well help the others. The more of them there are, the smaller the mistake of the rest.</li>
+<li>Holding more facts fixed is not always better. In some cases an extra fact creates a false link.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For people with different tastes the author has only partial results and names open questions.</li>
+<li>Only facts from before the action are considered. Mistakes with later facts are left out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We read an earlier version from May 2023. The published paper has a revised abstract and may contain more results.</li>
+<li>The model shows how bad things can get. It does not measure how often this happens.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Causal effect</dt><dd style="margin:0 0 18px">What changes because of an action, and not merely together with it.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">Two things that tend to appear together.</dd>
+<dt style="font-weight:600">Confounder</dt><dd style="margin:0 0 18px">A hidden cause that affects both the action and the result.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">A fact that is held fixed in a comparison.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody wants to change what they do.</dd>
+<dt style="font-weight:600">Observational data</dt><dd style="margin:0 0 18px">Records of what people did, without an experiment.</dd>
+<dt style="font-weight:600">Welfare loss</dt><dd style="margin:0 0 18px">How much worse off people are because of a mistake.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Spiegler, R. (2026). Behavioural causal inference. Review of Economic Studies, 93(2), 1323–1353. https://doi.org/10.1093/restud/rdaf050</div>
+<div class="cite" data-cite="bib">@article{spiegler2026behavioural,
+  author  = {Spiegler, Ran},
+  title   = {Behavioural Causal Inference},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  volume  = {93},
+  number  = {2},
+  pages   = {1323--1353},
+  doi     = {10.1093/restud/rdaf050}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdaf050" style="overflow-wrap:anywhere">10.1093/restud/rdaf050</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do false stories about causes win support?</p><a href="../TA-0232/"><b>A Model of Competing Narratives</b></a><p style="font-size:17px;margin-top:4px">It looks at stories that compete to explain the same facts. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much can a missing fact change a result?</p><a href="../TA-0239/"><b>The Effect of Omitted Variables on the Sign of Regression Coefficients</b></a><p style="font-size:17px;margin-top:4px">It shows how researchers deal with facts they could not measure. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
