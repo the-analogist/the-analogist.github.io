@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximate Expected Utility Rationalization | The Analogist</title>
+<meta name="description" content="Do people deal with risk the way the standard theory says? “Yes” or “no” is a crude answer. This paper measures how far off they are. Many people choose consistently and are still a long way from the theory. Younger people and those who do well on thinking tests come closer.">
+<meta property="og:title" content="Approximate Expected Utility Rationalization | The Analogist">
+<meta property="og:description" content="Do people deal with risk the way the standard theory says? “Yes” or “no” is a crude answer. This paper measures how far off they are. Many people choose consistently and are still a long way from the theory. Younger people and those who do well on thinking tests come closer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, Develops a measure of how far someone’s choices are from a standard theory of risk, and applies it to 3,719 people from three experiments</p><h1>Approximate Expected Utility Rationalization</h1><p>Federico Echenique, Taisuke Imai, and Kota Saito. <i>Journal of the European Economic Association</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2102.06331" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0883</p></div></section>
+<section class="line1">In one line: do people deal with risk the way the standard theory says? “Yes” or “no” is a crude answer. This paper measures how far off they are. Many people choose consistently and are still a long way from the theory. Younger people and those who do well on thinking tests come closer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How far must the pointer turn?</h2>
+<p>In the castle garden stood a sundial. For years visitors had written the time in a little book after looking at it.</p>
+<p>Gernot, the gardener, read through the book. “They’re all sensible people,” he said. “Nobody wrote three before they wrote two.”</p>
+<p>Dietlinde, who had built sundials, was not satisfied. “The order is right. But does the shadow say what they wrote?”</p>
+<p>Often it did not. Some people wrote half past two when the shadow said two. That could be a small thing. Perhaps the pointer was a little loose.</p>
+<p>“So we ask it differently,” said Dietlinde. “How far would the pointer have to be off for this entry to be right?”</p>
+<p>For one visitor a finger’s width was enough. For another it had to be turned halfway around. Both had their entries in perfect order.</p>
+<p>“And with one number per visitor we can compare them,” said Gernot.</p>
+<p>“And see who reads it better,” said Dietlinde. She turned a page. “The young ones, it seems. And those who solve my riddles.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The sundial</td><td>Expected utility theory</td></tr>
+<tr><td>Entries in the right order</td><td>Choices that fit some fixed goal</td></tr>
+<tr><td>The shadow and what was written</td><td>What the theory says and what people choose</td></tr>
+<tr><td>How far the pointer must turn</td><td>The measure e</td></tr>
+<tr><td>A loose pointer</td><td>Small errors in beliefs, prices or tastes</td></tr>
+<tr><td>Two visitors with perfect order</td><td>Consistent people who differ in e</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A sundial has a right answer. In choices about risk the theory is only one possible yardstick, and it is not wrong to choose differently.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Expected utility is the standard theory of choice under risk. Earlier tests asked whether choices fit it, or whether they fit any fixed goal at all. The authors want to know how far off they are.</p>
+<h3>What they did</h3><p>Their idea is to disturb the theory a little. Suppose a person misjudges chances or prices, or has tastes that shake. How large must this disturbance be, at least, to explain all the choices? This number, called e, is zero if the theory fits. The authors show that all three kinds of disturbance lead to the same number.</p>
+<h3>What they found</h3><p>They apply it to three large experiments in the Netherlands and the United States. Each person divided money 25 times between two accounts, one of which was then paid out by chance. Many people were fully consistent in the older sense and still had a high e. Younger people, people with work and people with better scores on thinking tests came closer to the theory.</p>
+<h3>Why it matters</h3><p>So “consistent” does not mean “as the theory says”. Yet if one allows that people see prices a little wrongly, a strict test rejects the theory for only a minority.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper first gives proofs. They state exactly which patterns of choices fit a given e. The core is simple: whoever follows the theory buys less of what becomes more expensive.</p>
+<p>The older measure asks by how much a budget must shrink to remove contradictions. The authors argue that this misses the point here, since the theory is about the slope of the budget line and not its level.</p>
+<p>The key assumption is that people dislike risk. In support, 76 percent never put everything in one account.</p>
+<p>As a check the authors drop one or two bad choices per person or use an average disturbance. The pattern stays. They also compare e with another recent measure. The two are related but often disagree.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">(believed odds ÷ true odds) must lie between 1 ÷ (1 + e) and 1 + e, for every choice</p>
+<p style="max-width:66ch;margin-bottom:24px">1/(1 + e) ≤ (μ<sub>s</sub><sup>k</sup> / μ<sub>t</sub><sup>k</sup>) / (μ<sub>s</sub>* / μ<sub>t</sub>*) ≤ 1 + e</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>e</td><td>The largest disturbance allowed</td><td>How far the pointer may turn</td></tr>
+<tr><td>μ<sub>s</sub><sup>k</sup></td><td>How likely the person seems to find outcome s in choice k</td><td>The time that was written down</td></tr>
+<tr><td>μ<sub>s</sub>*</td><td>The true chance of outcome s, here one half</td><td>What the shadow says</td></tr>
+<tr><td>k</td><td>Number of the choice, 1 to 25</td><td>One entry in the book</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the smallest e that explains all of a person’s choices. An e of 0 means that the theory fits exactly. In the three experiments the middle person had an e between 2.1 and 2.7.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The middle person’s distance from the theory</h2>
+<p style="max-width:66ch;margin-bottom:18px">Median of e in three experiments. The budgets differ, so compare with care</p>
+<div class="dbar"><span style="flex:0 0 9em">Netherlands, Choi et al.</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2.73</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">United States, Carvalho et al.</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>2.53</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">United States, Carvalho and Silverman</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>2.09</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: being consistent and following expected utility are two things. People with perfect scores on the older measure have very different values of e.</li>
+<li>Only five people fitted the theory exactly.</li>
+<li>In all three experiments people aged 16 to 34 came closer to the theory than people over 65. People with work came closer than those without.</li>
+<li>Better scores on a test of careful thinking and faster answers in an attention test went along with a smaller e.</li>
+<li>A test that allows for misread prices rejects the theory for at most 30, 11 and 21 percent of people in the three experiments. These are the highest figures under the assumptions tried.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result of the test depends strongly on how much misreading of prices one allows.</li>
+<li>The size of e depends on the budgets offered. So it is hard to compare between experiments.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Links with age, work or test scores are not causes.</li>
+<li>A high e is not a mistake in itself. Other theories of risk may describe such people better.</li>
+<li>The choices were about small sums on a screen. Large decisions in life may look different.</li>
+<li>We read the February 2021 version on arXiv. The published article came two years later, and figures may have changed.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Expected utility</dt><dd style="margin:0 0 18px">A theory in which people weigh each outcome by its chance and by how much it is worth to them.</dd>
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">Learning what people want from what they choose.</dd>
+<dt style="font-weight:600">Rationalize</dt><dd style="margin:0 0 18px">To find a goal that would explain all choices.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">Liking a safe amount better than a gamble with the same average.</dd>
+<dt style="font-weight:600">CCEI</dt><dd style="margin:0 0 18px">An older measure of how consistent choices are. 1 is perfect.</dd>
+<dt style="font-weight:600">Budget line</dt><dd style="margin:0 0 18px">All the ways to divide a given amount at given prices.</dd>
+<dt style="font-weight:600">Dominated choice</dt><dd style="margin:0 0 18px">An option that is worse in every way that matters. Here, more money in the dearer account.</dd>
+<dt style="font-weight:600">Median</dt><dd style="margin:0 0 18px">The value in the middle. Half are above it, half below.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">A small disturbance added to a theory.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Echenique, F., Imai, T., & Saito, K. (2023). Approximate expected utility rationalization. Journal of the European Economic Association, 21(5), 1821–1864. https://doi.org/10.1093/jeea/jvad028</div>
+<div class="cite" data-cite="bib">@article{echenique2023approximate,
+  author  = {Echenique, Federico and Imai, Taisuke and Saito, Kota},
+  title   = {Approximate Expected Utility Rationalization},
+  journal = {Journal of the European Economic Association},
+  year    = {2023},
+  volume  = {21},
+  number  = {5},
+  pages   = {1821--1864},
+  doi     = {10.1093/jeea/jvad028}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/jeea/jvad028" style="overflow-wrap:anywhere">10.1093/jeea/jvad028</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How good can a theory be at best?</p><a href="../TA-0463/"><b>Measuring the Completeness of Economic Models</b></a><p style="font-size:17px;margin-top:4px">Another way to measure the distance between theory and people. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do choices get worse with many options?</p><a href="../TA-0716/"><b>Age Effects and Heuristics in Decision Making</b></a><p style="font-size:17px;margin-top:4px">An experiment that compares younger and older people. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
