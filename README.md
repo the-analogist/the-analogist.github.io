@@ -26,7 +26,7 @@ The names of the JEL codes are in `data/topics.json`.
 
 ## Menu and page length
 
-The top menu is Topics, Papers, Reading paths, About, in that order, on every page. How we check and Contact share `about/`; `contact/` only sends old links there. Split any list that would make a page very long into pages.
+The top menu is Topics, Papers, Reading paths, About, in that order, on every page. About The Analogist, How we check (`about/#check`) and Contact (`about/#contact`) share `about/`; `contact/` only sends old links there. Split any list that would make a page very long into pages.
 
 ## Remove a paper
 

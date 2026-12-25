@@ -158,6 +158,9 @@ function paths(P,path){
 
 function onePath(P,path){
   const list=onPath(P,path.paths.find(t=>t.slug===document.body.dataset.path));
+  $("allp").innerHTML=path.paths.filter(t=>onPath(P,t).length).map(t=>`<a href="${root}paths/${t.slug}/"${t.slug===document.body.dataset.path?' aria-current="page"':""}>${e(t.title)}</a>`).join("");
+  const here=$("allp").querySelector("[aria-current]");
+  $("allp").scrollLeft=here.offsetLeft-$("allp").offsetLeft-24;
   const pages=Math.max(1,Math.ceil(list.length/PER_PATH_PAGE));
   const now=Math.min(Math.max(parseInt(new URLSearchParams(location.search).get("page"),10)||1,1),pages);
   const from=(now-1)*PER_PATH_PAGE,shown=list.slice(from,from+PER_PATH_PAGE);

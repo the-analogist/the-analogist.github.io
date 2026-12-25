@@ -142,7 +142,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:32px 48px}
 .steps li{flex:1 1 240px}
-.steps h2{font-size:28px;line-height:1.2;margin-bottom:6px}
+.steps h2,.steps h3{font-size:28px;line-height:1.2;margin-bottom:6px}
 .marks{display:flex;flex-wrap:wrap;gap:40px 72px}
 .marks>div{flex:1 1 380px;display:flex;gap:24px;align-items:flex-start}
 .marks h3{font-weight:600;font-size:23px;margin-bottom:6px}
@@ -160,9 +160,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .track li:last-child{border-bottom:0}
 .track li::before{content:counter(k);flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-size:17px}
 .one{padding:16px 0 32px}.one+.pager{margin-bottom:72px}
+.allp{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px}
+.allp a{flex:none;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:3px;font-size:17px;line-height:1.3;text-decoration:none}
+.allp a:hover{border-color:var(--navy)}
+.allp a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(max-width:760px){.allp{flex-wrap:nowrap;white-space:nowrap;margin:0 -24px;padding-left:24px;padding-right:24px}}
+.allp+.ptitle{padding-top:36px}
 .track li a{font-weight:600;font-size:19px;line-height:1.35}
-.anat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 40px}
-.anat h3{font-size:21px;font-weight:600;margin-bottom:4px}
 
 .tstat{display:flex;flex-wrap:wrap;gap:24px 64px;padding-bottom:48px}
 .tstat div{flex:1 1 180px;border-top:3px solid var(--navy);padding-top:14px}
