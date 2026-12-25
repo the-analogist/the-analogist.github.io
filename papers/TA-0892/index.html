@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Aggregation With Delegation of Votes | The Analogist</title>
+<meta name="description" content="What if you could either vote or hand your vote to someone who knows more? At its best, such a system finds the right answer at least as often as one where everybody votes. But if too many hand their votes to the same person, the group forgets what it knows.">
+<meta property="og:title" content="Information Aggregation With Delegation of Votes | The Analogist">
+<meta property="og:description" content="What if you could either vote or hand your vote to someone who knows more? At its best, such a system finds the right answer at least as often as one where everybody votes. But if too many hand their votes to the same person, the group forgets what it knows.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, A model of voters who can vote themselves or hand their vote to another voter</p><h1>Information Aggregation With Delegation of Votes</h1><p>Amrita Dhillon, Grammateia Kotsialou, Dilip Ravindran, and Dimitrios Xefteris. <i>International Economic Review</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2306.03960" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0892</p></div></section>
+<section class="line1">In one line: what if you could either vote or hand your vote to someone who knows more? At its best, such a system finds the right answer at least as often as one where everybody votes. But if too many hand their votes to the same person, the group forgets what it knows.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nine beer mats</h2>
+<p>Nine friends sat at the quiz table. Each had one beer mat: green side for yes, white side for no. The side with more mats became the team’s answer.</p>
+<p>Question seven was about birds. Gebhard knew a little more about birds than the others, though not much.</p>
+<p>“I’ve really no idea,” whispered Rosalie and pushed her mat over to Gebhard. “You have two votes now.”</p>
+<p>That was clever. Gebhard was often right, but not always. With two mats he counted for a bit more, and the other seven could still outvote him.</p>
+<p>Then Ottokar pushed his mat over too. And Thea. And Leopold. “He’s the bird man,” they said.</p>
+<p>Now five mats lay in front of Gebhard. What the others put down no longer mattered.</p>
+<p>“But I was fairly sure it’s no,” said Edda.</p>
+<p>“So was I,” said Thea.</p>
+<p>Gebhard turned all five mats to green. It was wrong.</p>
+<p>“Next time,” said Edda, “one mat for the bird man. The rest we keep.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nine friends</td><td>The voters</td></tr>
+<tr><td>Green or white</td><td>Two options, one of which is right</td></tr>
+<tr><td>Pushing over a mat</td><td>Handing on one’s vote</td></tr>
+<tr><td>Gebhard</td><td>A voter who is better informed</td></tr>
+<tr><td>Two mats for Gebhard</td><td>As much weight as his knowledge deserves</td></tr>
+<tr><td>Five mats for Gebhard</td><td>Too many votes in one hand</td></tr>
+<tr><td>“I was fairly sure it’s no”</td><td>Knowledge that gets lost</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Friends at a table can talk before they vote. In the model nobody talks. The voters hand on their votes or keep them without knowing what others will do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a direct vote each voice counts the same, however much people know. In a parliament a few decide for all. A third way lets each person choose anew: vote yourself or hand your vote to someone you trust. Some political parties and online communities use it. It is called liquid democracy.</p>
+<h3>What they did</h3><p>The authors study it with a model. One of two options is right. Each voter has a hint, and some hints are better than others. A few voters do not care what is right and always back their side. The authors then compare the best and the worst results of each system.</p>
+<h3>What they found</h3><p>At its best, liquid democracy finds the right option at least as often as direct voting. It does better when a well-informed voter should count for more than one vote. But only a few should hand theirs on. How many depends on how much better the expert knows, and not on the size of the group. There are also bad outcomes, in which too many votes go to one person.</p>
+<h3>Why it matters</h3><p>If one voter knows the truth for sure, coordination is easy: everyone who is unsure hands on their vote.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors look for states in which no voter would gain by acting differently. There are many of them. So they compare the best with the best and also show what bad ones look like.</p>
+<p>They first assume that everyone knows how well informed the others are. Then they drop this. The main comparison still holds.</p>
+<p>The key assumption is that people who want the right option are all after the same thing. In support of the overall picture, the authors cite a laboratory experiment by others in which people handed on their votes too often.</p>
+<p>Every plan that is possible in a direct vote is also possible here. That is the core of the proof: more options cannot make the best result worse.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">weight the expert deserves = value of the expert’s hint ÷ value of an ordinary hint</p>
+<p style="max-width:66ch;margin-bottom:24px">w = log( r / (1 − r) ) / log( q / (1 − q) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w</td><td>How many ordinary votes the expert’s hint is worth</td><td>How many mats Gebhard should have</td></tr>
+<tr><td>r</td><td>Chance that the expert’s hint is right</td><td>Gebhard on birds</td></tr>
+<tr><td>q</td><td>Chance that an ordinary hint is right</td><td>The others on birds</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the paper’s example r is 0.7 and q is 0.6. Then w is a little over 2. So the expert should hold two votes: one of their own and one from someone else. One more would already be too many.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often are nine voters right?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own calculation with the paper’s example: one expert at 70 percent, eight others at 60 percent</p>
+<div class="dbar"><span style="flex:0 0 9em">Everyone votes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99.7%"></i><span>75.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One hands on</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>75.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three hand on</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>71.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Four or more</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>70.0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the best result under liquid democracy is at least as good as the best result of a direct vote.</li>
+<li>It is strictly better if the expert deserves more than two votes but should not decide alone.</li>
+<li>The best number of votes handed to an expert does not grow with the size of the group.</li>
+<li>Voters who know nothing can still help. They hand on their votes to give experts the right weight, or they cancel out voters who always back one side.</li>
+<li>Bad results are possible: even the worst-informed voter can end up deciding everything.</li>
+<li>With one voter who surely knows the truth, handing on the vote is the plain best choice for the unsure. Without that option, the group must divide roles carefully.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For most groups the best result cannot be described exactly. The authors do so for some simple kinds.</li>
+<li>If people can hand out several votes as they like, a direct vote may do even better in some cases.</li>
+<li>In the model there is only one question. Real systems let people choose a different delegate for each topic.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gain can be tiny. In the example of nine voters it is about 0.2 percentage points by our calculation, while too much handing on costs far more.</li>
+<li>The paper has no data of its own on real votes.</li>
+<li>We read the arXiv version from summer 2023. The journal’s summary puts more weight on bad outcomes and no longer mentions the comparison with elected delegates, so details may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Liquid democracy</dt><dd style="margin:0 0 18px">A system in which people vote themselves or hand their vote to another voter.</dd>
+<dt style="font-weight:600">Direct democracy</dt><dd style="margin:0 0 18px">Everyone votes on the question itself.</dd>
+<dt style="font-weight:600">Representative democracy</dt><dd style="margin:0 0 18px">People choose delegates, and these decide.</dd>
+<dt style="font-weight:600">Information aggregation</dt><dd style="margin:0 0 18px">Putting together what many people know a little about.</dd>
+<dt style="font-weight:600">Partisan</dt><dd style="margin:0 0 18px">Someone who always backs the same side.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody wants to change their plan, given the plans of the others.</dd>
+<dt style="font-weight:600">Decisive vote</dt><dd style="margin:0 0 18px">A vote that decides the result, called pivotal in the paper.</dd>
+<dt style="font-weight:600">Condorcet jury theorem</dt><dd style="margin:0 0 18px">If each person is right more often than wrong, a large group voting is nearly always right.</dd>
+<dt style="font-weight:600">Coordination</dt><dd style="margin:0 0 18px">Matching plans so that the whole works.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dhillon, A., Kotsialou, G., Ravindran, D., & Xefteris, D. (2026). Information aggregation with delegation of votes. International Economic Review. Advance online publication. https://doi.org/10.1111/iere.70126</div>
+<div class="cite" data-cite="bib">@article{dhillon2026information,
+  author  = {Dhillon, Amrita and Kotsialou, Grammateia and Ravindran, Dilip and Xefteris, Dimitrios},
+  title   = {Information Aggregation With Delegation of Votes},
+  journal = {International Economic Review},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1111/iere.70126}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.70126" style="overflow-wrap:anywhere">10.1111/iere.70126</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a well-connected few mislead a whole town?</p><a href="../TA-0697/"><b>Degree-Weighted Social Learning</b></a><p style="font-size:17px;margin-top:4px">It shows the same danger without any vote. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people vote against good plans?</p><a href="../TA-0318/"><b>The Political Economy of Zero-Sum Thinking</b></a><p style="font-size:17px;margin-top:4px">Careful voters can sink a plan that helps most of them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

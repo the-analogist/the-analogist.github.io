@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening for a Chronic Disease | The Analogist</title>
+<meta name="description" content="Does it matter whether diabetes is found a year earlier or later? In this study it does, a little. With a year’s delay, more people have foot or leg problems five years on. But checking everyone very often also costs money. The authors work out what a gained year of life costs.">
+<meta property="og:title" content="Screening for a Chronic Disease | The Analogist">
+<meta property="og:description" content="Does it matter whether diabetes is found a year earlier or later? In this study it does, a little. With a year’s delay, more people have foot or leg problems five years on. But checking everyone very often also costs money. The authors work out what a gained year of life costs.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health</a>, Uses US insurance records on 9,417 older people, quarter by quarter, and a model for the time a disease goes unnoticed</p><h1>Screening for a Chronic Disease: A Multiple Stage Duration Model with Partial Observability</h1><p>Thomas A. Mroz, Gabriel Picone, Frank Sloan, and Arseniy P. Yashkin. <i>International Economic Review</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5111904/" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0891</p></div></section>
+<section class="line1">In one line: does it matter whether diabetes is found a year earlier or later? In this study it does, a little. With a year’s delay, more people have foot or leg problems five years on. But checking everyone very often also costs money. The authors work out what a gained year of life costs.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Rust on the lookout tower</h2>
+<p>The iron lookout tower stood on a hill far from the village. Whoever wanted to check it had to walk for two hours.</p>
+<p>“Rust,” Gundula reported one day in October. “On the third landing. Under the paint.”</p>
+<p>“Since when?” asked Siegbert from the hiking club.</p>
+<p>“I can’t say. In April there was nothing. So at some point since then.”</p>
+<p>She sanded the spot and painted over it. That slowed the rust down. But what it had already eaten did not grow back.</p>
+<p>Siegbert opened the cash book. Every check cost the club a day’s pay. “If you came once a year and not every month, how much sooner would the tower fall down?”</p>
+<p>Gundula went through her old notes and did the sums. “A few days sooner, on average,” she said. “For most towers it makes no difference at all. For a few it makes a big one.”</p>
+<p>“And the money?”</p>
+<p>“You’d save a lot of money. The question is what a day of tower is worth to you.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The tower</td><td>A person over 65</td></tr>
+<tr><td>Rust under the paint</td><td>Diabetes without symptoms</td></tr>
+<tr><td>Gundula’s walk up the hill</td><td>A visit to a doctor who can find it</td></tr>
+<tr><td>“At some point since April”</td><td>The disease is there, but nobody knows since when</td></tr>
+<tr><td>What is eaten stays eaten</td><td>Damage cannot be undone</td></tr>
+<tr><td>The long way to the tower</td><td>The distance to the nearest doctor</td></tr>
+<tr><td>Money saved per day of tower</td><td>The cost of a gained year of life</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A club may decide what a day of its tower is worth. For people such a number is only a help in comparing uses of public money. It says nothing about the worth of a person.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Diabetes often begins without symptoms. If it is found late, damage to nerves and blood vessels may already be done. Many people argue for frequent checks. But checks cost money, and it is unclear how much they help.</p>
+<h3>What they did</h3><p>The authors follow 9,417 people in the United States, all at least 65, with interviews and records of the public health insurance. In the records one sees when a disease was found. One does not see when it began. The authors know only that it began between two visits. Their model works through every possible starting date and weighs them.</p>
+<h3>What they found</h3><p>When diabetes is found a year late, the chance of a leg or foot problem within five years rises from 59 to 66 percent. With no more than one check a year for healthy people, about 780 dollars per person would be saved over 15 years. Lives would be about six days shorter on average.</p>
+<h3>Why it matters</h3><p>So a tighter limit saves money at a price of about 46,000 dollars per lost year of life. The authors compare this with the value many studies use, around 100,000 dollars. By that yardstick a strict limit saves too little for what is lost.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The disease has four stages here, from diabetes alone up to severe damage to the foot. Nobody goes back to an earlier stage.</p>
+<p>People who see a doctor often may differ from others. The authors therefore model visits, stages, amputation and death together, with hidden traits that affect all of them.</p>
+<p>They also use the distance to the nearest doctor. The key assumption is that distance changes only how often people go and not how their disease develops. In support, people farther away do have fewer visits.</p>
+<p>The authors tried fewer hidden types too. They report the version with eight, because it fits the data better.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of reaching the next stage this quarter = a function of personal facts, time since the disease began, time it went unnoticed, and hidden traits</p>
+<p style="max-width:66ch;margin-bottom:24px">h<sub>t</sub> = Λ( Xβ + δ(t) + α<sub>1</sub>u + α<sub>2</sub>u<sup>2</sup> + ρ(e) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>h<sub>t</sub></td><td>Chance of moving to the next stage in this quarter</td><td>The rust gets through to the next layer</td></tr>
+<tr><td>Λ</td><td>A function that turns any number into a chance between 0 and 1</td><td>No match in the story</td></tr>
+<tr><td>X</td><td>Sex, schooling, marriage, arthritis and more</td><td>Where the tower stands</td></tr>
+<tr><td>δ(t)</td><td>Effect of the time since the disease began</td><td>Age of the rust</td></tr>
+<tr><td>u</td><td>Quarters in which the disease was there but not found</td><td>From April to October at most</td></tr>
+<tr><td>ρ(e)</td><td>Hidden traits of the person</td><td>Better or worse iron</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is shortened from equations 1 and 2 and the list of variables in the paper. The numbers that matter are α<sub>1</sub> and α<sub>2</sub>. For undetected diabetes α<sub>1</sub> is positive and α<sub>2</sub> negative: each further quarter does harm, but a little less than the one before.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Leg or foot problem, or worse, within five years</h2>
+<p style="max-width:66ch;margin-bottom:18px">Model values for people who get diabetes at 65</p>
+<div class="dbar"><span style="flex:0 0 9em">Found at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>59.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Found a year later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>65.8%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a delay of one year raises the chance of a leg or foot problem within five years by 6.6 percentage points.</li>
+<li>Severe problems rise from 5.6 to about 7.1 percent. That is 27 percent more, but still few people.</li>
+<li>With the delay, 44 more people out of 10,000 die within five years. Without it, 160 do.</li>
+<li>A limit of two checks a year saves 476 dollars per person and costs about 0.004 years of life. That makes about 119,000 dollars per year of life.</li>
+<li>A limit of one check a year makes about 46,000 dollars per year of life.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The records do not show which treatment people received. The model assumes that finding the disease leads to treatment.</li>
+<li>Heart attacks and strokes linked to diabetes are not modeled.</li>
+<li>Few people had severe stages that went unnoticed for long. The results for those stages are uncertain.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only older people in the United States were studied, with data up to 2004. Treatments have changed since then.</li>
+<li>The dollar figures count only the visits, at 50 dollars each. Later costs of the disease are left out.</li>
+<li>In the manuscript’s table 7 the labels for one and two visits seem to be swapped in the lower part. We follow the text.</li>
+<li>This page explains a study. It is not medical advice.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Screening</dt><dd style="margin:0 0 18px">Looking for a disease in people who have no complaints.</dd>
+<dt style="font-weight:600">Chronic disease</dt><dd style="margin:0 0 18px">An illness that stays for years or for life.</dd>
+<dt style="font-weight:600">Partial observability</dt><dd style="margin:0 0 18px">One sees only part of what is going on, here when the disease was found but not when it began.</dd>
+<dt style="font-weight:600">Duration model</dt><dd style="margin:0 0 18px">A method for how long it takes until something happens.</dd>
+<dt style="font-weight:600">Hazard</dt><dd style="margin:0 0 18px">The chance that something happens now, given that it has not happened yet.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences between people that the data do not show.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that something affects the result only through one path.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Letting a model run to see what would happen.</dd>
+<dt style="font-weight:600">Value of a year of life</dt><dd style="margin:0 0 18px">A sum used to compare health spending with its benefit.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mroz, T. A., Picone, G., Sloan, F., & Yashkin, A. P. (2016). Screening for a chronic disease: A multiple stage duration model with partial observability. International Economic Review, 57(3), 915–934. https://doi.org/10.1111/iere.12180</div>
+<div class="cite" data-cite="bib">@article{mroz2016screening,
+  author  = {Mroz, Thomas A. and Picone, Gabriel and Sloan, Frank and Yashkin, Arseniy P.},
+  title   = {Screening for a Chronic Disease: A Multiple Stage Duration Model with Partial Observability},
+  journal = {International Economic Review},
+  year    = {2016},
+  volume  = {57},
+  number  = {3},
+  pages   = {915--934},
+  doi     = {10.1111/iere.12180}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12180" style="overflow-wrap:anywhere">10.1111/iere.12180</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do doctors test too much, or the wrong people?</p><a href="../TA-0214/"><b>The Determinants of Productivity in Medical Testing: Intensity and Allocation of Care</b></a><p style="font-size:17px;margin-top:4px">It looks at scans for blood clots. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does public insurance at 65 save lives?</p><a href="../TA-0282/"><b>Does Medicare Save Lives?</b></a><p style="font-size:17px;margin-top:4px">The same insurance, seen from the hospital door. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

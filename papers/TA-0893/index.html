@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super-Nash Performance | The Analogist</title>
+<meta name="description" content="In many games, theory predicts that nobody cooperates. People do it anyway and earn more. This paper offers a rule that fits: choose the plan that still leaves you well off if the other person takes advantage of you. Often that plan is to cooperate.">
+<meta property="og:title" content="Super-Nash Performance | The Analogist">
+<meta property="og:description" content="In many games, theory predicts that nobody cooperates. People do it anyway and earn more. This paper offers a rule that fits: choose the plan that still leaves you well off if the other person takes advantage of you. Often that plan is to cooperate.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Defines a new way to judge plans in games and tests it on four games known from the laboratory</p><h1>Super-Nash Performance</h1><p>Mehmet S. Ismail. <i>International Economic Review</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1912.00211" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0893</p></div></section>
+<section class="line1">In one line: in many games, theory predicts that nobody cooperates. People do it anyway and earn more. This paper offers a rule that fits: choose the plan that still leaves you well off if the other person takes advantage of you. Often that plan is to cooperate.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two lost snow globes</h2>
+<p>Kunigunde and Eckbert had each lent the village museum a snow globe. The two globes were alike. Both got lost.</p>
+<p>“Each of you writes down what yours was worth,” said Siegbert from the museum. “From 2 to 100. No talking. I’ll pay you both the lower number. Whoever wrote less gets 2 more for being modest, and the other gets 2 less.”</p>
+<p>Eckbert brooded. “If she writes 100, I’ll write 99 and get 101. But she’ll think of that and write 98. So I’ll write 97.” In this way he got all the way down to 2.</p>
+<p>Kunigunde thought differently. “I’ll write 100. What’s the worst he can do to me if he wants to gain from it? He writes 99. Then I still get 97. I can live with that.”</p>
+<p>Eckbert looked at the 2 on his slip, crossed it out and wrote 100.</p>
+<p>The next year two music boxes got lost. This time the bonus and the deduction were 60.</p>
+<p>“If I write 100 now, he can write 41 and gain,” Kunigunde calculated. “Then I’d have to pay 19.” She wrote 2.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two slips</td><td>A game with two players who cannot talk</td></tr>
+<tr><td>Going down to 2</td><td>The standard prediction, called Nash equilibrium</td></tr>
+<tr><td>“If he wants to gain from it”</td><td>Counting only moves that pay off for the other</td></tr>
+<tr><td>The 97 that remain</td><td>The performance of the plan</td></tr>
+<tr><td>Writing 100</td><td>The plan with the best performance</td></tr>
+<tr><td>The bonus of 60</td><td>A game in which trust is risky</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Kunigunde assumes that Eckbert will not hurt himself. If he wrote 2 out of spite, she would get nothing. The rule offers no protection against that.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Computers now beat people at chess and poker. In such games one side wins what the other loses, and it is clear what good play means. In most of life both sides can gain. What is good play then?</p>
+<h3>What they did</h3><p>The author proposes a test. A plan performs well if two things hold. Each player gets at least as much as in the standard solution, the Nash equilibrium. And each still gets at least that much if others leave the plan because it pays them. The author calls this super-Nash performance. A plan whose worst cases cannot be improved for one player without harming another is called an optimin.</p>
+<h3>What they found</h3><p>For every Nash equilibrium there is an optimin that does at least as well for everyone, even when others take advantage. In games where one side wins what the other loses, the two ideas agree. In four well-known games the new rule often recommends cooperation. It also predicts when cooperation should fade, and experiments show the same direction.</p>
+<h3>Why it matters</h3><p>So cooperation need not be a mistake. It can be careful play.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The author first defines the performance of a plan: the lowest payoff a player may get, either from the plan itself or after others make moves that pay off for them.</p>
+<p>Then the author proves that a best plan in this sense always exists. Mathematical tools for maxima do the work.</p>
+<p>The key assumption is that others leave the plan only one by one in their own interest, and never to do harm at their own cost. The author discusses other versions, such as moves made jointly.</p>
+<p>In support, the author compares the predictions with earlier experiments, for instance on writing down a number as in the story. No new experiment was run.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">performance of a plan for one player = the lowest payoff if others keep to the plan or make moves that pay off for them</p>
+<p style="max-width:66ch;margin-bottom:24px">π<sub>i</sub>(p) = min { u<sub>i</sub>(p<sub>i</sub>, p′<sub>−i</sub>) : p′<sub>−i</sub> in B<sub>−i</sub>(p) }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>p</td><td>A plan that says what each player does</td><td>Both write 100</td></tr>
+<tr><td>u<sub>i</sub></td><td>What player i gets</td><td>Kunigunde’s money</td></tr>
+<tr><td>B<sub>−i</sub>(p)</td><td>The plan itself and all moves by others that pay off for them</td><td>Eckbert writes 100 or 99</td></tr>
+<tr><td>π<sub>i</sub>(p)</td><td>Performance for player i</td><td>97</td></tr>
+<tr><td>p<sub>i</sub></td><td>What player i does</td><td>Kunigunde’s slip</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The part that matters is B. If it held every possible move of the others, one would have to fear the 2 as well. Because it holds only moves that pay off, trust becomes possible. The paper writes “inf” where we write “min”.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What is left in the worst case if both write 100?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Calculated by us with the paper’s formula. The standard solution gives 2</p>
+<div class="dbar"><span style="flex:0 0 9em">Bonus 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>97</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bonus 20</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>61</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bonus 40</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>21</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for every Nash equilibrium there is an optimin that gives each player at least as much, even if others take advantage.</li>
+<li>In no game is a Nash equilibrium better for everyone than an optimin.</li>
+<li>In the number game, 100 is the best plan as long as the bonus is below 50. From 50 on it is 2. The Nash equilibrium is 2 in every case.</li>
+<li>In an earlier experiment 80 percent chose 2 when the bonus was large. When it was small, about as many chose the highest number.</li>
+<li>In a web survey with a small bonus, 55 percent of 2,985 people chose the highest number and 13 percent the lowest.</li>
+<li>In repeated games cooperation does better the more rounds are left. Toward the end it loses its advantage.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A game can have several optimin plans. The rule does not say which one people will choose.</li>
+<li>An optimin need not be the best for all. In a single prisoner’s dilemma it still says that both should betray.</li>
+<li>The guarantee does not hold if others act against their own interest.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The experiments fit the direction of the predictions. They do not prove that people think this way.</li>
+<li>For the game with a common pot only a few plans are compared, because all of them would be too many.</li>
+<li>The rule is about what a plan is worth. How players find it without talking is left open.</li>
+<li>We read the version of the paper on arXiv from 2025.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody gains by changing only their own choice.</dd>
+<dt style="font-weight:600">Optimin</dt><dd style="margin:0 0 18px">A plan in which the players’ worst cases cannot be improved for one without getting worse for another.</dd>
+<dt style="font-weight:600">Maximin</dt><dd style="margin:0 0 18px">Choosing what is best in the worst imaginable case.</dd>
+<dt style="font-weight:600">Zero-sum game</dt><dd style="margin:0 0 18px">A game in which one player wins what the other loses.</dd>
+<dt style="font-weight:600">Traveler’s dilemma</dt><dd style="margin:0 0 18px">The number game from the story, known from a paper of 1994.</dd>
+<dt style="font-weight:600">Prisoner’s dilemma</dt><dd style="margin:0 0 18px">A game in which each does better by betraying, but both do better by cooperating.</dd>
+<dt style="font-weight:600">Tit for tat</dt><dd style="margin:0 0 18px">Start friendly, then do what the other did last.</dd>
+<dt style="font-weight:600">Centipede game</dt><dd style="margin:0 0 18px">Two players take turns to stop or let the pot grow.</dd>
+<dt style="font-weight:600">Public goods game</dt><dd style="margin:0 0 18px">Several people pay into a pot that benefits all.</dd>
+<dt style="font-weight:600">Deviation</dt><dd style="margin:0 0 18px">Leaving the agreed plan.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ismail, M. S. (2025). Super-Nash performance. International Economic Review, 66(4), 1487–1503. https://doi.org/10.1111/iere.12764</div>
+<div class="cite" data-cite="bib">@article{ismail2025super,
+  author  = {Ismail, Mehmet S.},
+  title   = {Super-Nash Performance},
+  journal = {International Economic Review},
+  year    = {2025},
+  volume  = {66},
+  number  = {4},
+  pages   = {1487--1503},
+  doi     = {10.1111/iere.12764}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12764" style="overflow-wrap:anywhere">10.1111/iere.12764</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many steps ahead do people think?</p><a href="../TA-0747/"><b>Bridging Level-K to Nash Equilibrium</b></a><p style="font-size:17px;margin-top:4px">Another repair for the standard solution. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a wrong belief be useful in a game?</p><a href="../TA-0681/"><b>Biased-Belief Equilibrium</b></a><p style="font-size:17px;margin-top:4px">It shows why some errors never go away. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
