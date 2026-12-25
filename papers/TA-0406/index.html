@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimally-Transported Generalized Method of Moments | The Analogist</title>
+<meta name="description" content="Sometimes a model makes several demands on the data, and the data can’t meet all of them at once. This paper asks: what are the smallest corrections to the data with which everything fits? Their size then shows how serious the problem is.">
+<meta property="og:title" content="Optimally-Transported Generalized Method of Moments | The Analogist">
+<meta property="og:description" content="Sometimes a model makes several demands on the data, and the data can’t meet all of them at once. This paper asks: what are the smallest corrections to the data with which everything fits? Their size then shows how serious the problem is.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Urban and transport" style="color:var(--mute)">Urban and transport</a>, A new way of estimating, with proofs, tried on US cities, their highways and their exports</p><h1>Optimally-Transported Generalized Method of Moments</h1><p>Susanne Schennach and Vincent Starck. <i>Econometrica</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta22486" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0406</p></div></section>
+<section class="line1">In one line: sometimes a model makes several demands on the data, and the data can’t meet all of them at once. This paper asks: what are the smallest corrections to the data with which everything fits? Their size then shows how serious the problem is.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three villages on a straight road</h2>
+<p>Kreith, Moos and Lenk lie on one straight road, with Moos in the middle. For the new signpost the school had counted steps. Kreith to Moos: 300. Moos to Lenk: 200. And Kreith to Lenk, on another day: 512.</p>
+<p>“That can’t be,” said the mayor. “300 and 200 is 500.”</p>
+<p>“Then somebody counted wrong,” said the teacher. “We’ll throw one out.”</p>
+<p>“Which one?”</p>
+<p>No one knew. The mayor’s daughter had been drawing in the margin of the sheet.</p>
+<p>“What if all of them are a bit wrong?” she said. “Then I add 4 to the first and 4 to the second and take 4 off the third. 304 and 204 is 508.”</p>
+<p>“And why 4?”</p>
+<p>“Because it doesn’t work with less. I tried.”</p>
+<p>The teacher did the sum again. “Four steps in 300,” he said. “Anyone can miscount by that much.”</p>
+<p>“And if it had been eighty?”</p>
+<p>He thought about it. “Then I’d have gone to look whether the road is really straight.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A straight road</td><td>The model, which says the parts add up</td></tr>
+<tr><td>Three counts for two distances</td><td>More conditions than unknowns</td></tr>
+<tr><td>300 and 200 is not 512</td><td>A failed test of the model</td></tr>
+<tr><td>Throwing one out</td><td>Giving some data less weight</td></tr>
+<tr><td>A bit on each number</td><td>Correcting the data as little as possible</td></tr>
+<tr><td>Eighty steps</td><td>Corrections too large to be believed</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there are three numbers. The paper corrects every value of every city at once, and the conditions concern averages over all cities.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often have more conditions than unknowns. That is useful, because one can check whether the conditions agree. But what should one do if they don’t? This happens often, even with sensible models.</p>
+<h3>What they did</h3><p>A common answer is to give some observations more weight and others less. That makes sense if the sample is lopsided. It makes less sense if the values themselves contain errors.</p>
+<h3>What they found</h3><p>Schennach and Starck propose to move the values instead, as little as possible, until all conditions hold. This gives an estimate and at the same time a picture of the errors.</p>
+<h3>Why it matters</h3><p>They try it on a study of highways and exports in US cities. In a version that had failed the test, corrections of about 10% are enough. The estimated effect of highways changes little.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each possible answer the method looks for the smallest shift of all data points with which the conditions hold on average. Then it takes the answer that needs the least shifting.</p>
+<p>The idea comes from the mathematics of transport: how can one pile be turned into another with the least effort?</p>
+<p>If the errors are small, the method is like the familiar one but gives less weight to conditions that react strongly to errors in the data.</p>
+<p>The authors prove that the estimate comes closer to its target as data grow, and that one can state its uncertainty in the usual way.</p>
+<p>The key assumption: errors are as small as the conditions allow. If one knows more about the errors, other methods may be better.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">find the smallest average squared correction with which all conditions hold on average</p>
+<p style="max-width:66ch;margin-bottom:24px">min average ‖z<sub>i</sub> − x<sub>i</sub>‖² &nbsp; so that &nbsp; average g(z<sub>i</sub>, θ) = 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>i</sub></td><td>Recorded values</td><td>300, 200 and 512 steps</td></tr>
+<tr><td>z<sub>i</sub></td><td>Corrected values</td><td>304, 204 and 508 steps</td></tr>
+<tr><td>g</td><td>Conditions of the model</td><td>The two parts add up to the whole</td></tr>
+<tr><td>θ</td><td>The unknown one is looking for</td><td>The effect of highways on exports</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story the squared corrections add up to 16 + 16 + 16 = 48. Changing only the last count by 12 would cost 144. The number that matters is this smallest total. If it is tiny, the conflict in the data is harmless.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large do the corrections have to be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Typical correction as a share of the typical variation of each variable, in the version that failed the test. Our calculation from table 3.</p>
+<div class="dbar"><span style="flex:0 0 9em">Highway length</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>10.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Railroads in 1898</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>4.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Old exploration routes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>5.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Highway plan of 1947</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:79%"></i><span>8.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the method always gives an answer that meets all conditions, and one can state its uncertainty.</li>
+<li>In the version with many controls, a city with 10% more highway exports about 4% more by weight. The old and the new method agree (0.39 and 0.40).</li>
+<li>In the version with few controls the conditions contradict each other (p = 0.043). Here the old method gives 0.57 and the new one 0.65, with standard errors of 0.16 and 0.19.</li>
+<li>In that version, corrections of around 10% of the usual variation are enough. The authors consider errors of this size plausible.</li>
+<li>With more controls the corrections shrink to a small fraction of that. This fits the idea that the missing controls caused the conflict.</li>
+<li>If the data have no errors at all, the new method can be less precise than the usual one.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not know the true errors. It finds the smallest ones that would do.</li>
+<li>If the kind of error is known in advance, other methods may be more suitable.</li>
+<li>The theory is worked out for variables that can take any value, not for yes-or-no variables.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Small corrections do not prove that the model is right. They show only that it cannot be ruled out.</li>
+<li>The highway example relies on the original study’s choice of old routes and plans as instruments.</li>
+<li>We read the main text of the November 2025 arXiv version, not the proofs and the supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">A demand of the model on averages in the data.</dd>
+<dt style="font-weight:600">Overidentified</dt><dd style="margin:0 0 18px">More conditions than unknowns.</dd>
+<dt style="font-weight:600">GMM</dt><dd style="margin:0 0 18px">A method that meets several conditions as well as possible.</dd>
+<dt style="font-weight:600">Optimal transport</dt><dd style="margin:0 0 18px">Turning one distribution into another with the least effort.</dd>
+<dt style="font-weight:600">Errors in variables</dt><dd style="margin:0 0 18px">Recorded values differ from the true ones.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that moves the cause but affects the result in no other way.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">The model does not describe the data correctly.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">Percent change in one thing per percent change in another.</dd>
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">Typical uncertainty of an estimate.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Still reliable if an assumption fails.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Schennach, S., & Starck, V. (2026). Optimally-transported generalized method of moments. Econometrica, 94(2), 619–640. https://doi.org/10.3982/ecta22486</div>
+<div class="cite" data-cite="bib">@article{schennach2026optimally,
+  author  = {Schennach, Susanne and Starck, Vincent},
+  title   = {Optimally-Transported Generalized Method of Moments},
+  journal = {Econometrica},
+  volume  = {94},
+  number  = {2},
+  pages   = {619--640},
+  year    = {2026},
+  doi     = {10.3982/ecta22486}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta22486" style="overflow-wrap:anywhere">10.3982/ecta22486</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What else can one do when instruments disagree?</p><a href="../TA-0364/"><b>Salvaging Falsified Instrumental Variable Models</b></a><p style="font-size:17px;margin-top:4px">It asks how far one must loosen the assumptions, with the same highway data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do highways do to cities?</p><a href="../TA-0184/"><b>Changes in Transportation Infrastructure and Commuting Patterns in US Metropolitan Areas, 1960–2000</b></a><p style="font-size:17px;margin-top:4px">It measures their effect on the growth of cities. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
