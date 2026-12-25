@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Effects and the Generalized Mundlak Estimator | The Analogist</title>
+<meta name="description" content="To learn if something works, researchers often compare people inside the same group, such as one school or one town. The paper shows what this common method assumes in secret, and offers a more careful way to compare across groups that are alike.">
+<meta property="og:title" content="Fixed Effects and the Generalized Mundlak Estimator | The Analogist">
+<meta property="og:description" content="To learn if something works, researchers often compare people inside the same group, such as one school or one town. The paper shows what this common method assumes in secret, and offers a more careful way to compare across groups that are alike.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new statistical method for data in groups, tried on 14,029 blood drives in the United States</p><h1>Fixed Effects and the Generalized Mundlak Estimator</h1><p>Dmitry Arkhangelsky and Guido W. Imbens. <i>Review of Economic Studies</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdad089" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0535</p></div></section>
+<section class="line1">In one line: to learn if something works, researchers often compare people inside the same group, such as one school or one town. The paper shows what this common method assumes in secret, and offers a more careful way to compare across groups that are alike.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Cake on lecture nights</h2>
+<p>The lecture society had halls in forty villages, and Tilde wanted to know whether cake brought people in.</p>
+<p>“Easy,” said Marius. “Count the chairs on cake nights. Count them on the others.”</p>
+<p>“Hallby has cake every time, and Hallby is always full. They’d come for a talk on gravel.”</p>
+<p>“Then stay inside one village. Hallby with cake against Hallby without.”</p>
+<p>“There’s no Hallby without.”</p>
+<p>He took the next folder. “Moen. Two evenings. Cake once. There you are.”</p>
+<p>“Cake in January and no cake in June. Is that the cake or the snow?”</p>
+<p>Marius ate some of the evidence while he thought. “Is there a village with cake in June and none in January?”</p>
+<p>“Strand.”</p>
+<p>“So Moen and Strand had cake just as often, and they had the same share of winter evenings. Couldn’t they stand in for each other? Moen’s January against Strand’s January.”</p>
+<p>“They’re forty miles apart.”</p>
+<p>“I didn’t say they were neighbors. I said they were alike.”</p>
+<p>Tilde pulled the two folders together. “Alike in cake and snow,” she said. “That may not be all there is to a village.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A village hall</td><td>A group, such as a town, a school or a host of blood drives</td></tr>
+<tr><td>Cake</td><td>The treatment whose effect we want to know</td></tr>
+<tr><td>Hallby has cake every time</td><td>A group in which nothing can be compared</td></tr>
+<tr><td>Moen’s January against Strand’s January</td><td>Comparing across groups that look alike</td></tr>
+<tr><td>Same share of cake and winter evenings</td><td>The group averages that make groups comparable</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tilde has two villages. The method uses thousands of groups at once, and it weighs many comparisons by how likely each evening was to have cake.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does a reward bring more blood donors? Some places offer rewards often, and these places may differ in other ways. So researchers usually compare days with and without rewards inside the same place. This is called the fixed effects method.</p>
+<h3>What they did</h3><p>The authors look at what this method really does. It gives the same answer as a simpler-looking one, which adds the average of each group to the calculation. So the method secretly compares some different groups with each other, if their averages are alike.</p>
+<h3>What they found</h3><p>Seen this way, it can be improved. One can choose which averages matter, allow for curves in place of straight lines, and also model how likely each case was to get the treatment.</p>
+<h3>Why it matters</h3><p>The authors prove that the new method gives a correct average effect if the chosen averages capture how groups differ. In data on US blood drives, the usual method says that rewards add 4.1 units of blood per drive. The new one says 3.4. In simulations with known truth, the new method has about half the bias.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper first uses small examples with two people per group. These show when the usual method mixes good and bad comparisons.</p>
+<p>Then come proofs for the case of many groups with only a few cases in each. This is common in practice.</p>
+<p>The example uses 14,029 blood drives at 2,491 places, organized by the American Red Cross. The data come from an earlier study.</p>
+<p>The key assumption has two parts. Inside a place, rewards are as good as random once season, weekend and weather are known. And a few averages per place, such as the share of drives with rewards in each season, are enough to describe how places differ.</p>
+<p>As a check, the authors build artificial data in which rewards have no effect, and look at which method comes closer to zero.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">result = effect × treated + group’s share treated + own traits + group’s average traits + rest</p>
+<p style="max-width:66ch;margin-bottom:24px">Y = τ W + γ W̄ + β X + δ X̄ + η</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The result</td><td>Filled chairs</td></tr>
+<tr><td>W</td><td>1 if treated, 0 if not</td><td>Cake or no cake</td></tr>
+<tr><td>τ</td><td>The effect we want</td><td>What cake does</td></tr>
+<tr><td>W̄</td><td>Share of treated cases in the group</td><td>How often the village has cake</td></tr>
+<tr><td>X</td><td>Traits of the single case</td><td>January or June</td></tr>
+<tr><td>X̄</td><td>Group average of these traits</td><td>Share of winter evenings</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This gives exactly the same τ as the usual method with one constant for each group. For blood drives τ is 4.12 units. The new method keeps the averages, but uses them more freely, and gets 3.42.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Extra blood units per drive when a reward is offered</h2>
+<p style="max-width:66ch;margin-bottom:18px">Four ways to estimate the same effect. Standard errors from left to right in the paper: 0.62, 0.32, 0.64 and 0.44.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ignoring places</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.27</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual fixed effects</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>4.12</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Weights only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>2.79</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:65%"></i><span>3.42</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: comparisons across different groups are valid if the groups share the right averages, even when each group is too small to study alone.</li>
+<li>The usual method may miss the average effect when effects differ between groups. In the authors’ small example it gives 1/4 where the true average is 5/12.</li>
+<li>Its answer can even change if one simply collects more cases per group.</li>
+<li>For blood drives, the new method finds 3.42 more units with a reward (standard error 0.44), and the usual one 4.12 (0.32).</li>
+<li>In simulations with a true effect of zero, the usual method is off by 0.79 on average, and the new one by 0.38.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The averages must be chosen by the researcher. The authors give a suggestion but call the full question open.</li>
+<li>Rewards at one place may draw donors away from another. The method does not deal with such spillovers.</li>
+<li>Even in the simulations some bias remains.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only 45% of the blood drives could be used for the new estimate, since many places always or never offered rewards in similar cases. So the two numbers describe partly different drives.</li>
+<li>With their standard errors, 3.42 and 4.12 are not far apart.</li>
+<li>We worked from the August 2023 version on arXiv and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">One constant for each group, which removes stable differences between groups.</dd>
+<dt style="font-weight:600">Treatment</dt><dd style="margin:0 0 18px">The thing whose effect we study, such as a reward.</dd>
+<dt style="font-weight:600">Unconfounded</dt><dd style="margin:0 0 18px">Treated and untreated cases differ only by chance, once some facts are known.</dd>
+<dt style="font-weight:600">Mundlak’s result</dt><dd style="margin:0 0 18px">Adding group averages gives the same answer as adding a constant for each group.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance that a case gets the treatment, given its traits.</dd>
+<dt style="font-weight:600">Balancing score</dt><dd style="margin:0 0 18px">A summary that makes two groups comparable.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Correct if either of two models is right.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">How far a method is off on average.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arkhangelsky, D., & Imbens, G. W. (2024). Fixed effects and the generalized Mundlak estimator. Review of Economic Studies, 91(5), 2545–2571. https://doi.org/10.1093/restud/rdad089</div>
+<div class="cite" data-cite="bib">@article{arkhangelsky2024fixed,
+  author  = {Arkhangelsky, Dmitry and Imbens, Guido W.},
+  title   = {Fixed Effects and the Generalized Mundlak Estimator},
+  journal = {Review of Economic Studies},
+  volume  = {91},
+  number  = {5},
+  pages   = {2545--2571},
+  year    = {2024},
+  doi     = {10.1093/restud/rdad089}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdad089" style="overflow-wrap:anywhere">10.1093/restud/rdad089</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do fixed effects over time go wrong?</p><a href="../TA-0219/"><b>Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">It shows how effects that differ between places can even flip the sign. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can computers help to remove hidden differences?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">It uses machine learning together with a similar double check. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

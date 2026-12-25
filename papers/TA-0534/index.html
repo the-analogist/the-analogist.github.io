@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Model of Multiple Hypothesis Testing | The Analogist</title>
+<meta name="description" content="If a study tests many things, one of them may look good by luck. Should each test then be stricter? The paper says it depends on costs. If extra tests are cheap, be stricter. If each test costs as much as the first, there is no need.">
+<meta property="og:title" content="A Model of Multiple Hypothesis Testing | The Analogist">
+<meta property="og:description" content="If a study tests many things, one of them may look good by luck. Should each test then be stricter? The paper says it depends on costs. If extra tests are cheap, be stricter. If each test costs as much as the first, there is no need.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health</a>, An economic model of researchers and regulators, with numbers from drug trials and from policy experiments</p><h1>A Model of Multiple Hypothesis Testing</h1><p>Davide Viviano, Kaspar Wüthrich and Paul Niehaus. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag026" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0534</p></div></section>
+<section class="line1">In one line: if a study tests many things, one of them may look good by luck. Should each test then be stricter? The paper says it depends on costs. If extra tests are cheap, be stricter. If each test costs as much as the first, there is no need.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nine wasp traps</h2>
+<p>The man had brought nine wasp traps to the parish office, and he set them on the counter in a row.</p>
+<p>“I’d like the green seal for these,” he said. “The one that says they work.”</p>
+<p>“We hang them in the orchard for a week and count,” said Ingvild. “The fee is forty.”</p>
+<p>“Each?”</p>
+<p>“For the week.”</p>
+<p>He was already getting out his wallet. Pau, at the other desk, coughed.</p>
+<p>“What?” said Ingvild, when they were in the back room.</p>
+<p>“Some weeks there are hardly any wasps on one side of the orchard. Hang up nine jars of water, and one will look like a miracle.”</p>
+<p>“So we make it harder. Fewer wasps, or no seal.”</p>
+<p>“Harder for everybody? Mrs. Aas has one trap. She’s been working on it since her husband was stung.”</p>
+<p>“Harder for him, then. Nine tries, nine times as strict.”</p>
+<p>“That’s one way,” said Pau. “Or it’s forty for each trap. Then he’ll leave the jars of water at home by himself.”</p>
+<p>Ingvild looked through the gap in the door. The man was counting his money, and then the traps, and then his money again.</p>
+<p>“You tell him,” she said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The man with nine traps</td><td>A company or researcher who gains when a test succeeds</td></tr>
+<tr><td>The green seal</td><td>Approval, or a statistically significant result</td></tr>
+<tr><td>A week with few wasps</td><td>A false positive: good luck that looks like an effect</td></tr>
+<tr><td>“Nine times as strict”</td><td>The Bonferroni correction</td></tr>
+<tr><td>Forty for each trap</td><td>Costs that grow with every extra test</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the office sets the fee. In the paper, costs come from the research itself, such as staff and patients. The regulator can only choose how strict the tests are.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Research papers often report many tests. With enough tests, some will succeed by chance. So many experts ask for stricter tests when there are more of them. Others say no change is needed. Who is right?</p>
+<h3>What they did</h3><p>The authors treat this as a question about incentives. A researcher pays for a study and gains from each success. Society wants useful studies, but not harmful treatments that pass by luck.</p>
+<h3>What they found</h3><p>They prove that simple separate tests are best, if the strictness is chosen well. It must depend on what the study costs per test. If the cost is the same for one test or ten, each must be ten times stricter. If the cost grows in step with the tests, no change is needed.</p>
+<h3>Why it matters</h3><p>Real costs lie in between. For drug trials, about 46% of costs are fixed. A 5% limit for one test should then become 2.6% for three tests. The usual correction gives 1.7%, which is too strict in this model. In experiments on social programs, costs grow slowly with the number of programs, so the usual correction is nearly right.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The main part is a mathematical game. A regulator first sets the rule for tests. Then a researcher decides if a study is worth its cost.</p>
+<p>The regulator wants to avoid harm even in the worst case, and also wants good research to happen.</p>
+<p>For drug trials, the authors use published costs of about 31,000 trials in the United States from 2004 to 2012.</p>
+<p>For social programs, they use costs from up to 730 funding proposals sent to the J-PAL research network from 2009 to 2021.</p>
+<p>The key assumption is that a researcher’s gain rises evenly with each success. In an appendix, the authors show how the rule changes if, for example, one success is all that counts.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">limit for each test = cost of the study ÷ (gain per success × number of tests)</p>
+<p style="max-width:66ch;margin-bottom:24px">α = C ÷ ( b × J )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>α</td><td>Chance of a false success that is allowed for each test</td><td>How strict the office is</td></tr>
+<tr><td>C</td><td>What the whole study costs the researcher</td><td>The fee</td></tr>
+<tr><td>b</td><td>What the researcher gains from one success</td><td>What a green seal is worth</td></tr>
+<tr><td>J</td><td>Number of tests</td><td>Nine traps</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If one test has a limit of 5%, three tests in a drug trial cost about 1.56 times as much as one. So the limit becomes 5% × 1.56 ÷ 3 = 2.6%. This assumes equal weight for each test and the same number of patients per group.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strict should each of three tests be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Allowed chance of a false success per test, if a single test would have 5%. Numbers for drug trials.</p>
+<div class="dbar"><span style="flex:0 0 9em">No correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">This model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>2.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>1.7%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: how much to correct for many tests depends on how research costs grow with the number of tests.</li>
+<li>If all costs are fixed, the well-known Bonferroni correction is right. If costs grow in step with tests, no correction is needed.</li>
+<li>For drug trials, a 5% limit becomes 3.2% with two tests and 2.6% with three. It never falls below 1.4%, however many there are.</li>
+<li>Larger samples cost more. So, by the same logic, larger studies need less strict limits.</li>
+<li>In policy experiments, 10% more programs raise costs by only about 1.3% to 2.2%. So the correction there is close to the usual one.</li>
+<li>Practice varies. In five top economics journals, the share of experimental papers with some correction rose from 0% in 2010 to 39% in 2020.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model fits decisions such as approving a drug or a program. Research that aims at general knowledge does not fit well.</li>
+<li>It assumes that the tests are chosen and announced before the data are seen.</li>
+<li>The numbers for drugs are an illustration based on averages. Using fixed tables could also tempt companies to split one study into several.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We learn what is best inside this model. A regulator with other goals could reach another rule.</li>
+<li>The paper covers several treatments or groups of people. Several outcomes for one treatment are a different problem, treated in an older version.</li>
+<li>We read the February 2026 version on arXiv: the main text and the start of the appendix on policy experiments. We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hypothesis test</dt><dd style="margin:0 0 18px">A rule for deciding if data show a real effect.</dd>
+<dt style="font-weight:600">False positive</dt><dd style="margin:0 0 18px">A test that finds an effect although there is none.</dd>
+<dt style="font-weight:600">Multiple testing</dt><dd style="margin:0 0 18px">Running many tests in one study.</dd>
+<dt style="font-weight:600">Bonferroni correction</dt><dd style="margin:0 0 18px">Divide the allowed error by the number of tests.</dd>
+<dt style="font-weight:600">Significance level</dt><dd style="margin:0 0 18px">The allowed chance of a false positive.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance that a test finds an effect that is really there.</dd>
+<dt style="font-weight:600">Fixed cost</dt><dd style="margin:0 0 18px">A cost that does not depend on how much one does.</dd>
+<dt style="font-weight:600">Incentive</dt><dd style="margin:0 0 18px">A reason to act in a certain way, such as profit.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Viviano, D., Wüthrich, K., & Niehaus, P. (2026). A model of multiple hypothesis testing. Review of Economic Studies. Advance online publication. https://doi.org/10.1093/restud/rdag026</div>
+<div class="cite" data-cite="bib">@article{viviano2026model,
+  author  = {Viviano, Davide and W{\"u}thrich, Kaspar and Niehaus, Paul},
+  title   = {A Model of Multiple Hypothesis Testing},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/restud/rdag026}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag026" style="overflow-wrap:anywhere">10.1093/restud/rdag026</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we see from the results that researchers were fishing?</p><a href="../TA-0343/"><b>Detecting p-Hacking</b></a><p style="font-size:17px;margin-top:4px">It shows how to detect such behavior in published tests. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should data guide a decision?</p><a href="../TA-0355/"><b>Econometrics for Decision Making: Building Foundations Sketched by Haavelmo and Wald</b></a><p style="font-size:17px;margin-top:4px">It asks what statistics should look like when a choice must be made. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
