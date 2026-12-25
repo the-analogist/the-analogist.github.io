@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Parametrization of Correlation Matrices | The Analogist</title>
+<meta name="description" content="Correlations among many shares or prices cannot be chosen freely: some combinations contradict each other. This paper finds a rewriting in which every list of numbers is allowed. Each list belongs to exactly one valid set of correlations, and a short procedure finds it.">
+<meta property="og:title" content="A New Parametrization of Correlation Matrices | The Analogist">
+<meta property="og:description" content="Correlations among many shares or prices cannot be chosen freely: some combinations contradict each other. This paper finds a rewriting in which every list of numbers is allowed. Each list belongs to exactly one valid set of correlations, and a short procedure finds it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, plus computer trials with matrices for up to 100 variables</p><h1>A New Parametrization of Correlation Matrices</h1><p>Ilya Archakov and Peter Reinhard Hansen. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16910" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0393</p></div></section>
+<section class="line1">In one line: correlations among many shares or prices cannot be chosen freely: some combinations contradict each other. This paper finds a rewriting in which every list of numbers is allowed. Each list belongs to exactly one valid set of correlations, and a short procedure finds it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three swimmers and a box of sliders</h2>
+<p>Benedikta trained a water ballet of three. The organizers had sent a form: for each pair, say how closely they should move together. Plus one meant exactly alike, minus one meant exactly opposite.</p>
+<p>She wrote: Ines and Marta, almost alike. Marta and Pia, almost alike. Ines and Pia, almost opposite.</p>
+<p>They tried it on Monday. Marta followed Ines, then Pia, then swallowed a lot of water.</p>
+<p>“That can’t be swum,” said Pia. “If I’m like Marta and she’s like Ines, I can’t be the opposite of Ines.”</p>
+<p>With three swimmers one could still see it. The team for the gala had twenty, and 190 pairs on the form. Benedikta crossed out numbers for a week.</p>
+<p>Then her brother built a box with one slider per pair. The sliders had no plus one and no minus one. They ran as far as one liked in either direction. Inside, a small motor shifted a few hidden wheels until everything fitted.</p>
+<p>Whatever she set, a dance came out that could be swum. And each dance had just one setting.</p>
+<p>“And what does this slider mean, in meters?” asked Pia.</p>
+<p>“Hard to say,” said the brother. “It depends a little on the others.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Three swimmers</td><td>Three shares, prices or other quantities</td></tr>
+<tr><td>“Almost alike”, “almost opposite”</td><td>Correlations near 1 and near −1</td></tr>
+<tr><td>The dance that can’t be swum</td><td>A matrix that is not a valid correlation matrix</td></tr>
+<tr><td>The box with sliders</td><td>The new list of numbers, γ</td></tr>
+<tr><td>The motor and hidden wheels</td><td>The procedure that finds the diagonal</td></tr>
+<tr><td>“It depends a little on the others”</td><td>The new numbers are harder to interpret</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A choreographer decides how the swimmers move. Researchers estimate correlations from data and use the sliders to let them vary over time, for example from day to day on the stock market.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Correlation says how closely two things move together, from −1 to 1. With many things at once, one gets a table: a correlation matrix. But not every table is possible. If A moves with B and B with C, then A and C cannot be complete opposites.</p>
+<h3>What they did</h3><p>This is a nuisance in models where correlations change over time. After each step, one must make sure that the table is still possible.</p>
+<h3>What they found</h3><p>Archakov and Hansen take the matrix logarithm of the table and keep only the numbers off the diagonal. They prove that every list of such numbers fits exactly one valid table. Nothing has to be forbidden.</p>
+<h3>Why it matters</h3><p>For two variables the result is a well-known one, the Fisher transformation. The paper extends it to any number. The way back needs a computer, but only a few lines of code and few rounds.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors work with the matrix logarithm. It is to a table of numbers what the ordinary logarithm is to a number.</p>
+<p>The diagonal of a correlation matrix consists of ones. After taking the logarithm, the diagonal holds no new information, so it can be dropped.</p>
+<p>To show that nothing is lost, they prove that a certain step-by-step correction always leads to one and the same diagonal. That is a fixed-point argument.</p>
+<p>The key condition is that the matrix is non-singular: no variable may be an exact mix of the others.</p>
+<p>They then test the procedure on tables for 3 to 100 variables and on 50,000 random tables for each of three sizes.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new number for a pair = the entry for that pair in the logarithm of the correlation table</p>
+<p style="max-width:66ch;margin-bottom:24px">γ = off-diagonal entries of log C; for two variables γ = ½ log((1 + ρ) / (1 − ρ))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>C</td><td>Table of all correlations</td><td>190 pairs for 20 swimmers</td></tr>
+<tr><td>log</td><td>Matrix logarithm</td><td>Turns the table into one without forbidden values</td></tr>
+<tr><td>ρ</td><td>Correlation of two variables</td><td>Between −1 and 1</td></tr>
+<tr><td>γ</td><td>New number for a pair</td><td>Any value from minus to plus infinity</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example with two variables: a correlation of 0.5 becomes 0.55, one of 0.9 becomes 1.47, and one of 0.99 becomes 2.65. The number that matters is the range of γ: it has no ends, so a model cannot run off the edge.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How entangled are the estimates of two pairs?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Correlation between the estimates for neighboring pairs, in the authors’ example with true correlations of 0.9, 0.9 and 0.81.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual correlations</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.698</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New numbers γ</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13.9%"></i><span>0.097</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: every list of real numbers of the right length belongs to exactly one valid correlation matrix, and the other way round.</li>
+<li>The way back always works, whatever starting point one chooses. The number of rounds grows only with the logarithm of the number of variables.</li>
+<li>If correlations are close to 1, it takes longer: about five times as many rounds at 0.99 as at 0.5.</li>
+<li>The order of the variables does not matter. That is not so for the common Cholesky method.</li>
+<li>Estimates of the new numbers are only weakly tied to each other. In one example the link falls from 0.698 to 0.097.</li>
+<li>If all correlations are equal, all new numbers are equal too. Blocks of equal correlations also stay blocks.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For three or more variables, a single γ depends on all correlations and is harder to interpret.</li>
+<li>The good statistical behavior fades when the matrix comes close to singular.</li>
+<li>The variance of the estimates is no longer constant for more than two variables, unlike with Fisher’s transformation.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper supplies a tool. Whether it predicts markets better must be shown elsewhere.</li>
+<li>Some claims about small samples rest on simulations in a web appendix that we have not read.</li>
+<li>We read the main text of the December 2020 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two things move together, from −1 to 1.</dd>
+<dt style="font-weight:600">Correlation matrix</dt><dd style="margin:0 0 18px">A table of the correlations of all pairs.</dd>
+<dt style="font-weight:600">Covariance matrix</dt><dd style="margin:0 0 18px">The same, but including how strongly each thing varies.</dd>
+<dt style="font-weight:600">Positive definite</dt><dd style="margin:0 0 18px">The condition a table must meet to be possible.</dd>
+<dt style="font-weight:600">Matrix logarithm</dt><dd style="margin:0 0 18px">The logarithm carried over to tables of numbers.</dd>
+<dt style="font-weight:600">Fisher transformation</dt><dd style="margin:0 0 18px">A rewriting of a correlation that removes its limits.</dd>
+<dt style="font-weight:600">Fixed point</dt><dd style="margin:0 0 18px">A value that a step-by-step rule leaves unchanged.</dd>
+<dt style="font-weight:600">GARCH</dt><dd style="margin:0 0 18px">Models in which risk changes from day to day.</dd>
+<dt style="font-weight:600">Singular</dt><dd style="margin:0 0 18px">One variable is an exact mix of the others.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Archakov, I., & Hansen, P. R. (2021). A new parametrization of correlation matrices. Econometrica, 89(4), 1699–1715. https://doi.org/10.3982/ecta16910</div>
+<div class="cite" data-cite="bib">@article{archakov2021new,
+  author  = {Archakov, Ilya and Hansen, Peter Reinhard},
+  title   = {A New Parametrization of Correlation Matrices},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {4},
+  pages   = {1699--1715},
+  year    = {2021},
+  doi     = {10.3982/ecta16910}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16910" style="overflow-wrap:anywhere">10.3982/ecta16910</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one find what drives many series at once?</p><a href="../TA-0376/"><b>Quantile Factor Models</b></a><p style="font-size:17px;margin-top:4px">It looks for hidden forces behind many shares or prices. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can curves cross that must not cross?</p><a href="../TA-0373/"><b>Quantile and Probability Curves Without Crossing</b></a><p style="font-size:17px;margin-top:4px">Another case where estimates can come out impossible, and a cure. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
