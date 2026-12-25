@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching in Dynamic Imbalanced Markets | The Analogist</title>
+<meta name="description" content="Should a kidney exchange match people at once, or wait until more pairs have joined? Waiting sounds wise. The paper shows that in a large exchange, matching at once gives as many transplants and shorter waits.">
+<meta property="og:title" content="Matching in Dynamic Imbalanced Markets | The Analogist">
+<meta property="og:description" content="Should a kidney exchange match people at once, or wait until more pairs have joined? Waiting sounds wise. The paper shows that in a large exchange, matching at once gives as many transplants and shorter waits.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health</a>, A mathematical model of matching over time, and simulations with patient and donor pairs from a US kidney exchange</p><h1>Matching in Dynamic Imbalanced Markets</h1><p>Itai Ashlagi, Afshin Nikzad and Philipp Strack. <i>Review of Economic Studies</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac044" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0533</p></div></section>
+<section class="line1">In one line: should a kidney exchange match people at once, or wait until more pairs have joined? Waiting sounds wise. The paper shows that in a large exchange, matching at once gives as many transplants and shorter waits.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Tuesday at the language café</h2>
+<p>The library ran a language café, and Philippa kept the list. You came in, you found a partner, and off you went to practice.</p>
+<p>By six o’clock there were eleven names on it, all English speakers who wanted Italian.</p>
+<p>“They can’t help one another,” said Anders. “What are you waiting for?”</p>
+<p>“Italians.”</p>
+<p>“One has just come in. She’s by the coats.”</p>
+<p>“I know. But if I keep her here until the end of the month, there’ll be more people, and I can pair everybody better.”</p>
+<p>Anders counted the chairs. “Better how? There are eleven people here for her already.”</p>
+<p>“Some of them won’t suit her.”</p>
+<p>“One of eleven will.”</p>
+<p>Philippa turned her pencil. “And if a harder case walks in tomorrow?”</p>
+<p>“Then another Italian will walk in on Thursday. But if she sits by the coats till the thirtieth, she’ll go home. Then somebody on your list gets nobody.”</p>
+<p>A man near the window had put on his scarf and was reading the notices, the way people do before they leave.</p>
+<p>“Signora?” Philippa called across the room. “Do you mind gardening? He talks about nothing else.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Eleven English speakers</td><td>Pairs that are hard to match</td></tr>
+<tr><td>The Italian by the coats</td><td>A pair that is easy to match</td></tr>
+<tr><td>Pairing at the end of the month</td><td>Matching in batches, for example monthly</td></tr>
+<tr><td>Pairing at the door</td><td>Greedy matching</td></tr>
+<tr><td>The man with the scarf</td><td>A patient who leaves without a transplant</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A boring partner costs an hour. In kidney exchange, blood and tissue must fit, and waiting often means dialysis. The café also has just two groups, while real patients differ in many ways.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some patients have a relative who would give a kidney, but the kidney does not fit. Kidney exchanges solve this by swapping donors between two such pairs. New pairs arrive all the time, and some leave without a match.</p>
+<h3>What they did</h3><p>An exchange can match a pair the day it arrives. Or it can wait, so that more pairs are present and more swaps are possible. In the US, exchanges have moved to daily matching. Some people fear that this hurts patients who are hard to match.</p>
+<h3>What they found</h3><p>The authors build a model with pairs that are easy to match and pairs that are hard to match. Hard ones can only be matched with easy ones, and there are more of them.</p>
+<h3>Why it matters</h3><p>They prove that in a large exchange, matching at once is best for both groups. Hard pairs always pile up, so an easy pair finds a partner at the door. Simulations with real US pairs agree. Matching at once gives 1.8% more transplants than monthly matching and is 16 days faster.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>In the model, pairs arrive at random and leave at random. Any easy pair fits any hard pair with some fixed chance.</p>
+<p>The authors compare three rules: match at once, match in batches, and match a pair only when it is about to leave.</p>
+<p>The key assumption is that the chance of a fit does not shrink when the exchange grows. This differs from earlier work that favors waiting. The authors support it with data on 4,132 pairs: in a large pool, only about 8% have no possible partner.</p>
+<p>The simulations draw pairs from 1,364 real ones in the National Kidney Registry, 2007 to 2014. On average one pair arrives per day, and pairs leave after 360 days if nothing happens.</p>
+<p>As a check, the authors vary the size of the exchange from very small to four times the real one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average wait of hard pairs when matched at once = share of hard pairs without a partner × time until pairs leave</p>
+<p style="max-width:66ch;margin-bottom:24px">w = [ λ ÷ (1 + λ) ] × d</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w</td><td>Average days that a hard pair spends waiting</td><td>Time on Philippa’s list</td></tr>
+<tr><td>λ</td><td>How many more hard pairs than easy pairs arrive, relative to easy ones</td><td>Too many English speakers</td></tr>
+<tr><td>d</td><td>Average days until a pair leaves for other reasons</td><td>How long until the scarf goes on</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The authors set λ to 1.33 and d to 360 days. Then w is about 205 days. If the exchange matches a pair only when it is about to leave, the wait is the full 360 days, about 155 more.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Days until a match</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average days until matched, for pairs that get a match. Simulations with one new pair per day, from the 2019 version. The journal’s own difference between the first two is 16 days.</p>
+<div class="dbar"><span style="flex:0 0 9em">Match at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>92</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Match monthly</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>115</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Match when about to leave</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>198</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in a large exchange, matching at once leads to more matches and shorter waits than any other rule, for easy and for hard pairs.</li>
+<li>With real US pairs, matching at once gives 1.8% more transplants than monthly matching, and matches come 16 days sooner (numbers from the journal’s abstract).</li>
+<li>Matching only when a pair is about to leave gives about the same number of matches, 43.9% against 43.1% of pairs, but takes far longer (2019 version).</li>
+<li>A larger exchange helps a lot. In the 2019 version, the share matched rises from 28.3% to 43.1% when arrivals grow from one pair in ten days to one a day.</li>
+<li>So growth comes from more pairs joining. Making the same pairs wait does not replace it.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has swaps between two pairs only. Many exchanges also use longer chains that start with a donor who has no patient.</li>
+<li>It counts matches and not how good each match is.</li>
+<li>In practice some matches fail because of a refusal or a last blood test. The simulations leave this out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The proofs are about very large exchanges. For small ones we have only the simulations.</li>
+<li>We could read the full 2019 version on arXiv, not the final journal text. The journal’s abstract gives slightly different numbers (1.8% and 16 days, where the 2019 version had 1.6% and 23 days). The main result is the same.</li>
+<li>We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Kidney exchange</dt><dd style="margin:0 0 18px">Two patients swap donors, because each donor fits the other patient.</dd>
+<dt style="font-weight:600">Greedy matching</dt><dd style="margin:0 0 18px">Match as soon as a match is possible.</dd>
+<dt style="font-weight:600">Batching</dt><dd style="margin:0 0 18px">Collect people for some time and then match them together.</dd>
+<dt style="font-weight:600">Thick market</dt><dd style="margin:0 0 18px">A market with many people present at once.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">An effect of one person’s action on others who were not asked.</dd>
+<dt style="font-weight:600">Match rate</dt><dd style="margin:0 0 18px">The share of people who get a match.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Playing a process many times on a computer.</dd>
+<dt style="font-weight:600">Asymptotic</dt><dd style="margin:0 0 18px">True when the numbers become very large.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ashlagi, I., Nikzad, A., & Strack, P. (2023). Matching in dynamic imbalanced markets. Review of Economic Studies, 90(3), 1084–1124. https://doi.org/10.1093/restud/rdac044</div>
+<div class="cite" data-cite="bib">@article{ashlagi2023matching,
+  author  = {Ashlagi, Itai and Nikzad, Afshin and Strack, Philipp},
+  title   = {Matching in Dynamic Imbalanced Markets},
+  journal = {Review of Economic Studies},
+  volume  = {90},
+  number  = {3},
+  pages   = {1084--1124},
+  year    = {2023},
+  doi     = {10.1093/restud/rdac044}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac044" style="overflow-wrap:anywhere">10.1093/restud/rdac044</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do patients choose when a kidney is offered?</p><a href="../TA-0160/"><b>Equilibrium Allocations Under Alternative Waitlist Designs: Evidence From Deceased Donor Kidneys</b></a><p style="font-size:17px;margin-top:4px">It studies the waiting list for kidneys from donors who have died. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should a queue be run?</p><a href="../TA-0465/"><b>Optimal Queue Design</b></a><p style="font-size:17px;margin-top:4px">It asks who should wait, and what they should be told. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

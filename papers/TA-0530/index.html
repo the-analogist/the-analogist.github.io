@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic Revealed Preferences with Measurement Error | The Analogist</title>
+<meta name="description" content="Many studies say that most people do not choose in a consistent way. But the records of what people buy contain mistakes. When the test allows for such mistakes, much of the evidence against consistent choice goes away.">
+<meta property="og:title" content="Stochastic Revealed Preferences with Measurement Error | The Analogist">
+<meta property="og:description" content="Many studies say that most people do not choose in a consistent way. But the records of what people buy contain mistakes. When the test allows for such mistakes, much of the evidence against consistent choice goes away.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new statistical test of whether buyers choose sensibly, used on Spanish households and on a lab experiment</p><h1>Stochastic Revealed Preferences with Measurement Error</h1><p>Victor H. Aguiar and Nail Kashaev. <i>Review of Economic Studies</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdaa067" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0530</p></div></section>
+<section class="line1">In one line: many studies say that most people do not choose in a consistent way. But the records of what people buy contain mistakes. When the test allows for such mistakes, much of the evidence against consistent choice goes away.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Notes written on the tram</h2>
+<p>Irmela had the shopping notebooks of twelve lodgers on the table, and she was shaking her head.</p>
+<p>“Room four makes no sense,” she said. “In March tea is cheap, and he buys cocoa. In May cocoa is cheap, and he buys tea.”</p>
+<p>“Perhaps he likes things more when they’re dear,” said Kasimir.</p>
+<p>“Nobody does that. And look, it’s nearly all of them. Ten out of twelve.”</p>
+<p>Kasimir picked up a notebook and tilted it. The writing went uphill, then down. “Where do they write these?”</p>
+<p>“On the tram.”</p>
+<p>“So this might be a one. Or a seven.”</p>
+<p>“You can’t save everybody with bad handwriting,” said Irmela. “With enough slips, I can explain any shopping there is.”</p>
+<p>“Then let’s set a rule. Slips are allowed, but they mustn’t all go one way. On average the total has to be right.”</p>
+<p>She thought about it. “And if we still can’t make sense of them?”</p>
+<p>“Then it isn’t the tram.”</p>
+<p>They sharpened two pencils and began again with room four. It took a while. “A seven,” Irmela said at last, a little unwillingly. “If that’s a seven, he’s perfectly all right.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The shopping notebooks</td><td>Survey data on what households spend</td></tr>
+<tr><td>Tea when tea is dear</td><td>A choice that breaks the rules of consistent choice</td></tr>
+<tr><td>Writing on the tram</td><td>Measurement error</td></tr>
+<tr><td>On average the total must be right</td><td>The one condition the authors put on the errors</td></tr>
+<tr><td>“Then it isn’t the tram”</td><td>Rejecting the theory even after allowing for errors</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Irmela checks one lodger at a time. The new test cannot say which person is consistent. It only says whether the whole group could be, with errors that are right on average.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often assume that buyers know what they like and choose the best they can afford. This has consequences that can be checked in data on prices and purchases. Checks with real data often fail for most people.</p>
+<h3>What they did</h3><p>But the data are not exact. People forget what they bought, or misread a price on a screen. The usual check treats every small mistake as a sign of bad choice.</p>
+<h3>What they found</h3><p>The authors build a test that allows for mistakes. It does not need to know how the mistakes are spread. It only needs one fact about them, for example that total spending is right on average.</p>
+<h3>Why it matters</h3><p>They apply it twice. For people in Spain who live alone, the usual check fails 84%, but the new test finds no conflict with steady, consistent choice over time. For couples it still does. In a lab experiment only 13% pass the usual check, but small errors in reading prices are enough to explain this.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first data set follows 185 people who live alone and 2,004 couples in Spain, for four quarters each, between 1985 and 1997. It covers 17 groups of goods.</p>
+<p>The second is a known lab experiment with 154 people. Each made 50 choices about how to spend 100 tokens at given prices.</p>
+<p>The test asks: is there any set of true purchases that fits consistent choice and differs from the data only by allowed errors? The computer searches with random draws.</p>
+<p>The key assumption concerns the errors. For Spain, total spending must be right on average. The authors point to Danish and Swedish studies in which surveys matched official records. For the experiment, prices are read correctly on average.</p>
+<p>In simulations with consistent buyers and noisy data, the usual check wrongly failed them in 79.4% of cases.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gain from choice t over choice s ≥ value of money × extra cost of t at the prices of t</p>
+<p style="max-width:66ch;margin-bottom:24px">v<sub>t</sub> − v<sub>s</sub> ≥ (λ<sub>t</sub> / δ<sub>t</sub>) × p<sub>t</sub> · (c<sub>t</sub> − c<sub>s</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v</td><td>How good a basket is for the buyer</td><td>How much the lodger likes it</td></tr>
+<tr><td>c</td><td>True amounts bought: the note minus the slip</td><td>A one or a seven</td></tr>
+<tr><td>p</td><td>Prices in that period</td><td>Tea is cheap in March</td></tr>
+<tr><td>λ</td><td>What one more coin is worth to the buyer</td><td>Not in the story</td></tr>
+<tr><td>δ</td><td>Weight on a later period</td><td>Not in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The buyer is consistent if such numbers exist for every pair of periods. The test looks for errors that make this possible. For singles the p-value is 0.166, so consistent choice is not rejected. The equation is close to the one in the paper, with simpler price signs.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many fail the usual check</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of households or people whose recorded choices are not consistent, if errors are ignored.</p>
+<div class="dbar"><span style="flex:0 0 9em">Living alone, Spain</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84.3%"></i><span>84.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Couples, Spain</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89.8%"></i><span>89.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lab experiment</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>87%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with room for errors, the choices of people who live alone fit steady, consistent planning over time (p-value 0.166). The usual check fails 84.3% of them.</li>
+<li>For couples, the new test clearly rejects it, even with errors. So the test can say no.</li>
+<li>A model in which two partners with different tastes decide together is not rejected for couples.</li>
+<li>In the experiment, only 12.99% of people pass the usual check. If people may misread prices a little, consistent choice is not rejected.</li>
+<li>If their only mistake is an unsteady hand when they click, consistent choice is clearly rejected. So misread prices are the more likely source of error.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Data with errors cannot tell us how patient people are. The authors test the theory but do not measure this.</li>
+<li>The survey has only four quarters per household. More periods would make the test stronger.</li>
+<li>For Spain there is no official record to check the survey against. The authors rely on evidence from Denmark and Sweden.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Not rejected” is not the same as “proven”. Only 185 people live alone in the data, against 2,004 couples, so it is harder to find a conflict for them.</li>
+<li>The result depends on the condition that errors cancel out on average. If everyone leaves out the same purchases, it fails.</li>
+<li>We worked from the June 2020 version on arXiv, not from the final journal text, and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">Learning what people like from what they buy.</dd>
+<dt style="font-weight:600">Utility maximization</dt><dd style="margin:0 0 18px">The idea that people choose the best they can afford.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The gap between the recorded number and the true one.</dd>
+<dt style="font-weight:600">Exponential discounting</dt><dd style="margin:0 0 18px">Giving later periods less weight in a steady way, so plans do not change.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a special formula for tastes or errors.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">A small value means the data fit badly with the theory being tested.</dd>
+<dt style="font-weight:600">Trembling hand</dt><dd style="margin:0 0 18px">A small mistake when carrying out a choice.</dd>
+<dt style="font-weight:600">Rejection</dt><dd style="margin:0 0 18px">The conclusion that data and theory do not fit together.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Aguiar, V. H., & Kashaev, N. (2021). Stochastic revealed preferences with measurement error. Review of Economic Studies, 88(4), 2042–2093. https://doi.org/10.1093/restud/rdaa067</div>
+<div class="cite" data-cite="bib">@article{aguiar2021stochastic,
+  author  = {Aguiar, Victor H. and Kashaev, Nail},
+  title   = {Stochastic Revealed Preferences with Measurement Error},
+  journal = {Review of Economic Studies},
+  volume  = {88},
+  number  = {4},
+  pages   = {2042--2093},
+  year    = {2021},
+  doi     = {10.1093/restud/rdaa067}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdaa067" style="overflow-wrap:anywhere">10.1093/restud/rdaa067</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one set of tastes explain what thousands of homes buy?</p><a href="../TA-0398/"><b>Nonparametric Analysis of Random Utility Models</b></a><p style="font-size:17px;margin-top:4px">It tests a similar idea with many different UK households. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can we find a person’s tastes from their choices?</p><a href="../TA-0388/"><b>Recovering Preferences From Finite Data</b></a><p style="font-size:17px;margin-top:4px">It shows when choices are enough to recover them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
