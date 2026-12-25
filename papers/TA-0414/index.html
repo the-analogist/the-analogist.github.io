@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum Likelihood Estimation in Markov Regime-Switching Models With Covariate-Dependent Transition Probabilities | The Analogist</title>
+<meta name="description" content="Economies seem to switch between good and weak phases that nobody can see directly. Researchers ask which signs announce a switch. This paper shows when the usual method for this can be trusted, and when it misleads.">
+<meta property="og:title" content="Maximum Likelihood Estimation in Markov Regime-Switching Models With Covariate-Dependent Transition Probabilities | The Analogist">
+<meta property="og:description" content="Economies seem to switch between good and weak phases that nobody can see directly. Researchers ask which signs announce a switch. This paper shows when the usual method for this can be trusted, and when it misleads.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, simulations and United States data from 1954 to 2009</p><h1>Maximum Likelihood Estimation in Markov Regime-Switching Models With Covariate-Dependent Transition Probabilities</h1><p>Demian Pouzo, Zacharias Psaradakis and Martin Sola. <i>Econometrica</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17249" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0414</p></div></section>
+<section class="line1">In one line: economies seem to switch between good and weak phases that nobody can see directly. Researchers ask which signs announce a switch. This paper shows when the usual method for this can be trusted, and when it misleads.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The cellist upstairs</h2>
+<p>Above Mrs. Aas lived someone who played the cello. There were two kinds of weeks. In some the playing was loud and long, in others there were only a few scales. She had never been told why.</p>
+<p>“Resting or preparing,” she said to her brother. “Today I would say preparing. But I only hear the noise.”</p>
+<p>In the hall she had noticed something. When a gray envelope from the orchestra lay on the mat, the loud weeks often began soon after.</p>
+<p>She kept a list. On the left the noise of the evening, on the right a cross for an envelope.</p>
+<p>“So envelopes bring loud weeks,” said her brother.</p>
+<p>“That’s what I thought too. But look.” She pointed. “On the very evening the envelope comes it’s already louder. In the middle of a resting week. Perhaps from joy.”</p>
+<p>“Does that matter?”</p>
+<p>“I counted those evenings as the start of a loud week. Then the envelope looks far more powerful than it is.”</p>
+<p>She drew a third column, for evenings when both came together, and started counting anew.</p>
+<p>Upstairs somebody played a scale. Then came a long pause.</p>
+<p>“Resting,” said her brother.</p>
+<p>“Probably,” said Mrs. Aas.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Resting or preparing</td><td>Two hidden phases, called regimes</td></tr>
+<tr><td>The noise in the evening</td><td>What one observes, such as economic growth</td></tr>
+<tr><td>The gray envelope</td><td>A sign that may announce a switch</td></tr>
+<tr><td>Louder already that evening</td><td>Sign and growth move at the same time</td></tr>
+<tr><td>The third column</td><td>Modeling both together</td></tr>
+<tr><td>“Probably”</td><td>A phase is never certain, only likely</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mrs. Aas counts by hand. The method weighs all possible orders of phases by how likely they are, and does not have to decide on one.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Growth seems to follow different rules in good times and in weak ones. Since James Hamilton’s work of 1989, models with hidden phases have been popular. In newer ones the chance of a switch depends on a sign, such as interest rates.</p>
+<h3>What they did</h3><p>Such models are widely used. But it was hardly proved that the usual estimates and tests are right.</p>
+<h3>What they found</h3><p>Pouzo, Psaradakis and Sola supply the proof. With enough data the estimates come close to the truth, and their errors follow a bell curve. If the model is wrong, they come close to the nearest version of it.</p>
+<h3>Why it matters</h3><p>There is one warning. Many studies look at growth alone and treat the sign as given from outside. If both are hit by the same surprises, this gives wrong answers about the switches, and more data do not help.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has a small number of hidden phases. The chance of moving from one to another depends on the past values of what one observes.</p>
+<p>One chooses the numbers of the model that make the observed series most likely. Hidden phases are averaged out step by step.</p>
+<p>The core of the proof: what the phase was long ago hardly matters for today. So the errors behave almost as with independent data.</p>
+<p>Then the authors generate 1,000 artificial data sets per case, with known truth, and compare two ways of estimating.</p>
+<p>The key assumption: the number of phases is known, and every switch is always possible.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of staying in phase s = 1 ÷ (1 + e to the power of −(α<sub>s</sub> + β<sub>s</sub> × last value of the sign))</p>
+<p style="max-width:66ch;margin-bottom:24px">Pr(S<sub>t</sub> = s | Z<sub>t−1</sub> = z, S<sub>t−1</sub> = s) = [1 + exp(−α<sub>s</sub> − β<sub>s</sub> z)]<sup>−1</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>S<sub>t</sub></td><td>Hidden phase at time t</td><td>Resting or preparing</td></tr>
+<tr><td>Z<sub>t−1</sub></td><td>The sign one period earlier</td><td>The gray envelope</td></tr>
+<tr><td>α<sub>s</sub></td><td>How lasting phase s is in general</td><td>Resting weeks are long</td></tr>
+<tr><td>β<sub>s</sub></td><td>How strongly the sign acts</td><td>How much an envelope changes</td></tr>
+<tr><td>ρ</td><td>How much surprises in sign and outcome move together</td><td>Louder on the same evening</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β. For the weak phase and the interest rate spread the authors find α = 3.12 and β = −1.03. By our calculation, with a spread of zero a weak phase continues in the next quarter with 96% probability. With a spread of 3 points it is only about 51%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Error that does not go away</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average error in one number that says how the sign acts on switches (true value −0.5). Simulations in which sign and outcome move closely together. Usual method that looks only at the outcome.</p>
+<div class="dbar"><span style="flex:0 0 9em">200 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>+1.36</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">800 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>+0.84</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3,200 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57%"></i><span>+0.77</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3,200 periods, both together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>+0.01</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if the model is right, the estimates come close to the truth with enough data, and the usual tests and margins of error hold.</li>
+<li>If the model is wrong, the estimates approach the nearest model. The authors give a corrected formula for the margin of error for certain cases.</li>
+<li>In simulations it takes more than 200 periods until error rates are close to the promised 5%.</li>
+<li>Ignoring that sign and outcome move together can even turn the direction of the effect around. The true −0.5 becomes on average about +0.27 with 3,200 periods.</li>
+<li>In the United States a larger gap between long and short interest rates makes it less likely that a weak phase continues. Growing tax revenue makes it more likely that a good phase lasts.</li>
+<li>For tax revenue the two ways of estimating differ clearly. For interest rates they hardly do.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of phases must be known. If it is wrong, the theory does not hold.</li>
+<li>It is hard to say in general what the estimates mean if the model is wrong.</li>
+<li>A corrected margin of error does not help if the estimate itself is off.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data end in 2009. The page does not say whether the signs still work today.</li>
+<li>The example shows a link between signs and phases. It does not show that taxes or interest rates cause a turn.</li>
+<li>We read the main text of the December 2021 arXiv version and one table of the supplement, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regime</dt><dd style="margin:0 0 18px">A phase in which one set of rules holds.</dd>
+<dt style="font-weight:600">Markov chain</dt><dd style="margin:0 0 18px">A process in which the next step depends only on the present state.</dd>
+<dt style="font-weight:600">Hidden</dt><dd style="margin:0 0 18px">Not directly observable.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the numbers that make the data most likely.</dd>
+<dt style="font-weight:600">Consistency</dt><dd style="margin:0 0 18px">With more and more data the estimate comes as close as one likes to its target.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">The model is not quite right.</dd>
+<dt style="font-weight:600">Interest rate spread</dt><dd style="margin:0 0 18px">Here, the rate on 10-year government bonds minus the rate on 3-month bills.</dd>
+<dt style="font-weight:600">Leading indicator</dt><dd style="margin:0 0 18px">A figure that changes before the economy does.</dd>
+<dt style="font-weight:600">Exogenous</dt><dd style="margin:0 0 18px">Coming from outside, not hit by the same surprises.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Pouzo, D., Psaradakis, Z., & Sola, M. (2022). Maximum likelihood estimation in Markov regime-switching models with covariate-dependent transition probabilities. Econometrica, 90(4), 1681–1710. https://doi.org/10.3982/ecta17249</div>
+<div class="cite" data-cite="bib">@article{pouzo2022maximum,
+  author  = {Pouzo, Demian and Psaradakis, Zacharias and Sola, Martin},
+  title   = {Maximum Likelihood Estimation in {Markov} Regime-Switching Models With Covariate-Dependent Transition Probabilities},
+  journal = {Econometrica},
+  volume  = {90},
+  number  = {4},
+  pages   = {1681--1710},
+  year    = {2022},
+  doi     = {10.3982/ecta17249}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17249" style="overflow-wrap:anywhere">10.3982/ecta17249</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one follow a shock over time?</p><a href="../TA-0330/"><b>Double Robustness of Local Projections and Some Unpleasant VARithmetic</b></a><p style="font-size:17px;margin-top:4px">It compares the two usual methods for this. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do recessions leave behind?</p><a href="../TA-0030/"><b>The Long-Run Effects of Recessions on Education and Income</b></a><p style="font-size:17px;margin-top:4px">It looks at the long-run costs of weak phases. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
