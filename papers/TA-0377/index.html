@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation Based on Nearest Neighbor Matching | The Analogist</title>
+<meta name="description" content="To see whether something works, researchers often compare each person who got it with similar people who did not. How many look-alikes should they use? This paper proves that the number should grow with the data. Then a simple old method becomes as precise as the best modern ones.">
+<meta property="og:title" content="Estimation Based on Nearest Neighbor Matching | The Analogist">
+<meta property="og:description" content="To see whether something works, researchers often compare each person who got it with similar people who did not. How many look-alikes should they use? This paper proves that the number should grow with the data. Then a simple old method becomes as precise as the best modern ones.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof</p><h1>Estimation Based on Nearest Neighbor Matching: From Density Ratio to Average Treatment Effect</h1><p>Zhexiao Lin, Peng Ding and Fang Han. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta20598" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0377</p></div></section>
+<section class="line1">In one line: to see whether something works, researchers often compare each person who got it with similar people who did not. How many look-alikes should they use? This paper proves that the number should grow with the data. Then a simple old method becomes as precise as the best modern ones.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Flowers on the dashboard</h2>
+<p>Some taxi drivers in Norrby had put a small vase of flowers on the dashboard, and they said it brought tips. Dagny from dispatch wanted to know.</p>
+<p>For each driver with flowers she looked for the most similar one without: same shift, same district, about the same age. Then she compared the tips.</p>
+<p>By Wednesday, old Birger was fed up. “Why is it always me?”</p>
+<p>She looked at her list. Eleven tally marks stood next to his name. Birger was nearly the only one on nights who had no flowers. If he had a bad week, the flowers looked splendid.</p>
+<p>So she took the three most similar drivers for each one, not one. The firm next door had two thousand taxis and lent her its books. Now she could take twenty and they were still very much alike.</p>
+<p>What was left she corrected. Birger drove an hour less than the others, so she added an hour’s tips.</p>
+<p>But it was the tally marks she kept looking at. Birger had many, because on nights nearly everyone had flowers. The airport drivers had hardly any, because out there almost nobody did. She had never asked anyone who likes to buy flowers. It was all there in the margin.</p>
+<p>“And do they bring tips?” asked Birger.</p>
+<p>“Give me until Friday.”</p>
+<p>On Friday there were tulips in his cab.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Drivers with and without flowers</td><td>People with and without a treatment</td></tr>
+<tr><td>The most similar drivers</td><td>Nearest neighbors</td></tr>
+<tr><td>One, three or twenty of them</td><td>The number of matches M</td></tr>
+<tr><td>The tally marks beside a name</td><td>How often someone is used as a match</td></tr>
+<tr><td>Many marks on nights</td><td>Such people are common in the other group</td></tr>
+<tr><td>The added hour of tips</td><td>Correction with a model of the outcome</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Dagny can only compare what is in her books. If friendly people buy flowers, she does not see it, and more matches do not help. The paper assumes that no such hidden difference exists.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Matching is popular because everyone understands it: compare like with like. The theory so far kept the number of look-alikes fixed, for example at one or three. Then the result stays less precise than it could be.</p>
+<h3>What they did</h3><p>The authors let this number grow with the size of the data. They study a simple count: how often is each person used as a match?</p>
+<h3>What they found</h3><p>This count, divided by the number of matches, shows how much more common such people are in the other group. With it, corrected matching turns out to be a method of the modern kind. It is right if either one of two models is right. If both are good enough, no regular method is more precise in large samples.</p>
+<h3>Why it matters</h3><p>Researchers get a reason to use more than a handful of matches when the data are large. And they learn that an old tool and a new one are closely related.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are two groups, with and without treatment. For every person the method finds the M most similar people in the other group and uses their average result as the missing one. A correction with a model of the outcome follows, as proposed by Abadie and Imbens in 2011.</p>
+<p>The authors rewrite this estimate. It has the same form as so-called doubly robust methods, which need the chance of getting the treatment. In matching nobody estimates this chance. The count does it on the side.</p>
+<p>They then prove how fast the count gets close to the truth, and that no other method can be faster for this class of problems. With M growing at the right speed, the errors from too few and too many matches are in balance.</p>
+<p>Three conditions carry the result. Nothing hidden differs between the groups. Every kind of person has a chance to be in either group. And similar people are similarly common. Researchers must argue for the first one in each study.</p>
+<p>The main text has no data example and no simulation. Everything is proved for large samples.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">estimated effect = model’s forecast of the effect + average over all people of (1 + matches used ÷ M) × the model’s miss, added for the treated and subtracted for the others</p>
+<p style="max-width:66ch;margin-bottom:24px">τ̂ = τ̂<sub>reg</sub> + (1/n) · [ Σ<sub>treated</sub> (1 + K<sub>i</sub>/M) · R<sub>i</sub> − Σ<sub>untreated</sub> (1 + K<sub>i</sub>/M) · R<sub>i</sub> ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>M</td><td>Number of matches per person</td><td>3 drivers</td></tr>
+<tr><td>K<sub>i</sub></td><td>How often person i is used as a match</td><td>Birger: 11 marks</td></tr>
+<tr><td>K<sub>i</sub>/M</td><td>How much more common such people are in the other group</td><td>11 ÷ 3, about 3.7 with flowers for each one without</td></tr>
+<tr><td>R<sub>i</sub></td><td>Real result minus the model’s forecast</td><td>2 more in tips than expected</td></tr>
+<tr><td>τ̂<sub>reg</sub></td><td>Effect according to the model alone</td><td>5 more in tips per shift</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The formula is shortened, and the numbers are ours. Birger counts with weight 1 + 3.7 = 4.7, because he stands in for many night drivers. The number that matters is K/M. The larger M is, the calmer it gets. But if M is too large, the matches are no longer alike.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>One count, two uses: what does K/M say?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our example of three untreated people with M = 10. The count K/M estimates how many treated people there are of this kind for each untreated one.</p>
+<div class="dbar"><span style="flex:0 0 9em">Used 30 times</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3 to 1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Used 10 times</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33.3%"></i><span>1 to 1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Used 2 times</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6.7%"></i><span>1 to 5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if the number of matches grows at the right speed, bias-corrected matching reaches the best precision possible in large samples.</li>
+<li>It is doubly robust. It hits the right effect if either the matching part or the model of the outcome is right.</li>
+<li>The count K/M estimates how common a type of person is in one group against the other. It does so as fast as any method can.</li>
+<li>If people are compared on a single trait, matching without any correction is enough.</li>
+<li>The estimate is quick to compute. With few matches the time grows only a little faster than the size of the data.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The theory says how fast M should grow, but a constant in front of it stays open.</li>
+<li>The strongest results use a version in which the data are split into parts. Without splitting, stricter conditions are needed.</li>
+<li>The conditions on the outcome model get stricter with the number of traits.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There is no test with real data in the main text. How much is gained with a few hundred people is not shown.</li>
+<li>More matches do not cure hidden differences between the groups.</li>
+<li>We read the main text of the arXiv version of December 2021, not the proofs. It may differ in places from the published article.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Comparing each person with similar people from the other group.</dd>
+<dt style="font-weight:600">Nearest neighbor</dt><dd style="margin:0 0 18px">The person who is most similar in the measured traits.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">How much a treatment changes the result on average.</dd>
+<dt style="font-weight:600">Density ratio</dt><dd style="margin:0 0 18px">How common a type of person is in one group against another.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance that a person with certain traits gets the treatment.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Right as soon as one of two models is right.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always goes in the same direction.</dd>
+<dt style="font-weight:600">Efficiency</dt><dd style="margin:0 0 18px">Reaching the best precision that the data allow.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lin, Z., Ding, P., & Han, F. (2023). Estimation based on nearest neighbor matching: From density ratio to average treatment effect. Econometrica, 91(6), 2187–2217. https://doi.org/10.3982/ecta20598</div>
+<div class="cite" data-cite="bib">@article{lin2023estimation,
+  author  = {Lin, Zhexiao and Ding, Peng and Han, Fang},
+  title   = {Estimation Based on Nearest Neighbor Matching: From Density Ratio to Average Treatment Effect},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {6},
+  pages   = {2187--2217},
+  year    = {2023},
+  doi     = {10.3982/ecta20598}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta20598" style="overflow-wrap:anywhere">10.3982/ecta20598</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can one compare like with like?</p><a href="../TA-0246/"><b>Estimating Average Treatment Effects: Supplementary Analyses and Remaining Challenges</b></a><p style="font-size:17px;margin-top:4px">The same goal with weights in place of matches. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a computer picks the traits?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">The modern method that matching turns out to resemble. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
