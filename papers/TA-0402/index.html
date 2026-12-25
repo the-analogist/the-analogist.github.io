@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“Near” Weighted Utilitarian Characterizations of Pareto Optima | The Analogist</title>
+<meta name="description" content="A plan wastes nothing if nobody can gain without somebody losing. This paper shows that all such plans can be found by adding up people’s well-being in rounds: first for some, then, among the ties, for more, until everyone has counted.">
+<meta property="og:title" content="“Near” Weighted Utilitarian Characterizations of Pareto Optima | The Analogist">
+<meta property="og:description" content="A plan wastes nothing if nobody can gain without somebody losing. This paper shows that all such plans can be found by adding up people’s well-being in rounds: first for some, then, among the ties, for more, until everyone has counted.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof; no data</p><h1>“Near” Weighted Utilitarian Characterizations of Pareto Optima</h1><p>Yeon-Koo Che, Jinwoo Kim, Fuhito Kojima and Christopher Thomas Ryan. <i>Econometrica</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta18930" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0402</p></div></section>
+<section class="line1">In one line: a plan wastes nothing if nobody can gain without somebody losing. This paper shows that all such plans can be found by adding up people’s well-being in rounds: first for some, then, among the ties, for more, until everyone has counted.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Aunt Berta wants to sit by the water</h2>
+<p>Five people, one bus, one Sunday. It was Aunt Berta’s birthday, so her wish came first.</p>
+<p>“I want to sit by the water,” she said. “Everything else is all the same to me.”</p>
+<p>Uncle Ruben wrote it down. “Then we’re finished. North shore. There’s water.”</p>
+<p>“There’s also a trash dump,” said Mila. “On the south shore there’s a café.”</p>
+<p>“It’s Berta’s day.”</p>
+<p>“And Berta sits by the water both ways. Ask her.”</p>
+<p>Berta nodded. It made no difference to her. So the others were asked among the places by the water, and the cake lovers won over the dump without anyone objecting.</p>
+<p>“Next time let’s do it more simply,” said Ruben. “We count all wishes at once, and Berta’s counts ten times.”</p>
+<p>Mila thought about it. “Then we may end up at the castle with the really good cake, and Berta sees the water from far away. Just because four of us like cake very much.”</p>
+<p>“A hundred times, then.”</p>
+<p>“There might still be a better castle. No. First her. Then us, but only where it’s all the same to her.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Berta’s wish first</td><td>Round one: only some people have weight</td></tr>
+<tr><td>All places by the water</td><td>The ties that remain after round one</td></tr>
+<tr><td>The others are asked</td><td>Round two: everyone has weight</td></tr>
+<tr><td>North shore with the dump</td><td>Best for some, but wasteful</td></tr>
+<tr><td>“Counts ten times”</td><td>One sum with ordinary weights</td></tr>
+<tr><td>First her, then us</td><td>An infinitely larger weight</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The method does not say that Berta should come first. It says that every plan without waste fits some order and some weights. Which plan is fair remains open.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists call a plan Pareto optimal if nobody can be made better off without harming someone. They also like to add up well-being, with a weight for each person. How do these two ideas fit together?</p>
+<h3>What they did</h3><p>Not quite, as has long been known. If some people get a weight of zero, the sum can pick wasteful plans. If all weights are above zero, some good plans are never picked.</p>
+<h3>What they found</h3><p>Che, Kim, Kojima and Ryan close the gap. They add up in rounds. In each round more people get a weight, and only the ties of the previous round stay in play. In the last round everyone counts. This finds exactly the plans without waste.</p>
+<h3>Why it matters</h3><p>The same can be done in one step, with weights that are infinitely small for some people. The method drops only one property of the ordinary sum, and only in part.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors look at all combinations of well-being a group can reach. They assume that a mixture of two reachable combinations is reachable as well.</p>
+<p>Geometrically, plans without waste lie on flat pieces or corners at the edge of this set. Some corners cannot be touched by a single straight line in the right way. In several steps, they can.</p>
+<p>That several steps are enough was known in geometry. New is the proof that the weights never have to be negative and that in the end all are positive.</p>
+<p>In a second part they ask which principles lead to this way of ranking. They need three: more for someone and less for nobody is better, the ranking survives rescaling, and small changes for at least one person do not flip it.</p>
+<p>The key assumption is the one about mixtures. If plans may be drawn by lot, it often holds.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a plan = sum of round one + tiny number × sum of round two + tiny number squared × sum of round three …</p>
+<p style="max-width:66ch;margin-bottom:24px">W(u) = φ<sup>1</sup>·u + ε φ<sup>2</sup>·u + ε<sup>2</sup> φ<sup>3</sup>·u + …</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u</td><td>Well-being of all people under a plan</td><td>How much Berta, Mila and Ruben enjoy it</td></tr>
+<tr><td>φ<sup>1</sup>, φ<sup>2</sup>, …</td><td>Weights in each round</td><td>First Berta, then all</td></tr>
+<tr><td>φ·u</td><td>Weighted sum of well-being</td><td>Counting the wishes</td></tr>
+<tr><td>ε</td><td>A number above zero but smaller than any ordinary number</td><td>“Only where it’s all the same to her”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example with two people. Round one counts only the first, round two both. Plan A gives (1, 1), plan B gives (1, ½). The first round ends in a tie. In the second, A has 2 and B has 1½, so A wins. A plan with (0.99, 5) would still lose, because no gain in round two makes up for a loss in round one. The number that matters is ε: every ordinary number, however small, is larger.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a plan is without waste exactly if it wins in a sequence of rounds in which more and more people count, and all count at the end.</li>
+<li>There are never more rounds than people.</li>
+<li>The same plans are found in a single step if the weights of some people may be infinitely small compared with those of others.</li>
+<li>The ranking behind it meets the same principles as the ordinary weighted sum, except that one of them, continuity, holds in a weaker form.</li>
+<li>The plans can also be seen as the result of negotiations in rounds, in which each round adds people to the table.</li>
+<li>A single function without infinitely small numbers also works, but it is no longer a plain sum, and the authors know of no natural principles behind it.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof covers finitely many people. For infinitely many the authors expect difficulties.</li>
+<li>The set of reachable combinations must have no dents.</li>
+<li>The rounds assume that people’s wishes are known. If not, some might misstate them.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A plan without waste can be very unequal. The paper does not judge this.</li>
+<li>Finding the right order and weights for a given plan can be laborious in practice.</li>
+<li>We read the main text of the March 2023 arXiv version, not the proofs in the appendices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Pareto optimal</dt><dd style="margin:0 0 18px">Nobody can gain without someone losing.</dd>
+<dt style="font-weight:600">Utility</dt><dd style="margin:0 0 18px">A number for well-being.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">How much a person counts in the sum.</dd>
+<dt style="font-weight:600">Utilitarian</dt><dd style="margin:0 0 18px">Judging a plan by the sum of well-being.</dd>
+<dt style="font-weight:600">Convex</dt><dd style="margin:0 0 18px">Without dents: every mixture is included.</dd>
+<dt style="font-weight:600">Hyperreal numbers</dt><dd style="margin:0 0 18px">Ordinary numbers plus infinitely small and infinitely large ones.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A principle one starts from.</dd>
+<dt style="font-weight:600">Continuity</dt><dd style="margin:0 0 18px">Small changes do not flip the ranking.</dd>
+<dt style="font-weight:600">Serial dictatorship</dt><dd style="margin:0 0 18px">People choose one after another in a fixed order.</dd>
+<dt style="font-weight:600">Nash bargaining</dt><dd style="margin:0 0 18px">A rule for dividing the gains of an agreement.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Che, Y.-K., Kim, J., Kojima, F., & Ryan, C. T. (2024). “Near” weighted utilitarian characterizations of Pareto optima. Econometrica, 92(1), 141–165. https://doi.org/10.3982/ecta18930</div>
+<div class="cite" data-cite="bib">@article{che2024near,
+  author  = {Che, Yeon-Koo and Kim, Jinwoo and Kojima, Fuhito and Ryan, Christopher Thomas},
+  title   = {“Near” Weighted Utilitarian Characterizations of {Pareto} Optima},
+  journal = {Econometrica},
+  volume  = {92},
+  number  = {1},
+  pages   = {141--165},
+  year    = {2024},
+  doi     = {10.3982/ecta18930}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta18930" style="overflow-wrap:anywhere">10.3982/ecta18930</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whose well-being should count for more?</p><a href="../TA-0269/"><b>Generalized Social Marginal Welfare Weights Imply Inconsistent Comparisons of Tax Policies</b></a><p style="font-size:17px;margin-top:4px">It works with weights for different people. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should a group choose by lot?</p><a href="../TA-0353/"><b>Consistent Probabilistic Social Choice</b></a><p style="font-size:17px;margin-top:4px">It asks which rules for group decisions are sensible. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
