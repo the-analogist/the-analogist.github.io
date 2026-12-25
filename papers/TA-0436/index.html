@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating Marginal Policy Changes and the Average Effect of Treatment for Individuals at the Margin | The Analogist</title>
+<meta name="description" content="A small cut in tuition brings a few more people to college. What do they gain? This paper shows how to find out, and that the answer depends on how the cut is made.">
+<meta property="og:title" content="Evaluating Marginal Policy Changes and the Average Effect of Treatment for Individuals at the Margin | The Analogist">
+<meta property="og:description" content="A small cut in tuition brings a few more people to college. What do they gain? This paper shows how to find out, and that the answer depends on how the cut is made.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Mathematical proof and wage data on white men from the United States National Longitudinal Survey of Youth</p><h1>Evaluating Marginal Policy Changes and the Average Effect of Treatment for Individuals at the Margin</h1><p>Pedro Carneiro, James J. Heckman and Edward Vytlacil. <i>Econometrica</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta7089" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0436</p></div></section>
+<section class="line1">In one line: a small cut in tuition brings a few more people to college. What do they gain? This paper shows how to find out, and that the answer depends on how the cut is made.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who comes when the course gets cheaper?</h2>
+<p>The baker gave a bread course every spring. Afterward she asked those who had come how much they now saved in a year by baking at home. On average it was ninety crowns.</p>
+<p>“Then let’s make it five crowns cheaper,” said her husband. “More will come, and they’ll each save ninety.”</p>
+<p>“They won’t. Those who save ninety are here already. They have big families and a good oven. They’d come even if it cost double.”</p>
+<p>“And the others?”</p>
+<p>“Most of them won’t come for five crowns less either. It’s about the few who are just hesitating. Ask Ruth, for instance. She lives alone and has a small stove.”</p>
+<p>He asked around among those who hesitated. “Thirty crowns, more or less.”</p>
+<p>“You see.”</p>
+<p>“And if we leave the price and send a cart to the upper village instead?”</p>
+<p>“Then other people will be hesitating. Up there they have the big ovens, but it’s a long way.”</p>
+<p>He asked there as well, and came back late. “Sixty.”</p>
+<p>The baker wrote three numbers on the flour sack, ninety, thirty and sixty. “And which is the real one?”</p>
+<p>“That depends on what we want to do,” he said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Bread course</td><td>College</td></tr>
+<tr><td>Savings per year</td><td>Gain in wages</td></tr>
+<tr><td>Those who come anyway</td><td>People far from the margin</td></tr>
+<tr><td>Those who hesitate</td><td>People at the margin</td></tr>
+<tr><td>Five crowns cheaper</td><td>A small cut in tuition</td></tr>
+<tr><td>A cart to the upper village</td><td>Another small policy change</td></tr>
+<tr><td>Thirty and sixty</td><td>Marginal policy effects</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The baker can ask people what they would save. In the data one sees only what each person did. The effect must be worked out by comparing people with different chances of attending.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many studies ask what college brings on average. But a small policy change reaches neither everyone nor the average person. It reaches those who are undecided.</p>
+<h3>What they did</h3><p>The average effect for all is hard to find. For that, the data must contain people who would almost certainly go to college and others who almost certainly would not.</p>
+<h3>What they found</h3><p>Carneiro, Heckman and Vytlacil show that the effect of a small change needs much less. It is enough that something continuous, such as the distance to a college, shifts the decision. The effect equals the average gain of those who are just undecided.</p>
+<h3>Why it matters</h3><p>Who is undecided depends on the kind of change. For white men in the United States the gain per year of college is about 13% for one kind of small change and about 9% for another.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each person has a chance of attending that depends on observed things such as tuition. There is also a hidden reluctance.</p>
+<p>The marginal treatment effect is the average gain at each level of this reluctance. It is found from how wages change when the chance rises a little.</p>
+<p>Every policy effect is a weighted average of these gains. A small change puts weight only where people were observed.</p>
+<p>In the data the chance of attending lies between 0.1 and 0.93 after trimming. The effects are divided by four to give one year of college.</p>
+<p>The key assumption: what shifts the decision has no influence of its own on wages, and the reluctance points in the same direction for everyone.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect of a small change = average of gains, weighted by how many people at each level are just undecided</p>
+<p style="max-width:66ch;margin-bottom:24px">MPRTE = ∫<sub>0</sub><sup>1</sup> MTE(u) ω(u) du</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>MPRTE</td><td>Effect of a small policy change per additional participant</td><td>Thirty or sixty crowns</td></tr>
+<tr><td>MTE(u)</td><td>Average gain at reluctance u</td><td>Savings of someone who hesitates at that point</td></tr>
+<tr><td>u</td><td>Hidden reluctance from 0 to 1</td><td>How little someone wants to come</td></tr>
+<tr><td>ω(u)</td><td>Weight, set by the kind of change</td><td>Who is just hesitating</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters depends on ω. If everyone’s chance rises by the same amount, the yearly gain is 0.1296 in the log of wages. If it rises by the same percentage, it is 0.0880, because more reluctant people then count more.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px">Gain per year of college for people at the margin, by kind of small change (in log wages).</p>
+<div class="dbar"><span style="flex:0 0 9em">Same step for all in the chance</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.1296</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Same step in a cause</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>0.1274</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Same percentage in the chance</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>0.0880</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the effect of a small change equals the average effect for people who are just undecided. Each kind of change has its own group of undecided people.</li>
+<li>The effect can be found without extreme cases in the data. For the average effect on everyone such cases are needed.</li>
+<li>It can also be estimated with the usual precision, where four times as much data halves the error. For the average effect this is not possible in general.</li>
+<li>For college the three estimates are 0.1296, 0.1274 and 0.0880 per year.</li>
+<li>The gain is smaller for people who are more reluctant.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Changes that affect wages in the whole economy are left out, such as when many more graduates look for work.</li>
+<li>The theory applies to small changes. For large reforms the harder conditions return.</li>
+<li>No error ranges are given for the three estimates in this paper.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The sample contains only white men of one generation. For others the gains may differ.</li>
+<li>In the manuscript the main text swaps the numbers 0.1296 and 0.0880 between two cases. We follow the figure note, which fits the authors’ own explanation.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Marginal</dt><dd style="margin:0 0 18px">Concerning the next small step.</dd>
+<dt style="font-weight:600">Marginal treatment effect</dt><dd style="margin:0 0 18px">The average gain for people at a given level of hidden reluctance.</dd>
+<dt style="font-weight:600">Policy relevant treatment effect</dt><dd style="margin:0 0 18px">The average gain per person brought in by a certain policy.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that shifts the decision but not the outcome directly.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The average gain over everyone.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">The data can be explained by only one answer.</dd>
+<dt style="font-weight:600">Support</dt><dd style="margin:0 0 18px">The range of values that occur in the data.</dd>
+<dt style="font-weight:600">Log wage</dt><dd style="margin:0 0 18px">A scale on which a step of 0.10 is about 10%.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Carneiro, P., Heckman, J. J., & Vytlacil, E. (2010). Evaluating marginal policy changes and the average effect of treatment for individuals at the margin. Econometrica, 78(1), 377–394. https://doi.org/10.3982/ecta7089</div>
+<div class="cite" data-cite="bib">@article{carneiro2010evaluating,
+  author  = {Carneiro, Pedro and Heckman, James J. and Vytlacil, Edward},
+  title   = {Evaluating Marginal Policy Changes and the Average Effect of Treatment for Individuals at the Margin},
+  journal = {Econometrica},
+  volume  = {78},
+  number  = {1},
+  pages   = {377--394},
+  year    = {2010},
+  doi     = {10.3982/ecta7089}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta7089" style="overflow-wrap:anywhere">10.3982/ecta7089</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How large are the gains for different people?</p><a href="../TA-0173/"><b>Estimating Marginal Returns to Education</b></a><p style="font-size:17px;margin-top:4px">It estimates them for the same question in more detail. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Two methods, one answer?</p><a href="../TA-0385/"><b>On Heckits, LATE, and Numerical Equivalence</b></a><p style="font-size:17px;margin-top:4px">It compares two ways of allowing for self-selection. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
