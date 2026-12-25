@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrumental variable estimation with heteroskedasticity and many instruments | The Analogist</title>
+<meta name="description" content="Researchers use outside pushes, called instruments, to separate cause from coincidence. With many weak pushes and uneven noise, common methods go badly wrong. This paper repairs them with a small trick: never let a person’s own data predict that same person.">
+<meta property="og:title" content="Instrumental variable estimation with heteroskedasticity and many instruments | The Analogist">
+<meta property="og:description" content="Researchers use outside pushes, called instruments, to separate cause from coincidence. With many weak pushes and uneven noise, common methods go badly wrong. This paper repairs them with a small trick: never let a person’s own data predict that same person.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How can too much help spoil an estimate?</p><h1>Instrumental variable estimation with heteroskedasticity and many instruments</h1><p>Jerry A. Hausman, Whitney K. Newey, Tiemen Woutersen, John C. Chao and Norman R. Swanson. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/07/01/Instrumental-variable-estimation-with-heteroskedasticity-and-many-instruments" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0993</p></div></section>
+<section class="line1">In one line: researchers use outside pushes, called instruments, to separate cause from coincidence. With many weak pushes and uneven noise, common methods go badly wrong. This paper repairs them with a small trick: never let a person’s own data predict that same person.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The badminton groups</h2>
+<p>Volkmar trains the badminton club. He wants to know if longer practice wins more matches.</p>
+<p>He can’t just compare the children. The keen ones stay longer and also try harder.</p>
+<p>So he uses the groups. Who goes into which group was drawn by lot. The Tuesday group gets the hall for three hours, the Thursday group for one. For each child he writes down how long the whole group practices on average. That number says nothing about how keen the child is.</p>
+<p>With two groups of forty this works well.</p>
+<p>Then the club splits into thirty groups. “Even better,” says Volkmar. “More to compare.”</p>
+<p>Fenja looks at his list. “My group is me and Theda,” she says.</p>
+<p>“So?”</p>
+<p>“So half of my group’s average is me.”</p>
+<p>Volkmar puts down his pencil. Fenja always stays until the lights go out, and it’s all in that number. The keenness has come back in through the side door.</p>
+<p>“Then we’ll leave you out,” he says at last. Next to Fenja’s name he writes only how long Theda practices. Next to Theda’s he writes only Fenja’s hours.</p>
+<p>It takes him the whole evening. “My number is smaller now,” says Fenja.</p>
+<p>“It’s Theda’s,” says Volkmar.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Hours of practice</td><td>The cause being studied</td></tr>
+<tr><td>Keenness</td><td>The hidden trait that spoils a simple comparison</td></tr>
+<tr><td>The groups drawn by lot</td><td>The instruments</td></tr>
+<tr><td>Thirty small groups</td><td>Many instruments, each a weak help</td></tr>
+<tr><td>Fenja inside her own average</td><td>A person’s own noise in their own prediction</td></tr>
+<tr><td>Leaving Fenja out</td><td>The jackknife</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Volkmar has only one repair to make. The paper starts from a finer method, LIML, which can cope with small groups as long as the noise is equally strong for all. It fails when some people’s results jump about more than others’. The repair is for that case. And if the groups hardly differ at all in hall time, nothing helps.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To find a cause, researchers often look for something like a lottery that pushes people a little. If they have many such pushes, each prediction leans partly on the person’s own data. The hidden trouble they wanted to remove slips back in.</p>
+<h3>What they did</h3><p>Jerry Hausman, Whitney Newey and three co-authors take two known methods, LIML and Fuller’s version of it, and remove every person’s own term. They call the results HLIM and HFUL. They also give a formula for the margin of error that allows for many instruments and uneven noise.</p>
+<h3>What they found</h3><p>In 20,000 computer trials with uneven noise and 30 instruments, the usual LIML was off by about 1.04 below the truth. HFUL was off by 0.03. LIML’s results were also spread more than ten times as wide. With even noise, HFUL lost almost nothing.</p>
+<h3>Why it matters</h3><p>Uneven noise is normal in data on people. The paper’s advice is to use HFUL whenever there are many instruments.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper proves results for growing samples in which the number of instruments may grow too.</p>
+<p>Trials: 800 observations each, with 2, 10 or 30 instruments, weak or stronger pushes, and even or uneven noise. Each case is run 20,000 times.</p>
+<p>HFUL is compared with LIML, Fuller, HLIM, JIVE (an older leave-one-out method) and CUE (a method that fits its own weights).</p>
+<p>Key assumption: observations are independent, and the instruments together carry enough push. The method does not cover extremely weak ones.</p>
+<p>Check: how often a test at the 5 percent level raises a false alarm. For HFUL it stays between about 2 and 6 percent.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choose δ so that this ratio is smallest: matches between different people’s leftovers, divided by all squared leftovers</p>
+<p style="max-width:66ch;margin-bottom:24px">Q(δ) = Σ<sub>i≠j</sub> u<sub>i</sub>(δ) P<sub>ij</sub> u<sub>j</sub>(δ) / Σ<sub>i</sub> u<sub>i</sub>(δ)<sup>2</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>δ</td><td>The effect we want</td><td>How much an hour of practice helps</td></tr>
+<tr><td>u<sub>i</sub>(δ)</td><td>What is left of person i’s result if the effect is δ</td><td>Wins not due to practice</td></tr>
+<tr><td>P<sub>ij</sub></td><td>How closely the instruments tie i and j</td><td>Being in the same group</td></tr>
+<tr><td>i ≠ j</td><td>Never pair a person with themselves</td><td>Leaving Fenja out</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The only change from LIML is “i ≠ j” in the top sum. HFUL adds a small correction that keeps results from flying far off. We renamed the symbols slightly.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide the results are spread</h2>
+<p style="max-width:66ch;margin-bottom:18px">Distance between the 5th and 95th percentile. Uneven noise, 30 instruments, stronger pushes.</p>
+<div class="dbar"><span style="flex:0 0 9em">LIML</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>18.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">CUE</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>3.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">HLIM</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>1.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">JIVE</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>1.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">HFUL</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>1.6</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: leaving out each person’s own term makes the estimate reliable with many instruments and uneven noise.</li>
+<li>With uneven noise and 30 instruments, the middle result missed the truth by −1.038 for LIML and 0.027 for HFUL.</li>
+<li>With even noise HFUL is nearly as good as LIML. Its spread was even a bit smaller, 0.913 against 0.961.</li>
+<li>False alarms at the 5 percent level: 12.8 percent for LIML and 5.1 percent for HFUL, in the same hard case.</li>
+<li>With weaker pushes and 30 instruments, HFUL’s middle miss grows to 0.146. LIML’s is −1.871.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method is not meant for extremely weak instruments.</li>
+<li>CUE can be more efficient in theory, but it is hard to compute and spreads widely with many instruments.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All evidence comes from proofs and made-up data. The article has no real example.</li>
+<li>If people influence each other, for example within families, observations are not independent and the formula needs changes.</li>
+<li>No method can tell whether an instrument is a fair lottery in the first place.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside push that changes the cause but has no other road to the result.</dd>
+<dt style="font-weight:600">Heteroskedasticity</dt><dd style="margin:0 0 18px">Noise that is stronger for some people than for others.</dd>
+<dt style="font-weight:600">Jackknife</dt><dd style="margin:0 0 18px">Leaving out one observation at a time.</dd>
+<dt style="font-weight:600">LIML</dt><dd style="margin:0 0 18px">A classic method for instruments, short for limited information maximum likelihood.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">A push so small that it hardly moves the cause.</dd>
+<dt style="font-weight:600">Median bias</dt><dd style="margin:0 0 18px">How far the middle result lies from the truth.</dd>
+<dt style="font-weight:600">False alarm rate</dt><dd style="margin:0 0 18px">How often a test rejects something true.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hausman, J. A., Newey, W. K., Woutersen, T., Chao, J. C., & Swanson, N. R. (2012). Instrumental variable estimation with heteroskedasticity and many instruments. Quantitative Economics, 3(2), 211–255. https://doi.org/10.3982/qe89</div>
+<div class="cite" data-cite="bib">@article{hausman2012instrumental,
+  author  = {Hausman, Jerry A. and Newey, Whitney K. and Woutersen, Tiemen and Chao, John C. and Swanson, Norman R.},
+  title   = {Instrumental Variable Estimation with Heteroskedasticity and Many Instruments},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {2},
+  pages   = {211--255},
+  doi     = {10.3982/qe89}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe89" style="overflow-wrap:anywhere">10.3982/qe89</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a shaky ratio be repaired?</p><a href="../TA-0930/"><b>Unbiased Instrumental Variables Estimation under Known First-Stage Sign</b></a><p style="font-size:17px;margin-top:4px">What to do with a single weak instrument. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do two common methods disagree?</p><a href="../TA-0767/"><b>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects</b></a><p style="font-size:17px;margin-top:4px">What instruments measure, and for whom. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

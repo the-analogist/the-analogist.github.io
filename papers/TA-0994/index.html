@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model averaging, asymptotic risk, and regressor groups | The Analogist</title>
+<meta name="description" content="Researchers often try short and long lists of explanations and then pick one. This paper shows that a weighted mix is better than the longest list, whatever the truth is. There is one condition: the list must grow by at least four items at a time.">
+<meta property="og:title" content="Model averaging, asymptotic risk, and regressor groups | The Analogist">
+<meta property="og:description" content="Researchers often try short and long lists of explanations and then pick one. This paper shows that a weighted mix is better than the longest list, whatever the truth is. There is one condition: the list must grow by at least four items at a time.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Must you pick just one model?</p><h1>Model averaging, asymptotic risk, and regressor groups</h1><p>Bruce E. Hansen. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/11/01/Model-averaging-asymptotic-risk-and-regressor-groups" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0994</p></div></section>
+<section class="line1">In one line: researchers often try short and long lists of explanations and then pick one. This paper shows that a weighted mix is better than the longest list, whatever the truth is. There is one condition: the list must grow by at least four items at a time.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The washing line</h2>
+<p>Bertram wants to know when his washing will be dry. He has a notebook with every wash since March.</p>
+<p>His first rule is short. “Three hours,” it says. It’s never far off, and it’s rarely right.</p>
+<p>His last rule is long. It counts sun, wind, clouds, the thickness of the towels, and eight more things, down to where the cat was sitting. For every wash in the notebook it fits almost to the minute.</p>
+<p>For tomorrow it says nine hours.</p>
+<p>“Nine?” says his sister Sieglinde. “In July?”</p>
+<p>“The cat’s on the shed.”</p>
+<p>Sieglinde reads the notebook at the kitchen table. The long rule has learned a lot about sun and wind. It has also learned two wet Tuesdays by heart.</p>
+<p>“Take some of each,” she says. “Mostly the long one, some of the short one, and one in the middle.” For each rule she looks at how well it fits. Then she takes off points for every item on the list. That’s how she finds the shares.</p>
+<p>“And don’t add things one by one,” she says. “Add four, then look again.”</p>
+<p>The mix says four and a half hours.</p>
+<p>At half past two Bertram feels a towel. It’s dry, except for the corner where the cat is now.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“Three hours”</td><td>The shortest model</td></tr>
+<tr><td>The rule with twelve things</td><td>The longest model, fitted by least squares</td></tr>
+<tr><td>Learning two wet Tuesdays by heart</td><td>Fitting noise</td></tr>
+<tr><td>Points off for every item</td><td>The penalty for length</td></tr>
+<tr><td>The shares</td><td>The averaging weights</td></tr>
+<tr><td>Adding four at a time</td><td>Groups of four or more regressors</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bertram is lucky once. The paper’s promise is about the average miss over many tries. On a single day the long rule may still win. The promise is also about how close the estimated effects come to the truth, not directly about tomorrow’s towels.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>More explanations make a model fit better, but each has to be estimated and adds noise. So researchers choose a middle length. Choosing is risky too: a slightly different sample would have led to another choice.</p>
+<h3>What they did</h3><p>Bruce Hansen studies a mix of models, each longer than the one before. The weights come from a simple score: how badly the mix fits, plus a penalty for its length. He computes the average miss in large samples.</p>
+<h3>What they found</h3><p>If explanations are added in groups of four or more, the mix always has a smaller average miss than the full model. This holds whatever the true effects are, as long as the noise is equally strong everywhere. Trials with 50 to 1,000 observations agree. The order of the groups may even be wrong. The gain is then smaller, but it stays.</p>
+<h3>Why it matters</h3><p>This continues a famous surprise from the 1950s and 1960s. Pulling several estimates a little toward a simpler answer beats leaving them alone.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Theory: average squared miss when effects are small enough to be hard to see, which is when the choice of model matters.</p>
+<p>Trials: 12 explanations, 10,000 rounds each, 50 to 1,000 observations, and different speeds at which effects fade along the list.</p>
+<p>Rivals: the full model, averaging without groups, James–Stein, the Lasso, and two averages based on common information scores.</p>
+<p>Key assumption: models are nested, so each longer one holds all items of the shorter ones.</p>
+<p>Checks: skewed noise, uneven noise, linked explanations, 24 instead of 12 of them, and the worst possible order.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">score of a mix = how badly it fits + 2 × noise × its average length</p>
+<p style="max-width:66ch;margin-bottom:24px">C<sub>n</sub>(w) = Σ<sub>i</sub> ê<sub>i</sub>(w)<sup>2</sup> + 2 s<sup>2</sup> Σ<sub>m</sub> w<sub>m</sub> K<sub>m</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w<sub>m</sub></td><td>Share given to model m</td><td>How much of each rule</td></tr>
+<tr><td>ê<sub>i</sub>(w)</td><td>What the mix misses in case i</td><td>Hours off for one wash</td></tr>
+<tr><td>s<sup>2</sup></td><td>Strength of the noise</td><td>How much drying varies for no reason</td></tr>
+<tr><td>K<sub>m</sub></td><td>Number of items in model m</td><td>Length of the list</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The shares are never negative and add up to 1. This is the version for equally strong noise.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with groups of at least four explanations, the weighted mix has a smaller average miss than the full model, for any true effects.</li>
+<li>Without groups this can fail. In the trials, plain averaging was sometimes worse than the full model. Averaging in fours never was, except in short and very persistent time series.</li>
+<li>With only two models, the mix is the same as the classic James–Stein method. More models usually do better still.</li>
+<li>With the order of explanations fully reversed, it was still nearly always better than the full model and about as good as James–Stein.</li>
+<li>Example with test scores of 8,871 US children: at age two, the average gap between Black and white children is 0.38 standard deviations without controls. In the mix, which allows for family and birth conditions, it is 0.22. At nine months it is about 0.02, slightly in favor of Black children.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It covers only nested models.</li>
+<li>It gives no margin of error. How to compute one for a mix is still open.</li>
+<li>With very persistent time series and little data, the full model can be better.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The remaining gap in the example is what these controls leave over. It says nothing about its cause, and early test scores depend on many things that were not measured.</li>
+<li>For the example’s second wave the text gives a weight of 51 percent to the sixth model, while Table 2 shows 57 percent.</li>
+<li>Somebody still has to choose the groups and their order.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regressor</dt><dd style="margin:0 0 18px">An explanation in a statistical model, such as wind or income.</dd>
+<dt style="font-weight:600">Least squares</dt><dd style="margin:0 0 18px">Fitting a model so that squared misses are as small as possible.</dd>
+<dt style="font-weight:600">Model averaging</dt><dd style="margin:0 0 18px">Mixing the results of several models with weights.</dd>
+<dt style="font-weight:600">Mallows criterion</dt><dd style="margin:0 0 18px">A score that adds a penalty for length to the misfit.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling estimates toward a simpler value to reduce noise.</dd>
+<dt style="font-weight:600">James–Stein estimator</dt><dd style="margin:0 0 18px">A shrinkage method that beats the plain estimate for three or more effects.</dd>
+<dt style="font-weight:600">Nested models</dt><dd style="margin:0 0 18px">Models in which each longer one contains the shorter ones.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that shrinks effects and sets some to zero.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hansen, B. E. (2014). Model averaging, asymptotic risk, and regressor groups. Quantitative Economics, 5(3), 495–530. https://doi.org/10.3982/qe332</div>
+<div class="cite" data-cite="bib">@article{hansen2014model,
+  author  = {Hansen, Bruce E.},
+  title   = {Model Averaging, Asymptotic Risk, and Regressor Groups},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {3},
+  pages   = {495--530},
+  doi     = {10.3982/qe332}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe332" style="overflow-wrap:anywhere">10.3982/qe332</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much should each expert count?</p><a href="../TA-0784/"><b>ℓ2-Relaxation: With Applications to Forecast Combination and Portfolio Analysis</b></a><p style="font-size:17px;margin-top:4px">The same idea for forecasts. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How far should ratings be pulled to the middle?</p><a href="../TA-0403/"><b>Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models</b></a><p style="font-size:17px;margin-top:4px">More on shrinkage, for many people at once. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian inference in a class of partially identified models | The Analogist</title>
+<meta name="description" content="Sometimes data can’t give one answer, only a range of possible ones. This paper shows how to say how sure we are about that range, without guessing where inside it the truth lies. It is tried out on 7,882 US airline routes.">
+<meta property="og:title" content="Bayesian inference in a class of partially identified models | The Analogist">
+<meta property="og:description" content="Sometimes data can’t give one answer, only a range of possible ones. This paper shows how to say how sure we are about that range, without guessing where inside it the truth lies. It is tried out on 7,882 US airline routes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What if the data allow more than one answer?</p><h1>Bayesian inference in a class of partially identified models</h1><p>Brendan Kline and Elie Tamer. <i>Quantitative Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2016/07/01/Bayesian-inference-in-a-class-of-partially-identified-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0992</p></div></section>
+<section class="line1">In one line: sometimes data can’t give one answer, only a range of possible ones. This paper shows how to say how sure we are about that range, without guessing where inside it the truth lies. It is tried out on 7,882 US airline routes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The donkey’s teeth</h2>
+<p>Meinhard has been given a donkey. Nobody told him how old it is.</p>
+<p>The vet, Dr. Hildburg, opens its mouth and shines a lamp on the back teeth. She takes her time.</p>
+<p>“Between 12 and 18,” she says.</p>
+<p>Meinhard waits with his pencil. “The form has only one box.”</p>
+<p>“Teeth don’t say more than that. A 13-year-old can have these teeth. So can a 17-year-old.”</p>
+<p>“Fifteen, then,” says his neighbor Gerlinde over the fence. “The middle.”</p>
+<p>“You can write fifteen,” says the vet. “But that comes from you. It doesn’t come from the donkey.”</p>
+<p>Meinhard chews on his pencil. “How sure are you about the 18?”</p>
+<p>“Half sure. The edge is hard to see in this light. That 15 is possible, I’m almost certain. That 25 is possible, no.”</p>
+<p>“And is it older than ten?”</p>
+<p>“Yes. Every age I’d allow is over ten.”</p>
+<p>Next day she comes back with a better lamp. Now she is sure about the 18. It’s still between 12 and 18.</p>
+<p>Meinhard crosses out the box and writes both numbers next to it. The donkey eats a corner of the form.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The donkey’s true age</td><td>The number we want (θ)</td></tr>
+<tr><td>The wear on the teeth</td><td>What data can pin down (μ)</td></tr>
+<tr><td>12 to 18</td><td>The set of possible values, called the identified set</td></tr>
+<tr><td>“Half sure about the 18”</td><td>Probability that a value belongs to the set</td></tr>
+<tr><td>Gerlinde’s fifteen</td><td>A guess that data can never correct</td></tr>
+<tr><td>The better lamp</td><td>More data: sharper edges, same range</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The vet judges by eye. In the paper every probability is computed from data. The range there can also have many dimensions and odd shapes. And the vet’s range can’t be empty. In a model it can be, and then the model must be wrong.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economic models often leave gaps on purpose. If two airlines could each serve a route alone, the model may not say which one does. Then even endless data can’t give one value. They give a set of values that all fit equally well.</p>
+<h3>What they did</h3><p>Brendan Kline and Elie Tamer put the uncertainty where data can speak. First they work out how unsure we are about simple facts, such as how often both airlines serve a route. Each version of these facts gives one set of possible answers. Counting over many versions shows how likely it is that a value belongs to the set.</p>
+<h3>What they found</h3><p>With much data, true statements about the set get a probability near 1 and false ones near 0. In trials, 95 percent ranges covered the true set in about 92 to 93 percent of cases. For US airlines, being well known at the airports seems to matter more for low-cost carriers than for the others.</p>
+<h3>Why it matters</h3><p>The usual way needs a starting guess about the answer itself. Where data are silent, this guess never goes away. The new method doesn’t need one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method splits the job in two: ordinary statistics for the facts, then plain computation for the set that follows from them.</p>
+<p>It answers three kinds of questions. Could this value have produced the data? Do all possible values share a property? Does at least one?</p>
+<p>Trials: a made-up game in which two firms decide whether to enter a market, with 500 observations each time.</p>
+<p>Real data: 7,882 US airport pairs, second quarter of 2010. All airlines are put into two groups, low-cost carriers and others.</p>
+<p>Key assumption: the link from facts to answers is known. For the airlines this means that each side does what is best given the other, and that competition lowers profit.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">probability that a value is possible = share of plausible fact sets that allow it</p>
+<p style="max-width:66ch;margin-bottom:24px">Π(θ* ∈ Θ<sub>I</sub> | X) = Π(μ : θ* ∈ Θ<sub>I</sub>(μ) | X)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ*</td><td>A value we ask about</td><td>“Could it be 18?”</td></tr>
+<tr><td>Θ<sub>I</sub></td><td>The set of possible values</td><td>12 to 18</td></tr>
+<tr><td>μ</td><td>The facts data can pin down</td><td>Wear on the teeth</td></tr>
+<tr><td>X</td><td>The data</td><td>What the lamp shows</td></tr>
+<tr><td>Π</td><td>Probability after seeing the data</td><td>How sure the vet is</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the airline data, μ holds 32 numbers and θ holds 9. We shortened the notation.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who serves a route?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of 7,882 US airport pairs, second quarter of 2010.</p>
+<div class="dbar"><span style="flex:0 0 9em">Only other airlines</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>61</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:26%"></i><span>16</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Neither</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>15</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only low-cost carriers</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>7</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one can state how likely it is that a value belongs to the possible set, without any starting guess about the value itself.</li>
+<li>With growing data, true statements about the set reach probability 1 and false ones reach 0, for points not exactly on the edge.</li>
+<li>Under stated conditions the 95 percent ranges are also valid for people who use classical statistics. In the trials they covered the truth in 92.8 and 92.0 percent of cases.</li>
+<li>Airlines: a strong presence at the airports seems to raise the profit of low-cost carriers more than that of the others. The two ranges do not overlap.</li>
+<li>Data say little about how much hidden route features move both groups together. Almost any value above 0.7 is possible.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The theory covers models with a fixed, finite number of unknowns.</li>
+<li>The match with classical statistics may fail to hold evenly, so small samples can mislead.</li>
+<li>If the possible set is empty, the model is wrong. If it is not empty, the model may still be wrong.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All low-cost carriers are treated as one firm, and so are all others. This hides rivalry inside each group.</li>
+<li>The airline example shows the method. It is not a full study of competition.</li>
+<li>The online supplement was not checked by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit the data equally well under the model.</dd>
+<dt style="font-weight:600">Partially identified</dt><dd style="margin:0 0 18px">Data narrow the answer to a set, not to one value.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one believes before seeing the data.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What one believes after seeing the data.</dd>
+<dt style="font-weight:600">Credible set</dt><dd style="margin:0 0 18px">A range that holds the answer with a stated probability.</dd>
+<dt style="font-weight:600">Entry game</dt><dd style="margin:0 0 18px">A model in which firms decide whether to serve a market, each watching the other.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A situation in which nobody gains by changing only their own choice.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kline, B., & Tamer, E. (2016). Bayesian inference in a class of partially identified models. Quantitative Economics, 7(2), 329–366. https://doi.org/10.3982/qe399</div>
+<div class="cite" data-cite="bib">@article{kline2016bayesian,
+  author  = {Kline, Brendan and Tamer, Elie},
+  title   = {{Bayesian} Inference in a Class of Partially Identified Models},
+  journal = {Quantitative Economics},
+  year    = {2016},
+  volume  = {7},
+  number  = {2},
+  pages   = {329--366},
+  doi     = {10.3982/qe399}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe399" style="overflow-wrap:anywhere">10.3982/qe399</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did infections really fall when tests rose?</p><a href="../TA-0753/"><b>Evaluating Policies Early in a Pandemic: Bounding Policy Effects with Nonrandomly Missing Data</b></a><p style="font-size:17px;margin-top:4px">Another case where honest data give a range. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What will airlines do under a new policy?</p><a href="../TA-0906/"><b>A Decomposition Approach to Counterfactual Analysis in Game-Theoretic Models</b></a><p style="font-size:17px;margin-top:4px">Airlines that watch each other, seen from another side. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
