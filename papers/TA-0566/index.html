@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification and Estimation of Dynamic Random Coefficient Models | The Analogist</title>
+<meta name="description" content="After a bad year, some people’s earnings recover quickly and others’ slowly. A few years of data cannot give the exact average speed. This paper shows how to find a reliable range.">
+<meta property="og:title" content="Identification and Estimation of Dynamic Random Coefficient Models | The Analogist">
+<meta property="og:description" content="After a bad year, some people’s earnings recover quickly and others’ slowly. A few years of data cannot give the exact average speed. This paper shows how to find a reliable range.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proofs and yearly earnings of 800 men in the United States, 1976 to 1991</p><h1>Identification and Estimation of Dynamic Random Coefficient Models</h1><p>Wooyong Lee. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag036" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0566</p></div></section>
+<section class="line1">In one line: after a bad year, some people’s earnings recover quickly and others’ slowly. A few years of data cannot give the exact average speed. This paper shows how to find a reliable range.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>After the ferry has passed</h2>
+<p>Every time the ferry passed, the boats at the jetty began to rock. Timo wanted to know how long it took them to stop.</p>
+<p>“I’ve got a stopwatch and eighty boats,” he told his aunt. “It’ll be one number.”</p>
+<p>In the evening he had his number, and it made no sense. “It says they never stop.”</p>
+<p>His aunt looked at the paper. “You put them all in one column. The fat old barge always lies crooked, and the little green one always lies straight. You’ve measured that they’re different.”</p>
+<p>“Then I’ll do it boat by boat.”</p>
+<p>“How often does each one swing before the next ferry comes?”</p>
+<p>“Three or four times. Then everything starts again.” He sighed. “That’s not enough for one boat. I’ll get nonsense for each of them.”</p>
+<p>“For each of them, yes. But you’ve got eighty.”</p>
+<p>They worked until it was too dark to read the watch. At the end, there were two numbers on the paper.</p>
+<p>“On average, after every swing, somewhere between four and six tenths is left,” said Timo. “I can’t say it better than that.”</p>
+<p>“And before?”</p>
+<p>“Before, I could say it exactly.” He crossed out the first number. “It was wrong, though.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A boat</td><td>A household</td></tr>
+<tr><td>The wave from the ferry</td><td>A shock to earnings, such as a lost bonus</td></tr>
+<tr><td>How much rocking is left after each swing</td><td>Earnings persistence</td></tr>
+<tr><td>The barge that always lies crooked</td><td>Lasting differences in earnings levels</td></tr>
+<tr><td>Three or four swings per boat</td><td>A short panel: few years for each household</td></tr>
+<tr><td>Two numbers in place of one</td><td>Partial identification: a range instead of a point</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Timo sees only how his boats move. In the paper, a household’s speed of recovery may also be linked to its usual level of earnings, and the method allows for any such link.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When earnings fall, how much of the fall is left a year later? This matters for how much people need to save. Many studies assume that the answer is the same for everyone.</p>
+<h3>What they did</h3><p>Wooyong Lee lets every household have its own answer. With only a few years for each one, it is impossible to find the exact average. The paper proves this for a simple case with data on current and past earnings.</p>
+<h3>What they found</h3><p>But the data still say something. The author derives a lowest and a highest possible value for the average. The formula is simple, and similar ranges can be found for how much households differ.</p>
+<h3>Why it matters</h3><p>For 800 men in the United States, the average share of a shock left after one year is roughly between 0.43 and 0.60. Many earlier studies had found a value near 1. Households also seem to differ in this share.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model says that this year’s earnings depend on last year’s, and that each person has their own level and their own strength of this link.</p>
+<p>The key assumption is that new shocks cannot be predicted from the past. Nothing is assumed about how the personal values are spread.</p>
+<p>The author turns the question into an optimization problem: among all populations that fit the data, find the one with the lowest average and the one with the highest.</p>
+<p>The data come from the Panel Study of Income Dynamics. They cover men who headed a household and reported work and earnings every year.</p>
+<p>The result was checked with and without personal growth rates, and with controls added in one step or in two. The ranges overlap strongly.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">earnings this year = personal base + personal persistence × earnings last year + new shock</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>it</sub> = α<sub>i</sub> + ρ<sub>i</sub> · Y<sub>i,t−1</sub> + η<sub>it</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>it</sub></td><td>Earnings of person i in year t, on a log scale and compared with similar workers</td><td>How far a boat leans</td></tr>
+<tr><td>α<sub>i</sub></td><td>Personal base</td><td>How the boat always lies</td></tr>
+<tr><td>ρ<sub>i</sub></td><td>Personal persistence, usually between 0 and 1</td><td>What is left after one swing</td></tr>
+<tr><td>η<sub>it</sub></td><td>New shock</td><td>The next ferry</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: after a loss of 10%, someone with persistence 0.5 is about 5% below normal a year later and 2.5% after two years. With persistence 0.9 it is still about 9%, then 8%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with few years per person, the average effect cannot be pinned down exactly, but it always lies between two limits that can be estimated.</li>
+<li>For 800 men, the 95% range for average earnings persistence is 0.425 to 0.596.</li>
+<li>If people may also have different growth rates, the range is 0.253 to 0.566. Both ranges are clearly below 1.</li>
+<li>This matters because earlier studies got very different answers from these two models. Once persistence can differ between people, the choice between them matters less.</li>
+<li>At least 31% of households have a persistence of 0.5 or less. This lower limit comes from a 90% range.</li>
+<li>The spread of persistence is above zero: its standard deviation is at least about 0.1.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The simple formulas use only part of the information, so the ranges are wider than the best possible ones.</li>
+<li>The method for the spread is a practical version supported by simulations.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data cover men with steady work in the 1970s and 1980s. People who lost their jobs for long are left out, and their shocks may last longer.</li>
+<li>We read the April 2026 version on arXiv and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same people over several years.</dd>
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How much of a change is still there one period later.</dd>
+<dt style="font-weight:600">Random coefficient</dt><dd style="margin:0 0 18px">An effect that may be different for each person.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">When data can limit an answer to a range, but cannot give one number.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that covers the true value in, say, 95 of 100 repeated samples.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">Differences between people.</dd>
+<dt style="font-weight:600">Standard deviation</dt><dd style="margin:0 0 18px">A measure of how far values typically lie from their average.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lee, W. (2026). Identification and estimation of dynamic random coefficient models. Review of Economic Studies. Advance online publication. https://doi.org/10.1093/restud/rdag036</div>
+<div class="cite" data-cite="bib">@article{lee2026identification,
+  author  = {Lee, Wooyong},
+  title   = {Identification and Estimation of Dynamic Random Coefficient Models},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/restud/rdag036}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag036" style="overflow-wrap:anywhere">10.1093/restud/rdag036</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much of the difference in pay comes from the firm?</p><a href="../TA-0347/"><b>Leave-Out Estimation of Variance Components</b></a><p style="font-size:17px;margin-top:4px">It also has little data for each unit and corrects for it. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we sort very different people into a few groups?</p><a href="../TA-0387/"><b>Discretizing Unobserved Heterogeneity</b></a><p style="font-size:17px;margin-top:4px">It is another way to handle hidden differences. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning from Viral Information | The Analogist</title>
+<meta name="description" content="Showing people the most shared stories helps them learn, up to a point. Beyond it, false stories can stay on top for good, even if everyone is careful and honest.">
+<meta property="og:title" content="Learning from Viral Information | The Analogist">
+<meta property="og:description" content="Showing people the most shared stories helps them learn, up to a point. Beyond it, false stories can stay on top for good, even if everyone is careful and honest.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical argument about people who read and share news, with computer simulations</p><h1>Learning from Viral Information</h1><p>Krishna Dasaratha, Kevin He. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag141" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0565</p></div></section>
+<section class="line1">In one line: showing people the most shared stories helps them learn, up to a point. Beyond it, false stories can stay on top for good, even if everyone is careful and honest.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Where the otter lives</h2>
+<p>There was one otter, and it lived in the upper lake or in the lower lake. Nobody had seen it properly.</p>
+<p>At the boat rental, Signe had put up a board. Every visitor pinned up a note saying “upper” or “lower”. Then they read seven others and put a tick on the three they believed most.</p>
+<p>Signe hung the notes with the most ticks at the front. She thought that was only fair.</p>
+<p>In September her nephew took down the board. He counted all the notes, also those at the back.</p>
+<p>“Most of them say lower,” he said.</p>
+<p>“But everyone says upper. Look at the ticks.”</p>
+<p>“The first few days, three or four people wrote upper. They got ticks. So they hung at the front, so they got more ticks.” He held up a note without any. “This one’s from a biologist.”</p>
+<p>“Did people lie?”</p>
+<p>“Nobody lied. They read seven notes, and five said upper. What would you have ticked?”</p>
+<p>Signe thought about it for a while. “So next year I’ll mix them.”</p>
+<p>“Mix them in spring,” he said. “After that you can sort by ticks. By then the right ones have a head start.”</p>
+<p>She rowed out to the lower lake that evening. Something splashed. It could have been a duck.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The otter’s lake</td><td>The truth, one of two possibilities</td></tr>
+<tr><td>A visitor’s own note</td><td>A private signal, a little more often right than wrong</td></tr>
+<tr><td>The seven notes a visitor reads</td><td>A news feed</td></tr>
+<tr><td>Ticks</td><td>Shares, likes or upvotes</td></tr>
+<tr><td>Hanging the most ticked in front</td><td>Virality weight in the platform’s algorithm</td></tr>
+<tr><td>Everyone says “upper”</td><td>A misleading steady state</td></tr>
+<tr><td>Mixing in spring, sorting later</td><td>Changing the algorithm over time</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the model, readers know how the board is sorted and allow for it. They still cannot tell if they are looking at a good board or a bad one.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Social media platforms decide which stories we see. Many favor stories that others have shared a lot. The authors ask how this affects what people come to believe.</p>
+<h3>What they did</h3><p>In their model, people arrive one after another. Each brings a story, reads a few others and shares the ones that seem true. Everyone is careful, honest and aware of how the feed works.</p>
+<h3>What they found</h3><p>Showing popular stories has a benefit: each one carries the judgment of many earlier readers. But at a certain point a trap opens. False stories that were popular early stay popular, because people who see them believe them and share them. The quality of learning then falls suddenly, not slowly.</p>
+<h3>Why it matters</h3><p>One remedy does not require judging any story. Show random stories first and popular ones later.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. The truth is one of two states, and each new story is right with a chance a little above one half.</p>
+<p>Each person sees a fixed number of stories and shares a fixed number of them. They see neither how popular a story is nor how old.</p>
+<p>The authors use mathematics for random processes to find where the mix of shared stories settles in the long run.</p>
+<p>For cases that cannot be solved by hand, they compute examples with 6, 8 or 10 stories in the feed.</p>
+<p>A key assumption is that people want to share what is true.</p>
+<p>We read the main text with its outline of the proofs. We did not check the full proofs.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that a story in your feed is right = weight on popularity × share of popularity held by right stories + rest of the weight × chance that any story is right</p>
+<p style="max-width:66ch;margin-bottom:24px">λ · x + (1 − λ) · q</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>λ</td><td>Virality weight, between 0 and 1: how much the feed favors popular stories</td><td>How strictly Signe sorts by ticks</td></tr>
+<tr><td>x</td><td>Part of all popularity that belongs to right stories</td><td>Share of ticks on “lower”</td></tr>
+<tr><td>q</td><td>Chance that a new story is right</td><td>How often a visitor’s own note is right</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: let q = 0.55 and let right stories hold only x = 0.4 of all popularity. With λ = 0.9, a story in the feed is right with a chance of 0.415, worse than a coin toss. With λ = 0.3 the chance is 0.505.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strongly people believe the truth after reading ten stories</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average belief in the true answer in the authors’ simulation, when the feed picks only by popularity.</p>
+<div class="dbar"><span style="flex:0 0 9em">If the feed settled on the truth</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>73%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Average over both cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>61%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">If the feed settled on the false story</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>30%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: below a critical weight on popularity, society always settles where right stories lead. At or above it, there is a real chance of getting stuck with false ones.</li>
+<li>In one example, each story is right 55% of the time, and people read seven and share three. The critical weight is then about 0.76.</li>
+<li>Below the critical weight, more weight on popularity makes people better informed.</li>
+<li>At the critical weight, average accuracy drops suddenly.</li>
+<li>In all simulated cases above it, false stories win more than 22% of the time. People then give the truth a chance below 38%.</li>
+<li>If the feed starts random and later switches to popular stories, it can get as close as one likes to the best accuracy that any fixed weight can reach.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result needs people to care enough about sharing true stories. Small other motives do not change it.</li>
+<li>The model describes one question with two answers. Real feeds mix many topics.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real users may not know how the feed is sorted, or may share for fun or anger. Mistakes could then be more common.</li>
+<li>The paper does not test the remedy on a real platform.</li>
+<li>We read the June 2026 version on arXiv.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Virality</dt><dd style="margin:0 0 18px">How widely a story spreads because people pass it on.</dd>
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">The rule a platform uses to choose what to show.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A piece of information that is right more often than wrong.</dd>
+<dt style="font-weight:600">Bayesian updating</dt><dd style="margin:0 0 18px">Changing your belief by the right amount when you learn something new.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">A situation that keeps itself going once it is reached.</dd>
+<dt style="font-weight:600">Confirmation bias</dt><dd style="margin:0 0 18px">The habit of noticing what fits what you already believe. Here a whole society does it together.</dd>
+<dt style="font-weight:600">Power law</dt><dd style="margin:0 0 18px">A pattern in which a few items get a huge share and most get very little.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dasaratha, K., & He, K. (2026). Learning from viral information. Review of Economic Studies. Advance online publication. https://doi.org/10.1093/restud/rdag141</div>
+<div class="cite" data-cite="bib">@article{dasaratha2026learning,
+  author  = {Dasaratha, Krishna and He, Kevin},
+  title   = {Learning from Viral Information},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/restud/rdag141}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag141" style="overflow-wrap:anywhere">10.1093/restud/rdag141</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who in a village is best at spreading news?</p><a href="../TA-0505/"><b>Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">It tests this with real villages. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do groups learn so slowly from each other?</p><a href="../TA-0323/"><b>The Social Learning Barrier</b></a><p style="font-size:17px;margin-top:4px">It shows a limit that no network can break. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
