@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consensus and Disagreement | The Analogist</title>
+<meta name="description" content="When people often mishear each other, it helps to keep some weight on your own first impression.">
+<meta property="og:title" content="Consensus and Disagreement | The Analogist">
+<meta property="og:description" content="When people often mishear each other, it helps to keep some weight on your own first impression.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, Mathematical proofs, no data</p><h1>Consensus and Disagreement: Information Aggregation under (Not So) Naive Learning</h1><p>Abhijit Banerjee and Olivier Compte. <i>Journal of Political Economy</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/729448" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0497</p></div></section>
+<section class="line1">In one line: when people often mishear each other, it helps to keep some weight on your own first impression.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The anchor in front of the town hall</h2>
+<p>Hilding and Märta argued about the weight of the old anchor in front of the town hall. He had guessed 300 kilos on first sight. She had guessed 340.</p>
+<p>They phoned every evening. Each one took the middle between their own number and what the other had said. That seemed fair.</p>
+<p>But Märta’s line crackled. Whatever Hilding said, she heard ten more.</p>
+<p>By the end of summer they agreed almost perfectly. They were both near 500.</p>
+<p>“How did we get up here?” asked Hilding. “Neither of us ever thought 500.”</p>
+<p>Märta found her old note in the drawer. “It says 340.”</p>
+<p>So they changed the rule. From then on, each evening, half the weight went to the note in the drawer. Only the other half went to the phone.</p>
+<p>The numbers came down, and then they stopped moving. Hilding ended at 317, Märta at 333.</p>
+<p>“Now we don’t agree anymore,” said Märta.</p>
+<p>“No,” said Hilding. “But it’s been a while since we were this close to the anchor.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The first guesses, 300 and 340</td><td>Initial opinions</td></tr>
+<tr><td>Taking the middle every evening</td><td>The DeGroot rule</td></tr>
+<tr><td>The crackling line</td><td>A small error that always goes the same way</td></tr>
+<tr><td>Half the weight on the note in the drawer</td><td>The Friedkin-Johnsen rule</td></tr>
+<tr><td>317 and 333</td><td>Lasting disagreement, but closer to the truth</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hilding and Märta choose half and half. In the paper, each person looks for the best weight, and it is usually much smaller if errors are small.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People often form opinions by listening to friends and adjusting. A well-known model says that everyone will agree in the end. In real life, people often go on disagreeing.</p>
+<h3>What they did</h3><p>Banerjee and Compte let people choose how to update their opinions. In each round, they mix their current view, what they hear from others and, if they like, their very first impression. What they hear may contain errors.</p>
+<h3>What they found</h3><p>Without errors, the best rule is to drop the first impression. Everybody then agrees, and all information is used well. With even a small error, this rule fails badly. The error goes round and round, and opinions drift further and further from the truth. So people should keep some weight on their first impression. This means they never fully agree.</p>
+<h3>Why it matters</h3><p>Some disagreement is healthy. In the model, people even put too little weight on their own first view. Close agreement inside groups can go with large gaps between groups.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. A network links people who listen to each other. Each has one first signal about the truth, right on average.</p>
+<p>Each person picks one updating rule for life, so that the final opinion is as close to the truth as possible on average.</p>
+<p>The key assumption is that people choose only among simple rules. They do not work out how each message traveled through the network.</p>
+<p>The authors also look at errors that change every time, at biased messages, and at people who hear from each other at different times.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new opinion = part of the old one + part of (own first impression mixed with what others say)</p>
+<p style="max-width:66ch;margin-bottom:24px">yᵢ′ = (1 − γ)yᵢ + γ[m xᵢ + (1 − m)(zᵢ + ξᵢ)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>yᵢ, yᵢ′</td><td>The opinion of person i now and in the next round</td><td>The number of the evening</td></tr>
+<tr><td>xᵢ</td><td>The first impression</td><td>The note in the drawer</td></tr>
+<tr><td>zᵢ</td><td>What the others think on average</td><td>The number Hilding says</td></tr>
+<tr><td>ξᵢ</td><td>The error in hearing</td><td>Ten kilos too many</td></tr>
+<tr><td>m</td><td>The weight on the first impression</td><td>First 0, later one half</td></tr>
+<tr><td>γ</td><td>How fast opinions change</td><td>A half at first, then 1</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, with m = 0.5 and γ = 1, the numbers settle at about 317 and 333. There, H = 150 + 0.5 × M and M = 170 + 0.5 × (H + 10). We leave the index i off γ and m.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with any lasting error, everyone in the network should give the first impression some weight. Too little weight is worse for all.</li>
+<li>If nobody does, opinions drift away without limit.</li>
+<li>The best weight shrinks only slowly as errors get smaller. For two people it is about the cube root of twice the size of the error, measured as a variance.</li>
+<li>People choose too little weight for the common good. With an error variance of 0.001, the best common weight is 0.21. By our calculation with the paper’s formula, two people who choose alone would pick about 0.12.</li>
+<li>A star network, where all listen to one central person, does worse than a circle or a full network. The errors of the center reach everybody.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>People can choose only from one family of rules. A perfect reasoner would do better.</li>
+<li>The main results describe small errors.</li>
+<li>If the only doubt is how good the signals of others are, the simple rule without a first impression can still work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The links between groups are explained with two star networks. Real networks are more mixed.</li>
+<li>The paper does not test the rules on real people.</li>
+<li>We read the main text of the arXiv version of November 2023. We did not check the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">Who listens to whom.</dd>
+<dt style="font-weight:600">DeGroot rule</dt><dd style="margin:0 0 18px">Taking an average of your own view and the views of others, round after round.</dd>
+<dt style="font-weight:600">Friedkin-Johnsen rule</dt><dd style="margin:0 0 18px">The same, but always with some weight on your first view.</dd>
+<dt style="font-weight:600">Consensus</dt><dd style="margin:0 0 18px">Everyone ends with the same opinion.</dd>
+<dt style="font-weight:600">Echo effect</dt><dd style="margin:0 0 18px">Hearing your own opinion come back through others.</dd>
+<dt style="font-weight:600">Polarization</dt><dd style="margin:0 0 18px">Large gaps between the opinions of groups.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how far values spread around their average.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Banerjee, A., & Compte, O. (2024). Consensus and disagreement: Information aggregation under (not so) naive learning. Journal of Political Economy, 132(8), 2790–2829. https://doi.org/10.1086/729448</div>
+<div class="cite" data-cite="bib">@article{banerjee2024consensus,
+  author  = {Banerjee, Abhijit and Compte, Olivier},
+  title   = {Consensus and Disagreement: Information Aggregation under (Not So) Naive Learning},
+  journal = {Journal of Political Economy},
+  volume  = {132},
+  number  = {8},
+  pages   = {2790--2829},
+  year    = {2024},
+  doi     = {10.1086/729448}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/729448" style="overflow-wrap:anywhere">10.1086/729448</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can smart groups agree on something wrong?</p><a href="../TA-0295/"><b>Rational Groupthink</b></a><p style="font-size:17px;margin-top:4px">It shows how early agreement can hide what people know. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a crowd learn the truth?</p><a href="../TA-0359/"><b>Social Learning Equilibria</b></a><p style="font-size:17px;margin-top:4px">It looks at large groups who watch each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

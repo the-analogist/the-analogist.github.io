@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota Mechanisms | The Analogist</title>
+<meta name="description" content="A fixed quota keeps judges honest, and we can calculate how many wrong decisions it may cause.">
+<meta property="og:title" content="Quota Mechanisms | The Analogist">
+<meta property="og:description" content="A fixed quota keeps judges honest, and we can calculate how many wrong decisions it may cause.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs, no data</p><h1>Quota Mechanisms: Finite-Sample Optimality and Robustness</h1><p>Ian Ball and Deniz Kattwinkel. <i>Journal of Political Economy</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/742716" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0496</p></div></section>
+<section class="line1">In one line: a fixed quota keeps judges honest, and we can calculate how many wrong decisions it may cause.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ribbons for the pickles</h2>
+<p>Every year Wilma judged the pickles, and every year each jar got a blue ribbon. She couldn’t bear to hurt anyone.</p>
+<p>So the committee handed her nine ribbons for nine jars. Three blue, three red, three white. “Put them where you like,” said the chair. “But that’s all there is.”</p>
+<p>Wilma tasted. She sighed. Then, for the first time in her life, she really compared.</p>
+<p>“And?” asked the chair in the evening.</p>
+<p>“Well, four jars deserved blue. I only had three. So Mr. Oduya’s went down to red.”</p>
+<p>“One mistake, then.”</p>
+<p>“Two. Now I had four for red. So the dill one that should have been red got a white.”</p>
+<p>“And after that?”</p>
+<p>“After that I ran out of colors.”</p>
+<p>The chair wrote it down. Nine jars, two wrong ribbons. Last year it had been nine blue ribbons and no idea.</p>
+<p>“Next year I’ll bring four blue ones,” said the chair.</p>
+<p>“Next year,” said Wilma, “it’ll be the reds.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Wilma, who likes to be kind</td><td>The agent, who has private information and other wishes</td></tr>
+<tr><td>The committee</td><td>The principal, who sets the rule</td></tr>
+<tr><td>Three ribbons of each color</td><td>The quota</td></tr>
+<tr><td>Four jars that deserve blue</td><td>Real cases that do not match the quota</td></tr>
+<tr><td>One wrong ribbon causes the next</td><td>The cascade of lies</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Wilma’s mistakes come from only nine jars. With many hundreds, chance matters less, and a badly chosen quota is the main danger.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A teacher who must grade on a curve can give only so many top marks. Such quotas make people reveal what they know, because they have to choose. But what if more pupils really deserve the top mark?</p>
+<h3>What they did</h3><p>Ball and Kattwinkel calculate how many wrong decisions a quota can cause, with a limited number of cases and an imperfect quota.</p>
+<h3>What they found</h3><p>The share of wrong decisions is at most the gap between quota and reality, times the number of categories minus one. No other rule without payments can promise a smaller share. Take a doctor who treats 200 patients and has three possible treatments. With a correct quota, at most 10% are expected to get the wrong one. If the quota is one percentage point too low for one treatment, at most 2% of a large group are treated wrongly.</p>
+<h3>Why it matters</h3><p>Quotas are common in schools, medicine and voting. The results say when they can be trusted.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. One or more people know the right category of each case, but they may prefer other decisions. Money cannot be used.</p>
+<p>The authors treat the choice under a quota as a transport problem. Cases must move from their true category to an allowed one at the lowest cost.</p>
+<p>The key assumption is that the wanted rule makes sense for the person deciding. Swapping categories in a circle must not make them better off.</p>
+<p>The authors also show that a quota works when people hold different beliefs about each other. Extensions cover decisions over time and shared interests.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share of wrong decisions ≤ (number of categories − 1) × gap between quota and reality</p>
+<p style="max-width:66ch;margin-bottom:24px">error ≤ (|Θ| − 1) · ‖q − m‖</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>|Θ|</td><td>The number of categories</td><td>Three ribbon colors</td></tr>
+<tr><td>q</td><td>The quota</td><td>Three of each color</td></tr>
+<tr><td>m</td><td>The real shares in this group of cases</td><td>Four, three and two</td></tr>
+<tr><td>‖q − m‖</td><td>The gap: the smallest share of cases that must move</td><td>One jar in nine</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, the gap is 1/9. The limit is (3 − 1) × 1/9 = 2/9, so at most two wrong ribbons. We write m for the real shares. The paper uses a longer symbol.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Highest expected share of wrong decisions, by number of cases</h2>
+<p style="max-width:66ch;margin-bottom:18px">Three categories and a correct quota. The value for 200 is from the paper. The other two are our calculations with its formula.</p>
+<div class="dbar"><span style="flex:0 0 9em">50 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>20%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">200 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>10%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">800 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the limit above holds for every single outcome, and no other rule without payments can promise a better one.</li>
+<li>With a correct quota, the expected error shrinks with the square root of the number of cases. Four times as many cases halve it.</li>
+<li>More categories make the limit much weaker.</li>
+<li>With very many cases, quotas can reach exactly the same decision rules as payments can.</li>
+<li>Payments need no knowledge of the real shares. Quotas do. But quotas are less sensitive to what people believe about each other.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The limit is a worst case. The real error can be much smaller.</li>
+<li>When one person’s right decision depends on what others know, only a weaker form of the results holds.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The model takes the person’s knowledge as correct. A judge who tastes badly is not covered.</li>
+<li>Being fair to a single case is not discussed. A wrong ribbon is only a number here.</li>
+<li>We read the main text of the arXiv version of April 2026. We did not check the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quota</dt><dd style="margin:0 0 18px">A fixed number or share for each category.</dd>
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A set of rules that turns what people report into decisions.</dd>
+<dt style="font-weight:600">Principal</dt><dd style="margin:0 0 18px">The one who sets the rules.</dd>
+<dt style="font-weight:600">Agent</dt><dd style="margin:0 0 18px">The one who has the information and reports it.</dd>
+<dt style="font-weight:600">Cascade of lies</dt><dd style="margin:0 0 18px">One wrong report that forces further wrong reports.</dd>
+<dt style="font-weight:600">Optimal transport</dt><dd style="margin:0 0 18px">The mathematics of moving things from one arrangement to another at the lowest cost.</dd>
+<dt style="font-weight:600">Transfer</dt><dd style="margin:0 0 18px">A payment used to steer behavior.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ball, I., & Kattwinkel, D. (2026). Quota mechanisms: Finite-sample optimality and robustness. Journal of Political Economy, 134(10), 3138–3192. https://doi.org/10.1086/742716</div>
+<div class="cite" data-cite="bib">@article{ball2026quota,
+  author  = {Ball, Ian and Kattwinkel, Deniz},
+  title   = {Quota Mechanisms: Finite-Sample Optimality and Robustness},
+  journal = {Journal of Political Economy},
+  volume  = {134},
+  number  = {10},
+  pages   = {3138--3192},
+  year    = {2026},
+  doi     = {10.1086/742716}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/742716" style="overflow-wrap:anywhere">10.1086/742716</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much freedom should an expert get?</p><a href="../TA-0315/"><b>Persuasion Meets Delegation</b></a><p style="font-size:17px;margin-top:4px">It joins limits on choices with control over information. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which rules are easy to play by?</p><a href="../TA-0357/"><b>Strategically Simple Mechanisms</b></a><p style="font-size:17px;margin-top:4px">It looks for rules where nobody needs to guess what others think. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
