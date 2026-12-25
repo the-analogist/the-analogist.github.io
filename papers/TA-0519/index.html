@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifying Network Ties from Panel Data | The Analogist</title>
+<meta name="description" content="By watching how changes in one place spread to others over many years, we can work out who influences whom, even when nobody recorded the links.">
+<meta property="og:title" content="Identifying Network Ties from Panel Data | The Analogist">
+<meta property="og:description" content="By watching how changes in one place spread to others over many years, we can work out who influences whom, even when nobody recorded the links.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, Mathematical proofs, simulations and tax data of 48 American states, 1962 to 2015</p><h1>Identifying Network Ties from Panel Data: Theory and an Application to Tax Competition</h1><p>Áureo de Paula, Imran Rasul and Pedro C. L. Souza. <i>Review of Economic Studies</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdae088" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0519</p></div></section>
+<section class="line1">In one line: by watching how changes in one place spread to others over many years, we can work out who influences whom, even when nobody recorded the links.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who switches on the lights</h2>
+<p>Everyone on Alder Road knew how the winter lights worked. One house put them up, and the houses next door followed. It was obvious.</p>
+<p>Ada, at number 9, had written down the dates for thirty winters. She showed the notebook to Kofi, who brought the mail.</p>
+<p>“Look at the odd years,” she said. “In this one, the son at number 4 came home early from sea, so they had their lights up in November. That was their own reason. It had nothing to do with anybody.”</p>
+<p>“And number 5 followed.”</p>
+<p>“Number 5 did nothing at all. But number 19 had lights the next evening. And a few days later number 23, just a string or two.”</p>
+<p>Kofi walked that road every day. “Nineteen isn’t even near number 4.”</p>
+<p>“And when nineteen is early for a reason of its own, number 4 doesn’t care. But 23 always does.”</p>
+<p>He turned the pages. Winter after winter, somebody had a private reason, and each time the same few houses stirred.</p>
+<p>“So 4 moves 19, and 19 moves 23,” he said. “You never asked any of them?”</p>
+<p>“They’d have told me it was next door,” said Ada.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The houses</td><td>American states</td></tr>
+<tr><td>The date of the lights</td><td>Changes in state taxes</td></tr>
+<tr><td>The son who came home early</td><td>A change in one state’s own conditions</td></tr>
+<tr><td>Number 4, then 19, then 23</td><td>A direct link and a weaker, indirect one</td></tr>
+<tr><td>Thirty winters of dates</td><td>Panel data: many units followed over many years</td></tr>
+<tr><td>“It was next door”</td><td>The usual guess that only neighbors matter</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ada could read three houses by eye. With 48 states there are 2,256 possible links, and all of them act at once. The paper needs heavy computing and the assumption that most links are zero.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People, firms and governments influence each other. To study this, researchers need to know who is linked with whom. Most data sets do not say. So researchers guess, for example that a state looks only at the states next to it.</p>
+<h3>What they did</h3><p>Áureo de Paula, Imran Rasul and Pedro C. L. Souza ask if the links themselves can be found from ordinary data on many units over time. They give conditions under which the answer is yes. Then they study taxes in 48 American states from 1962 to 2015.</p>
+<h3>What they found</h3><p>The links found look very different from the map. Of 214 links between bordering states, only 9 matter for taxes. The method finds 40 other links between states that do not touch. When the states that matter raise taxes by one dollar, a state raises its own by about 45 cents.</p>
+<h3>Why it matters</h3><p>Questions about influence can now be studied without a survey of links. Old guesses about who matters can also be tested.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Every unit’s outcome depends on its own conditions, on the outcomes of linked units and on their conditions.</p>
+<p>If a change in one unit’s conditions is followed by a change in another’s outcome, some path connects them. Long paths give weaker echoes. The proofs show how to separate direct links from echoes.</p>
+<p>With 48 states there are more unknown links than years. A method called the adaptive elastic net sets weak links to zero.</p>
+<p>The key assumptions: influence fades as it travels, links stay the same over time, and some units differ in how strongly they are linked back. An extension lets links change slowly.</p>
+<p>As a check, the authors simulate known networks and see how many links return. They also use the real map of states.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = influence × average outcome of linked units + effect of own conditions + effect of linked units’ conditions + fixed differences + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>it</sub> = ρ Σ<sub>j</sub> W<sub>ij</sub> y<sub>jt</sub> + β x<sub>it</sub> + γ Σ<sub>j</sub> W<sub>ij</sub> x<sub>jt</sub> + α<sub>i</sub> + α<sub>t</sub> + ε<sub>it</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>it</sub></td><td>Outcome of unit i at time t, such as a change in taxes</td><td>The date of the lights</td></tr>
+<tr><td>W<sub>ij</sub></td><td>Strength of the link from j to i, unknown at the start</td><td>How much 19 looks at 4</td></tr>
+<tr><td>ρ</td><td>Influence of other units’ outcomes</td><td>How strongly houses follow</td></tr>
+<tr><td>x</td><td>Conditions, such as income or unemployment</td><td>A son coming home from sea</td></tr>
+<tr><td>β, γ</td><td>Effects of own and of others’ conditions</td><td>Private reasons, at home and elsewhere</td></tr>
+<tr><td>α<sub>i</sub>, α<sub>t</sub></td><td>Fixed differences between units and between years</td><td>A house that is always early; a warm winter</td></tr>
+<tr><td>ε</td><td>Noise</td><td>Everything else</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The main number is ρ = 0.452 (standard error 0.132). If linked states raise taxes by 1 dollar on average, a state raises its own by about 45 cents.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The map and the real links</h2>
+<p style="max-width:66ch;margin-bottom:18px">Links between 48 American states in setting taxes. A link has a direction, so a pair of states can have two.</p>
+<div class="dbar"><span style="flex:0 0 9em">Links if only borders matter</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>214</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Links found in the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>49</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Links in both</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>9</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: under mild conditions, both the links and the strength of influence can be found from data on units over time.</li>
+<li>About 96% of the links between bordering states play no role for taxes.</li>
+<li>Influence is mostly one-way. Only 12.2% of links run in both directions, and twenty states influence no other state directly.</li>
+<li>States with governors of the same party are less likely to be linked. This fits the idea that voters compare their governor with one from the other party.</li>
+<li>Well-known tax havens such as Nevada and Delaware influence no other state directly. The authors see this as easing worries about a race to the lowest tax.</li>
+<li>Suppose South Carolina raises taxes by 10%. The average tax rise across states is three times as large with the links found as with the map.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With few years of data, weak links are missed and strong ones look too strong. In a simulated test on the real map, 89% of strong links and 72% of weak ones came back.</li>
+<li>Links are treated as given. If taxes themselves change who looks at whom, the model must change.</li>
+<li>Influence seems to have grown over time, from about 0.35 in the late 1960s to 0.50 in the 2010s, so one fixed network is a simplification.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The reasons for the links come from a comparison of pairs of states. They are correlations and not proof of what governors or voters think.</li>
+<li>The results depend on the chosen conditions: income, unemployment, and the shares of young and old people.</li>
+<li>We worked from the October 2023 version on arXiv. We read the main text and not every proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same units over many periods.</dd>
+<dt style="font-weight:600">Social interactions</dt><dd style="margin:0 0 18px">Influence of others’ actions or traits on one’s own actions.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Showing that the data can in principle reveal the number we want.</dd>
+<dt style="font-weight:600">Tax competition</dt><dd style="margin:0 0 18px">States setting taxes with an eye on other states.</dd>
+<dt style="font-weight:600">Yardstick competition</dt><dd style="margin:0 0 18px">Voters judging their leader by comparing with leaders elsewhere.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">The property that most possible links are zero.</dd>
+<dt style="font-weight:600">Elastic net</dt><dd style="margin:0 0 18px">A method that shrinks weak effects and sets many of them to zero.</dd>
+<dt style="font-weight:600">Endogenous effect</dt><dd style="margin:0 0 18px">The influence of others’ outcomes, which can start a chain reaction.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">de Paula, Á., Rasul, I., & Souza, P. C. L. (2025). Identifying network ties from panel data: Theory and an application to tax competition. Review of Economic Studies, 92(4), 2691–2729. https://doi.org/10.1093/restud/rdae088</div>
+<div class="cite" data-cite="bib">@article{depaula2025identifying,
+  author  = {de Paula, {\'A}ureo and Rasul, Imran and Souza, Pedro C. L.},
+  title   = {Identifying Network Ties from Panel Data: Theory and an Application to Tax Competition},
+  journal = {Review of Economic Studies},
+  volume  = {92},
+  number  = {4},
+  pages   = {2691--2729},
+  year    = {2025},
+  doi     = {10.1093/restud/rdae088}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdae088" style="overflow-wrap:anywhere">10.1093/restud/rdae088</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Once we know the links, whom should a policy reach first?</p><a href="../TA-0304/"><b>Targeting Interventions in Networks</b></a><p style="font-size:17px;margin-top:4px">It shows how to choose targets in a known network. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can we tell if two networks really differ?</p><a href="../TA-0404/"><b>Testing for Differences in Stochastic Network Structure</b></a><p style="font-size:17px;margin-top:4px">It compares whole networks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

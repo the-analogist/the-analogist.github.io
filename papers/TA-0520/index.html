@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratification Trees for Adaptive Randomisation in Randomised Controlled Trials | The Analogist</title>
+<meta name="description" content="An experiment done in two rounds can use the first round to decide how to group people in the second, and so give a sharper answer with the same number of people.">
+<meta property="og:title" content="Stratification Trees for Adaptive Randomisation in Randomised Controlled Trials | The Analogist">
+<meta property="og:description" content="An experiment done in two rounds can use the first round to decide how to group people in the second, and so give a sharper answer with the same number of people.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new way to plan experiments, with proofs, simulations and data from a charity</p><h1>Stratification Trees for Adaptive Randomisation in Randomised Controlled Trials</h1><p>Max Tabord-Meehan. <i>Review of Economic Studies</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac083" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0520</p></div></section>
+<section class="line1">In one line: an experiment done in two rounds can use the first round to decide how to group people in the second, and so give a sharper answer with the same number of people.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two ways to deliver flowers</h2>
+<p>Petra delivered flowers by cargo bike, and she could not decide between the canal path and Market Street.</p>
+<p>“Twenty rides each,” said Joost, who arranged the bouquets. “Then compare.”</p>
+<p>She did twelve rides first, just to see, and laid the slips on the counter.</p>
+<p>“The canal is always eighteen or nineteen minutes,” she said. “After three rides I knew everything about the canal.”</p>
+<p>“And Market Street?”</p>
+<p>“Eleven. Forty. Fifteen. Thirty-three.”</p>
+<p>Joost sorted the slips by day. The wild ones were all from days with a market. On other days the street was as steady as the water.</p>
+<p>“So don’t do twenty and twenty,” he said. “On market days, take the street most of the time. That’s where you still know nothing. On quiet days it doesn’t matter, go half and half.”</p>
+<p>“And I still toss for it?”</p>
+<p>“Of course you toss. But on market days you put three streets and one canal in the hat.”</p>
+<p>She found an old rain hat under the counter. It was a question of flowers and minutes, but by Friday she was much surer of the answer.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Canal and Market Street</td><td>Two treatments to compare</td></tr>
+<tr><td>The first twelve rides</td><td>The first wave, or pilot</td></tr>
+<tr><td>Market days and quiet days</td><td>Strata: groups found with yes-or-no questions</td></tr>
+<tr><td>Three streets and one canal in the hat</td><td>More people get the treatment whose results vary more</td></tr>
+<tr><td>Still drawing from a hat</td><td>Assignment stays random inside each group</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Joost sees one grouping at a glance. The real method searches through very many groupings of many traits. A small first round can then mislead, and the paper builds in a check for this.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a randomized trial, chance decides who gets a treatment. Researchers often sort people into groups first, for example by age, and draw lots inside each group. This can make the result more precise. But which groups should they use? Usually the choice is made by feeling.</p>
+<h3>What they did</h3><p>Max Tabord-Meehan studies trials done in two rounds. The first round’s data choose the groups for the second. The groups come from a short tree of yes-or-no questions. The method also sets the share of each group that gets the treatment.</p>
+<h3>What they found</h3><p>The paper proves that with large rounds this gives the most precise result possible among all such trees. In one simulation, margins of error were 14% narrower than without groups. A very small first round can make things worse, unless a check called cross-validation is used.</p>
+<h3>Why it matters</h3><p>Many trials already have a pilot. With this method, the pilot also helps to plan the main study. The yes-or-no questions are easy to explain to partners.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Two things reduce noise. People inside a group are alike, so a lucky draw matters less. And the treatment with more variable results gets more people.</p>
+<p>A computer searches for the tree that gives the smallest expected noise in the first-round data.</p>
+<p>Deep trees can fit accidents. In cross-validation, a tree is built on one half of the data and tested on the other half. This sets how many questions to ask.</p>
+<p>The key assumption: people in both rounds come from the same population, and the first round is large enough.</p>
+<p>The author applies the method to a trial with former donors of a charity. Some letters described research about its work, and others told an emotional story.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">best share for treatment 1 = its spread ÷ (its spread + spread of treatment 0)</p>
+<p style="max-width:66ch;margin-bottom:24px">π* = σ<sub>1</sub> / (σ<sub>1</sub> + σ<sub>0</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π*</td><td>Best share of a group that gets treatment 1</td><td>Share of rides on Market Street</td></tr>
+<tr><td>σ<sub>1</sub></td><td>Spread of results under treatment 1</td><td>How wildly the street times vary</td></tr>
+<tr><td>σ<sub>0</sub></td><td>Spread of results under treatment 0</td><td>How little the canal times vary</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If the street varies three times as much as the canal, the best share is 3 / (3 + 1) = 75%. If both vary equally, it is 50%. (Example ours.) The paper uses this rule inside each group and chooses the groups at the same time.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much narrower are the margins of error?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation with ten traits, a first round of 500 people and a second round of 4,500. Change compared with using no groups.</p>
+<div class="dbar"><span style="flex:0 0 9em">Groups chosen by feeling</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>2.1% narrower</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method with check</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>14.0% narrower</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with large rounds, the method reaches the smallest possible noise among all trees of a given size.</li>
+<li>Usual tests stay valid even if the tree is chosen badly. A bad tree costs precision, but it does not create false results.</li>
+<li>In the simulation of the chart, the chance to detect a real effect rose from 56.4% to 69.3%.</li>
+<li>With only 100 people in the first round, the tree without the check made margins 8.0% wider. With the check, they were 7.8% narrower.</li>
+<li>In the charity data, the method asked one question: has this person given for more than 16 years? Then 78% should get the research letter, and otherwise 47%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The author warns against using the method with a small first round, even with the check.</li>
+<li>The rule looks only at precision. It could send many people to the worse treatment if its results vary more, which may be unethical in some trials.</li>
+<li>In the charity example, the gain would have been very modest, because most people give nothing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The charity trial had already ended. The method shows how its second round could have been planned, and it was not used in practice.</li>
+<li>The simulated data were designed to show the method’s features. Gains in a real trial may differ.</li>
+<li>We worked from the July 2022 version on arXiv and read the main text, not every proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Randomized controlled trial</dt><dd style="margin:0 0 18px">An experiment in which chance decides who gets the treatment.</dd>
+<dt style="font-weight:600">Stratification</dt><dd style="margin:0 0 18px">Sorting people into groups before drawing lots inside each group.</dd>
+<dt style="font-weight:600">Decision tree</dt><dd style="margin:0 0 18px">A chain of yes-or-no questions that sorts people into groups.</dd>
+<dt style="font-weight:600">Pilot</dt><dd style="margin:0 0 18px">A small first round of an experiment.</dd>
+<dt style="font-weight:600">Neyman allocation</dt><dd style="margin:0 0 18px">Giving more people to the treatment whose results vary more.</dd>
+<dt style="font-weight:600">Cross-validation</dt><dd style="margin:0 0 18px">Testing a rule on data that were not used to make it.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean difference that a treatment makes.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how much results spread.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Tabord-Meehan, M. (2023). Stratification trees for adaptive randomisation in randomised controlled trials. Review of Economic Studies, 90(5), 2646–2673. https://doi.org/10.1093/restud/rdac083</div>
+<div class="cite" data-cite="bib">@article{tabordmeehan2023stratification,
+  author  = {Tabord-Meehan, Max},
+  title   = {Stratification Trees for Adaptive Randomisation in Randomised Controlled Trials},
+  journal = {Review of Economic Studies},
+  volume  = {90},
+  number  = {5},
+  pages   = {2646--2673},
+  year    = {2023},
+  doi     = {10.1093/restud/rdac083}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac083" style="overflow-wrap:anywhere">10.1093/restud/rdac083</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we pair people one by one?</p><a href="../TA-0265/"><b>Optimality of Matched-Pair Designs in Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">It explains trials with the smallest possible groups. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a trial change its plan at every step?</p><a href="../TA-0329/"><b>Risk and Optimal Policies in Bandit Experiments</b></a><p style="font-size:17px;margin-top:4px">It studies experiments that keep learning. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
