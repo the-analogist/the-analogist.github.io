@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap-Based Inference for Cube Root Asymptotics | The Analogist</title>
+<meta name="description" content="Some estimates come from counting hits, such as how often a rule predicts yes or no correctly. For these, the popular way of finding a margin of error by drawing the data again fails. This paper repairs it with one small change.">
+<meta property="og:title" content="Bootstrap-Based Inference for Cube Root Asymptotics | The Analogist">
+<meta property="og:description" content="Some estimates come from counting hits, such as how often a rule predicts yes or no correctly. For these, the popular way of finding a margin of error by drawing the data again fails. This paper repairs it with one small change.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof and simulations with 1,000 observations each</p><h1>Bootstrap-Based Inference for Cube Root Asymptotics</h1><p>Matias D. Cattaneo, Michael Jansson and Kenichi Nagasawa. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17950" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0416</p></div></section>
+<section class="line1">In one line: some estimates come from counting hits, such as how often a rule predicts yes or no correctly. For these, the popular way of finding a margin of error by drawing the data again fails. This paper repairs it with one small change.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A mirror for the boarding house</h2>
+<p>Each guest had left a slip about the mirror in the washroom. The slips gave the guest’s height and one word, “fine” or “no”.</p>
+<p>Mr. Oduya and his daughter Ngozi counted for each possible height of the mirror how many guests it would suit. The best was a hundred and fifty-two centimeters.</p>
+<p>“How sure is that?” he asked.</p>
+<p>Ngozi put the slips into a hat, drew as many as there were guests, each time putting the slip back, and counted again. A hundred and fifty-two. Again. A hundred and fifty-two.</p>
+<p>“Very sure,” he said and took the drill.</p>
+<p>“Wait. Look at the count.” She had drawn it on squared paper. It went up and down like a comb. “The hat keeps finding the same tooth, because it has only these guests. Next summer there will be other teeth.”</p>
+<p>“Then the hat is useless?”</p>
+<p>“No. What the hat changes from draw to draw is good. Only the comb underneath is bad.”</p>
+<p>She drew a smooth hill in place of the comb, as steep as the teeth on average, and put only the changes from the hat on top.</p>
+<p>Now the answers wandered, a few centimeters to either side.</p>
+<p>He put the drill down. “Two mirrors,” he said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Slips with “fine” or “no”</td><td>Yes or no data</td></tr>
+<tr><td>The height that suits the most guests</td><td>An estimate that maximizes a count</td></tr>
+<tr><td>Drawing slips from the hat</td><td>The bootstrap</td></tr>
+<tr><td>The comb</td><td>The jagged average of the data</td></tr>
+<tr><td>The smooth hill</td><td>A parabola with estimated curvature</td></tr>
+<tr><td>Answers that wander</td><td>The true uncertainty of the estimate</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story one sees at a glance that the comb is wrong. In reality the failure is hidden, and that the hill repairs it had to be proved.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers give each estimate a margin of error. Often they use the bootstrap: they draw new samples from their own data and see how much the result moves.</p>
+<h3>What they did</h3><p>For some estimates this is known to fail. They maximize a count of hits, so the curve they climb is full of steps. They also learn slowly: eight times as many data are needed to halve the error, instead of four times.</p>
+<h3>What they found</h3><p>Cattaneo, Jansson and Nagasawa keep the usual drawing. They change only the curve. In place of its jagged average they put a smooth parabola with the right curvature. They prove that the margins of error are then correct in large samples.</p>
+<h3>Why it matters</h3><p>In simulations ordinary intervals that promise 95% contain the truth in only about 64% of cases. With the repair it is close to 95%, and the intervals are much shorter than those of an older remedy.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors study estimates that maximize an average of functions with jumps. An example is maximum score: choose the rule that predicts the most yes or no decisions correctly.</p>
+<p>They show why the bootstrap fails. The random part is copied well, but the average shape is not.</p>
+<p>So they subtract the jagged average and add a parabola. It needs one number per direction, the curvature at the top.</p>
+<p>The curvature is estimated either by smoothing the steps or by comparing the count at a few nearby points.</p>
+<p>The key assumption: the true average, with endless data, has one smooth top. Observations are independent.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">repaired curve = curve of the new sample − curve of the original data − ½ × curvature × (distance from the estimate)²</p>
+<p style="max-width:66ch;margin-bottom:24px">m̃<sub>n</sub>(z, θ) = m<sub>n</sub>(z, θ) − M̂<sub>n</sub>(θ) − ½ (θ − θ̂<sub>n</sub>)′ H̃<sub>n</sub> (θ − θ̂<sub>n</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>A possible value of the unknown number</td><td>A height of the mirror</td></tr>
+<tr><td>θ̂<sub>n</sub></td><td>The estimate</td><td>152 centimeters</td></tr>
+<tr><td>m<sub>n</sub></td><td>What one observation adds</td><td>One slip</td></tr>
+<tr><td>M̂<sub>n</sub></td><td>Average over the original data</td><td>The comb</td></tr>
+<tr><td>H̃<sub>n</sub></td><td>Estimated curvature at the top</td><td>Steepness of the drawn hill</td></tr>
+<tr><td>n</td><td>Number of observations</td><td>Number of guests</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the power one third. The error shrinks like 1 divided by the cube root of n. From 1,000 to 8,000 observations it halves. A usual estimate would need only 4,000 for this.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the interval contain the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Intervals that promise 95%. Maximum score estimate, 1,000 observations, 2,000 simulated data sets, first of three designs.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ordinary bootstrap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:63%"></i><span>62.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older remedy, samples of 252</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>89.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older remedy, samples of 100</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>97.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Repaired bootstrap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94.0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the parabola in place of the jagged average, the bootstrap gives correct margins of error in large samples, although the estimates do not follow a bell curve.</li>
+<li>The only extra ingredient is the curvature. A general recipe for it works for all covered estimates.</li>
+<li>In three simulated designs the ordinary bootstrap contains the truth in 62.5% to 65.4% of cases instead of 95%.</li>
+<li>The repaired version with a smoothed count and a setting chosen from the data reaches 94.0% to 95.7%.</li>
+<li>Its intervals are also shorter. In the first design the average length is 0.51, against 0.82 to 1.70 for the older remedy with smaller samples.</li>
+<li>The general recipe with nearby points is weaker here, with 87.6% to 94.7% when its setting is chosen from the data.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof covers independent observations. For data over time the authors expect a similar result but do not show it.</li>
+<li>With 1,000 observations the general recipe may still have too little data.</li>
+<li>One must choose a setting for the curvature, and the results depend on it.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All tests use artificial data with one unknown number. There is no example with real data in the main text.</li>
+<li>The correct margins hold in large samples. How large is large enough differs from case to case.</li>
+<li>We read the main text of the 2020 arXiv version and only the outline of the proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data to see how much a result moves.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should contain the truth in, say, 95% of cases.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often it really does.</dd>
+<dt style="font-weight:600">Maximum score</dt><dd style="margin:0 0 18px">An estimate that predicts the most yes or no decisions correctly.</dd>
+<dt style="font-weight:600">Cube root</dt><dd style="margin:0 0 18px">The number that, multiplied by itself twice, gives the original. For 1,000 it is 10.</dd>
+<dt style="font-weight:600">Curvature</dt><dd style="margin:0 0 18px">How quickly a curve falls off from its top.</dd>
+<dt style="font-weight:600">Parabola</dt><dd style="margin:0 0 18px">A smooth curve in the shape of a bowl or a hill.</dd>
+<dt style="font-weight:600">Objective function</dt><dd style="margin:0 0 18px">The curve whose highest point is the estimate.</dd>
+<dt style="font-weight:600">Classification</dt><dd style="margin:0 0 18px">Sorting cases into groups, for example yes and no.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cattaneo, M. D., Jansson, M., & Nagasawa, K. (2020). Bootstrap-based inference for cube root asymptotics. Econometrica, 88(5), 2203–2219. https://doi.org/10.3982/ecta17950</div>
+<div class="cite" data-cite="bib">@article{cattaneo2020bootstrap,
+  author  = {Cattaneo, Matias D. and Jansson, Michael and Nagasawa, Kenichi},
+  title   = {Bootstrap-Based Inference for Cube Root Asymptotics},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {5},
+  pages   = {2203--2219},
+  year    = {2020},
+  doi     = {10.3982/ecta17950}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17950" style="overflow-wrap:anywhere">10.3982/ecta17950</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if data hang together in two ways?</p><a href="../TA-0410/"><b>Bootstrap With Cluster-Dependence in Two or More Dimensions</b></a><p style="font-size:17px;margin-top:4px">Another case in which the bootstrap needs care. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should get a program?</p><a href="../TA-0342/"><b>Policy Learning With Observational Data</b></a><p style="font-size:17px;margin-top:4px">It learns yes or no rules from data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Sieve-SMM Estimator for Dynamic Models | The Analogist</title>
+<meta name="description" content="Models of the economy need surprises, and usually these are drawn from a bell curve. That can make people look far more afraid of risk than they are. This paper lets the data decide what the surprises look like.">
+<meta property="og:title" content="A Sieve-SMM Estimator for Dynamic Models | The Analogist">
+<meta property="og:description" content="Models of the economy need surprises, and usually these are drawn from a bell curve. That can make people look far more afraid of risk than they are. This paper lets the data decide what the surprises look like.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, simulations and United States quarterly data from 1961 to 2019</p><h1>A Sieve-SMM Estimator for Dynamic Models</h1><p>Jean-Jacques Forneron. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17068" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0417</p></div></section>
+<section class="line1">In one line: models of the economy need surprises, and usually these are drawn from a bell curve. That can make people look far more afraid of risk than they are. This paper lets the data decide what the surprises look like.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twelve sacks of flour</h2>
+<p>At the end of the valley road lived Anselm, with twelve sacks of flour in the attic every winter.</p>
+<p>“He must be the most fearful man alive,” said Ilse. She was playing his winters at the kitchen table. For each week she threw dice to see how many days the road was closed. Then she looked at how many sacks a person would keep.</p>
+<p>With her dice, nobody sensible came to more than four.</p>
+<p>“Unless he’s frightened of everything,” she said. “Then I can get to twelve.”</p>
+<p>Her grandfather put on his glasses. “What do your dice say about the road?”</p>
+<p>“A day closed, two days, sometimes three.”</p>
+<p>“And the snowplow’s book?”</p>
+<p>She had borrowed it from the depot. Most weeks were like her dice. But there were weeks with a slide, and then the road was shut for a long time.</p>
+<p>So she put the dice away. She mixed cards from several piles, a thick pile of ordinary weeks and a thin one of slides, until her winters looked like the book.</p>
+<p>Then she played Anselm again. An ordinary, careful man now came to eleven sacks.</p>
+<p>“Hm,” said her grandfather. “And the twelfth?”</p>
+<p>“Pancakes, I think.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Anselm’s sacks</td><td>Observed behavior, such as saving and interest rates</td></tr>
+<tr><td>How fearful he is</td><td>Risk aversion, the number to be estimated</td></tr>
+<tr><td>Playing winters at the table</td><td>Simulating the model</td></tr>
+<tr><td>Dice</td><td>Surprises from a bell curve</td></tr>
+<tr><td>Several piles of cards</td><td>A mixture of several bell curves</td></tr>
+<tr><td>Until it looks like the book</td><td>Matching simulated and real data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ilse finds the piles first and Anselm’s fear afterwards. The method estimates both at once, from the same data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models of the economy are too complicated for ordinary estimation. So researchers simulate them and look for the values that make artificial data resemble real data.</p>
+<h3>What they did</h3><p>For this they must say how surprises are distributed. Theory rarely tells them. Usually they take the bell curve, where very large surprises almost never occur.</p>
+<h3>What they found</h3><p>Forneron leaves the shape open. It is put together from several bell curves, and more of them are used when there are more data. The proof shows that the values then come close to the truth, and gives margins of error.</p>
+<h3>Why it matters</h3><p>In a model of the United States economy this matters a lot. With one bell curve, measured risk aversion is about 35. With four it is about 10. The model still does not fit everything, such as very low interest rates.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each guess of the unknown values one simulates artificial data, here ten sets of the same length as the real data.</p>
+<p>Real and artificial data are each summed up by a kind of fingerprint, the characteristic function. It contains the whole joint distribution, including movements over several quarters.</p>
+<p>A search program looks for the values, and the shape of the surprises, with the smallest distance between the fingerprints.</p>
+<p>In models over time a small error in the shape is passed on from quarter to quarter. The proof has to show that it does not pile up without limit.</p>
+<p>The key assumption: the effect of past values fades, and the fingerprint is enough to tell all values and shapes apart.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">shape of surprises = weight 1 × bell curve 1 + weight 2 × bell curve 2 + … + weight k × bell curve k</p>
+<p style="max-width:66ch;margin-bottom:24px">f(e) = Σ<sub>j=1…k</sub> (ω<sub>j</sub> / σ<sub>j</sub>) φ( (e − μ<sub>j</sub>) / σ<sub>j</sub> )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f</td><td>Distribution of the surprises</td><td>What can happen on the road</td></tr>
+<tr><td>k</td><td>Number of bell curves</td><td>Number of piles</td></tr>
+<tr><td>ω<sub>j</sub></td><td>Weight of curve j</td><td>Thickness of a pile</td></tr>
+<tr><td>μ<sub>j</sub>, σ<sub>j</sub></td><td>Center and width of curve j</td><td>Ordinary weeks or slides</td></tr>
+<tr><td>φ</td><td>The bell curve itself</td><td>One kind of week</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is k. With k = 1 one has the usual bell curve. The author varies it from 1 to 5 and finds k = 4 the best balance: with 5 the estimates are similar but less precise.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How afraid of risk do people seem?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated risk aversion in the same model with the same United States data, 1961 to 2019. Only the shape of the surprises differs.</p>
+<div class="dbar"><span style="flex:0 0 9em">One bell curve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>34.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>20.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>12.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Four</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>10.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Five</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35%"></i><span>12.0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: values and shape of the surprises can be estimated together by simulation, with margins of error that are right in large samples.</li>
+<li>Estimated risk aversion falls from 34.6 with one bell curve to 10.5 with four. The 95% range is then about 5 to 16.</li>
+<li>The estimated surprises are lopsided. In technology, bad ones are more extreme. In inflation, sudden rises are.</li>
+<li>The bell curve version is also hard to pin down. Its margin of error is almost six times as large as with four curves.</li>
+<li>In small simulated samples a complicated model rejects the truth too often, in 14% to 20% of cases instead of 5%. More curves and more simulated data help.</li>
+<li>Average interest rates fit better with four curves, but still not well: 3.88% a year for three months, against 4.57% in the data.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model remains very simple. It cannot capture very low interest rates or how consumption and investment move together.</li>
+<li>Letting the shape vary improves the fit in some respects but not in all.</li>
+<li>The theory assumes that the model is otherwise right. What the estimates mean when it is wrong is left for later.</li>
+<li>Surprises of different kinds are assumed to be independent of each other.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Risk aversion here belongs to an imagined average person in one model. It is not a measurement of real people.</li>
+<li>Even 10 is high compared with what many would expect from daily choices. That is our remark, not a result of the paper.</li>
+<li>We read the main text of the January 2023 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">A surprise that hits the economy, for example in technology or prices.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much someone would give up to avoid uncertainty.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Creating artificial data on a computer.</dd>
+<dt style="font-weight:600">Method of moments</dt><dd style="margin:0 0 18px">Choosing values so that the model’s averages match those of the data.</dd>
+<dt style="font-weight:600">Sieve</dt><dd style="margin:0 0 18px">An approximation that becomes finer as there are more data.</dd>
+<dt style="font-weight:600">Mixture</dt><dd style="margin:0 0 18px">A distribution put together from several simple ones.</dd>
+<dt style="font-weight:600">Characteristic function</dt><dd style="margin:0 0 18px">A formula that contains everything about a distribution.</dd>
+<dt style="font-weight:600">Bell curve</dt><dd style="margin:0 0 18px">The normal distribution, in which extreme values are very rare.</dd>
+<dt style="font-weight:600">Skewness</dt><dd style="margin:0 0 18px">Lopsidedness, when extreme values lie more on one side.</dd>
+<dt style="font-weight:600">Yield</dt><dd style="margin:0 0 18px">The yearly interest a bond earns.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Forneron, J.-J. (2023). A sieve-SMM estimator for dynamic models. Econometrica, 91(3), 943–977. https://doi.org/10.3982/ecta17068</div>
+<div class="cite" data-cite="bib">@article{forneron2023sieve,
+  author  = {Forneron, Jean-Jacques},
+  title   = {A Sieve-{SMM} Estimator for Dynamic Models},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {3},
+  pages   = {943--977},
+  year    = {2023},
+  doi     = {10.3982/ecta17068}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17068" style="overflow-wrap:anywhere">10.3982/ecta17068</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer judge whether artificial data look real?</p><a href="../TA-0327/"><b>An Adversarial Approach to Structural Estimation</b></a><p style="font-size:17px;margin-top:4px">It uses a rival that tries to tell the two apart. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are people equally careful in everything?</p><a href="../TA-0157/"><b>How General Are Risk Preferences? Choices under Uncertainty in Different Domains</b></a><p style="font-size:17px;margin-top:4px">It measures risk taking in different areas of life. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
