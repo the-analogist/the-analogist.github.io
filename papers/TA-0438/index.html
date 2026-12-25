@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power in High-Dimensional Testing Problems | The Analogist</title>
+<meta name="description" content="A test that checks many claims at once can overlook something. One can mend this gap. But the paper proves that when the number of claims grows with the data, the mended test always has another gap.">
+<meta property="og:title" content="Power in High-Dimensional Testing Problems | The Analogist">
+<meta property="og:description" content="A test that checks many claims at once can overlook something. One can mend this gap. But the paper proves that when the number of claims grows with the data, the mended test always has another gap.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof</p><h1>Power in High-Dimensional Testing Problems</h1><p>Anders Bredahl Kock and David Preinerstorfer. <i>Econometrica</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta15844" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0438</p></div></section>
+<section class="line1">In one line: a test that checks many claims at once can overlook something. One can mend this gap. But the paper proves that when the number of claims grows with the data, the mended test always has another gap.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The dike gets longer</h2>
+<p>The dike in front of the village was short. Old Harm walked along it every evening with his stick, and if there was a wet spot anywhere, he found it.</p>
+<p>Then a new piece was built on every year. After ten years nobody could check every stone in one evening.</p>
+<p>“I look at the whole,” said Harm. “If the dike is a little damp all over, I notice.”</p>
+<p>“And one single hole, far out at the end?” asked his granddaughter Wiebke.</p>
+<p>“That would get past me.”</p>
+<p>“Then I’ll go to the end every evening, and look at that one place. That costs almost nothing.”</p>
+<p>So they did. In autumn they were pleased with themselves, until Wiebke stopped in the middle of the dike.</p>
+<p>“And here?”</p>
+<p>“You can’t stand here as well.”</p>
+<p>“Someone could. Then we’d be better than today.”</p>
+<p>“And next year the dike will be longer again.” Harm leaned on his stick. “As long as they keep building, we can always get better, but never be finished.”</p>
+<p>“So where do we look?”</p>
+<p>“Where the houses are.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A short dike</td><td>A fixed number of claims</td></tr>
+<tr><td>Finding every wet spot</td><td>A test that cannot be improved</td></tr>
+<tr><td>A new piece every year</td><td>The number of claims grows with the data</td></tr>
+<tr><td>Looking at the whole</td><td>A test of the overall size of all effects</td></tr>
+<tr><td>One single hole</td><td>A single strong effect</td></tr>
+<tr><td>Wiebke’s extra place</td><td>Power enhancement</td></tr>
+<tr><td>Where the houses are</td><td>Choosing the test by what matters</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Harm grows tired. The gap in the paper has nothing to do with effort or computing time. It remains even if the data are used perfectly.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often test whether many numbers are all zero at once, for example the effects of a hundred causes. A good test rarely gives a false alarm and notices when something is there.</p>
+<h3>What they did</h3><p>In 2015 other authors showed how to improve such tests. One adds a second test that almost never gives a false alarm and catches cases the first one misses.</p>
+<h3>What they found</h3><p>Kock and Preinerstorfer ask how far this can go. If the number of claims stays fixed while data grow, there are tests that cannot be improved further in this sense.</p>
+<h3>Why it matters</h3><p>If the number of claims grows with the data, even very slowly, there are none. Every sensible test can be improved, and the improved one can be improved again. Each has blind spots. So a researcher should choose the test by which deviations matter most.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A test is judged for ever larger samples. The number of claims may grow along with them.</p>
+<p>A test can be improved if a second test exists that never gives a false alarm in the limit and always notices something the first test may miss.</p>
+<p>The proof spreads one strong effect over all possible places. No test can notice it well at every place.</p>
+<p>So there is always a place where the test is weak. A small extra test for this place closes the gap.</p>
+<p>The key assumption: for any fixed number of claims, the model behaves in large samples like a normal distribution.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">improved test = reject if the first test rejects or the extra test rejects</p>
+<p style="max-width:66ch;margin-bottom:24px">ψ<sub>n</sub> = min(φ<sub>n</sub> + ν<sub>n</sub>, 1)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>φ<sub>n</sub></td><td>First test: 1 if it rejects, otherwise 0</td><td>Harm’s walk</td></tr>
+<tr><td>ν<sub>n</sub></td><td>Extra test that almost never gives a false alarm</td><td>Wiebke at the end of the dike</td></tr>
+<tr><td>ψ<sub>n</sub></td><td>Improved test</td><td>Both together</td></tr>
+<tr><td>n</td><td>Sample size</td><td></td></tr>
+<tr><td>d(n)</td><td>Number of claims, which grows with n</td><td>Length of the dike</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is d(n). If it stays the same, improving comes to an end at some point. If it grows without limit, however slowly, then under the paper’s conditions there is always a next improvement.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the number of claims grows slowly enough with the data, every test with a false alarm rate below 100% can be improved.</li>
+<li>With a fixed number of claims, tests exist that cannot be improved further. Common tests based on estimates and their standard errors are often among them.</li>
+<li>For fast growth the result holds under an additional condition. Without it there are exceptions, for example when the data say almost nothing about the claims.</li>
+<li>A usual test adds up the squares of all estimates. It misses one single strong effect among very many that are zero.</li>
+<li>The gaps can be mended one by one, but no test is free of them.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof shows that an improvement exists. It does not say how to find it for a given test.</li>
+<li>A test may be improvable and still be the best against certain kinds of deviation.</li>
+<li>The results concern the limit of ever larger samples.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>How much is gained in samples of ordinary size is not shown. The main text we read contains no simulation.</li>
+<li>We read the introduction and the main sections in the January 2019 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Hypothesis test</dt><dd style="margin:0 0 18px">A rule that decides whether data contradict a claim.</dd>
+<dt style="font-weight:600">Size</dt><dd style="margin:0 0 18px">How often a test gives a false alarm.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test notices that a claim is false.</dd>
+<dt style="font-weight:600">High-dimensional</dt><dd style="margin:0 0 18px">With very many unknown numbers compared with the data.</dd>
+<dt style="font-weight:600">Consistent</dt><dd style="margin:0 0 18px">Notices a given deviation almost surely when data grow.</dd>
+<dt style="font-weight:600">Power enhancement</dt><dd style="margin:0 0 18px">Adding a second test that closes a gap in the first.</dd>
+<dt style="font-weight:600">Blind spot</dt><dd style="margin:0 0 18px">Deviations that a test does not notice.</dd>
+<dt style="font-weight:600">Local asymptotic normality</dt><dd style="margin:0 0 18px">In large samples the model behaves like a normal distribution.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kock, A. B., & Preinerstorfer, D. (2019). Power in high-dimensional testing problems. Econometrica, 87(3), 1055–1069. https://doi.org/10.3982/ecta15844</div>
+<div class="cite" data-cite="bib">@article{kock2019power,
+  author  = {Kock, Anders Bredahl and Preinerstorfer, David},
+  title   = {Power in High-Dimensional Testing Problems},
+  journal = {Econometrica},
+  volume  = {87},
+  number  = {3},
+  pages   = {1055--1069},
+  year    = {2019},
+  doi     = {10.3982/ecta15844}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta15844" style="overflow-wrap:anywhere">10.3982/ecta15844</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one add power to a test?</p><a href="../TA-0374/"><b>Power Enhancement in High-Dimensional Cross-Sectional Tests</b></a><p style="font-size:17px;margin-top:4px">This is the earlier paper that the authors build on. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens to a common test with many series?</p><a href="../TA-0430/"><b>Alternative Asymptotics for Cointegration Tests in Large VARs</b></a><p style="font-size:17px;margin-top:4px">It finds links that arise only by chance. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
