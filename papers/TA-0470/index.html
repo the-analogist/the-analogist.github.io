@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credible Persuasion | The Analogist</title>
+<meta name="description" content="When can you trust a rating? Ask what the person who gives it would gain by quietly swapping two labels.">
+<meta property="og:title" content="Credible Persuasion | The Analogist">
+<meta property="og:description" content="When can you trust a rating? Ask what the person who gives it would gain by quietly swapping two labels.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of ratings that others can count but not check</p><h1>Credible Persuasion</h1><p>Xiao Lin and Ce Liu. <i>Journal of Political Economy</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/728745" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0470</p></div></section>
+<section class="line1">In one line: when can you trust a rating? Ask what the person who gives it would gain by quietly swapping two labels.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four green dots</h2>
+<p>Ten used kayaks lay on the lawn. Four of them had a green dot.</p>
+<p>“Green means watertight,” said Mr. Quist. “There are only four, so you can see how strict I am.”</p>
+<p>Nina crouched beside one of them. “What do you do with the boats you don’t sell?”</p>
+<p>“I rent them out.”</p>
+<p>“Then you would like to keep the watertight ones.” She stood up. “You could stick the dots on four leaky boats. I’d still count four.” She left without a kayak.</p>
+<p>At home there was a letter from the swimming teacher. Ten pupils wanted summer jobs at Nina’s beach, and Paula recommended four.</p>
+<p>“And you believe her?” asked Nina’s brother. “Here too you can only count to four.”</p>
+<p>“Paula wants all her pupils to get work, but the strong swimmers most of all. If she swapped a strong one for a weak one, she’d lose by it.”</p>
+<p>“And Mr. Quist?”</p>
+<p>“He would win.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Green dots</td><td>Messages, such as grades or ratings</td></tr>
+<tr><td>Counting to four</td><td>What the buyer can check: how often each message is used</td></tr>
+<tr><td>Dots on leaky boats</td><td>A swap that nobody can detect</td></tr>
+<tr><td>Mr. Quist rents out good boats</td><td>A sender who gives up more by selling quality</td></tr>
+<tr><td>Paula and the strong swimmers</td><td>A sender who also wants the best to be chosen</td></tr>
+<tr><td>Nina leaves</td><td>No information gets through</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nina could put a kayak in the water and look. In the model the receiver has only the label and the count.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Schools give grades and dealers rate their goods. Outsiders can often see how many good marks there are. They cannot see how each mark came about. How much can such marks tell them?</p>
+<h3>What they did</h3><p>Lin and Liu call a rating policy credible if the one who gives the marks cannot gain by secretly swapping them. The number of each kind of mark must stay the same, or else the cheating would be noticed.</p>
+<h3>What they found</h3><p>It depends on whose interests point in the same direction. If both sides care more about a deal when quality is high, useful information can get through. If the seller would rather hold on to high quality, nothing useful is said.</p>
+<h3>Why it matters</h3><p>This may explain why schools can use grades of their own, while used-car dealers need a warranty or an outside inspector.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There is a sender who knows the quality and a receiver who has to decide. The receiver sees one message and knows how often each message is used.</p>
+<p>The authors use optimal transport, the mathematics of matching two groups in the best way. Here qualities are matched with messages.</p>
+<p>They apply the idea to a market for used goods with two buyers and prices that form in the market.</p>
+<p>The key assumption: the frequencies of the messages can really be observed. The authors also show that the results hold approximately for large but limited numbers of goods.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gain from right labels for a good and a weak case ≥ gain after swapping the two labels</p>
+<p style="max-width:66ch;margin-bottom:24px">u(good, yes) + u(weak, no) ≥ u(good, no) + u(weak, yes)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u(good, yes)</td><td>What the sender gets if a good case is chosen</td><td>Paula’s joy over a strong swimmer’s job</td></tr>
+<tr><td>u(weak, no)</td><td>What the sender gets if a weak case is not chosen</td><td>A weak swimmer stays at home</td></tr>
+<tr><td>Right side</td><td>The same after a swap</td><td>Dots on leaky boats</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We show the condition for two cases. The paper has it for longer chains. In its school example the numbers are 2 + 0 against 0 + 1, so a swap does not pay. In its car example they are 2 + 0 against 1 + 2. There a swap pays, and nobody should believe the label.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a rating is credible exactly when no chain of swaps would help the one who gives it.</li>
+<li>If the sender gains more from high quality being chosen but the receiver less, or the reverse, no useful information can be passed on.</li>
+<li>If the sender does not care about quality at all, every policy is credible. Then it is enough to publish the frequencies.</li>
+<li>If both sides care more about high quality and there are only two choices, one loses nothing compared with a binding promise.</li>
+<li>With more than two choices, shared interests of this kind are not always enough.</li>
+<li>In a market for used goods, no credible rating makes the seller better off than silence. With a binding promise, the seller would reveal everything.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Sometimes others can check more than the frequencies, sometimes less. Then a different rule is needed.</li>
+<li>The proofs use a huge number of cases, so that chance plays no role.</li>
+<li>The receiver never decides by lot in this model.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper is pure theory. The examples of schools and dealers are not tested with data.</li>
+<li>A dealer who sells for many years may fear for their good name. The basic model has only one round.</li>
+<li>We read the main text of the May 2022 version on arXiv, not the proofs. The published version may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian persuasion</dt><dd style="margin:0 0 18px">Choosing what to reveal so that others act as one would like.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">A promise that one cannot break.</dd>
+<dt style="font-weight:600">Credible</dt><dd style="margin:0 0 18px">Here: secretly swapping messages does not pay.</dd>
+<dt style="font-weight:600">Cyclical monotonicity</dt><dd style="margin:0 0 18px">No chain of swaps makes the total better.</dd>
+<dt style="font-weight:600">Supermodular</dt><dd style="margin:0 0 18px">Two things raise each other’s value, such as quality and being chosen.</dd>
+<dt style="font-weight:600">Market for lemons</dt><dd style="margin:0 0 18px">A market in which only sellers know the quality, and good things disappear.</dd>
+<dt style="font-weight:600">Adverse selection</dt><dd style="margin:0 0 18px">Bad cases crowd out good ones because buyers cannot tell them apart.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lin, X., & Liu, C. (2024). Credible persuasion. Journal of Political Economy, 132(7), 2228–2273. https://doi.org/10.1086/728745</div>
+<div class="cite" data-cite="bib">@article{lin2024credible,
+  author  = {Lin, Xiao and Liu, Ce},
+  title   = {Credible Persuasion},
+  journal = {Journal of Political Economy},
+  volume  = {132},
+  number  = {7},
+  pages   = {2228--2273},
+  year    = {2024},
+  doi     = {10.1086/728745}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/728745" style="overflow-wrap:anywhere">10.1086/728745</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one sell information that can be proven?</p><a href="../TA-0296/"><b>How to Sell Hard Information</b></a><p style="font-size:17px;margin-top:4px">It asks what a seller of evidence should charge. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if people try to trick a rating?</p><a href="../TA-0263/"><b>Learning from Manipulable Signals</b></a><p style="font-size:17px;margin-top:4px">It studies signals that can be changed at a cost. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
