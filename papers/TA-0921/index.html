@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple and Honest Confidence Intervals in Nonparametric Regression | The Analogist</title>
+<meta name="description" content="Many studies average over neighboring points to see what happens at one spot. That makes a small mistake, and the usual margin of error ignores it. This paper shows a very simple repair: count 2.18 standard errors instead of 1.96.">
+<meta property="og:title" content="Simple and Honest Confidence Intervals in Nonparametric Regression | The Analogist">
+<meta property="og:description" content="Many studies average over neighboring points to see what happens at one spot. That makes a small mistake, and the usual margin of error ignores it. This paper shows a very simple repair: count 2.18 standard errors instead of 1.96.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, A margin of error that also counts the bias from averaging over neighbors</p><h1>Simple and Honest Confidence Intervals in Nonparametric Regression</h1><p>Timothy B. Armstrong and Michal Kolesár. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1606.01200" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0921</p></div></section>
+<section class="line1">In one line: many studies average over neighboring points to see what happens at one spot. That makes a small mistake, and the usual margin of error ignores it. This paper shows a very simple repair: count 2.18 standard errors instead of 1.96.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Wood pigeons and one bend of the path</h2>
+<p>Kunigunde wanted to know how many wood pigeons sat by the chapel. On one day, five. On the next, none.</p>
+<p>“Too jumpy,” said Siegbert. “Take the hundred steps before and the hundred steps after as well. Then it settles.”</p>
+<p>She did, and it settled. “Eleven, give or take two,” she wrote.</p>
+<p>Siegbert looked down the path. Before the chapel stood beeches, full of nuts. Behind it, bare spruce. “And if there are more by the beeches than here? Then you’ve counted them in.”</p>
+<p>“So only ten steps?”</p>
+<p>“Then it’s jumpy again.”</p>
+<p>Kunigunde sat down on the chapel steps. “How fast can it change, from one tree to the next?”</p>
+<p>“Pigeons? Not that fast. A few more or less per twenty steps.”</p>
+<p>“Then I know how wrong the beeches can make me. At most.” She crossed out the two and wrote a three. “Eleven, give or take three.”</p>
+<p>“And if I’m wrong about the pigeons?”</p>
+<p>“Then the three is wrong too,” she said. “But now it’s written down what I assumed.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The spot by the chapel</td><td>The point one wants to know about</td></tr>
+<tr><td>Steps before and after</td><td>The bandwidth: how far one looks to the side</td></tr>
+<tr><td>Beeches and spruces</td><td>Bias from neighbors who are different</td></tr>
+<tr><td>“Not that fast”</td><td>The bound M on how sharply the curve can bend</td></tr>
+<tr><td>Three instead of two</td><td>The larger critical value</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Kunigunde bounds how fast the count changes. The paper mostly bounds how sharply the curve bends, because a straight slope is already taken out. The numbers in the story are made up.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How high is a curve at one point? How large is the jump at a cutoff? To answer, researchers use points nearby. The wider they look, the steadier the estimate, but the more it is pulled off target. The usual margin of error counts only chance.</p>
+<h3>What they did</h3><p>The authors build a margin that covers both. The user must state how sharply the curve can bend. From this follows the largest possible bias. The width of the window is chosen so that the average squared error is as small as possible in the worst case.</p>
+<h3>What they found</h3><p>In the usual setting the answer is one number: 2.18 instead of 1.96. The range then holds in at least 95 percent of cases, for every curve that keeps to the bound. It is almost as short as it can be.</p>
+<h3>Why it matters</h3><p>As an example, the authors recompute a well-known study on the American preschool program Head Start and child deaths. The uncertainty turns out much larger than reported, unless one believes in a very smooth curve.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method covers a curve at one point, a sharp cutoff rule, and a cutoff rule that only some people follow.</p>
+<p>The bound on the bend cannot be read from the data without further assumptions; earlier studies have shown this. The authors advise using knowledge of the subject and showing several values.</p>
+<p>As a starting point they offer a rule of thumb: fit one smooth curve to all data and take its sharpest bend. This is valid only if the curve is no wilder near the point than elsewhere.</p>
+<p>They compare their range with three common ones: ignoring the bias, using a very narrow window, and subtracting an estimate of the bias. Computer trials use 500 points and 50,000 repetitions.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">honest range = estimate ± critical value × standard error, where the critical value grows with the largest possible bias</p>
+<p style="max-width:66ch;margin-bottom:24px">T̂(h) ± cv<sub>1−α</sub>(t) · se(h), &nbsp; t = largest bias ÷ standard error</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>T̂(h)</td><td>The estimate with window h</td><td>Eleven pigeons</td></tr>
+<tr><td>h</td><td>How far one looks to each side</td><td>Steps before and after</td></tr>
+<tr><td>t</td><td>Largest possible bias, measured in standard errors</td><td>How wrong the beeches can make it</td></tr>
+<tr><td>cv(t)</td><td>The number of standard errors to add and subtract</td><td>Three instead of two</td></tr>
+<tr><td>M</td><td>How sharply the curve may bend; it is inside t</td><td>“Not that fast”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is t. Without bias it is 0, and the critical value is 1.96. With the best window in the usual case it is 1/2, and the value is 2.18. If the bias is as large as the standard error, it is 2.65.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the common range hold?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of cases in which a “95 percent” range contains the truth, in the worst case, by the paper’s theory</p>
+<div class="dbar"><span style="flex:0 0 9em">Honest range, 2.18</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>95%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bias ignored, best window</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>92.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bias ignored, window 50% wider</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>71.9%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: use 2.18 instead of 1.96, and the range is honest for every curve within the bound.</li>
+<li>The window that is best for the estimate is also nearly best for the range. The range is less than 1 percent longer than with a window made for it.</li>
+<li>Subtracting an estimate of the bias also works if the window is right. But the range is then about 30 percent longer in theory, and about 25 percent longer in the trials.</li>
+<li>Popular automatic windows can fail badly. In one design a common method held in only 0.1 percent of cases, because its window was far too wide.</li>
+<li>Head Start: the study reported p-values of 0.036, 0.081 and 0.027. Counting the bias, they become 0.100, 0.125 and 0.047.</li>
+<li>With the rule of thumb, the effect is larger, at −3.17 deaths per 100,000, but the range is wide: −6.35 to 0.01.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The bound on the bend must be chosen beforehand. If it is too small, the range fails; if it is too large, the range is longer than needed.</li>
+<li>The rule of thumb needs an extra assumption about the curve.</li>
+<li>If one tries many windows and then picks one, the range needs a further correction.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The whole result rests on one number that no data can confirm. That is honest, but it leaves room for argument.</li>
+<li>For Head Start, readers learn how unsure the result is. They don’t learn that the program failed.</li>
+<li>We read the version of August 2019 and not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that contains the truth in a set share of cases, often 95 percent.</dd>
+<dt style="font-weight:600">Honest</dt><dd style="margin:0 0 18px">Holds for every curve that keeps to the stated bound, also for the worst one.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always points the same way and does not vanish with averaging.</dd>
+<dt style="font-weight:600">Bandwidth</dt><dd style="margin:0 0 18px">How far to each side one looks for neighbors.</dd>
+<dt style="font-weight:600">Nonparametric regression</dt><dd style="margin:0 0 18px">Drawing a curve through data without fixing its shape beforehand.</dd>
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing cases just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Undersmoothing</dt><dd style="margin:0 0 18px">Choosing a window so narrow that the bias hardly matters.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The number of standard errors added and subtracted.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Armstrong, T. B., & Kolesár, M. (2020). Simple and honest confidence intervals in nonparametric regression. Quantitative Economics, 11(1), 1–39. https://doi.org/10.3982/qe1199</div>
+<div class="cite" data-cite="bib">@article{armstrong2020simple,
+  author  = {Armstrong, Timothy B. and Koles{\'a}r, Michal},
+  title   = {Simple and Honest Confidence Intervals in Nonparametric Regression},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {1},
+  pages   = {1--39},
+  doi     = {10.3982/qe1199}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1199" style="overflow-wrap:anywhere">10.3982/qe1199</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much should each person near a cutoff count?</p><a href="../TA-0743/"><b>Optimized Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">A computer finds the weights under the same kind of bound. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if only some people follow the rule?</p><a href="../TA-0314/"><b>Bias-Aware Inference in Fuzzy Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">A range that stays valid there too. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

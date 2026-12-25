@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity Analysis Using Approximate Moment Condition Models | The Analogist</title>
+<meta name="description" content="Economic models lean on assumptions that are rarely exactly true. This paper shows how to say how far off they may be, and then still get a range one can trust. In an example with cars, leaning less on the doubtful assumptions made the range up to 3.4 times shorter.">
+<meta property="og:title" content="Sensitivity Analysis Using Approximate Moment Condition Models | The Analogist">
+<meta property="og:description" content="Economic models lean on assumptions that are rarely exactly true. This paper shows how to say how far off they may be, and then still get a range one can trust. In an example with cars, leaning less on the doubtful assumptions made the range up to 3.4 times shorter.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How to use assumptions that are only roughly true</p><h1>Sensitivity Analysis Using Approximate Moment Condition Models</h1><p>Timothy B. Armstrong and Michal Kolesár. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1808.07387" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0924</p></div></section>
+<section class="line1">In one line: economic models lean on assumptions that are rarely exactly true. This paper shows how to say how far off they may be, and then still get a range one can trust. In an example with cars, leaning less on the doubtful assumptions made the range up to 3.4 times shorter.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The weather vane that sticks</h2>
+<p>Before the hayride, Gernot asked three things about the wind: the weather vane on the barn, the smoke from the chimney, and his own wet finger.</p>
+<p>He took the average, mostly the vane. It was the steadiest. “West,” he said. “Give or take a little.”</p>
+<p>Notburga put down the hay fork. “The vane sticks. It has for years.”</p>
+<p>“How badly?”</p>
+<p>“Two fingers’ width. Not more.”</p>
+<p>“Then I’ll say west, give or take a lot,” said Gernot.</p>
+<p>“You can do that. Or you listen less to the vane.”</p>
+<p>He licked his finger again. It wobbled in the breeze, but it didn’t stick. The smoke wobbled too. He counted both of them double and the vane only a little.</p>
+<p>“Southwest,” he said at last. “And give or take less than before.”</p>
+<p>“How do you know it’s only two fingers’ width?” asked the boy on the wagon.</p>
+<p>Notburga shrugged. “I don’t. If it’s four, he has to be more careful. He should say that out loud.”</p>
+<p>So Gernot chalked it on the side of the wagon: “Southwest, if the vane is off by two fingers. If four, ask again.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The wind</td><td>The number one wants to know</td></tr>
+<tr><td>Vane, smoke, finger</td><td>The assumptions (moment conditions) that each hint at it</td></tr>
+<tr><td>The vane sticks</td><td>An assumption that is not quite true</td></tr>
+<tr><td>Two fingers’ width</td><td>The bound M on how far off it is</td></tr>
+<tr><td>Listening less to the vane</td><td>New weights that balance precision and bias</td></tr>
+<tr><td>The chalk on the wagon</td><td>Showing the result for several values of M</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gernot knows which of the three sticks. In the car example the authors try several guesses: one group of assumptions may be off, or another, or all of them. And in the paper the possible error shrinks as the data grow.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Big economic models are often estimated from many conditions that should all hold at once. If one is a bit off, the usual result can be wrong, and the usual margin of error does not show it. Simply dropping the condition may leave too little to work with.</p>
+<h3>What they did</h3><p>The authors let the user say how far the conditions may be off. From this follows the largest bias. It is added to the margin of error. Then the weights are chosen again, so that doubtful conditions count less and the range is as short as possible.</p>
+<h3>What they found</h3><p>They also show that hardly anything better exists. No other valid method can give a much shorter range on average, even if the model happens to be right.</p>
+<h3>Why it matters</h3><p>As an example they take a famous model of the American car market. With all conditions taken as true, the average markup is 32.7 percent of the price. If the outside conditions may be a little off, it is about 50 percent.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The user chooses which conditions may fail and how much. That bound is called M. The data cannot tell it. They can only show that a certain M is too small.</p>
+<p>First the usual estimate is computed. Then one small correction step moves it to the new weights. The big model does not have to be solved again.</p>
+<p>The car data cover 999 models sold from 1971 to 1990. The model has 17 unknown numbers and 31 conditions. Here M = 1 means: a typical change in a condition may matter by about 1 percent of the average car price.</p>
+<p>The approach also fits other cases: instruments that have a direct effect, left-out variables, a wrong curve shape, or trends that are not quite parallel.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">range = corrected estimate ± critical value × standard error, where the critical value grows with the largest possible bias</p>
+<p style="max-width:66ch;margin-bottom:24px">ĥ ± cv<sub>α</sub>(largest bias ÷ se) · se, &nbsp; largest bias = max over |γ| ≤ M of |k′Bγ|</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ĥ</td><td>The estimate after the correction</td><td>Southwest</td></tr>
+<tr><td>k</td><td>The weights on the conditions</td><td>How much Gernot listens to each</td></tr>
+<tr><td>B</td><td>Which conditions may be off</td><td>The vane</td></tr>
+<tr><td>γ</td><td>How far they really are off; unknown</td><td>How badly the vane sticks</td></tr>
+<tr><td>M</td><td>The largest error one allows</td><td>Two fingers’ width</td></tr>
+<tr><td>cv<sub>α</sub></td><td>Number of standard errors to add</td><td>“Give or take”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is M. At M = 0 this is the usual result. As M grows, the doubtful conditions lose weight. In the end the estimate rests only on the others. We left out the factor for the sample size.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far can the range shrink at best?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Expected length of the best possible 95 percent range, as a share of the authors’ range, if the car model is right</p>
+<div class="dbar"><span style="flex:0 0 9em">General guarantee, any model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>at least 71.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual range, model taken as true</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>85.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Car model, all outside conditions doubtful</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>97.0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a range that counts both chance and possible failure of the assumptions, and that is close to the shortest one possible.</li>
+<li>New weights matter more than a wider margin. In the car example they make the range shorter by a factor of up to 3.4.</li>
+<li>If all outside conditions may be off, the average markup lies between 46.0 and 66.0 percent.</li>
+<li>Even at M = 2 the first estimate of 32.7 percent is ruled out. So trusting the model fully likely makes the markup look too small.</li>
+<li>Doubting the conditions on costs raises the estimate. Doubting those on demand lowers it.</li>
+<li>The data reject that everything is exactly right. If all conditions may be off, M must be at least 1.13.</li>
+<li>Letting the data pick the size of the error does not help much. The authors prove that such tricks can hardly shorten the range.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The bound M must come from knowledge of the subject. The authors advise showing the range for many values.</li>
+<li>The theory treats the error as small, about the size of chance. For larger errors a more careful version is in the appendix.</li>
+<li>For values of M below about 0.4 the car estimate is unstable.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A reader may still disagree about which assumptions are doubtful. The method makes that argument visible but does not settle it.</li>
+<li>M between 1 and 2 already counts as moderate here, yet the test suggests at least 1.13. So errors may be larger than one would like.</li>
+<li>We read the version of July 2020 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">An equation that should hold on average if the model is right.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">The model is not exactly true.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Checking how much a result changes when the assumptions do.</dd>
+<dt style="font-weight:600">GMM</dt><dd style="margin:0 0 18px">A way of estimating that makes all conditions hold as nearly as possible.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that moves the cause but should not touch the result directly.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always points the same way.</dd>
+<dt style="font-weight:600">Markup</dt><dd style="margin:0 0 18px">The part of the price that is above the cost of one more unit.</dd>
+<dt style="font-weight:600">Sensitivity (weights)</dt><dd style="margin:0 0 18px">How much the estimate moves if one condition is off.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Armstrong, T. B., & Kolesár, M. (2021). Sensitivity analysis using approximate moment condition models. Quantitative Economics, 12(1), 77–108. https://doi.org/10.3982/qe1609</div>
+<div class="cite" data-cite="bib">@article{armstrong2021sensitivity,
+  author  = {Armstrong, Timothy B. and Koles{\'a}r, Michal},
+  title   = {Sensitivity Analysis Using Approximate Moment Condition Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {1},
+  pages   = {77--108},
+  doi     = {10.3982/qe1609}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1609" style="overflow-wrap:anywhere">10.3982/qe1609</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if numbers were copied from older studies?</p><a href="../TA-0791/"><b>Sensitivity to Calibrated Parameters</b></a><p style="font-size:17px;margin-top:4px">A quick way to see how much hangs on them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How wrong can a smooth curve be?</p><a href="../TA-0921/"><b>Simple and Honest Confidence Intervals in Nonparametric Regression</b></a><p style="font-size:17px;margin-top:4px">The same authors count bias near a cutoff. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

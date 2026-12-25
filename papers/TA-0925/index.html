@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference on Breakdown Frontiers | The Analogist</title>
+<meta name="description" content="Most studies fix their assumptions and then report a result. This paper turns it around: fix the conclusion and ask how badly the assumptions may fail before it no longer holds. The answer is a line one can draw.">
+<meta property="og:title" content="Inference on Breakdown Frontiers | The Analogist">
+<meta property="og:description" content="Most studies fix their assumptions and then report a result. This paper turns it around: fix the conclusion and ask how badly the assumptions may fail before it no longer holds. The answer is a line one can draw.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How far can assumptions bend before a conclusion breaks?</p><h1>Inference on Breakdown Frontiers</h1><p>Matthew A. Masten and Alexandre Poirier. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1705.04765" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0925</p></div></section>
+<section class="line1">In one line: most studies fix their assumptions and then report a result. This paper turns it around: fix the conclusion and ask how badly the assumptions may fail before it no longer holds. The answer is a line one can draw.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rope ladder to the bird box</h2>
+<p>The bird box hung in the old oak, and Gundula wanted to look inside. Hartwig held the rope ladder and thought aloud.</p>
+<p>“The rope has to be good. And the branch has to be sound. Then it’ll hold.”</p>
+<p>“Are they?”</p>
+<p>“I believe so.”</p>
+<p>“That’s not what I asked,” said Gundula. “How bad could the rope be, and it would still hold me?”</p>
+<p>Hartwig tugged. “If the branch is sound, two of the six strands could be torn.”</p>
+<p>“And if the branch is a bit rotten?”</p>
+<p>“Then only one.”</p>
+<p>“And if it’s half rotten?”</p>
+<p>“Then the rope would have to be perfect. And beyond that I wouldn’t let you up at all.”</p>
+<p>Gundula took a stick and drew it in the dirt. Across, how rotten the branch was. Up, how many strands were torn. Between them a line sloping down. “Under it I climb. Over it I don’t.”</p>
+<p>“So, are we under it?”</p>
+<p>She looked at the rope for a long time, then at the branch. “Now at least I know what to look for.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“It holds”</td><td>The conclusion one wants to draw</td></tr>
+<tr><td>The rope is good</td><td>First assumption: the groups can be compared</td></tr>
+<tr><td>The branch is sound</td><td>Second assumption: people keep their rank</td></tr>
+<tr><td>Torn strands, rotten wood</td><td>How far each assumption fails</td></tr>
+<tr><td>The line in the dirt</td><td>The breakdown frontier</td></tr>
+<tr><td>Under the line</td><td>The robust region</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hartwig can touch the rope. In a study nobody can see how far the assumptions fail. Over the line, the conclusion need not be false. The data just can’t decide any more. And the line itself is estimated, so the paper adds a safety margin below it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Every study of causes needs assumptions that data cannot prove. The authors ask how much they matter. They study two. The first: people with and without the treatment are comparable, given some known traits. The second: whoever ranks high with the treatment would also rank high without it.</p>
+<h3>What they did</h3><p>Each assumption gets a dial from “fully true” to “not needed at all.” For each pair of settings, the authors compute what the data still allow. The line where the conclusion just holds is the breakdown frontier. They show how to estimate it and how to put a safe lower line under it.</p>
+<h3>What they found</h3><p>As an example they use data on 448 young men in northern Uganda. Some had been abducted by rebels and forced to fight. How did it affect their wages later?</p>
+<h3>Why it matters</h3><p>That at least 10 percent would earn more without abduction holds up well. That at least half would do so is fragile, though the simple estimate is 67 percent. The claim that wages fall on average is also not robust.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>First dial, c: the chance of being abducted may differ from the known chance by at most c, depending on things nobody recorded. At c = 0 the groups are fully comparable.</p>
+<p>Second dial, t: for a share t of people, the rank with and without the treatment may be linked in any way. For the rest the rank stays the same.</p>
+<p>To judge whether a value of c is large, the authors leave out one known trait and see how much the chance changes. For age it is 6.25 percentage points, for household size about 4.</p>
+<p>The safe line is found by redrawing the data many times on the computer. The usual way of doing this fails here because the line can have kinks. So a special version is used.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the frontier = all pairs of failures (c, t) at which the lowest share still possible is exactly p</p>
+<p style="max-width:66ch;margin-bottom:24px">BF(p) = {(c, t): lowest P(Y<sub>1</sub> &gt; Y<sub>0</sub>) given c and t = p}</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>1</sub>, Y<sub>0</sub></td><td>What a person would earn with and without the treatment (here: not being abducted)</td><td>The ladder holds or not</td></tr>
+<tr><td>P(Y<sub>1</sub> &gt; Y<sub>0</sub>)</td><td>The share of people who would earn more with it</td><td>“It holds”</td></tr>
+<tr><td>p</td><td>The share one wants to claim, such as 10 percent</td><td>How heavy the climber is</td></tr>
+<tr><td>c</td><td>How far the groups may fail to be comparable</td><td>Torn strands</td></tr>
+<tr><td>t</td><td>For what share of people the ranks may change</td><td>Rotten wood</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is how big the area under the line is. For p = 10 percent it is large. For p = 50 percent it is small. We wrote the definition in words; the paper gives a formula for t at each c.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far may the groups differ before the claim breaks?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Largest c on the estimated line, if everyone keeps their rank, in percentage points; the safety margin is not included</p>
+<div class="dbar"><span style="flex:0 0 9em">At least 25% earn more</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">At least half earn more</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>4.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Wages rise on average</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>4.1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the frontier can be estimated from data, with a lower line that is safe in a set share of cases.</li>
+<li>If all assumptions hold, 67 percent of the young men would earn more without abduction. The 95 percent range starts at 48 percent.</li>
+<li>For “at least 10 percent,” the claim still holds with a safety margin if c is as large as for age and up to 70 percent of people change rank.</li>
+<li>For “at least half,” c = 0.03 is already too much, once chance is counted. That is less than either known trait suggests.</li>
+<li>There is a trade. For the 10 percent claim, one more point of c means about 3 percent more people must keep their rank.</li>
+<li>For the average effect, the second assumption does not matter at all. The line then stands upright.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How to measure the failure of an assumption is a choice. A claim can look robust with one measure and not with another.</li>
+<li>The safe line depends on a setting for the computer draws. For the 10 and 25 percent claims it changes a lot with it.</li>
+<li>There is no agreed rule for what counts as a large failure.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only 448 of the 1,216 men have usable wages. Those who earned nothing or gave no answer are left out.</li>
+<li>To keep the example simple, age and household size were each cut into two groups. The original study used more traits.</li>
+<li>The example is about wages only. It says nothing about the other harm done to these young people.</li>
+<li>We read the version of February 2019 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Breakdown frontier</dt><dd style="margin:0 0 18px">The line between assumptions that are strong enough for a conclusion and those that are not.</dd>
+<dt style="font-weight:600">Robust region</dt><dd style="margin:0 0 18px">All combinations of assumptions for which the conclusion holds.</dd>
+<dt style="font-weight:600">Potential outcomes</dt><dd style="margin:0 0 18px">What would happen to the same person with and without the treatment.</dd>
+<dt style="font-weight:600">Random assignment</dt><dd style="margin:0 0 18px">Who gets the treatment has nothing to do with what they would gain.</dd>
+<dt style="font-weight:600">Rank invariance</dt><dd style="margin:0 0 18px">Whoever is ahead with the treatment would be equally far ahead without it.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data give a range for the answer, not one number.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of getting the treatment, given known traits.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from the data to see how much a result varies.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Masten, M. A., & Poirier, A. (2020). Inference on breakdown frontiers. Quantitative Economics, 11(1), 41–111. https://doi.org/10.3982/qe1288</div>
+<div class="cite" data-cite="bib">@article{masten2020inference,
+  author  = {Masten, Matthew A. and Poirier, Alexandre},
+  title   = {Inference on Breakdown Frontiers},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {1},
+  pages   = {41--111},
+  doi     = {10.3982/qe1288}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1288" style="overflow-wrap:anywhere">10.3982/qe1288</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some assumptions are only roughly true?</p><a href="../TA-0924/"><b>Sensitivity Analysis Using Approximate Moment Condition Models</b></a><p style="font-size:17px;margin-top:4px">Another way to put a number on doubt. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a simple model be protected against a flaw?</p><a href="../TA-0926/"><b>Minimizing Sensitivity to Model Misspecification</b></a><p style="font-size:17px;margin-top:4px">A one-step correction. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
