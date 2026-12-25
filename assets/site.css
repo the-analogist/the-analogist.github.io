@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:25px;min-height:44px}
 .nav{display:flex;flex-wrap:wrap;gap:4px 30px}
+@media(max-width:480px){.nav{column-gap:17px}}
 .nav a{text-decoration:none;padding:9px 0}
 .nav a[aria-current]{font-weight:600}
 .dark{background:var(--navy);color:var(--paper)}
@@ -151,15 +152,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cform textarea{min-height:130px;resize:vertical}
 
 .ptitle{padding:60px 0 44px;display:flex;flex-wrap:wrap;gap:24px 72px;align-items:flex-end}
-.ptitle h1{flex:999 1 480px;font-size:clamp(38px,4.8vw,66px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+.ptitle h1,.ptitle h2{flex:999 1 480px;font-size:clamp(38px,4.8vw,66px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
 .ptitle p{flex:1 1 380px}
 .track{border-top:1px solid var(--line);padding:40px 0 48px;display:flex;flex-wrap:wrap;gap:24px 64px}
-.track>div:first-child{flex:1 1 280px}
-.track h2{font-size:30px;margin-bottom:8px}
 .track ol{flex:2 1 520px;list-style:none;margin:0;padding:0;counter-reset:k}
 .track li{counter-increment:k;display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .track li:last-child{border-bottom:0}
 .track li::before{content:counter(k);flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;font-size:17px}
+.one{padding:16px 0 32px}.one+.pager{margin-bottom:72px}
 .track li a{font-weight:600;font-size:19px;line-height:1.35}
 .anat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 40px}
 .anat h3{font-size:21px;font-weight:600;margin-bottom:4px}
@@ -173,6 +173,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topic h3{font-size:22px;font-weight:600;display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
 .topic:hover h3 span:first-child{text-decoration:underline}
 .topic p{font-size:17px;color:var(--mute)}
+.topic h2{font-size:24px;font-weight:600;line-height:1.25;margin-bottom:6px}
+.topic:hover h2 span{text-decoration:underline}
+.topic .n{color:var(--navy);margin-top:8px}
 .topic.zero h3{font-weight:400}
 .mgrid{display:flex;flex-wrap:wrap;gap:28px 48px}
 .mgrid>a{flex:1 1 240px;text-decoration:none}

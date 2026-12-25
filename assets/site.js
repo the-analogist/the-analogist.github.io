@@ -47,6 +47,21 @@ const FILTERS={
   level:p=>[p.level]
 };
 
+/* Links to the pages of a long list. address(n) gives the link of page n. */
+function pager(page,pages,address){
+  if(pages<2)return "";
+  const near=[...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1&&n<=pages);
+  const link=(n,text,extra="")=>`<a href="${e(address(n))}" data-page="${n}"${extra}>${text}</a>`;
+  let html=page>1?link(page-1,"Previous",' rel="prev"'):"",last=0;
+  near.forEach(n=>{
+    if(n-last===2)html+=link(n-1,n-1,` aria-label="Page ${n-1}"`);
+    else if(n-last>2)html+="<span>…</span>";
+    html+=link(n,n,` aria-label="Page ${n}"${n===page?' aria-current="page"':""}`);
+    last=n;
+  });
+  return html+(page<pages?link(page+1,"Next",' rel="next"'):"");
+}
+
 function library(P,T){
   const keys=Object.keys(FILTERS),S={};
   const rows=P.map(p=>({p,
@@ -81,19 +96,6 @@ function library(P,T){
     const jel=(p.jel||[]).length?`<p class="m" style="margin:-10px 0 16px">JEL ${e(p.jel.join(", "))}${p.jel_source==="suggested"?" (our suggestion)":""}</p>`:"";
     return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
   }
-  function pager(pages){
-    if(pages<2)return "";
-    const near=[...new Set([1,S.page-1,S.page,S.page+1,pages])].filter(n=>n>=1&&n<=pages);
-    const link=(n,text,extra="")=>`<a href="${e(address(n))}" data-page="${n}"${extra}>${text}</a>`;
-    let html=S.page>1?link(S.page-1,"Previous",' rel="prev"'):"",last=0;
-    near.forEach(n=>{
-      if(n-last===2)html+=link(n-1,n-1,` aria-label="Page ${n-1}"`);
-      else if(n-last>2)html+="<span>…</span>";
-      html+=link(n,n,` aria-label="Page ${n}"${n===S.page?' aria-current="page"':""}`);
-      last=n;
-    });
-    return html+(S.page<pages?link(S.page+1,"Next",' rel="next"'):"");
-  }
   function draw(){
     const w=S.q.toLowerCase().replace(/https?:\/\/(dx\.)?doi\.org\//g,"").split(/\s+/).filter(Boolean);
     const base=rows.filter(r=>w.every(x=>r.hay.includes(x)));
@@ -122,8 +124,8 @@ function library(P,T){
     $("cnt").textContent=pages>1?`Papers ${from+1} to ${from+shown.length} of ${res.length}`:res.length===1?"1 paper":res.length+" papers";
     $("clr").style.display=S.q||keys.some(k=>S[k])?"":"none";
     $("results").innerHTML=res.length?shown.map(card).join("")
-      :`<div class="card"><h2 style="font-weight:400;font-size:30px;margin-bottom:8px">No explainer here yet</h2><p style="max-width:56ch">Know a paper that belongs here? <a href="${root}contact/">Ask us to explain it</a>, with its title or DOI.</p></div>`;
-    $("pager").innerHTML=pager(pages);
+      :`<div class="card"><h2 style="font-weight:400;font-size:30px;margin-bottom:8px">No explainer here yet</h2><p style="max-width:56ch">Know a paper that belongs here? <a href="${root}about/#contact">Ask us to explain it</a>, with its title or DOI.</p></div>`;
+    $("pager").innerHTML=pager(S.page,pages,address);
   }
   /* Any new search, filter or order starts again at page 1. */
   const change=()=>{S.page=1;draw();history.replaceState(null,"",address(1))};
@@ -146,11 +148,23 @@ function library(P,T){
   history.replaceState(null,"",address(S.page));
 }
 
+const PER_PATH_PAGE=20;
+const onPath=(P,t)=>t.papers.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+const size=list=>`${list.length} paper${list.length===1?"":"s"} · ${list.reduce((a,p)=>a+p.minutes,0)} minutes`;
+
 function paths(P,path){
-  $("tracks").innerHTML=path.paths.map(t=>{
-    const list=t.papers.map(id=>P.find(p=>p.id===id)).filter(Boolean);
-    if(!list.length)return "";
-    return `<section class="track"><div><h2>${e(t.title)}</h2><p class="mute">${e(t.note)}</p><p class="mute" style="font-size:16px;margin-top:8px">${list.length} paper${list.length===1?"":"s"} · ${list.reduce((a,p)=>a+p.minutes,0)} minutes</p></div><ol>${list.map(p=>`<li><div><a href="${href(p)}">${e(short(p))}</a><p class="mute" style="font-size:16px">${e(p.authors_short)}, ${p.year} · ${e(p.level)} · ${p.minutes} minutes</p></div></li>`).join("")}</ol></section>`}).join("");
+  $("tracks").innerHTML=path.paths.map(t=>[t,onPath(P,t)]).filter(([,list])=>list.length).map(([t,list])=>`<a class="topic" href="${root}paths/${t.slug}/"><h2><span>${e(t.title)}</span></h2><p>${e(t.note)}</p><p class="n">${size(list)}</p></a>`).join("");
+}
+
+function onePath(P,path){
+  const list=onPath(P,path.paths.find(t=>t.slug===document.body.dataset.path));
+  const pages=Math.max(1,Math.ceil(list.length/PER_PATH_PAGE));
+  const now=Math.min(Math.max(parseInt(new URLSearchParams(location.search).get("page"),10)||1,1),pages);
+  const from=(now-1)*PER_PATH_PAGE,shown=list.slice(from,from+PER_PATH_PAGE);
+  $("psum").textContent=size(list)+(pages>1?`. Showing ${from+1} to ${from+shown.length}.`:"");
+  $("tracks").style.counterReset=`k ${from}`;
+  $("tracks").innerHTML=shown.map(p=>`<li><div><a href="${href(p)}">${e(short(p))}</a><p class="mute" style="font-size:16px">${e(p.authors_short)}, ${p.year} · ${e(p.level)} · ${p.minutes} minutes</p></div></li>`).join("");
+  $("pager").innerHTML=pager(now,pages,n=>location.pathname+(n>1?`?page=${n}`:""));
 }
 
 function topics(P,T){
@@ -199,7 +213,8 @@ const run=(names,fn,box)=>Promise.all(names.map(n=>n==="papers"?papers():get(n))
 if(page==="home")run(["papers","path"],home,"newest");
 if(page==="papers")run(["papers","topics"],library,"results");
 if(page==="paths")run(["papers","path"],paths,"tracks");
+if(page==="path")run(["papers","path"],onePath,"tracks");
 if(page==="topics")run(["papers","topics"],topics,"tgrid");
-if(page==="contact")contact();
+if(page==="about")contact();
 if(page==="paper")paper();
 })();
