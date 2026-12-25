@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selecting Penalty Parameters of High-Dimensional M-Estimators Using Bootstrapping after Cross Validation | The Analogist</title>
+<meta name="description" content="To decide how strict a model should be with weak variables, first measure how loud pure noise can get.">
+<meta property="og:title" content="Selecting Penalty Parameters of High-Dimensional M-Estimators Using Bootstrapping after Cross Validation | The Analogist">
+<meta property="og:description" content="To decide how strict a model should be with weak variables, first measure how loud pure noise can get.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs, computer simulations and one survey example</p><h1>Selecting Penalty Parameters of High-Dimensional M-Estimators Using Bootstrapping after Cross Validation</h1><p>Denis Chetverikov and Jesper Riis-Vestergaard Sørensen. <i>Journal of Political Economy</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/736770" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0483</p></div></section>
+<section class="line1">In one line: to decide how strict a model should be with weak variables, first measure how loud pure noise can get.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eight rods on a windy pier</h2>
+<p>Bertil fished at night with eight rods and a small bell on each. He wanted to sleep until a fish bit. But the wind rang the bells too.</p>
+<p>A screw on each bell made it stiffer. Too loose, and he woke all night for nothing. Too tight, and he slept through a bite.</p>
+<p>“There’s a formula,” said his niece Tove. “But you need to know how hard the waves pull.”</p>
+<p>“And to know that, I must tell waves from fish,” said Bertil. “For that I need the right screw.”</p>
+<p>They began roughly. They tried screws over a few nights and kept the one that had missed fewest fish. Bertil still woke too often.</p>
+<p>“Now it gets useful,” said Tove. She took their list of all the tugs and struck out what looked like fish. Waves were left.</p>
+<p>“For each night, take the hardest tug on any of the eight rods. The waves only need one bell to wake you.”</p>
+<p>They set the screws a little above nearly all of those tugs.</p>
+<p>That night only the third bell rang. Bertil pulled up a cod.</p>
+<p>“And the other seven?” he asked.</p>
+<p>“Waves,” said Tove. “Go back to sleep.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rods</td><td>Many candidate variables</td></tr>
+<tr><td>The screw on the bells</td><td>The penalty that keeps weak variables out</td></tr>
+<tr><td>The rough setting from a few nights</td><td>Cross-validation</td></tr>
+<tr><td>The list with the fish struck out</td><td>Residuals, the part the first model cannot explain</td></tr>
+<tr><td>The hardest tug on any rod</td><td>The largest noise score, estimated with the bootstrap</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tove takes real wave tugs from a list. The method makes artificial noise by multiplying each residual by a random number, a thousand times in the paper’s simulations.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often have more possible explanatory variables than they can use. Penalized methods drop the weak ones. But someone must choose the penalty, and there was no general method with a proof behind it for models such as yes-or-no outcomes.</p>
+<h3>What they did</h3><p>Chetverikov and Sørensen join two known tools. Cross-validation gives a rough first model. The bootstrap then uses its errors to find out how large pure noise can look. The penalty is set slightly above that.</p>
+<h3>What they found</h3><p>They prove how close the estimates come to the truth. In simulations, refitting the model after plain cross-validation failed in nearly 15% of cases. After the new method it failed in about 0.01%. In US data on police contacts, it backs an earlier finding of racial differences in the use of force. That holds even with 327 control variables.</p>
+<h3>Why it matters</h3><p>The method covers many models with one recipe. That matters when a researcher wants a trustworthy test for one variable among hundreds.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper studies models in which an outcome depends on a weighted sum of variables. Examples are logit and probit models for yes-or-no outcomes.</p>
+<p>The penalty has a circular problem. The best value depends on the true model, and the model is what we want to estimate. The two steps break the circle.</p>
+<p>The key assumption is that a few variables do most of the work, while the others matter little. The authors also need conditions on the data that keep extreme values in check.</p>
+<p>Simulations use 100, 200 and 400 observations with as many variables. The application uses 59,668 contacts between police and civilians from a US survey, with 30 or 327 controls.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">penalty = safety factor × a level that pure noise rarely exceeds</p>
+<p style="max-width:66ch;margin-bottom:24px">λ = c₀ · q(1 − α)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>λ</td><td>The penalty: a higher value drops more variables</td><td>The tightness of the screw</td></tr>
+<tr><td>c₀</td><td>A safety factor slightly above 1</td><td>The little extra turn</td></tr>
+<tr><td>q(1 − α)</td><td>The size that the largest noise score stays below with probability 1 − α</td><td>Above nearly all wave tugs</td></tr>
+<tr><td>α</td><td>The small chance of exceeding it</td><td>The rare night when a wave wakes Bertil</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The authors use c₀ = 1.1. With 100 observations and 100 variables, their α is about 2.2%. So the bar is set 10% above a level that noise stays under about 98 times in 100.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often refitting the chosen model failed</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of simulated cases in which the refit gave no usable answer.</p>
+<div class="dbar"><span style="flex:0 0 9em">After cross-validation alone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>nearly 15%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After the new two-step method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>about 0.01%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the two-step penalty comes with proven limits on the estimation error for a wide class of models.</li>
+<li>Refitting after the new method failed in 74 of 540,000 simulated cases.</li>
+<li>Neither method always has the smaller error. In the largest samples, the refitted new estimator beat cross-validation when variables were weakly or moderately correlated.</li>
+<li>For testing one variable, only the refitted new estimator gave results close to the normal curve that standard tests rely on.</li>
+<li>With 30 controls, the estimated gap in the use of force between Black and white civilians was 1.1 to 1.4 percentage points. With 327 controls it was 2.8 to 3.2. For white civilians, any force was reported in 0.7% of contacts.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Theory asks for a safety factor above 1, but in simulations 1 works as well. The authors call this an open puzzle.</li>
+<li>They give no margin of error for the percentage-point gaps in the police data.</li>
+<li>All methods got worse when many variables had small effects.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The police example rests on people’s own reports of contacts. Differences left after controls need not show the cause.</li>
+<li>The method costs computing time: about 200 seconds in the largest example.</li>
+<li>We read the main text of the arXiv version dated November 2024. We did not check the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Penalty</dt><dd style="margin:0 0 18px">A cost for each variable’s weight that pushes weak weights to zero.</dd>
+<dt style="font-weight:600">Cross-validation</dt><dd style="margin:0 0 18px">Fitting a model on one part of the data and testing it on the rest, in turns.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Creating many artificial samples to see how much a result varies by chance.</dd>
+<dt style="font-weight:600">Residual</dt><dd style="margin:0 0 18px">The gap between an outcome and what the model expects.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">The idea that only a few variables matter much.</dd>
+<dt style="font-weight:600">Refitting</dt><dd style="margin:0 0 18px">Estimating the model again with only the chosen variables and no penalty.</dd>
+<dt style="font-weight:600">Logit and probit</dt><dd style="margin:0 0 18px">Two common models for yes-or-no outcomes.</dd>
+<dt style="font-weight:600">Debiasing</dt><dd style="margin:0 0 18px">An extra step that removes the distortion caused by the penalty.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chetverikov, D., & Sørensen, J. R.-V. (2025). Selecting penalty parameters of high-dimensional M-estimators using bootstrapping after cross validation. Journal of Political Economy, 133(10), 3208–3248. https://doi.org/10.1086/736770</div>
+<div class="cite" data-cite="bib">@article{chetverikov2025selecting,
+  author  = {Chetverikov, Denis and S{\o}rensen, Jesper Riis-Vestergaard},
+  title   = {Selecting Penalty Parameters of High-Dimensional {M}-Estimators Using Bootstrapping after Cross Validation},
+  journal = {Journal of Political Economy},
+  volume  = {133},
+  number  = {10},
+  pages   = {3208--3248},
+  year    = {2025},
+  doi     = {10.1086/736770}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/736770" style="overflow-wrap:anywhere">10.1086/736770</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can variables be picked one at a time?</p><a href="../TA-0439/"><b>Analysis of Testing-Based Forward Model Selection</b></a><p style="font-size:17px;margin-top:4px">It adds variables step by step instead of using a penalty. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we measure one effect among hundreds of variables?</p><a href="../TA-0243/"><b>Double/Debiased/Neyman Machine Learning of Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">It shows how to keep the main effect free of model errors. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
