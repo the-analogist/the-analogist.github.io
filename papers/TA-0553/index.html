@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Approximation in Large Network Models | The Analogist</title>
+<meta name="description" content="Often we can observe only one large network, such as one village or one industry. This paper shows when averages from that one network can be trusted like averages from many separate observations.">
+<meta property="og:title" content="Normal Approximation in Large Network Models | The Analogist">
+<meta property="og:description" content="Often we can observe only one large network, such as one village or one industry. This paper shows when averages from that one network can be trusted like averages from many separate observations.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical theory with proofs, checked with computer simulations of networks</p><h1>Normal Approximation in Large Network Models</h1><p>Michael P. Leung and Hyungsik Roger Moon. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag022" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0553</p></div></section>
+<section class="line1">In one line: often we can observe only one large network, such as one village or one industry. This paper shows when averages from that one network can be trusted like averages from many separate observations.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Spare keys on the island</h2>
+<p>Ragna was counting spare keys. On the island, people left a key with neighbors they trusted, and she wanted to know how many keys a house gives away on average.</p>
+<p>“Two point one,” she told Jost, who brought the mail. “But I’ve only got one island. My teacher says that’s one observation.”</p>
+<p>“There’s two hundred houses on it.”</p>
+<p>“Yes, but they’re all tied together. If you’ve got a friend in common with somebody, you’re more likely to give them a key. So if one person changes, the next one changes, and so on around the whole island.”</p>
+<p>Jost put down his bag. “When Hjalmar fell out with the baker, the Lunds took back their key from the baker too. And then?”</p>
+<p>“Then?”</p>
+<p>“Then nothing. That was it. Up at the north end nobody even heard.”</p>
+<p>Ragna wrote it down. “So it runs for two or three houses and dies out.”</p>
+<p>“Usually. Most keys stay where they are, whatever happens.”</p>
+<p>“And if everyone did what the mayor does?”</p>
+<p>“Then you’d only have to ask the mayor,” said Jost. “But nobody here does what the mayor does.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Houses and spare keys</td><td>People or firms and the links between them</td></tr>
+<tr><td>A friend in common makes a key more likely</td><td>Strategic interaction: links depend on other links</td></tr>
+<tr><td>Hjalmar’s quarrel and the Lunds</td><td>A chain of reactions to one change</td></tr>
+<tr><td>It dies out after two or three houses</td><td>Interactions that are weak enough</td></tr>
+<tr><td>Everyone copies the mayor</td><td>Coordination through one common signal, which the theory rules out</td></tr>
+<tr><td>Keys per house</td><td>A network average</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jost knows from experience that chains are short. The paper must prove it from the model, and it needs more than short chains on average. Very long chains must be extremely rare.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Who lends money to whom, or which firms do research together, can be drawn as a network. Links influence each other. If only one network is observed, it is unclear how much independent information it holds, and so how sure one can be of an average.</p>
+<h3>What they did</h3><p>The authors study a model where links are more likely between similar people and may also depend on friends in common. They ask when averages over such a network follow a bell curve as the network grows. That bell curve is the base for most tests and error margins.</p>
+<h3>What they found</h3><p>Two conditions are enough. First, the influence between links must be weak enough that a change at one place dies out nearby. Second, the network must not be steered by one common signal.</p>
+<h3>Why it matters</h3><p>The result gives a formal basis for tests with one large network or a few. In simulations, the bell curve fits well with 250 members.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors call a link fragile if it could appear or disappear depending on other links. Reactions can travel only along fragile links.</p>
+<p>They compare the spread along fragile links with a family tree. If each member has fewer than one child on average, the family dies out.</p>
+<p>Each member then depends only on a small, random group nearby. The authors adapt theorems about random points in space to this case.</p>
+<p>The key assumptions are that distant people rarely link, that each has a limited number of links on average, and that links react only to nearby links.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">a link forms if: base value + bonus for a common friend − cost of being different + chance > 0</p>
+<p style="max-width:66ch;margin-bottom:24px">θ<sub>1</sub> + θ<sub>2</sub> S<sub>ij</sub> − θ<sub>3</sub> d<sub>ij</sub><sup>2</sup> + ζ<sub>ij</sub> > 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>1</sub></td><td>Base value of a link</td><td>What a spare key is good for</td></tr>
+<tr><td>θ<sub>2</sub></td><td>How much a common friend adds</td><td>“A friend in common”</td></tr>
+<tr><td>S<sub>ij</sub></td><td>1 if i and j share a friend, 0 if not</td><td>The same</td></tr>
+<tr><td>θ<sub>3</sub> d<sub>ij</sub><sup>2</sup></td><td>Cost of being far apart or different</td><td>Houses at opposite ends</td></tr>
+<tr><td>ζ<sub>ij</sub></td><td>Chance element for this pair</td><td>Hjalmar’s quarrel</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the paper’s first example. The bonus θ<sub>2</sub> must be small enough that each member has fewer than one fragile link on average. Our example: if a change passes on to 0.8 others on average, it touches about 5 members in all.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does a single-network test notice a wrong claim?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated networks. The claimed value is 20% below the truth. Share of tests that reject it, by network size.</p>
+<div class="dbar"><span style="flex:0 0 9em">250 members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>53%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">500 members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>82%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1,000 members</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: averages such as links per person or number of triangles follow a bell curve in large networks if influence is weak and selection is local.</li>
+<li>The first condition is like the one used for data over time or space, where today’s value may not depend too strongly on yesterday’s.</li>
+<li>The second condition holds, for example, when pairs keep adjusting their link one after another until nobody wants a change.</li>
+<li>In simulations, a test based on the bell curve and the true spread rejects correct claims 4.8% to 5.4% of the time. The target is 5%.</li>
+<li>A test for one network with unknown spread rejects correct claims 6.9% of the time with 250 members and 5.8% with 1,000.</li>
+<li>With several separate networks, another test is much stronger, but it needs at least 6 of them at the 5% level.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test for a single network does not use the data fully, so it misses some wrong claims. Better tests are left for later work.</li>
+<li>The theory covers networks where each member has a limited number of links on average.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>If influence between links is strong, the paper gives no answer. The conditions are enough, but it is not shown that they are always needed.</li>
+<li>We read the March 2026 version on arXiv and did not check the proofs in its supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">A set of members and the links between them.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">The habit of linking with people like oneself.</dd>
+<dt style="font-weight:600">Clustering</dt><dd style="margin:0 0 18px">How often two friends of the same person are also friends.</dd>
+<dt style="font-weight:600">Central limit theorem</dt><dd style="margin:0 0 18px">The rule that averages of many weakly related numbers follow a bell curve.</dd>
+<dt style="font-weight:600">Strategic interaction</dt><dd style="margin:0 0 18px">When one link changes the value of another.</dd>
+<dt style="font-weight:600">Equilibrium selection</dt><dd style="margin:0 0 18px">How one network comes about when several would be stable.</dd>
+<dt style="font-weight:600">Sparse network</dt><dd style="margin:0 0 18px">A network where a typical member has few links compared with its size.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Leung, M. P., & Moon, H. R. (2026). Normal approximation in large network models. Review of Economic Studies, 93(6), 3911–3939. https://doi.org/10.1093/restud/rdag022</div>
+<div class="cite" data-cite="bib">@article{leung2026normal,
+  author  = {Leung, Michael P. and Moon, Hyungsik Roger},
+  title   = {Normal Approximation in Large Network Models},
+  journal = {Review of Economic Studies},
+  volume  = {93},
+  number  = {6},
+  pages   = {3911--3939},
+  year    = {2026},
+  doi     = {10.1093/restud/rdag022}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag022" style="overflow-wrap:anywhere">10.1093/restud/rdag022</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can small patterns explain a whole network?</p><a href="../TA-0522/"><b>A Network Formation Model Based on Subgraphs</b></a><p style="font-size:17px;margin-top:4px">It builds networks from pieces such as links and triangles. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do friends and habits form together?</p><a href="../TA-0400/"><b>Nash Equilibria on (Un)Stable Networks</b></a><p style="font-size:17px;margin-top:4px">It applies a model of links and choices to teenagers. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
