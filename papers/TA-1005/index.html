@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perturbation methods for Markov-switching dynamic stochastic general equilibrium models | The Analogist</title>
+<meta name="description" content="Economies can switch between calm and stormy phases. To solve models with such switches, one usually averages the phases first. This paper shows that some things need no averaging. Leaving them alone makes the answer better at almost no cost.">
+<meta property="og:title" content="Perturbation methods for Markov-switching dynamic stochastic general equilibrium models | The Analogist">
+<meta property="og:description" content="Economies can switch between calm and stormy phases. To solve models with such switches, one usually averages the phases first. This paper shows that some things need no averaging. Leaving them alone makes the answer better at almost no cost.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, What should you average, and what not?</p><h1>Perturbation methods for Markov-switching dynamic stochastic general equilibrium models</h1><p>Andrew Foerster, Juan F. Rubio-Ramírez, Daniel F. Waggoner and Tao Zha. <i>Quantitative Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2016/07/01/Perturbation-methods-for-Markovswitching-dynamic-stochastic-general-equilibrium-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1005</p></div></section>
+<section class="line1">In one line: economies can switch between calm and stormy phases. To solve models with such switches, one usually averages the phases first. This paper shows that some things need no averaging. Leaving them alone makes the answer better at almost no cost.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The floating dock</h2>
+<p>Ingmar rents out canoes on a river. The river knows two moods. For weeks it’s low and slow. Then it’s high and fast.</p>
+<p>The canoes lie at a floating dock. The dock hangs on a rope, and the rope on a post in the bank.</p>
+<p>Before his vacation Ingmar writes instructions for Swantje. “Post: in the middle, for average water. You can’t move it every week. Rope: two meters, for average water.”</p>
+<p>The river is low. With two meters of rope the dock drifts into the reeds. Swantje pulls it back three times a day.</p>
+<p>Then the water rises. Now two meters are too short. The rope pulls one corner of the dock under.</p>
+<p>Swantje calls. “How did you get two meters?”</p>
+<p>“Low water needs one, high water three. So two.”</p>
+<p>“But I can see what the water is doing. I can tie the rope new each time.”</p>
+<p>Silence on the phone.</p>
+<p>“And the post?” asks Ingmar.</p>
+<p>“The post is fine. There’s only one, so it needs one place. The middle is right.”</p>
+<p>She crosses out the second line and writes: “Low: one meter. High: three.”</p>
+<p>“I’ve always done it with two,” says Ingmar.</p>
+<p>“I know,” says Swantje. “I found your box of wet life jackets.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Low water and high water</td><td>The regimes the economy switches between</td></tr>
+<tr><td>The post</td><td>The resting point around which one approximates</td></tr>
+<tr><td>One post for all weeks</td><td>The resting point must be the same in every regime</td></tr>
+<tr><td>Two meters of rope at all times</td><td>Averaging everything: the naive method</td></tr>
+<tr><td>One meter or three</td><td>Keeping the true value in each regime: the partition method</td></tr>
+<tr><td>A drifting or sinking dock</td><td>Approximation errors</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ingmar averages out of habit. Researchers average because the usual technique demands one resting point. Also, people in the model know that a switch may come and plan for it. A dock doesn’t plan. The lengths are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An economy can change its behavior from one phase to the next. Growth may be good or bad, shocks small or large. Models with such switches can’t be solved exactly, so one approximates them around a resting point. That point has to be the same in all phases.</p>
+<h3>What they did</h3><p>Andrew Foerster, Juan Rubio-Ramírez, Daniel Waggoner and Tao Zha look at what the resting point depends on. The average growth rate moves it. The size of shocks doesn’t. So they average only the first kind and leave the second as it is.</p>
+<h3>What they found</h3><p>They prove that the solution then comes down to simple algebra, after one harder step. In a small inflation model, their first try is exact, while averaging everything is far off. In a larger model it was more accurate at all three levels of detail. Its simplest version came close to the second level of the other method.</p>
+<h3>Why it matters</h3><p>Researchers who fit such models to data solve them again and again. A simple version that is accurate saves them a lot of time.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Theory with proofs, and two worked examples. No new data.</p>
+<p>Example one: a tiny model of inflation and interest rates that can be solved exactly.</p>
+<p>Example two: a growth model with a good phase and a volatile bad one. Its settings follow emerging economies such as Argentina.</p>
+<p>Errors are averaged over 9,000 simulated points.</p>
+<p>Key assumption: a resting point exists when switching growth is set to its long-run average.</p>
+<p>Check: a slow, very accurate method is used as the yardstick.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">switching number = long-run average + small dial × (its true value now − the average)</p>
+<p style="max-width:66ch;margin-bottom:24px">θ₁(k, χ) = θ̄₁ + χ (θ₁(k) − θ̄₁), &nbsp; θ₂(k, χ) = θ₂(k)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ₁</td><td>Switching numbers that move the resting point, such as growth</td><td>Where the post goes</td></tr>
+<tr><td>θ₂</td><td>Switching numbers that don’t, such as shock size</td><td>The length of the rope</td></tr>
+<tr><td>θ̄₁</td><td>Long-run average of θ₁</td><td>The middle</td></tr>
+<tr><td>k</td><td>The regime we are in</td><td>Low or high water</td></tr>
+<tr><td>χ</td><td>A dial from 0, the resting point, to 1, the real model</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The naive method uses the first line for all numbers. The new one uses it only where it must.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: don’t average what doesn’t affect the resting point. The approximation gets better at each level.</li>
+<li>In the growth model, a simple version is wrong by about $1 in $1,000. The naive version is wrong by about $3.</li>
+<li>With more detail, the errors shrink to about $1 in $4,000 for the new way and $1 in $1,200 for the naive one.</li>
+<li>In the inflation example, one shock lowers inflation by 0.08 in the calm phase and by 0.625 in the other. The simple naive answer says 0.19 in both.</li>
+<li>The slow yardstick took about 15 minutes on fast hardware. Both shortcuts took a fraction of a second.</li>
+<li>There can be several solutions. In both examples four came up, and only one was stable.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Finding all solutions needs a heavy algebra tool that may be too slow for large models. Faster tools may miss some.</li>
+<li>Other definitions of “stable” would allow other solutions.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The accuracy comparison rests on two small models with two regimes each. Larger ones may show another gap.</li>
+<li>The paper gives errors as powers of ten. We turned them into dollars and rounded.</li>
+<li>No economy is estimated here. The paper offers a tool.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regime</dt><dd style="margin:0 0 18px">A phase with its own rules or numbers.</dd>
+<dt style="font-weight:600">Markov switching</dt><dd style="margin:0 0 18px">Random jumps between regimes with fixed odds.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">Approximating a model around its resting point.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">The resting point if no shocks came.</dd>
+<dt style="font-weight:600">First order, second order</dt><dd style="margin:0 0 18px">Approximating with a straight line, or with a curve as well.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How large the shocks are.</dd>
+<dt style="font-weight:600">Partition principle</dt><dd style="margin:0 0 18px">Averaging only what moves the resting point.</dd>
+<dt style="font-weight:600">Ergodic mean</dt><dd style="margin:0 0 18px">The average over a very long time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Foerster, A., Rubio-Ramírez, J. F., Waggoner, D. F., & Zha, T. (2016). Perturbation methods for Markov-switching dynamic stochastic general equilibrium models. Quantitative Economics, 7(2), 637–669. https://doi.org/10.3982/qe596</div>
+<div class="cite" data-cite="bib">@article{foerster2016perturbation,
+  author  = {Foerster, Andrew and Rubio-Ram{\'i}rez, Juan F. and Waggoner, Daniel F. and Zha, Tao},
+  title   = {Perturbation Methods for {M}arkov-Switching Dynamic Stochastic General Equilibrium Models},
+  journal = {Quantitative Economics},
+  year    = {2016},
+  volume  = {7},
+  number  = {2},
+  pages   = {637--669},
+  doi     = {10.3982/qe596}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe596" style="overflow-wrap:anywhere">10.3982/qe596</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did the central bank change, or only the shocks?</p><a href="../TA-0990/"><b>Sources of macroeconomic fluctuations: A regime-switching DSGE approach</b></a><p style="font-size:17px;margin-top:4px">A model with switches, fitted to US data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What announces a switch?</p><a href="../TA-0414/"><b>Maximum Likelihood Estimation in Markov Regime-Switching Models With Covariate-Dependent Transition Probabilities</b></a><p style="font-size:17px;margin-top:4px">When the odds of switching depend on something we see. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

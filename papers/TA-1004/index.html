@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model | The Analogist</title>
+<meta name="description" content="To solve a big model of the economy, one must check it at many points. This paper keeps only a few, well spread over the area the economy really visits. An ordinary desktop computer then handles models that were out of reach.">
+<meta property="og:title" content="Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model | The Analogist">
+<meta property="og:description" content="To solve a big model of the economy, one must check it at many points. This paper keeps only a few, well spread over the area the economy really visits. An ordinary desktop computer then handles models that were out of reach.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Can a few good spots stand in for a crowd?</p><h1>Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model</h1><p>Lilia Maliar and Serguei Maliar. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/03/01/Merging-simulation-and-projection-approaches-to-solve-high-dimensional-problems-with-an-application-to-a-new-Keynesian-model" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1004</p></div></section>
+<section class="line1">In one line: to solve a big model of the economy, one must check it at many points. This paper keeps only a few, well spread over the area the economy really visits. An ordinary desktop computer then handles models that were out of reach.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Can you hear me by the sausages?</h2>
+<p>There are new loudspeakers at the village fair. Tammo has to find out if people can hear the announcements.</p>
+<p>“I’ll check every ten meters,” he says and unrolls a map with a grid on it. By noon he has checked the pond, the nettles and the back of the stables. Nobody stands there.</p>
+<p>“Go where the people are,” says Levke.</p>
+<p>So he asks everybody at the sausage stand. Forty people tell him the same thing.</p>
+<p>Levke gives him a piece of chalk. “Mark a spot where somebody stands. Then walk on. Mark the next one only if it’s at least ten steps from all the others.”</p>
+<p>In the end there are eleven crosses. They cover the whole area where people walk, and nothing else. Tammo listens at each one and turns the loudspeakers.</p>
+<p>Now people can hear, and some of them move. So he draws the crosses again. The second time hardly any of them change.</p>
+<p>Only next to the generator it’s odd. One step to the left it’s clear, one step to the right you hear nothing.</p>
+<p>“Put more crosses there,” says Levke. “And fewer by the pond.”</p>
+<p>“How many by the pond?”</p>
+<p>“None. Unless you want to ask the ducks.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The whole field with pond and nettles</td><td>All states one could imagine</td></tr>
+<tr><td>Where people stand</td><td>States the economy really visits</td></tr>
+<tr><td>Forty people at the sausages</td><td>Simulated points that repeat each other</td></tr>
+<tr><td>Crosses at least ten steps apart</td><td>The well-spaced set of points</td></tr>
+<tr><td>Drawing the crosses again</td><td>Solve, simulate and place the points anew</td></tr>
+<tr><td>The spot by the generator</td><td>A sharp bend, such as interest rates at zero</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo’s field has two directions. The models here have up to 400, and there the empty part is nearly everything. And Tammo can listen at a spot and be done. In the model, what is right at one point depends on what happens at the others.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Models of the economy describe its state with many numbers. Each extra number makes the space to be searched far larger. Checking all of it soon becomes impossible. Checking random points wastes effort, because many lie almost on top of each other.</p>
+<h3>What they did</h3><p>Lilia Maliar and Serguei Maliar combine two older ideas. They let the model run to see where it goes. Then they keep a small set of points from that area, each at least a set distance from the rest. The model is solved on those points.</p>
+<h3>What they found</h3><p>It works for large models. With 40 countries and 80 state variables, the average error is far below 0.01 percent. A model of the kind central banks use, with 8 state variables, took between 4 and 25 minutes. The usual shortcut was off by up to 38 percent in one test. It also made spells of zero interest too short.</p>
+<h3>Why it matters</h3><p>When interest rates hit zero, the usual shortcut can tell a different story. A method that runs on a desktop makes it easier to check.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>No data on people. The method is tested on two kinds of computed models.</p>
+<p>First test: a growth model with 1 to 200 countries. Each country adds two state variables.</p>
+<p>Second test: a model with slow-moving prices and six kinds of shocks. Its settings come from earlier estimates for real economies.</p>
+<p>Accuracy is checked on 10,000 fresh points that were not used for solving.</p>
+<p>Key assumption: the economy stays in one area that can be found by letting the model run.</p>
+<p>Check: with a deliberately bad first guess, the points moved to the right area by themselves.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">keep a point only if it is at least a set distance from every point already kept</p>
+<p style="max-width:66ch;margin-bottom:24px">D(x<sub>i</sub>, x<sub>j</sub>) &gt; ε &nbsp; for all kept points i ≠ j</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>i</sub>, x<sub>j</sub></td><td>Two states of the economy</td><td>Two crosses on the grass</td></tr>
+<tr><td>D</td><td>Distance, after putting all measures on one scale</td><td>Steps between them</td></tr>
+<tr><td>ε</td><td>The smallest distance allowed</td><td>Ten steps</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">A small ε gives many points and more accuracy, but takes longer. In the last version, ε shrinks where the errors are large.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Largest error in the test with strong labor shocks</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Shortcut, first order</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:66%"></i><span>25</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Shortcut, second order</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>38</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, degree 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>under 5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, degree 3</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>about 1.2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a few well-spaced points are enough to solve large models accurately on a desktop.</li>
+<li>It handled up to 40 countries with curved rules, and up to 200 with straight-line rules.</li>
+<li>Curved rules had typical errors below 0.01 percent in the growth models.</li>
+<li>With strong shocks, the shortcut got worse when refined: its largest error rose from 25 to 38 percent. The new method’s fell from under 5 to about 1.2.</li>
+<li>With a floor at zero, the new method showed five periods of zero interest in one example. The shortcut showed three.</li>
+<li>Output then differed by up to 2 percent between the two.</li>
+<li>Inside the usual area, the new points beat a popular fixed grid. Outside it, the fixed grid was better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can fail to settle on an answer, like others of its type.</li>
+<li>It is less suited when one needs states the economy seldom visits, such as a very poor start.</li>
+<li>With the zero floor, the largest errors stayed above 1 percent even with curved rules. Many small local rules brought them down to about 0.4.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Models with a zero floor can have more than one solution. The paper follows the usual one only.</li>
+<li>The fastest run, 5 seconds, was less accurate, and the paper does not show its results.</li>
+<li>Errors are measured in the model’s own rules. They don’t say how close the model is to a real economy.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">A number that describes where the economy stands now.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">Effort explodes when more state variables are added.</dd>
+<dt style="font-weight:600">Grid</dt><dd style="margin:0 0 18px">The points at which a model is solved.</dd>
+<dt style="font-weight:600">Ergodic set</dt><dd style="margin:0 0 18px">The area in which the economy stays in the long run.</dd>
+<dt style="font-weight:600">Projection method</dt><dd style="margin:0 0 18px">Finding a formula that fits the model’s rules at chosen points.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">A shortcut that is exact at one point and approximate around it.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The point below which interest rates cannot fall.</dd>
+<dt style="font-weight:600">Cluster</dt><dd style="margin:0 0 18px">A group of points that lie close together.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Maliar, L., & Maliar, S. (2015). Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model. Quantitative Economics, 6(1), 1–47. https://doi.org/10.3982/qe364</div>
+<div class="cite" data-cite="bib">@article{maliar2015merging,
+  author  = {Maliar, Lilia and Maliar, Serguei},
+  title   = {Merging Simulation and Projection Approaches to Solve High-Dimensional Problems with an Application to a New {K}eynesian Model},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {1},
+  pages   = {1--47},
+  doi     = {10.3982/qe364}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe364" style="overflow-wrap:anywhere">10.3982/qe364</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one keep such calculations calm?</p><a href="../TA-0998/"><b>Numerically stable and accurate stochastic simulation approaches for solving dynamic economic models</b></a><p style="font-size:17px;margin-top:4px">Earlier work by the same team, with Kenneth Judd. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does the straight-line shortcut hide?</p><a href="../TA-1002/"><b>Solving the Diamond–Mortensen–Pissarides model accurately</b></a><p style="font-size:17px;margin-top:4px">The same question for a model of unemployment. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

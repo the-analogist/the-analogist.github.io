@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambiguity and the historical equity premium | The Analogist</title>
+<meta name="description" content="Shares have earned far more than safe savings. Fear of risk alone struggles to explain it. This paper adds a second fear: not knowing the odds. A model with both comes close to US share returns from 1978 to 2011.">
+<meta property="og:title" content="Ambiguity and the historical equity premium | The Analogist">
+<meta property="og:description" content="Shares have earned far more than safe savings. Fear of risk alone struggles to explain it. This paper adds a second fear: not knowing the odds. A model with both comes close to US share returns from 1978 to 2011.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics; Behavioral</a>, Why do shares pay so much more than savings?</p><h1>Ambiguity and the historical equity premium</h1><p>Fabrice Collard, Sujoy Mukerji, Kevin Sheppard and Jean-Marc Tallon. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/Ambiguity-and-the-historical-equity-premium" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1006</p></div></section>
+<section class="line1">In one line: shares have earned far more than safe savings. Fear of risk alone struggles to explain it. This paper adds a second fear: not knowing the odds. A model with both comes close to US share returns from 1978 to 2011.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A quarter of the cotton candy cart</h2>
+<p>Onno wants to sell a quarter of his cotton candy cart. Gerlind has some money put by. She asks to see his notebook with the takings.</p>
+<p>She reads it twice. There are two ways to explain it. Maybe good and bad weeks come and go, and one says nothing about the next. Or a bad week drags others behind it, and a good one too. Both fit the notebook equally well.</p>
+<p>“Which one is it?” she asks.</p>
+<p>“No idea,” says Onno.</p>
+<p>After a full weekend he beams. “See? It’s going up.”</p>
+<p>“Weekends like that pass,” says Gerlind.</p>
+<p>Three weeks later it rains, and he sells eleven bags.</p>
+<p>“That’ll pass too,” says Onno.</p>
+<p>“Or it’s the start of something,” says Gerlind.</p>
+<p>He stares at her. “When it’s good, it passes. When it’s bad, it stays?”</p>
+<p>“I don’t know which is true. So I count on the one that would hurt.”</p>
+<p>She offers him less than the notebook would suggest. After the rain she offers even less. Onno needs a new sugar drum, so he sells.</p>
+<p>Years later he adds up what her quarter has brought her. It’s much more than the bank would have paid.</p>
+<p>“You were lucky,” he says.</p>
+<p>“No,” says Gerlind. “I was worried. You paid me for it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A quarter of the cart</td><td>A share</td></tr>
+<tr><td>The bank</td><td>A safe investment</td></tr>
+<tr><td>Two explanations that fit equally well</td><td>Two models of growth: short-lived or long-lasting swings</td></tr>
+<tr><td>Counting on the one that would hurt</td><td>Dislike of unknown odds</td></tr>
+<tr><td>An even lower offer after the rain</td><td>Higher extra return on shares in recessions</td></tr>
+<tr><td>“You paid me for it”</td><td>The equity premium</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gerlind makes one deal with Onno. In the model there is a single investor who stands for everyone, and prices settle so that this investor is content to hold all shares. Gerlind also seems to choose one explanation. The model’s investor only leans toward the worse one.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Shares in the United States have returned much more than safe investments. The gap is called the equity premium. It is so large that investors would have to be extremely afraid of risk. It also grows in recessions.</p>
+<h3>What they did</h3><p>Fabrice Collard, Sujoy Mukerji, Kevin Sheppard and Jean-Marc Tallon add something. Their investor doesn’t know how long good and bad times last, and dislikes not knowing. They give this investor the true US history of growth, year by year, and compute the returns the investor would ask for.</p>
+<h3>What they found</h3><p>The strength of the dislike is set to match one number only: the average safe interest rate. The rest follows. In 1978–2011 the model’s average premium is 6.46 percent. The data say 6.68. Without the dislike it would be 0.62. The premium also rises in recessions, and moves with measures of uncertainty that others built from many economic series.</p>
+<h3>Why it matters</h3><p>Times of doubt may move share prices because people treat bad news as lasting and good news as brief.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>US yearly data on spending and share income. The years 1930–1977 set the model’s growth numbers. The years 1978–2011 test it.</p>
+<p>Each year the investor updates the odds of two stories. In one, swings fade quickly. In the other, they last.</p>
+<p>The odds stayed between 30 and 70 percent for all the test years. The data could not settle it.</p>
+<p>Key assumption: one investor stands for all, and everything the economy produces is eaten in the same year.</p>
+<p>Support: the caution this implies matches ordinary studies with a risk aversion of about 3.5, which is seen as plausible.</p>
+<p>Check: other splits of the years gave premiums between 4.8 and 7.3 percent.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value today = pleasure from spending now + future value, with bad stories counted more</p>
+<p style="max-width:66ch;margin-bottom:24px">V<sub>t</sub> = u(C<sub>t</sub>) + β φ<sup>−1</sup>( E<sub>μ</sub>[ φ( E<sub>x</sub> V<sub>t+1</sub> ) ] )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>C<sub>t</sub></td><td>Spending this year</td><td>What Gerlind lives on</td></tr>
+<tr><td>β</td><td>Patience</td><td>No match in the story</td></tr>
+<tr><td>E<sub>x</sub></td><td>Average if one story about growth is true</td><td>Takings if bad weeks drag on</td></tr>
+<tr><td>E<sub>μ</sub></td><td>Average over the stories, by how likely they seem</td><td>Both fit equally well</td></tr>
+<tr><td>φ</td><td>A bent curve that gives bad stories more weight</td><td>Counting on the one that would hurt</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If φ were a straight line, this would be the standard investor. The bend, called α, is the only number chosen to match returns.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Extra return of shares over safe investments, 1978–2011</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent per year.</p>
+<div class="dbar"><span style="flex:0 0 9em">US data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>6.68</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Model with dislike of unknown odds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>6.46</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Same model without it</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>0.62</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: unknown odds and dislike of them can explain the size and the timing of the equity premium.</li>
+<li>The premium comes mostly from the safe side. Worried people want safe investments, which holds the safe rate down to 1.5 percent.</li>
+<li>Average share returns are 7.97 percent in the model and 8.08 in the data.</li>
+<li>The model’s premium moves with one well-known uncertainty index (correlation 0.58) and even more with a second (0.73).</li>
+<li>Without the dislike, the link to the first index disappears: −0.02.</li>
+<li>Share returns swing more in the model than in the data: 23.6 against 16.5.</li>
+<li>The model misses the years 1995–2000, when internet shares rose far above what growth could explain.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There are only two stories about how long swings last. More would be too hard to compute.</li>
+<li>In the very long run the investor would learn which story is true. In 1978–2011 this did not happen.</li>
+<li>The model has no factories or jobs. How doubt affects production is left for later.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A good fit doesn’t prove that investors think this way. Other models fit averages about as well.</li>
+<li>The test uses 34 yearly values from one country.</li>
+<li>The model’s risk-free rate swings more than the real one: 3.29 against 2.20.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Equity premium</dt><dd style="margin:0 0 18px">Extra return of shares over safe investments.</dd>
+<dt style="font-weight:600">Risk</dt><dd style="margin:0 0 18px">The odds are known.</dd>
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">The odds themselves are not known.</dd>
+<dt style="font-weight:600">Ambiguity aversion</dt><dd style="margin:0 0 18px">Dislike of unknown odds.</dd>
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How long a swing lasts.</dd>
+<dt style="font-weight:600">Risk-free rate</dt><dd style="margin:0 0 18px">Interest on a safe investment.</dd>
+<dt style="font-weight:600">Countercyclical</dt><dd style="margin:0 0 18px">High in bad times, low in good times.</dd>
+<dt style="font-weight:600">Price-dividend ratio</dt><dd style="margin:0 0 18px">Share price compared with what the share pays out.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">Setting a model’s number so that it matches a known fact.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Collard, F., Mukerji, S., Sheppard, K., & Tallon, J.-M. (2018). Ambiguity and the historical equity premium. Quantitative Economics, 9(2), 945–993. https://doi.org/10.3982/qe708</div>
+<div class="cite" data-cite="bib">@article{collard2018ambiguity,
+  author  = {Collard, Fabrice and Mukerji, Sujoy and Sheppard, Kevin and Tallon, Jean-Marc},
+  title   = {Ambiguity and the Historical Equity Premium},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {945--993},
+  doi     = {10.3982/qe708}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe708" style="overflow-wrap:anywhere">10.3982/qe708</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can fear of unknown odds explain staying away from shares?</p><a href="../TA-0894/"><b>Limit Orders and Knightian Uncertainty</b></a><p style="font-size:17px;margin-top:4px">A gap in that explanation. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Or are share prices bubbles?</p><a href="../TA-0991/"><b>A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles</b></a><p style="font-size:17px;margin-top:4px">Another answer to why shares swing so much. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

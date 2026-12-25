@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty-driven business cycles | The Analogist</title>
+<meta name="description" content="When the future is unclear, economies slow down. A popular explanation says that firms then set prices a bit too high, to be safe. In US data, prices mostly don’t do that. Wages do something like it.">
+<meta property="og:title" content="Uncertainty-driven business cycles | The Analogist">
+<meta property="og:description" content="When the future is unclear, economies slow down. A popular explanation says that firms then set prices a bit too high, to be safe. In US data, prices mostly don’t do that. Wages do something like it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Do firms charge more when nobody knows what comes next?</p><h1>Uncertainty-driven business cycles: Assessing the markup channel</h1><p>Benjamin Born and Johannes Pfeifer. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/05/01/Uncertaintydriven-business-cycles-Assessing-the-markup-channel" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1009</p></div></section>
+<section class="line1">In one line: when the future is unclear, economies slow down. A popular explanation says that firms then set prices a bit too high, to be safe. In US data, prices mostly don’t do that. Wages do something like it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The board in front of the almond stall</h2>
+<p>Kaspar sells candied almonds at the Christmas market. In the morning he paints the price on the board. It stays there until evening.</p>
+<p>Today he has no idea how many people will come, or what the sugar will cost at noon.</p>
+<p>“What do I write?” he asks Imke.</p>
+<p>“Too low is worse,” she says. “Then everyone comes, and you lose on each bag. Too high, and you sell fewer bags, but you earn more on each. So go a bit higher.”</p>
+<p>That sounds sensible. Kaspar writes a bit higher.</p>
+<p>In the evening Imke wants to know if the others think that way too. The market office keeps a list of all boards, with costs and weather forecasts. She goes through ten years.</p>
+<p>On mornings when nobody knew anything, the prices were hardly higher over cost than usual. Often lower.</p>
+<p>But she notices something else. On those mornings the helpers had asked for more, compared with what they’d have worked for. And there were fewer hours of work.</p>
+<p>“So it’s the wages,” she says, “not the almonds.”</p>
+<p>“But your reason was so good,” says Kaspar.</p>
+<p>“It’s still good,” says Imke. “It’s just that nobody seems to have it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The painted board</td><td>A price that can’t be changed at once</td></tr>
+<tr><td>No idea how many will come</td><td>Uncertainty</td></tr>
+<tr><td>A bit higher, to be safe</td><td>Precautionary pricing: a higher price markup</td></tr>
+<tr><td>The list in the market office</td><td>US data, 1964 to 2015</td></tr>
+<tr><td>Prices hardly higher over cost</td><td>Price markups don’t rise after uncertainty shocks</td></tr>
+<tr><td>Helpers who ask for more</td><td>Wage markups rise</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Imke can read off costs and prices. For a whole country, nobody records them that way. The researchers compute them from hours, pay, output and spending, and the answer depends on how. Also, some of their measures do point the other way.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When uncertainty rises, output tends to fall. Many models explain it like this. Prices and wages can’t be changed every day. A price that is too low hurts more than one that is too high. So firms and workers play it safe and ask for more, and less gets sold and done.</p>
+<h3>What they did</h3><p>Benjamin Born and Johannes Pfeifer check this step. They build such a model and see what it predicts. Then they measure two gaps in US data from 1964 to 2015. One is between prices and costs. The other is between wages and what people would work for.</p>
+<h3>What they found</h3><p>In the model, both gaps widen when uncertainty jumps. In the data, only the wage gap does so reliably. The price gap mostly falls or stays flat. This holds with other uncertainty measures and across hundreds of industries. An exception is a measure based on the pay of new hires, but the authors call it tentative.</p>
+<h3>Why it matters</h3><p>Many studies of uncertainty rely on the price step. If it’s missing, wages that adjust slowly may matter more than prices.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>US quarterly data, 1964–2015, combined with monthly measures of uncertainty.</p>
+<p>Uncertainty is mainly measured by how badly many economic series could be forecast.</p>
+<p>The authors track what happens in the three years after a sudden jump in uncertainty.</p>
+<p>Key assumption: output and jobs don’t react within the same month to a jump in uncertainty.</p>
+<p>Support: another order of events gave similar results.</p>
+<p>Check: stock market swings as a measure, several ways to compute costs, about 450 manufacturing industries, and self-employed people.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">total gap = price over cost + wage over what people would work for</p>
+<p style="max-width:66ch;margin-bottom:24px">log(mpl / mrs) = ξ<sup>p</sup> + ξ<sup>w</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>mpl</td><td>What one more hour of work produces</td><td>Almonds made in an hour</td></tr>
+<tr><td>mrs</td><td>The pay for which people would just work one more hour</td><td>What the helpers would have worked for</td></tr>
+<tr><td>ξ<sup>p</sup></td><td>Price markup, in logs</td><td>What Kaspar adds to his cost</td></tr>
+<tr><td>ξ<sup>w</sup></td><td>Wage markup, in logs</td><td>What the helpers ask for on top</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the paper’s small example, the best price is 1 when all is known. If it might turn out to be 0.95 or 1.05, the best choice is 1.02.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much of the ups and downs come from uncertainty shocks?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent, US data.</p>
+<div class="dbar"><span style="flex:0 0 9em">Wage markup</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>15</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Output</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>13</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both markups together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>11</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Price markup</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>8</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: after a jump in uncertainty, wage markups rise and price markups don’t reliably do so.</li>
+<li>The basic model gives tiny effects. Output falls by about 0.0035 percent, far less than in the data.</li>
+<li>Larger effects need jumps in uncertainty that are bigger and last longer than those the authors find in the data.</li>
+<li>For self-employed people, the price markup is higher after one year, but this is often not clear statistically.</li>
+<li>With the pay of new hires, the price markup rises after about a year.</li>
+<li>Across industries, one of four price markup measures rose at first. The rise was gone a year later.</li>
+<li>Industries whose prices change rarely did not lose more output than others.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There is no agreed way to measure markups or uncertainty.</li>
+<li>The new-hire measure is built from unemployment, so part of its rise may come from how it was made.</li>
+<li>The theory speaks about the whole economy. What it means for single industries is less clear.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper tests one explanation. It does not say that uncertainty is harmless.</li>
+<li>Why firms don’t raise markups stays open. The authors suggest that shops may sell out, or want to keep customers.</li>
+<li>The wage markup isn’t what people actually demand. It is computed from hours and spending.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Uncertainty shock</dt><dd style="margin:0 0 18px">A sudden jump in how hard the future is to forecast.</dd>
+<dt style="font-weight:600">Price markup</dt><dd style="margin:0 0 18px">How far the price is above the cost of one more unit.</dd>
+<dt style="font-weight:600">Wage markup</dt><dd style="margin:0 0 18px">How far the wage is above what people would just work for.</dd>
+<dt style="font-weight:600">Precautionary pricing</dt><dd style="margin:0 0 18px">Setting a price a bit too high to be safe.</dd>
+<dt style="font-weight:600">Sticky prices</dt><dd style="margin:0 0 18px">Prices that change only now and then.</dd>
+<dt style="font-weight:600">Labor wedge</dt><dd style="margin:0 0 18px">Both markups together.</dd>
+<dt style="font-weight:600">New Keynesian model</dt><dd style="margin:0 0 18px">A model of the economy with sticky prices or wages.</dd>
+<dt style="font-weight:600">Vector autoregression</dt><dd style="margin:0 0 18px">A method that tracks how several series move after a surprise.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Born, B., & Pfeifer, J. (2021). Uncertainty-driven business cycles: Assessing the markup channel. Quantitative Economics, 12(2), 587–623. https://doi.org/10.3982/qe1297</div>
+<div class="cite" data-cite="bib">@article{born2021uncertainty,
+  author  = {Born, Benjamin and Pfeifer, Johannes},
+  title   = {Uncertainty-Driven Business Cycles: Assessing the Markup Channel},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {2},
+  pages   = {587--623},
+  doi     = {10.3982/qe1297}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1297" style="overflow-wrap:anywhere">10.3982/qe1297</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who feels it when uncertainty rises?</p><a href="../TA-0896/"><b>The Distributional Effects of Economic Uncertainty</b></a><p style="font-size:17px;margin-top:4px">Pay and spending of different groups. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do shops hold back when costs rise?</p><a href="../TA-0861/"><b>Pricing Under Fairness Concerns</b></a><p style="font-size:17px;margin-top:4px">Customers who suspect greed. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
