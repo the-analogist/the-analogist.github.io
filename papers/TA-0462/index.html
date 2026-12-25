@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Random Attention Model | The Analogist</title>
+<meta name="description" content="We often choose without seeing everything on offer. This paper shows what choices still tell us about what people like.">
+<meta property="og:title" content="A Random Attention Model | The Analogist">
+<meta property="og:description" content="We often choose without seeing everything on offer. This paper shows what choices still tell us about what people like.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model with a statistical test, tried out on simulated choices</p><h1>A Random Attention Model</h1><p>Matias D. Cattaneo, Xinwei Ma, Yusufcan Masatlioglu and Elchin Suleymanov. <i>Journal of Political Economy</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/706861" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0462</p></div></section>
+<section class="line1">In one line: we often choose without seeing everything on offer. This paper shows what choices still tell us about what people like.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The moose card</h2>
+<p>Mr. Brask bought a postcard from Ylva’s stand every morning. She noted which one, and which cards were hanging there.</p>
+<p>“Now look at this,” she said to her brother. “When the moose card is up, he takes the lighthouse on twenty mornings out of thirty. Without the moose it’s only fifteen.”</p>
+<p>“He never buys the moose?”</p>
+<p>“Never. It’s hideous.”</p>
+<p>“Then why should it help the lighthouse?”</p>
+<p>Ylva hung the moose next to the lighthouse and stepped back. Even from the road one saw it first. “He looks up there because of the moose. And then he finds the lighthouse next to it.”</p>
+<p>“So he likes the lighthouse better than the moose.”</p>
+<p>“That much is certain. He saw both.”</p>
+<p>“And better than the harbor?”</p>
+<p>Ylva looked at the harbor card, all the way at the bottom, half behind the pencils. “I don’t know. Perhaps he has never seen it.”</p>
+<p>“Shall I throw the moose away, then?”</p>
+<p>“Don’t you dare,” said Ylva.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The postcard stand</td><td>All options on offer</td></tr>
+<tr><td>What Mr. Brask looks at</td><td>The consideration set</td></tr>
+<tr><td>Twenty mornings with the moose, fifteen without</td><td>An option is chosen less often after another is removed</td></tr>
+<tr><td>He saw both and took the lighthouse</td><td>A revealed preference</td></tr>
+<tr><td>The harbor behind the pencils</td><td>An option that may never have been noticed</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ylva guesses where Mr. Brask looks. The model does not need to know this. It only needs one rule: with fewer cards, each remaining group gets at least as much attention.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>The usual theory says that people look at all options and take the best. In shops and on the internet this is rarely so. If someone does not buy a product, did they dislike it or never see it?</p>
+<h3>What they did</h3><p>Cattaneo, Ma, Masatlioglu and Suleymanov build a model in which attention is limited and random. They do not say how attention arises. They ask for one thing only: if an option is removed, the groups without it do not get less attention.</p>
+<h3>What they found</h3><p>This is enough for a clear rule. If people choose A less often once B is gone, they must like A better than B. For then B was seen in some of the cases in which A was chosen. The authors also provide a statistical test and free software.</p>
+<h3>Why it matters</h3><p>The rule is cautious. It often stays silent, but it avoids false conclusions about what is good for people.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is theory and statistics. It uses no real purchases.</p>
+<p>A person has a fixed ranking. Each time chance decides which options are noticed, and the best of these is chosen.</p>
+<p>The authors prove which rankings fit given choices. Each ranking turns into a list of simple inequalities.</p>
+<p>A test checks these inequalities with estimated shares. Simulated data with five options show how well it works.</p>
+<p>The key assumption is called monotonic attention: with fewer competitors, a group of options is noticed at least as often. Many known models meet it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">A is preferred to B if A is chosen more often with B on offer than without B</p>
+<p style="max-width:66ch;margin-bottom:24px">π(a | S) > π(a | S − b)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π(a | S)</td><td>How often a is chosen from the options S</td><td>Twenty mornings out of thirty</td></tr>
+<tr><td>S</td><td>All options on offer</td><td>The full stand</td></tr>
+<tr><td>S − b</td><td>The same options without b</td><td>The stand without the moose</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The term that matters is S − b, the offer after one option is taken away. Usually fewer rivals mean more sales. Only the opposite case reveals something here.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px">The authors’ example: how often A is chosen, in percent. The bars begin at zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">With B on offer</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>67</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without B</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>50</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if removing B makes A less popular, A is preferred to B. No knowledge of what people looked at is needed.</li>
+<li>Together with steps such as “A over B and B over C”, this rule finds everything that can be learned under the assumption.</li>
+<li>The model fits the choices exactly when these conclusions never run in a circle.</li>
+<li>It can explain why a poor option makes another one more attractive. Standard models with random tastes cannot.</li>
+<li>In an example with three products, a more specific model ranks the best product last. The cautious rule makes no such mistake.</li>
+<li>If one also assumes that people often look at both options when there are only two, much more can be learned.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If removing an option never lowers the sales of another, the basic rule reveals nothing.</li>
+<li>The method needs many choices from changing offers, by one person or by people with the same ranking.</li>
+<li>Attention that depends on the whole offer in a complicated way can break the key assumption.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Tastes stay fixed in the model. In real life both taste and attention can change.</li>
+<li>We read the main text of the September 2019 version, without the proofs and the supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Consideration set</dt><dd style="margin:0 0 18px">The options that a person really notices.</dd>
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">Learning what people like from what they choose.</dd>
+<dt style="font-weight:600">Monotonic attention</dt><dd style="margin:0 0 18px">With fewer options, each remaining group gets no less attention.</dd>
+<dt style="font-weight:600">Regularity</dt><dd style="margin:0 0 18px">The rule that a new option never makes an old one more popular.</dd>
+<dt style="font-weight:600">Attraction effect</dt><dd style="margin:0 0 18px">A poor option makes a similar, better one more popular.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data narrow the answer down without settling it.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All rankings that the data do not rule out.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a specific formula.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cattaneo, M. D., Ma, X., Masatlioglu, Y., & Suleymanov, E. (2020). A random attention model. Journal of Political Economy, 128(7), 2796–2836. https://doi.org/10.1086/706861</div>
+<div class="cite" data-cite="bib">@article{cattaneo2020random,
+  author  = {Cattaneo, Matias D. and Ma, Xinwei and Masatlioglu, Yusufcan and Suleymanov, Elchin},
+  title   = {A Random Attention Model},
+  journal = {Journal of Political Economy},
+  volume  = {128},
+  number  = {7},
+  pages   = {2796--2836},
+  year    = {2020},
+  doi     = {10.1086/706861}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/706861" style="overflow-wrap:anywhere">10.1086/706861</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we do not know which options people looked at?</p><a href="../TA-0366/"><b>Heterogeneous Choice Sets and Preferences</b></a><p style="font-size:17px;margin-top:4px">It tackles the same question with real choices of insurance. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should we share our attention?</p><a href="../TA-0266/"><b>Optimal Dynamic Allocation of Attention</b></a><p style="font-size:17px;margin-top:4px">It asks where a person should look next. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
