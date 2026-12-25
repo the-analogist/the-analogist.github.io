@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogurts Choose Consumers? Estimation of Random-Utility Models via Two-Sided Matching | The Analogist</title>
+<meta name="description" content="Economists look at market shares and try to work out how much people like each product. This paper shows that the problem is the same as matching two groups, as if products chose their buyers too. That makes hard cases quick to solve.">
+<meta property="og:title" content="Yogurts Choose Consumers? Estimation of Random-Utility Models via Two-Sided Matching | The Analogist">
+<meta property="og:description" content="Economists look at market shares and try to work out how much people like each product. This paper shows that the problem is the same as matching two groups, as if products chose their buyers too. That makes hard cases quick to solve.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical proof, computer methods, and a test on votes in the 1999 European elections</p><h1>Yogurts Choose Consumers? Estimation of Random-Utility Models via Two-Sided Matching</h1><p>Odran Bonnet, Alfred Galichon, Yu-Wei Hsieh, Keith O’Hara and Matt Shum. <i>Review of Economic Studies</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac006" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0546</p></div></section>
+<section class="line1">In one line: economists look at market shares and try to work out how much people like each product. This paper shows that the problem is the same as matching two groups, as if products chose their buyers too. That makes hard cases quick to solve.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twelve bicycles and the washing-up</h2>
+<p>Twelve guests, twelve bicycles, and by breakfast on Sunday everyone was standing in front of the three that had baskets.</p>
+<p>“We’ll charge for them,” said Adela. “In washing-up.”</p>
+<p>She put up a card. Blue, nothing. Green, five minutes. Basket, five minutes. Seven people still stood by the baskets.</p>
+<p>“Too cheap,” said Mirko, and wrote ten. Five stood there. He wrote fifteen. Now there were three, and four at the green ones, and five had already ridden off on the blue.</p>
+<p>“Stop,” said Adela. “Every bicycle has somebody and everybody has a bicycle.”</p>
+<p>Mirko looked at the card. “So a basket is worth ten minutes more than plain green. Nobody told us that. We only knew how many we had of each.”</p>
+<p>“Is it exactly fifteen?”</p>
+<p>He crossed it out and tried sixteen. No one moved. At seventeen a man in a straw hat sighed and went over to the green ones.</p>
+<p>“Then it’s somewhere up to sixteen,” said Mirko. “And from below?”</p>
+<p>“Fourteen brings the girl with the camera back.”</p>
+<p>Adela wrote “15 to 16” on the card. The man in the straw hat asked if he might have his basket after all.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The guests</td><td>Consumers, each with their own taste</td></tr>
+<tr><td>The kinds of bicycle and how many there are</td><td>Brands and their market shares</td></tr>
+<tr><td>Minutes of washing-up</td><td>The number that balances choices; its opposite is how well liked a brand is</td></tr>
+<tr><td>Raising the minutes where too many stand</td><td>The matching algorithm</td></tr>
+<tr><td>“15 to 16”</td><td>A lowest and a highest value that both fit the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Adela and Mirko watch real people move. A researcher sees only the final shares, and lets simulated consumers move inside a computer.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many studies need to know how much people like each product. The data show only market shares. Going back from shares to liking is called demand inversion. For some realistic models, the usual methods are slow or fail.</p>
+<h3>What they did</h3><p>The authors prove that this problem is the same as another one: finding stable pairs between two groups. Consumers are on one side and jars of yogurt on the other. Methods for matching are old, fast and well understood, so they can be used here.</p>
+<h3>What they found</h3><p>The new view also covers cases where several answers fit the same shares. It gives the lowest and the highest answer. If the two are equal, there is only one.</p>
+<h3>Why it matters</h3><p>In computer tests, matching methods were more accurate than a standard method, and one of them was also much faster. The authors then use votes from 822 districts in the 1999 European Parliament elections. Districts with more unemployment leaned left and were less in favor of the European Union.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proof shows that every set of liking values that explains the shares is also a set of balancing prices in a matching market, and the other way round.</p>
+<p>The authors then adapt three known methods: raising prices step by step, a planning method called linear programming, and an auction.</p>
+<p>The key assumptions are that the researcher knows how tastes are spread, apart from a few numbers to estimate, and that ties almost never happen.</p>
+<p>The voting model says that people vote for the party closest to them on two scales: left to right, and against or for the European Union.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">find the liking values at which the share of people choosing each product equals its real market share</p>
+<p style="max-width:66ch;margin-bottom:24px">σ<sub>j</sub>(δ) = s<sub>j</sub> for every product j</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>δ<sub>j</sub></td><td>How well liked product j is on average</td><td>The opposite of the minutes on the card</td></tr>
+<tr><td>σ<sub>j</sub></td><td>Share of people who pick j at these values</td><td>How many stand by each kind</td></tr>
+<tr><td>s<sub>j</sub></td><td>The real market share of j</td><td>How many bicycles there are of each kind</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In one test with three goods, the shares were 25%, 25% and 50%. The liking of good 3 could then be anything from 1 to 3. The matching method found both ends, while the standard method gave no answer.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Seconds to go from shares to liking values</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computer test with 500 brands and 10,000 simulated consumers.</p>
+<div class="dbar"><span style="flex:0 0 9em">Linear programming (matching)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>64.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Standard method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>38.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Auction (matching)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>5.2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: finding how well liked products are from market shares is the same problem as finding a stable matching between consumers and products.</li>
+<li>If several answers fit, there is always one lowest and one highest answer, and both can be computed.</li>
+<li>In the largest test, the auction took about 5 seconds and the standard method about 39. The typical error was 0.002 for the auction and 0.017 for the standard method.</li>
+<li>Not every matching method is fast. The most general one was the slowest and was tried only with 5 brands.</li>
+<li>In the voting data, unemployment had the clearest link with views: more left-leaning (−1.76) and less in favor of the European Union (−1.25).</li>
+<li>Voters further to the right tended to be less in favor of the European Union. The estimated correlation was −0.66, with a 95% interval from −0.70 to −0.40.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors had not proved that the most general method always reaches the answer, though it did so in their tests.</li>
+<li>When several answers fit, how to estimate the rest of the model is still open.</li>
+<li>The voting model gives both scales the same weight and takes tastes to follow a bell curve.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The voting results compare districts. They do not show that losing a job changes a person’s views.</li>
+<li>The speed tests use the authors’ own artificial data.</li>
+<li>We worked from the first arXiv version, of November 2021, and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Market share</dt><dd style="margin:0 0 18px">The part of all buyers who choose a product.</dd>
+<dt style="font-weight:600">Demand inversion</dt><dd style="margin:0 0 18px">Working back from market shares to how well liked products are.</dd>
+<dt style="font-weight:600">Random utility</dt><dd style="margin:0 0 18px">A model where liking has a common part and a personal part.</dd>
+<dt style="font-weight:600">Two-sided matching</dt><dd style="margin:0 0 18px">Pairing members of two groups when both sides must agree.</dd>
+<dt style="font-weight:600">Stable</dt><dd style="margin:0 0 18px">No pair would rather leave their partners for each other.</dd>
+<dt style="font-weight:600">Lattice</dt><dd style="margin:0 0 18px">Here, a set of answers that has one lowest and one highest member.</dd>
+<dt style="font-weight:600">Pure characteristics model</dt><dd style="margin:0 0 18px">A model where people care only about a product’s features.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bonnet, O., Galichon, A., Hsieh, Y.-W., O’Hara, K., & Shum, M. (2022). Yogurts choose consumers? Estimation of random-utility models via two-sided matching. Review of Economic Studies, 89(6), 3085–3114. https://doi.org/10.1093/restud/rdac006</div>
+<div class="cite" data-cite="bib">@article{bonnet2022yogurts,
+  author  = {Bonnet, Odran and Galichon, Alfred and Hsieh, Yu-Wei and O'Hara, Keith and Shum, Matt},
+  title   = {Yogurts Choose Consumers? {E}stimation of Random-Utility Models via Two-Sided Matching},
+  journal = {Review of Economic Studies},
+  volume  = {89},
+  number  = {6},
+  pages   = {3085--3114},
+  year    = {2022},
+  doi     = {10.1093/restud/rdac006}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac006" style="overflow-wrap:anywhere">10.1093/restud/rdac006</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do we gain from data on single buyers?</p><a href="../TA-0367/"><b>Nonparametric Identification of Differentiated Products Demand Using Micro Data</b></a><p style="font-size:17px;margin-top:4px">It shows how such data help to measure demand. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do uneven numbers change who matches with whom?</p><a href="../TA-0533/"><b>Matching in Dynamic Imbalanced Markets</b></a><p style="font-size:17px;margin-top:4px">It studies matching when one side is larger than the other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
