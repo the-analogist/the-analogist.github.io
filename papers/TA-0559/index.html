@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partially Linear Models under Data Combination | The Analogist</title>
+<meta name="description" content="Fathers’ incomes are in one data set and sons’ incomes in another, with no way to match them. This paper shows how much we can still say about the link between the two.">
+<meta property="og:title" content="Partially Linear Models under Data Combination | The Analogist">
+<meta property="og:description" content="Fathers’ incomes are in one data set and sons’ incomes in another, with no way to match them. This paper shows how much we can still say about the link between the two.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, A statistical method with proofs, applied to fathers and sons in United States census data from 1850 to 1930</p><h1>Partially Linear Models under Data Combination</h1><p>Xavier D’Haultfœuille, Christophe Gaillac, Arnaud Maurel. <i>Review of Economic Studies</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdae022" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0559</p></div></section>
+<section class="line1">In one line: fathers’ incomes are in one data set and sons’ incomes in another, with no way to match them. This paper shows how much we can still say about the link between the two.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two crates of wooden feet</h2>
+<p>When the shoe factory closed, Marit got two crates of wooden lasts, the foot shapes that shoes are built on. One crate said FATHERS 1895. The other said SONS 1920. Mice had eaten the name tags.</p>
+<p>“A pity,” said her friend Osk. “I’d have liked to know if big fathers had big sons. Without names that’s hopeless.”</p>
+<p>“Not quite.” Marit laid out both crates by size, along the whole length of the attic.</p>
+<p>The fathers’ feet went from tiny to enormous. The sons’ were much more alike.</p>
+<p>“Suppose the biggest father had the biggest son, and so on, right down the line,” she said. “That’s the closest link there could be. Then two sizes more for a father still only gives one size more for a son. So the link’s a half at most.”</p>
+<p>“And at least?”</p>
+<p>“Nothing. The names could’ve gone any way at all.”</p>
+<p>Osk picked up a pair with a bunion carved on it. “So you know what can’t be true, and that’s it.”</p>
+<p>“That’s quite a lot for two crates and no names.”</p>
+<p>Under the last layer they found eleven lasts with the tags still on. Marit put them on the windowsill, where the light was best, and got out her ruler.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two crates</td><td>Two data sets that cannot be linked</td></tr>
+<tr><td>The mice</td><td>No shared identity number</td></tr>
+<tr><td>Matching biggest with biggest</td><td>The strongest link the data allow</td></tr>
+<tr><td>A half at most</td><td>The upper bound of the identified set</td></tr>
+<tr><td>Eleven lasts with tags</td><td>A small linked sample used as a check</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Marit looks at the whole line at once. The method compares the two groups at every point, from the top few to nearly everyone, and keeps the strictest limit. It also uses first names, which appear in both data sets.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Often one data set has the outcome and another has the cause, and nobody can match the people in them. The usual way out is a strong assumption. In studies of income across generations, it is that a son’s first name says nothing about his income once his father’s income is known.</p>
+<h3>What they did</h3><p>The authors drop this assumption. They ask which strengths of the link fit both data sets, and they give a fast way to compute that range.</p>
+<h3>What they found</h3><p>They apply it to fathers and sons in the United States from 1850 to 1930. A 1% higher income of the father goes with at most about 0.4 to 0.6% more for the son. In two periods where some fathers and sons can be matched, the matched result is very close to this upper limit.</p>
+<h3>Why it matters</h3><p>The limit falls a little over time. The older method shows a sharp rise after 1900.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The key idea is about spread. If the father’s income drives part of the son’s income, that part cannot be more spread out than the sons’ incomes themselves. This puts a ceiling on the link.</p>
+<p>The authors prove that every value up to this ceiling is really possible, so nothing sharper can be said without more assumptions.</p>
+<p>The model assumes that the unmatched variable has a straight-line effect. Variables found in both data sets may work in any way.</p>
+<p>More information shrinks the range. One can assume, for example, that fathers’ income adds a minimum amount of explanation. Incomes are not observed directly, so each job gets the typical income of that job in 1950.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">strongest possible link = the smallest value, over all top groups, of: how far the top sons are above average ÷ how far the top fathers are above average</p>
+<p style="max-width:66ch;margin-bottom:24px">S = min<sub>α</sub> ( ∫<sub>α</sub><sup>1</sup> F<sub>Y</sub><sup>−1</sup>(t) dt / ∫<sub>α</sub><sup>1</sup> F<sub>X</sub><sup>−1</sup>(t) dt )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>S</td><td>The strongest link that fits both data sets</td><td>“A half at most”</td></tr>
+<tr><td>α</td><td>Where the top group starts; 0.75 means the top quarter</td><td>How far along the line Marit looks</td></tr>
+<tr><td>F<sub>Y</sub><sup>−1</sup>(t)</td><td>The outcome at position t in its own ordering, minus the average</td><td>A son’s size, compared with the average son</td></tr>
+<tr><td>F<sub>X</sub><sup>−1</sup>(t)</td><td>The same for the cause</td><td>A father’s size, compared with the average father</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: the top quarter of sons is 1 size above the average son, and the top quarter of fathers is 2 sizes above. Then the link is at most 0.5. If another group gives 0.4, the limit falls to 0.4.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strong can the link between fathers’ and sons’ incomes be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated upper limit for sons, by period. The lower limit is not useful without further assumptions.</p>
+<div class="dbar"><span style="flex:0 0 9em">1850–1870</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.555</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1860–1880</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>0.465</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1880–1900</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>0.473</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1900–1920</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>0.430</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1910–1930</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>0.443</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with two data sets that cannot be matched, the possible links form a range that always includes zero. Its upper limit is easy to compute.</li>
+<li>For sons, the estimated upper limit is between 0.430 and 0.555, depending on the period. With sampling error included, it is between 0.48 and 0.61.</li>
+<li>Matched fathers and sons give 0.455 for 1860–1880 and 0.472 for 1880–1900. The upper limits for these periods are 0.465 and 0.473.</li>
+<li>The older method rises from 0.344 to 0.495 between 1880–1900 and 1900–1920. The new upper limit falls from 0.473 to 0.430.</li>
+<li>If fathers’ income is assumed to at least double what first names alone explain, the link for 1910–1930 lies between 0.13 and 0.48.</li>
+<li>The method is quick. Even with more than 100,000 people in each data set, the ranges took about 11 minutes on a large computer.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The upper limit equals the true link only under an extra condition on extreme incomes. The matched data support it for 1860–1880 and less clearly for 1880–1900.</li>
+<li>For sons-in-law, results depend more on a technical setting of the method.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Income is guessed from a person’s job. Differences between two people in the same job are therefore missing.</li>
+<li>We read the August 2023 version on arXiv and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Data combination</dt><dd style="margin:0 0 18px">Using two data sets together although the people in them cannot be matched.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Learning a range of possible values instead of a single one.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit the data and the assumptions.</dd>
+<dt style="font-weight:600">Intergenerational elasticity</dt><dd style="margin:0 0 18px">By what percent a child’s income is higher when the parent’s income is 1% higher.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that a variable affects the outcome only through one channel.</dd>
+<dt style="font-weight:600">Two-sample two-stage least squares</dt><dd style="margin:0 0 18px">The older method, which predicts the missing variable from one that both data sets share.</dd>
+<dt style="font-weight:600">Optimal transport</dt><dd style="margin:0 0 18px">Mathematics about the best way to pair up two groups.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">D’Haultfœuille, X., Gaillac, C., & Maurel, A. (2025). Partially linear models under data combination. Review of Economic Studies, 92(1), 238–267. https://doi.org/10.1093/restud/rdae022</div>
+<div class="cite" data-cite="bib">@article{dhaultfoeuille2025partially,
+  author  = {D'Haultf{\oe}uille, Xavier and Gaillac, Christophe and Maurel, Arnaud},
+  title   = {Partially Linear Models under Data Combination},
+  journal = {Review of Economic Studies},
+  volume  = {92},
+  number  = {1},
+  pages   = {238--267},
+  year    = {2025},
+  doi     = {10.1093/restud/rdae022}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdae022" style="overflow-wrap:anywhere">10.1093/restud/rdae022</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much do children move up or down compared with their parents?</p><a href="../TA-0020/"><b>Intergenerational Mobility in Africa</b></a><p style="font-size:17px;margin-top:4px">It measures this for many countries in Africa, with schooling. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What passes from parents to children, and how?</p><a href="../TA-0457/"><b>On the Intergenerational Transmission of Economic Status</b></a><p style="font-size:17px;margin-top:4px">It builds a full model of investments in children. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

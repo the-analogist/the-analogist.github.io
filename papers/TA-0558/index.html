@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Crossing Differences in Convex Environments | The Analogist</title>
+<meta name="description" content="If the two people at the ends of a line choose the same thing, will everyone between them choose it too? This paper shows exactly when, even if choices can be mixed or uncertain.">
+<meta property="og:title" content="Single-Crossing Differences in Convex Environments | The Analogist">
+<meta property="og:description" content="If the two people at the ends of a line choose the same thing, will everyone between them choose it too? This paper shows exactly when, even if choices can be mixed or uncertain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical theory with proofs</p><h1>Single-Crossing Differences in Convex Environments</h1><p>Navin Kartik, SangMok Lee, Daniel Rappoport. <i>Review of Economic Studies</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdad103" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0558</p></div></section>
+<section class="line1">In one line: if the two people at the ends of a line choose the same thing, will everyone between them choose it too? This paper shows exactly when, even if choices can be mixed or uncertain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Sweet and bitter marmalade</h2>
+<p>Solveig sold marmalade from two barrels, sweet and bitter. She blended every jar to order.</p>
+<p>In her head all her customers stood in a line. At one end was the postman, who liked it sweet. At the other end was old Mr. Quist, who liked it so bitter that his eyes watered.</p>
+<p>“Watch,” she told her brother Aksel. She gave both men a spoon of blend three and a spoon of blend five. Both pointed at five. “Now I’ve no need to ask the others. Everybody in between wants five as well.”</p>
+<p>“Why?”</p>
+<p>“Because they’re all a bit of the postman and a bit of Mr. Quist. If both like it better, so does any mix of the two.”</p>
+<p>Aksel wasn’t sure, so he asked eleven customers. They all said five.</p>
+<p>In autumn he set up a third barrel, with ginger. Again the postman and Mr. Quist agreed: the jar without. But the baker, right in the middle of the line, wanted ginger and nothing else.</p>
+<p>“So your line’s broken,” said Aksel.</p>
+<p>“My line was fine with two barrels.”</p>
+<p>She looked at the third one for a while. Then she wrote a list of all the customers and began to ask them one by one, and that took until Thursday.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The line from sweet to bitter</td><td>Types, ordered by one preference number</td></tr>
+<tr><td>Blending any jar</td><td>A convex environment, where in-between options exist</td></tr>
+<tr><td>Both ends like five, so all do</td><td>Interval choice</td></tr>
+<tr><td>A bit of the postman and a bit of Mr. Quist</td><td>A weighted mix of the two extreme types</td></tr>
+<tr><td>The ginger barrel</td><td>A third independent criterion, which breaks the property</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper a mix can be a gamble, a basket of goods or a stream of payments, and no blending is needed. Some preferences also keep the property although they look more complex, as long as they can be reduced to two summary scores.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many economic models line people up by one number, such as patience or love of quality. They then use a handy rule: if two people choose the same option, so do all those between them. The rule is well understood for plain options. It can fail when options are gambles or mixtures.</p>
+<h3>What they did</h3><p>The authors study settings where every mixture of two options is also possible. They ask which preferences keep the rule for every pair of options.</p>
+<h3>What they found</h3><p>The answer is strict. People may differ only in how they weigh two fixed scores, and the weight must move in one direction along the line. A third independent score breaks the rule.</p>
+<h3>Why it matters</h3><p>They use the result in three places: advice given to a person whose taste is unknown, learning from what others buy, and voting on uncertain outcomes.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors first show that the rule holds in every set of options if preferences have single-crossing differences. This means that along the line, the preference between two options changes sides at most once.</p>
+<p>They then find the exact form of all such preferences when mixtures are possible.</p>
+<p>The key step is that three independent scores can always be combined into two options where the middle person disagrees with both ends.</p>
+<p>The main assumption is that mixtures exist, measured in how much people like them. It holds for gambles, for baskets of goods with separate values and for some choices of information.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value for person θ = weight × value for the highest person + (1 − weight) × value for the lowest person</p>
+<p style="max-width:66ch;margin-bottom:24px">u(a, θ) = λ(θ) · u(a, θ<sub>high</sub>) + (1 − λ(θ)) · u(a, θ<sub>low</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>a</td><td>The option</td><td>A jar of marmalade</td></tr>
+<tr><td>θ</td><td>The person’s place in the line</td><td>How bitter they like it</td></tr>
+<tr><td>u(a, θ)</td><td>How much this person likes the option, on a suitable scale</td><td>How they rate the jar</td></tr>
+<tr><td>λ(θ)</td><td>A weight between 0 and 1 that rises along the line</td><td>How much of Mr. Quist is in them</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: the lowest person rates A at 8 and B at 5. The highest rates A at 6 and B at 4. A person with weight 0.5 rates A at 7 and B at 4.5. Any weight gives a higher score for A.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with mixtures possible, the rule holds only if people differ in how they weigh two fixed scores, and the weight moves in one direction.</li>
+<li>If the line has two ends, everyone in it can be seen as a mix of the two end persons.</li>
+<li>Agreement on certain outcomes is not enough. In the authors’ example the rule works for three plain outcomes and fails once a coin-toss gamble is allowed.</li>
+<li>In a common family of models, people dislike distance from their ideal point raised to some power. Only the squared distance keeps the rule for gambles.</li>
+<li>People who discount the future at a steady rate break the rule. A very patient and a very impatient person can agree on a payment stream that someone between them rejects.</li>
+<li>In a group vote on gambles, preferences of this form prevent voting cycles. The middle voter’s wish decides.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result is for people who all face the same options. If different people expect different results from the same choice, another approach is needed.</li>
+<li>It is still open when exactly preferences can be written in a way that makes mixtures possible.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows how demanding a common assumption is. It does not test whether real people meet it.</li>
+<li>We read the June 2023 version on arXiv and not the proofs in its appendices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Type</dt><dd style="margin:0 0 18px">A number that says where a person stands in the line.</dd>
+<dt style="font-weight:600">Single-crossing differences</dt><dd style="margin:0 0 18px">Along the line, the preference between two options changes sides at most once.</dd>
+<dt style="font-weight:600">Interval choice</dt><dd style="margin:0 0 18px">Everyone who chooses the same option forms one unbroken stretch of the line.</dd>
+<dt style="font-weight:600">Convex environment</dt><dd style="margin:0 0 18px">A setting where for any two options there is a third that is worth a weighted mix of both.</dd>
+<dt style="font-weight:600">Expected utility</dt><dd style="margin:0 0 18px">The average satisfaction from a gamble, weighted by the chances.</dd>
+<dt style="font-weight:600">Discounting</dt><dd style="margin:0 0 18px">Giving less weight to things that come later.</dd>
+<dt style="font-weight:600">Voting cycle</dt><dd style="margin:0 0 18px">A group prefers A to B, B to C, and yet C to A.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kartik, N., Lee, S., & Rappoport, D. (2024). Single-crossing differences in convex environments. Review of Economic Studies, 91(5), 2981–3012. https://doi.org/10.1093/restud/rdad103</div>
+<div class="cite" data-cite="bib">@article{kartik2024single,
+  author  = {Kartik, Navin and Lee, SangMok and Rappoport, Daniel},
+  title   = {Single-Crossing Differences in Convex Environments},
+  journal = {Review of Economic Studies},
+  volume  = {91},
+  number  = {5},
+  pages   = {2981--3012},
+  year    = {2024},
+  doi     = {10.1093/restud/rdad103}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdad103" style="overflow-wrap:anywhere">10.1093/restud/rdad103</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do people who copy each other end up right?</p><a href="../TA-0399/"><b>Beyond Unbounded Beliefs: How Preferences and Information Interplay in Social Learning</b></a><p style="font-size:17px;margin-top:4px">It uses the same property to study learning from others’ choices. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you bargain with someone who can say no?</p><a href="../TA-0256/"><b>Delegation in Veto Bargaining</b></a><p style="font-size:17px;margin-top:4px">It uses preferences of this kind to find the best offer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
