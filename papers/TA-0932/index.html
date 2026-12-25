@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifying the Discount Factor in Dynamic Discrete Choice Models | The Analogist</title>
+<meta name="description" content="When only the future changes and people still act differently today, they must care about the future. So their patience can be measured, many thought. This paper shows that the same behavior can fit two very different degrees of patience.">
+<meta property="og:title" content="Identifying the Discount Factor in Dynamic Discrete Choice Models | The Analogist">
+<meta property="og:description" content="When only the future changes and people still act differently today, they must care about the future. So their patience can be measured, many thought. This paper shows that the same behavior can fit two very different degrees of patience.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can we read a person’s patience from what they choose?</p><h1>Identifying the Discount Factor in Dynamic Discrete Choice Models</h1><p>Jaap H. Abbring and Øystein Daljord. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1808.10651" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0932</p></div></section>
+<section class="line1">In one line: when only the future changes and people still act differently today, they must care about the future. So their patience can be measured, many thought. This paper shows that the same behavior can fit two very different degrees of patience.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The stamp card at the ice cream stand</h2>
+<p>At the ice cream stand, ten stamps earn a free sundae. Ludger works there and watches Dietlinde. With four stamps on her card she comes by a little more often than with three.</p>
+<p>“She hardly thinks ahead,” he says to Gernot. “If she did, the extra stamp would pull her in much more.”</p>
+<p>Gernot shakes his head. “Or she thinks very far ahead. She knows she’ll fill this card anyway, and the next one too. Then one stamp more or less hardly matters to her.”</p>
+<p>Ludger puts down the scoop. A small difference fits both. Someone who lives for today, and someone who has the whole summer in view.</p>
+<p>“Then we’ll never find out.”</p>
+<p>“Not from this one step. How is it between eight and nine stamps?”</p>
+<p>They look at the list by the till. That difference also fits two answers. One is again a Dietlinde with the whole summer in view. The other is a woman who looks ahead just a few days, and that did not fit the first step.</p>
+<p>“So only one is left,” says Ludger. He puts an extra cherry on her sundae.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ice cream itself tastes the same with three or four stamps</td><td>The exclusion restriction: only the future differs, not today’s benefit</td></tr>
+<tr><td>She comes a little more often</td><td>The choice response in the data</td></tr>
+<tr><td>“Hardly thinks ahead” or “thinks very far ahead”</td><td>Two discount factors that both fit</td></tr>
+<tr><td>The step from eight to nine stamps</td><td>A second exclusion restriction</td></tr>
+<tr><td>Only one answer is left</td><td>Both conditions share one solution</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The two friends simply compare. The paper has an exact equation that needs the choice shares and the chances of moving between states. And with little data, even two clues can leave two ranges open.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How much do people care about tomorrow? In models of repeated choices, this is one number, the discount factor. Choices alone do not reveal it. So many researchers simply set it, for example to 0.95.</p>
+<h3>What they did</h3><p>Others look for situations in which only the future differs. A driver collects points for a reward. Filling up today brings the same benefit whatever the points. If she still buys more often near the reward, she must be looking ahead.</p>
+<h3>What they found</h3><p>The authors turn this idea into one equation with the discount factor as the only unknown. Their finding: the equation can have more than one solution. In one example, 0.34 and 0.95 fit the same data equally well. Away from the value one, there are only finitely many solutions.</p>
+<h3>Why it matters</h3><p>In some cases there is just one, for instance when a choice ends or resets the whole problem. Several clues together can also help. The equation can even show that the assumption behind it is wrong, namely when no value fits.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a mathematical paper. It uses no real data. Small invented examples with three or four states show what can happen.</p>
+<p>In the model, a person chooses again and again between a few options. Each choice changes the chances for the next situation. Random tastes come on top, with a known distribution.</p>
+<p>Key assumption: today’s benefit is equal in two known situations. In addition, the benefit of one option is set to zero in all situations. The appendix loosens this second point.</p>
+<p>The authors rewrite the equation as an endless sum in powers of the discount factor. Such a function crosses a given level only at separate points, unless it is constant. That proves the main result.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">difference in choices between two situations = patience × how much more there is to gain in the future, which itself depends on patience</p>
+<p style="max-width:66ch;margin-bottom:24px">ln(p<sub>k</sub>(x<sub>1</sub>)/p<sub>K</sub>(x<sub>1</sub>)) − ln(p<sub>k</sub>(x<sub>2</sub>)/p<sub>K</sub>(x<sub>2</sub>)) = β [Q<sub>k</sub>(x<sub>1</sub>) − Q<sub>K</sub>(x<sub>1</sub>) − Q<sub>k</sub>(x<sub>2</sub>) + Q<sub>K</sub>(x<sub>2</sub>)] [I − βQ<sub>K</sub>]<sup>−1</sup> m</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β</td><td>Discount factor: how much the next period counts</td><td>How far Dietlinde looks ahead</td></tr>
+<tr><td>p<sub>k</sub>(x)</td><td>Share choosing option k in situation x</td><td>How often she comes with this card</td></tr>
+<tr><td>x<sub>1</sub>, x<sub>2</sub></td><td>Two situations with the same benefit today</td><td>Four stamps and three stamps</td></tr>
+<tr><td>Q<sub>k</sub>(x)</td><td>Chances of the next situation after choice k</td><td>One more stamp, or none</td></tr>
+<tr><td>m</td><td>Extra value of being able to choose freely</td><td>No match in the story</td></tr>
+<tr><td>K</td><td>The comparison option</td><td>Walking past the stand</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β. It appears twice on the right, once in front and once inside. That is why two values can give the same result. We show the case in which the same option is compared in both situations.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a situation that changes only the future does not always reveal one single degree of patience. It narrows the answer to separate points.</li>
+<li>In the first example, discount factors of 0.34 and 0.95 explain the same choices. An older condition from the literature would give 0.31.</li>
+<li>If the effect of a choice disappears after one period, there is exactly one answer. Replacing a bus engine is such a case, because the count of miles starts again at zero.</li>
+<li>If the effect disappears after more periods, there are at most as many answers as periods.</li>
+<li>With a fixed last period, the number of answers is limited by the number of periods between the two compared moments.</li>
+<li>Two clues can do what one cannot. In one example each clue allows two values, but only 0.90 fits both.</li>
+<li>With chance errors in the same example, the data left 0.10 to 0.28 and 0.79 to 0.91 open. The true value was 0.90.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result assumes that the distribution of the random tastes is known. Without that, patience cannot be pinned down.</li>
+<li>The authors think that several clues will usually leave one value. They call this a conjecture and do not prove it.</li>
+<li>The benefit of one option is fixed by assumption. This can affect predictions about new situations.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All numbers come from invented examples. They show what can happen, not how often it happens in real studies.</li>
+<li>Our stamp card is a picture. The paper has a similar example with reward points at gas stations.</li>
+<li>We read the version of September 2019 and only skimmed the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">A number from zero to one that says how much the next period counts today.</dd>
+<dt style="font-weight:600">Dynamic discrete choice</dt><dd style="margin:0 0 18px">A model of repeated choices among a few options, where each choice affects later ones.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether endless data would reveal a number exactly.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that something affects the future but not today’s benefit.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit the data and the assumptions.</dd>
+<dt style="font-weight:600">Finite dependence</dt><dd style="margin:0 0 18px">The effect of today’s choice disappears after a few periods.</dd>
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">An equation that must hold for the true value.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abbring, J. H., & Daljord, Ø. (2020). Identifying the discount factor in dynamic discrete choice models. Quantitative Economics, 11(2), 471–501. https://doi.org/10.3982/qe1352</div>
+<div class="cite" data-cite="bib">@article{abbring2020identifying,
+  author  = {Abbring, Jaap H. and Daljord, {\O}ystein},
+  title   = {Identifying the Discount Factor in Dynamic Discrete Choice Models},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {2},
+  pages   = {471--501},
+  doi     = {10.3982/qe1352}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1352" style="overflow-wrap:anywhere">10.3982/qe1352</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are people really less patient about today?</p><a href="../TA-0689/"><b>Decreasing Impatience</b></a><p style="font-size:17px;margin-top:4px">A group of steady people can look impatient. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a model fit the data well and still be wrong?</p><a href="../TA-0902/"><b>Estimation of Dynamic Discrete Choice Models by Maximum Likelihood and the Simulated Method of Moments</b></a><p style="font-size:17px;margin-top:4px">A test with invented data and a known answer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

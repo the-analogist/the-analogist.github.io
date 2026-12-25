@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymmetric Conjugate Priors for Large Bayesian VARs | The Analogist</title>
+<meta name="description" content="Models with many economic series need a leash, or they chase noise. The fast methods put the same leash on everything. The flexible ones took far too long. This paper finds a way to be both.">
+<meta property="og:title" content="Asymmetric Conjugate Priors for Large Bayesian VARs | The Analogist">
+<meta property="og:description" content="Models with many economic series need a leash, or they chase noise. The fast methods put the same leash on everything. The flexible ones took far too long. This paper finds a way to be both.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Must a large forecasting model be either fast or flexible?</p><h1>Asymmetric Conjugate Priors for Large Bayesian VARs</h1><p>Joshua C. C. Chan. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2111.07170" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0934</p></div></section>
+<section class="line1">In one line: models with many economic series need a leash, or they chase noise. The fast methods put the same leash on everything. The flexible ones took far too long. This paper finds a way to be both.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One knob for everyone</h2>
+<p>Before the village concert, Notburga cannot hear herself. In her headphones the trumpets are roaring.</p>
+<p>“Turn the others down,” she calls.</p>
+<p>Ruprecht turns the only knob on the old box. Now the trumpets are quiet, and so is her flute. “It has just one,” he says. “For you and for the rest.”</p>
+<p>“And the big desk from the city hall?”</p>
+<p>“That has a slider for everything. But when I move one, all the others shift. Last time I was sitting there until midnight.”</p>
+<p>Friedlinde, who plays the horn, has an idea. She brings five small boxes from her workshop, one for each musician. Each box has two knobs. One is for yourself and one for all the others.</p>
+<p>“And they don’t get in each other’s way?”</p>
+<p>“No. Everyone has their own cable.”</p>
+<p>Notburga turns herself up and the trumpets down. The horn player next to her does the same on her own box. After two minutes all five nod.</p>
+<p>“Trumpets quite low, but not off,” says Notburga. “I do need to know when they come in.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Your own instrument</td><td>A series’ own past</td></tr>
+<tr><td>The other instruments</td><td>The past of all other series</td></tr>
+<tr><td>The old box with one knob</td><td>The fast standard method: equal shrinkage for all</td></tr>
+<tr><td>The big desk where everything shifts</td><td>Flexible older methods with long simulations</td></tr>
+<tr><td>A small box for each musician</td><td>Each equation is estimated separately</td></tr>
+<tr><td>“Quite low, but not off”</td><td>Strong but not complete shrinkage of other series</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story each musician sets the knobs by ear. In the paper two knobs are set once for the whole model, by a formula that shows how well each setting fits the data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists like to follow many series at once: output, prices, interest rates, share prices. With 15 series and several past quarters, a model has hundreds of unknowns. Without help it takes chance for a pattern.</p>
+<h3>What they did</h3><p>The usual help is a prior. It pulls most effects toward zero unless the data object. A series’ own past usually matters more than the past of the others, so it should be pulled less. But the fast standard method cannot do that. It must treat both alike.</p>
+<h3>What they found</h3><p>This paper rewrites the model so that each equation stands alone. Each gets its own simple prior. Now own and foreign effects can be pulled differently, and the formulas remain exact. With 100 series, 10,000 draws took 28 seconds. A flexible method from 2019 needed about 43 minutes.</p>
+<h3>Why it matters</h3><p>For US data, the best setting pulled the own past far less than the old method did. In a study of financial shocks, 15 series instead of six gave clearly narrower margins of error.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are 15 quarterly US series from 1985 to 2019.</p>
+<p>The trick is a chain. The first equation stands alone. The second contains the first series of the same quarter, the third contains the first two, and so on. The surprises in the equations are then unrelated. With suitable settings, the order of the series does not matter.</p>
+<p>The marginal likelihood shows how well a setting predicts the data. Here it has an exact formula. So the computer can quickly find the best strength of the pull.</p>
+<p>The study of financial shocks repeats an earlier one with six series. Direction clues tell apart five kinds of surprise: demand, supply, monetary, investment and financial. Key assumption: these clues are right and the relations stay the same over time.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">room for an effect = strength of the pull ÷ (distance in time squared), with one strength for the own past and another for the others</p>
+<p style="max-width:66ch;margin-bottom:24px">Var(own effect at lag l) = κ<sub>1</sub> / (l<sup>2</sup> s<sub>i</sub><sup>2</sup>), &nbsp; Var(effect of series j at lag l) = κ<sub>2</sub> / (l<sup>2</sup> s<sub>j</sub><sup>2</sup>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>κ<sub>1</sub></td><td>Room for a series’ own past</td><td>The knob for yourself</td></tr>
+<tr><td>κ<sub>2</sub></td><td>Room for the past of the other series</td><td>The knob for all others</td></tr>
+<tr><td>l</td><td>How many quarters ago</td><td>No match in the story</td></tr>
+<tr><td>s<sub>i</sub><sup>2</sup>, s<sub>j</sub><sup>2</sup></td><td>Usual size of the swings in a series</td><td>How loud an instrument is by nature</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter are κ<sub>1</sub> = 0.058 and κ<sub>2</sub> = 0.0043, the best values for the US data. A small number means a strong pull toward zero. The old method allows only one number, and its best value was 0.008. The formula is given in simplified form, before a common scaling with the size of the surprises.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long do 10,000 draws take?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Seconds for a model with 100 series and four past quarters.</p>
+<div class="dbar"><span style="flex:0 0 9em">Flexible method from 2019</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2,574 s</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1.1%"></i><span>28 s</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new prior treats own and foreign effects differently and is still fast, because all key formulas are exact.</li>
+<li>With 25 series, the new method took 1.3 seconds and the flexible one 58. With 50 series it was 6.8 against 238 seconds.</li>
+<li>For the US data, the best pull on the own past was much weaker than in the old method (0.058 against 0.008). On the other series it was about twice as strong (0.0043 against 0.008).</li>
+<li>The data clearly favor the new setting. The log marginal likelihood is 4,341.6, against 4,333.3 for equal treatment and 4,329.8 for commonly used values.</li>
+<li>A financial shock moves output a lot and prices only a little.</li>
+<li>With 15 series, the range for output stays away from zero for 30 quarters. With six series the ranges were much wider.</li>
+<li>Three price measures gave similar curves. Only for consumer prices did the range mostly exclude zero. Choosing just that one would have looked too certain.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The size of the surprises stays the same over time. In earlier work cited by the author, letting it change improved forecasts.</li>
+<li>The order of the series does not matter only if the prior’s settings are chosen in the way the paper describes.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A difference of 8.3 in the log marginal likelihood means that the data are about 4,000 times as likely under the new setting. That compares two priors. It does not prove the model right.</li>
+<li>The ranges cover 68 percent. With the usual 95 percent, they would be wider.</li>
+<li>The shocks rest on assumed directions. If those are wrong, the curves are wrong too, however narrow they look.</li>
+<li>We read the free version of 2021.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Vector autoregression</dt><dd style="margin:0 0 18px">A model in which each series depends on the past of all series.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">A belief about likely values before looking at the data.</dd>
+<dt style="font-weight:600">Conjugate prior</dt><dd style="margin:0 0 18px">A prior chosen so that the results can be written as exact formulas.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling estimates toward zero to avoid chasing noise.</dd>
+<dt style="font-weight:600">Marginal likelihood</dt><dd style="margin:0 0 18px">How well a model with its prior predicts the data.</dd>
+<dt style="font-weight:600">Own lag</dt><dd style="margin:0 0 18px">The past of the same series.</dd>
+<dt style="font-weight:600">Credible interval</dt><dd style="margin:0 0 18px">A range that contains the value with a given probability.</dd>
+<dt style="font-weight:600">Sign restriction</dt><dd style="margin:0 0 18px">An assumption that says only up or down.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chan, J. C. C. (2022). Asymmetric conjugate priors for large Bayesian VARs. Quantitative Economics, 13(3), 1145–1169. https://doi.org/10.3982/qe1381</div>
+<div class="cite" data-cite="bib">@article{chan2022asymmetric,
+  author  = {Chan, Joshua C. C.},
+  title   = {Asymmetric Conjugate Priors for Large {Bayesian} {VARs}},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {3},
+  pages   = {1145--1169},
+  doi     = {10.3982/qe1381}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1381" style="overflow-wrap:anywhere">10.3982/qe1381</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you handle many countries at once?</p><a href="../TA-0903/"><b>Approximate Bayesian Inference and Forecasting in Huge-Dimensional Multicountry VARs</b></a><p style="font-size:17px;margin-top:4px">Own past with care, foreign links quickly. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if direction clues leave a whole range?</p><a href="../TA-0928/"><b>Inference for VARs Identified with Sign Restrictions</b></a><p style="font-size:17px;margin-top:4px">An honest margin around it. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
