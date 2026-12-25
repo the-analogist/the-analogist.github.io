@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Learning to Trust | The Analogist</title>
+<meta name="description" content="Trust often lasts because people fear what follows if they break it. Now suppose they ask a machine what will follow. A machine that likes simple answers lumps rare cases together with common ones. Then the threat drops out of its forecast, and full trust falls apart.">
+<meta property="og:title" content="Machine-Learning to Trust | The Analogist">
+<meta property="og:description" content="Trust often lasts because people fear what follows if they break it. Now suppose they ask a machine what will follow. A machine that likes simple answers lumps rare cases together with common ones. Then the threat drops out of its forecast, and full trust falls apart.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A theory of trust among players who rely on a machine’s forecast of how others will act</p><h1>Machine-Learning to Trust</h1><p>Ran Spiegler. <i>Economic Journal</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2507.10363" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0857</p></div></section>
+<section class="line1">In one line: trust often lasts because people fear what follows if they break it. Now suppose they ask a machine what will follow. A machine that likes simple answers lumps rare cases together with common ones. Then the threat drops out of its forecast, and full trust falls apart.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The spare tent pole</h2>
+<p>At the lake campsite there was a custom. Whoever was there first helped the next arrival put up the tent, and then hoped the newcomer would be as kind in turn. It nearly always worked, because everyone knew: people who don’t help get no help.</p>
+<p>Ludger, who loved order, wrote a guide for guests. He had watched for a whole summer.</p>
+<p>“What does it say about people who don’t help?” asked Hiltrud.</p>
+<p>“That happened twice. I didn’t make a separate page for two cases. I put them in with the rest.” He turned to the page. “Here: the newcomer is kind, nine times out of ten.”</p>
+<p>“And if I help?”</p>
+<p>“Same page. Nine times out of ten.”</p>
+<p>Hiltrud looked at the heavy tent pole, and then at her deck chair. “So it makes no difference what I do.”</p>
+<p>“According to the guide, no.”</p>
+<p>She sat down. By August most guests had read the guide and were sitting down too.</p>
+<p>Now there were plenty of cases without help. “I’ll have to give them a page of their own,” said Ludger.</p>
+<p>“You should have had it in June,” said Hiltrud.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Helping the next arrival</td><td>An act of trust that costs something now</td></tr>
+<tr><td>The newcomer’s kindness</td><td>What one gets back if the next player also trusts</td></tr>
+<tr><td>Ludger’s guide</td><td>The machine’s forecast</td></tr>
+<tr><td>One page for all cases</td><td>Lumping situations together to keep the model simple</td></tr>
+<tr><td>“That happened twice”</td><td>Rare events that hardly count toward forecast errors</td></tr>
+<tr><td>Guests who sit down</td><td>Players who no longer see a reason to trust</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story trust falls month by month. The paper does not follow such a path. It asks which behavior and which forecast can last side by side.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a long chain of people, each decides whether to trust the next. Trust has a cost and pays only if the next person trusts too. In standard theory any level of trust can last, even full trust, since breaking it lowers the chance of being trusted.</p>
+<h3>What they did</h3><p>This paper replaces the usual correct beliefs with a machine’s forecast. The machine sorts situations into groups. It wants small errors but also few groups, so a setting that hardly ever occurs is not worth its own group.</p>
+<h3>What they found</h3><p>This breaks full trust. If everybody trusts, a breach is so rare that the machine puts it in with something else, and the forecast no longer warns of any loss. At most half of the possible settings can have full trust. With one level of cost, trust can last only if the price of an extra group is low enough.</p>
+<h3>Why it matters</h3><p>Oddly, trust is harder to keep when it is cheap. The gap in behavior that supports it is then small, and the machine smooths it away.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is pure theory. An endless row of players each choose to trust or not. Each one gains 1 if the next player trusts and pays a cost between 0 and 1 for trusting. The cost varies and is known when choosing. A player sees only what the last player did.</p>
+<p>The forecast is chosen to make two things small together: the average squared error, weighted by how often each situation occurs, and a fixed charge for each group. Many real methods balance fit and simplicity in this way.</p>
+<p>Behavior and forecast must fit together. Players do what is best given the forecast, and the forecast is best given how players behave.</p>
+<p>The strong assumption is that the machine learns from endless data and treats behavior as plain numbers. It knows nothing about players’ motives. The author presents this as a simple picture of machine learning, not as a model of one method.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">keep two situations apart only if their weight × (difference in behavior)² is at least the charge for one more group</p>
+<p style="max-width:66ch;margin-bottom:24px">p p′ / (p + p′) · (σ − σ′)² ≥ c</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>p, p′</td><td>How often two groups of situations occur</td><td>How often guests helped, and how often not</td></tr>
+<tr><td>σ, σ′</td><td>Chance of trust that follows in each</td><td>How often the newcomer is kind afterward</td></tr>
+<tr><td>c</td><td>Charge for one more group</td><td>Ludger’s dislike of extra pages</td></tr>
+<tr><td>θ</td><td>Cost of trusting, between 0 and 1</td><td>How heavy the tent pole is</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is θ²/4. With one level of cost, trust can last only if c is at most this. For a cost of 0.5, our own example, that is 0.0625. For a cost of 0.2 it is only 0.01, so cheap trust breaks sooner.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with forecasts that favor simplicity, full trust in all situations can never last. With correct beliefs it can.</li>
+<li>If some number of settings have full trust, at least as many others must stay clearly below it. So at most half can have full trust.</li>
+<li>With one level of cost θ, trust is possible only if the charge c is at most θ²/4. At this limit, people trust half of the time.</li>
+<li>If 2cm³ is above 1, trust cannot occur in m or more settings. With many settings, the share that has any trust goes toward zero.</li>
+<li>A setting without trust also lowers trust in others, since the machine may lump them together.</li>
+<li>If the forecast must also move in one direction with cost, trust in every setting becomes impossible when the highest cost is close to 1.</li>
+<li>No trust at all can always last, with any charge.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The picture of machine learning is simple on purpose. Real methods work on limited data and make further errors.</li>
+<li>Players know their own cost and what is best for them. Only the forecast of others comes from the machine.</li>
+<li>Results change if each action comes in several copies that look different. Trust is then easier to keep.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There is no test with real people or real programs. The paper shows what could happen, not how often it does.</li>
+<li>Players see only one step back. With longer memory, a breach might be recorded in more ways, and results could differ.</li>
+<li>We read the version of November 2025 on arXiv and followed the proofs only in part.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Trust game</dt><dd style="margin:0 0 18px">A game in which one player takes a cost now and hopes the other will be kind.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody gains by acting differently on their own.</dd>
+<dt style="font-weight:600">Tit for tat</dt><dd style="margin:0 0 18px">Doing to others what was last done, here with certain chances.</dd>
+<dt style="font-weight:600">Off the usual path</dt><dd style="margin:0 0 18px">Things that never happen if everyone plays along, but whose threat keeps them in line.</dd>
+<dt style="font-weight:600">Regularization</dt><dd style="margin:0 0 18px">A penalty that keeps a forecasting model simple.</dd>
+<dt style="font-weight:600">Partition</dt><dd style="margin:0 0 18px">A sorting of all cases into groups, with each case in one group.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">The average of squared forecast errors.</dd>
+<dt style="font-weight:600">Pooling</dt><dd style="margin:0 0 18px">Treating different cases as if they were the same.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Spiegler, R. (2026). Machine-learning to trust. Economic Journal. Advance online publication. https://doi.org/10.1093/ej/ueag120</div>
+<div class="cite" data-cite="bib">@article{spiegler2026machine,
+  author  = {Spiegler, Ran},
+  title   = {Machine-Learning to Trust},
+  journal = {Economic Journal},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/ej/ueag120}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/ej/ueag120" style="overflow-wrap:anywhere">10.1093/ej/ueag120</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a bad reputation work?</p><a href="../TA-0683/"><b>Communication and Cooperation in Markets</b></a><p style="font-size:17px;margin-top:4px">Trust between strangers who tell each other about cheats. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer guess better than a judge?</p><a href="../TA-0044/"><b>Human Decisions and Machine Predictions</b></a><p style="font-size:17px;margin-top:4px">What machine forecasts can and cannot do in practice. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
