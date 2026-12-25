@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for Dependent Data with Learned Clusters | The Analogist</title>
+<meta name="description" content="Places close together share weather, news and luck. A study with 200 places may hold far less proof than it seems. This paper lets a computer group neighbors into a few clusters, so that the margins of error stay honest.">
+<meta property="og:title" content="Inference for Dependent Data with Learned Clusters | The Analogist">
+<meta property="og:description" content="Places close together share weather, news and luck. A study with 200 places may hold far less proof than it seems. This paper lets a computer group neighbors into a few clusters, so that the margins of error stay honest.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory, simulations and a new look at a study of 205 voting districts</p><h1>Inference for Dependent Data with Learned Clusters</h1><p>Jianfei Cao, Christian Hansen, Damian Kozbur and Lucciano Villacorta. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2107.14677" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0792</p></div></section>
+<section class="line1">In one line: places close together share weather, news and luck. A study with 200 places may hold far less proof than it seems. This paper lets a computer group neighbors into a few clusters, so that the margins of error stay honest.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two hundred nest boxes</h2>
+<p>“Two hundred nest boxes,” said Ansgar. “In the ones with the new straw, more barn owls hatched. That’s proof enough.”</p>
+<p>Gudrun was looking at the map on the barn wall. A pin for every box. “These twelve here all hang around the same meadow.”</p>
+<p>“Twelve boxes, twelve results.”</p>
+<p>“One meadow, one result. If the mice do well there, all twelve do well.”</p>
+<p>“So what do you want to do, count only the meadows? Nobody has drawn borders. The boxes are scattered all over.”</p>
+<p>“Then we let the map decide.” She took a ball of red wool. “We look for a few boxes that lie well in the middle. Every other box goes to the nearest one.” Soon six loops of wool lay on the map.</p>
+<p>“Why six? Why not thirty?”</p>
+<p>“With thirty, neighbors would end up in different loops, and we’d count the same mice twice. With two, we’d have nearly nothing left to compare. I’ve tried on paper which number catches the most without fooling us.”</p>
+<p>They worked out the difference for each loop on its own. In four of them the new straw came out ahead, in two behind.</p>
+<p>“That’s not proof,” said Ansgar.</p>
+<p>“No,” said Gudrun. “It’s six voices, not two hundred.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nest boxes</td><td>Places in the data, such as voting districts</td></tr>
+<tr><td>The shared meadow</td><td>Hidden conditions that neighbors have in common</td></tr>
+<tr><td>The loops of red wool</td><td>Clusters found by a computer from the distances</td></tr>
+<tr><td>Why six and not thirty</td><td>Choosing the number of clusters</td></tr>
+<tr><td>Six voices</td><td>One estimate per cluster, compared with each other</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gudrun tries out numbers on paper. The method does this with thousands of simulated data sets, and it also adjusts how strict the test must be.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Tests in statistics often treat every place as new evidence. But neighbors share many things. Then a study seems surer than it is. A common fix is to put places into groups and treat each group as one piece of evidence. Often nobody knows where the borders should run.</p>
+<h3>What they did</h3><p>Jianfei Cao, Christian Hansen, Damian Kozbur and Lucciano Villacorta let a computer draw them. It uses the distances between places and forms a small number of groups. The number is chosen so that the test finds as much as possible without raising too many false alarms.</p>
+<h3>What they found</h3><p>They prove that two existing tests stay honest with such groups. In simulations, false alarms stayed at or below 5%. Methods that ignored neighbors were wrong in half of the cases or more.</p>
+<h3>Why it matters</h3><p>They also look again at a study of voting districts in Afghanistan. It had found that morning attacks lowered voter turnout. Once neighbors are taken into account, the data can no longer settle whether there was an effect.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The computer picks a few central places and gives every other place to the nearest center. It then swaps centers until the groups are as tight as possible.</p>
+<p>The effect is worked out inside each group alone. Then the test asks whether these few results agree well enough.</p>
+<p>To choose the number of groups, the method builds a simple model of how likeness fades with distance. It simulates data from it and compares the options. At most eight groups were allowed in the example.</p>
+<p>The key assumption is that places far apart have little to do with each other. Places must also be spread fairly evenly. A dense city with a wide, empty countryside around it can cause trouble. If the simple model is wrong, the tests still stay honest in large samples. They may just find less.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = average result of the groups ÷ how much the groups differ</p>
+<p style="max-width:66ch;margin-bottom:24px">t = (θ̄ − θ<sub>0</sub>) / ( s / √k )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̄</td><td>Average of the results from each group</td><td>How much better the new straw did, averaged over the loops</td></tr>
+<tr><td>θ<sub>0</sub></td><td>The value being tested, often zero</td><td>No difference</td></tr>
+<tr><td>s</td><td>How much the groups’ results differ</td><td>How far the loops disagree</td></tr>
+<tr><td>k</td><td>Number of groups</td><td>Six</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: k. It counts groups, not places, so 205 districts can shrink to 5 or 6 pieces of evidence. This is one of the two tests, written in a simple form.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does a test see an effect that isn’t there?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated data with neighbors that move together. 5% is the aim.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ignores neighbors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>64%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual correction for distance</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>45%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New, first test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New, second test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: groups of neighbors drawn by a computer can be used for honest tests, even if no true borders exist.</li>
+<li>In four simulated settings, the two recommended tests raised false alarms in 2.5% to 4.9% of cases. The aim was 5%.</li>
+<li>In the voting study, the usual range for the effect was −0.265 to −0.025, which leaves out zero.</li>
+<li>With the new groups, the ranges were −1.320 to 1.077 and −1.497 to 0.084. Both include zero.</li>
+<li>The usual “clustered” margins of error did less well with such groups. The authors advise against them here.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not cover cases in which people choose their neighbors or their place.</li>
+<li>Trying both tests and reporting the nicer one would be cheating. The authors say to pick one or show both.</li>
+<li>The tests need results from every group, so there can be only a few groups.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A range that includes zero does not show that there was no effect. It shows that these data can’t tell.</li>
+<li>We read the November 2022 arXiv version, not the final journal version. We did not read the supplement with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Cluster</dt><dd style="margin:0 0 18px">A group of observations that may be linked with each other.</dd>
+<dt style="font-weight:600">Spatial dependence</dt><dd style="margin:0 0 18px">When places close together have similar results.</dd>
+<dt style="font-weight:600">k-medoids</dt><dd style="margin:0 0 18px">A computer method that builds groups around central members.</dd>
+<dt style="font-weight:600">False alarm</dt><dd style="margin:0 0 18px">A test that sees an effect where there is none.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test finds an effect that is there.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something from outside, here the early wind, that shifts the cause but not the result directly.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that holds the true value in, say, 95 of 100 studies.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cao, J., Hansen, C., Kozbur, D., & Villacorta, L. (2025). Inference for dependent data with learned clusters. Review of Economics and Statistics, 107(6), 1684–1701. https://doi.org/10.1162/rest_a_01460</div>
+<div class="cite" data-cite="bib">@article{cao2025learned,
+  author  = {Cao, Jianfei and Hansen, Christian and Kozbur, Damian and Villacorta, Lucciano},
+  title   = {Inference for Dependent Data with Learned Clusters},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  volume  = {107},
+  number  = {6},
+  pages   = {1684--1701},
+  doi     = {10.1162/rest_a_01460}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01460" style="overflow-wrap:anywhere">10.1162/rest_a_01460</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if only a few groups got the new idea?</p><a href="../TA-0779/"><b>Permutation Inference with a Finite Number of Heterogeneous Clusters</b></a><p style="font-size:17px;margin-top:4px">A simple shuffling test stays honest even then. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can friends and contacts be grouped in the same way?</p><a href="../TA-0360/"><b>Network Cluster-Robust Inference</b></a><p style="font-size:17px;margin-top:4px">Yes, if few links lead out of each group. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

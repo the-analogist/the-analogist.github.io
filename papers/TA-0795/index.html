@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finitely Heterogeneous Treatment Effect in Event-study | The Analogist</title>
+<meta name="description" content="To judge a new rule, researchers compare places with and without it. That fails if the places were already on different paths. This paper sorts places by their past first, and then compares like with like.">
+<meta property="og:title" content="Finitely Heterogeneous Treatment Effect in Event-study | The Analogist">
+<meta property="og:description" content="To judge a new rule, researchers compare places with and without it. That fails if the places were already on different paths. This paper sorts places by their past first, and then compares like with like.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Research methods</a>, New method, tested with simulations and data on 50 US school districts</p><h1>Finitely Heterogeneous Treatment Effect in Event-study</h1><p>Myungkou Shin. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2204.02346" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0795</p></div></section>
+<section class="line1">In one line: to judge a new rule, researchers compare places with and without it. That fails if the places were already on different paths. This paper sorts places by their past first, and then compares like with like.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The raspberry rows</h2>
+<p>“The new trellis works,” said Janko. “The rows with it grew twice as much as the ones without.”</p>
+<p>Mirela opened the garden book. She had measured every raspberry row for eleven summers. “When did we put it up?”</p>
+<p>“Last spring. On the rows by the wall and a few others.”</p>
+<p>“The rows by the wall always grow faster. Look. Every year, long before the trellis.”</p>
+<p>Janko bent over the page. “So we leave them out?”</p>
+<p>“No, we sort.” She took two colored pencils. Rows that had shot up each summer got a red dot. Slow ones got a blue one. She did not look at where a row stood or whether it had a trellis.</p>
+<p>“And if there are three kinds?”</p>
+<p>“Then I’d need a third pencil. Two are enough here, I think.”</p>
+<p>Now they compared red rows with a trellis to red rows without, and blue to blue. The trellis helped in both groups. It helped the red rows a good deal more.</p>
+<p>“But not twice as much,” said Janko.</p>
+<p>“No. Part of that was the wall.”</p>
+<p>“Is it the wall? You’ve only got dots.”</p>
+<p>Mirela put the pencils down. “You’re right. The dots say these rows are alike. They don’t say why.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The raspberry rows</td><td>Places, such as school districts</td></tr>
+<tr><td>The trellis</td><td>A change in the rules</td></tr>
+<tr><td>Eleven summers in the garden book</td><td>The history before the change</td></tr>
+<tr><td>Red and blue dots</td><td>Hidden types, found by a computer</td></tr>
+<tr><td>Red compared with red</td><td>A comparison only within one type</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Raspberry rows don’t decide whether they get a trellis. School districts did play a part in whether and when the rules changed for them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often compare places before and after a change with places where nothing changed. This only works if both would have moved in step without the change. Often they would not.</p>
+<h3>What they did</h3><p>Myungkou Shin assumes that there are a few hidden types of places, each on its own path. A computer sorts the places by their history before the change. Then each type is looked at separately. So one also sees whether the change affects some types more.</p>
+<h3>What they found</h3><p>In simulations with two types, the usual comparison was clearly off and the new one was close to the truth. It needs a long history, though. With a short one, some places end up in the wrong group.</p>
+<h3>Why it matters</h3><p>The example is about US school districts. Courts had ordered them to end the separation of Black and white pupils. When these orders ended, separation grew again. It grew more in districts where it was already rising faster.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The computer looks only at the years before the change. It forms groups so that the places in each group moved as alike as possible. This is called k-means.</p>
+<p>Within each group, places with the change are compared with places without it. The results can be averaged at the end.</p>
+<p>The key assumption is that there are few types with clearly different paths, and that within a type all would have moved in step. The history before the change must be long.</p>
+<p>As a check, the author looks for differences in the years before the change, within each type. None stood out. With three types instead of two, the picture stayed the same. The data cover 50 districts from 1988 to 2007.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect for a type = change in places with the new rule − change in places of the same type without it</p>
+<p style="max-width:66ch;margin-bottom:24px">β(k) = average change (with rule, type k) − average change (without rule, type k)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β(k)</td><td>Effect of the change for type k</td><td>What the trellis did for red rows</td></tr>
+<tr><td>k</td><td>The hidden type</td><td>Red or blue</td></tr>
+<tr><td>average change</td><td>How much places moved since the year before the change</td><td>Growth since the spring</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 4.37. Four years after the orders ended, separation was that many points higher on a scale from 0 to 100, averaged over the districts affected.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the usual comparison?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average miss in simulated data with two types, 50 places and 10 earlier periods.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual comparison</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.54</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mixed comparison place</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>0.11</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.01</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: sorting places by their past makes before-and-after comparisons more reliable, if the history is long enough.</li>
+<li>With 10 earlier periods, all places were sorted correctly in 74.8% of the simulations. With 20 it was every time.</li>
+<li>Of the 50 districts, 22 were of the first type and 28 of the second. In the first, separation had been rising faster, by 3.59 points a year against 1.93.</li>
+<li>When the court orders ended, separation grew more in the first type.</li>
+<li>Averaged over both types, the effect after four years was 4.37 points. Earlier methods gave 4 to 5.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The types are labels from the data. Why the two kinds of districts reacted differently remains open.</li>
+<li>With only 50 districts, the author had to assume a simple, steady path for each type.</li>
+<li>Someone has to choose the number of types. A common rule would have picked three.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The measure of separation compares only Black and white pupils.</li>
+<li>The average result is close to earlier ones. What is new here is the split into two types.</li>
+<li>We read the autumn 2024 arXiv version. We did not read the supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Difference-in-differences</dt><dd style="margin:0 0 18px">Comparing the change in one group with the change in another.</dd>
+<dt style="font-weight:600">Parallel trends</dt><dd style="margin:0 0 18px">The assumption that both groups would have moved in step.</dd>
+<dt style="font-weight:600">k-means</dt><dd style="margin:0 0 18px">A computer method that sorts data into a set number of groups.</dd>
+<dt style="font-weight:600">Latent type</dt><dd style="margin:0 0 18px">A hidden kind that shows only in behavior.</dd>
+<dt style="font-weight:600">Dissimilarity index</dt><dd style="margin:0 0 18px">A measure of separation. 0 means evenly mixed schools, 100 fully separate ones.</dd>
+<dt style="font-weight:600">Desegregation order</dt><dd style="margin:0 0 18px">A court order to end separate schooling.</dd>
+<dt style="font-weight:600">Synthetic control</dt><dd style="margin:0 0 18px">A comparison place mixed together from several real ones.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Shin, M. (2025). Finitely heterogeneous treatment effect in event-study. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest_a_01553</div>
+<div class="cite" data-cite="bib">@article{shin2025finitely,
+  author  = {Shin, Myungkou},
+  title   = {Finitely Heterogeneous Treatment Effect in Event-study},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  doi     = {10.1162/rest_a_01553},
+  note    = {Advance online publication}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01553" style="overflow-wrap:anywhere">10.1162/rest_a_01553</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happened when the court orders first came?</p><a href="../TA-0190/"><b>School Desegregation, School Choice, and Changes in Residential Location Patterns by Race</b></a><p style="font-size:17px;margin-top:4px">Many families moved, and the cities changed. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one mix a better comparison place?</p><a href="../TA-0223/"><b>Synthetic Difference-in-Differences</b></a><p style="font-size:17px;margin-top:4px">This method gives more weight to places with a similar past. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

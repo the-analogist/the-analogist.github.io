@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity to Calibrated Parameters | The Analogist</title>
+<meta name="description" content="Big economic models often fix some numbers by hand, copied from older studies, and estimate only the rest. How much do the results hang on the copied numbers? This paper gives a quick way to see it, without estimating the model again.">
+<meta property="og:title" content="Sensitivity to Calibrated Parameters | The Analogist">
+<meta property="og:description" content="Big economic models often fix some numbers by hand, copied from older studies, and estimate only the rest. How much do the results hang on the copied numbers? This paper gives a quick way to see it, without estimating the model again.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, New formula, tested on a well-known model of saving in the United States</p><h1>Sensitivity to Calibrated Parameters</h1><p>Thomas H. Jørgensen. <i>Review of Economics and Statistics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2004.12100" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0791</p></div></section>
+<section class="line1">In one line: big economic models often fix some numbers by hand, copied from older studies, and estimate only the rest. How much do the results hang on the copied numbers? This paper gives a quick way to see it, without estimating the model again.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One glass of wine, said the aunt</h2>
+<p>The fondue was perfect. It had taken Ursina eleven evenings. Garlic, starch, two kinds of cheese, all tested spoon by spoon.</p>
+<p>“And the wine?” asked Flurin.</p>
+<p>“One glass. That’s what my aunt’s card says. I didn’t touch that.”</p>
+<p>“How big was your aunt’s glass?”</p>
+<p>Ursina put down the fork. “If the glass was bigger, then I’ve chosen the wrong amount of everything else.”</p>
+<p>“So cook it all again with a glass and a half.”</p>
+<p>“Another eleven evenings? And then another eleven with two glasses?”</p>
+<p>Flurin took a cup, ladled some fondue into it and stirred in one spoon of wine. “Thinner,” he said. “By this much. And from your notes you know what a pinch of starch does. So you can work out how much more starch it would need.”</p>
+<p>She did the sums on the back of the card. The starch would change a lot, the garlic hardly at all.</p>
+<p>“But that’s only true for a spoonful,” she said. “Not for a whole bottle.”</p>
+<p>“For a whole bottle you do have to cook.”</p>
+<p>She wrote the numbers under the recipe. Now anyone with a different glass could see what to change.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Starch and garlic</td><td>The numbers the model estimates from data</td></tr>
+<tr><td>The aunt’s glass of wine</td><td>A number copied from another study and kept fixed</td></tr>
+<tr><td>Eleven evenings of cooking</td><td>Estimating the whole model again</td></tr>
+<tr><td>A spoonful in a cup</td><td>A tiny change in the fixed number</td></tr>
+<tr><td>The numbers under the recipe</td><td>The new measure, printed for every reader</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A fondue can be tasted again at any time. Some of the models meant here take so long to compute that nobody runs them twice for a check.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Models of saving, work or housing contain many numbers. Estimating all of them takes too long. So researchers fix some, often with values from older studies, and estimate the rest. Readers can’t see how much the results depend on the fixed ones.</p>
+<h3>What they did</h3><p>Thomas Jørgensen gives a formula that shows this quickly. It says how far each estimated number would move if a fixed number moved a little. The model does not have to be estimated again.</p>
+<h3>What they found</h3><p>The test case is a famous model of how US households save over their lives. Its estimate of how much people dislike risk hangs strongly on the interest rate that was fixed. The original study had not checked that rate.</p>
+<h3>Why it matters</h3><p>But the model’s main message holds. In it, people save first for bad times and, from about 40 on, more for old age. That result hardly moves when the fixed numbers change.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A model is estimated by choosing numbers that bring it as close as possible to the data. The formula asks two things. How does the gap to the data change if a fixed number moves? And how do the estimated numbers have to move to close it again?</p>
+<p>Most of what is needed has already been calculated for the usual margins of error. In the test case it took about 0.7 minutes. Estimating the model again for each change took about 17.</p>
+<p>The key assumption is that small steps tell enough. The formula gives the slope at one point, so large changes may turn out differently.</p>
+<p>The author therefore compares it with real new estimates, for interest rates up to 5% higher than the fixed value. The pattern is the same, though not every number agrees closely. In a second model, about moving and owning a home, such a comparison would take too long.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how the estimates move = the usual pull of the data on the estimates × how the fixed number changes the gap to the data</p>
+<p style="max-width:66ch;margin-bottom:24px">Ŝ ≈ Λ · D</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Ŝ</td><td>How far each estimate moves when a fixed number moves</td><td>The numbers under the recipe</td></tr>
+<tr><td>Λ</td><td>How each gap between model and data pulls on the estimates</td><td>What a pinch of starch does</td></tr>
+<tr><td>D</td><td>How a fixed number changes those gaps</td><td>How much thinner a spoon of wine makes it</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: −1.4. If the fixed interest rate were 1% higher, the quick formula says the estimate for disliking risk would be about 1.4% lower. The equation is the simple version. A longer one covers models that fit the data badly.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Effect of a 1% higher interest rate</h2>
+<p style="max-width:66ch;margin-bottom:18px">Fall in the estimate for disliking risk, in percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Quick formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.37</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Longer formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.69</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Model estimated again</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:69%"></i><span>0.95</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one can see how estimates depend on fixed numbers without estimating the model again.</li>
+<li>In the saving model, the estimate for disliking risk depends most on the fixed interest rate. The estimate for patience hardly depends on any of them.</li>
+<li>The split between saving for bad times and saving for old age barely moves. A 1% change in any fixed number changed it by about 0.13% at most.</li>
+<li>A common shortcut misleads: change the fixed number and keep the estimates as they were. It showed a change of 1% where the true one was about 0.01%.</li>
+<li>In the model of moving and owning, the value of being able to move depends most on how much people are assumed to dislike risk.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The measure is local. It describes small changes.</li>
+<li>It covers one common family of estimation methods.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>For the interest rate, the quick formula gives 1.37 and the new estimate 0.95. That is the same direction, but not the same number.</li>
+<li>A result that does not depend on the fixed numbers can still be wrong, if the model itself is wrong.</li>
+<li>We read the March 2021 arXiv version. Its summary matches the journal’s.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Parameter</dt><dd style="margin:0 0 18px">A number inside a model that sets how it behaves.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">Fixing a parameter by hand, often with a value from another study.</dd>
+<dt style="font-weight:600">Structural model</dt><dd style="margin:0 0 18px">A model that describes how people decide, with numbers estimated from data.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much people dislike uncertain outcomes.</dd>
+<dt style="font-weight:600">Buffer saving</dt><dd style="margin:0 0 18px">Putting money aside for bad times.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">The percent change in one thing when another changes by 1%.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">A feature of the data, such as average spending at age 40, that a model should match.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Jørgensen, T. H. (2023). Sensitivity to calibrated parameters. Review of Economics and Statistics, 105(2), 474–481. https://doi.org/10.1162/rest_a_01054</div>
+<div class="cite" data-cite="bib">@article{jorgensen2023sensitivity,
+  author  = {J{\o}rgensen, Thomas H.},
+  title   = {Sensitivity to Calibrated Parameters},
+  journal = {Review of Economics and Statistics},
+  year    = {2023},
+  volume  = {105},
+  number  = {2},
+  pages   = {474--481},
+  doi     = {10.1162/rest_a_01054}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01054" style="overflow-wrap:anywhere">10.1162/rest_a_01054</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people really save too little for old age?</p><a href="../TA-0719/"><b>Changes in Consumption at Retirement: Evidence from Panel Data</b></a><p style="font-size:17px;margin-top:4px">After retiring they spend less on food, but hardly less overall. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can knowledge about money make small gaps large?</p><a href="../TA-0085/"><b>Optimal Financial Knowledge and Wealth Inequality</b></a><p style="font-size:17px;margin-top:4px">A saving model with learning built in says yes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

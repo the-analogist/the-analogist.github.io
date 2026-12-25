@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation of Peer Effects in Endogenous Social Networks | The Analogist</title>
+<meta name="description" content="Do friends rub off on each other, or do similar people just become friends? A hidden trait can drive both. This paper finds a trace of that trait in the number of friends a person has.">
+<meta property="og:title" content="Estimation of Peer Effects in Endogenous Social Networks | The Analogist">
+<meta property="og:description" content="Do friends rub off on each other, or do similar people just become friends? A hidden trait can drive both. This paper finds a trace of that trait in the number of friends a person has.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, New method, tested with simulated friendships</p><h1>Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach</h1><p>Ida Johnsson and Hyungsik Roger Moon. <i>Review of Economics and Statistics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1709.10024" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0796</p></div></section>
+<section class="line1">In one line: do friends rub off on each other, or do similar people just become friends? A hidden trait can drive both. This paper finds a trace of that trait in the number of friends a person has.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who gets a seat in the swing band?</h2>
+<p>“If you play with good people, you get good,” said Fidelia. “Look at our swing band. The best ones all hang around with the best ones.”</p>
+<p>Ottokar was stacking the music stands. “Or they’re just the kind who knock on every door.”</p>
+<p>“What’s that got to do with playing?”</p>
+<p>“Anyone who talks to everyone soon knows half the town. They also dare to play a solo. Maybe that’s why they’re good, and not because of their friends.”</p>
+<p>Fidelia thought about it. “But I can’t measure daring.”</p>
+<p>“No. But you can count. How many people does Rosina play with?”</p>
+<p>“Fourteen.”</p>
+<p>“And Lorenz?”</p>
+<p>“Fourteen as well. But his are mostly beginners.”</p>
+<p>“There you are. Both knock on the same number of doors. If Rosina still improved more than Lorenz, her friends may have something to do with it.”</p>
+<p>“And whoever only plays with two?”</p>
+<p>“You compare them with others who only play with two.”</p>
+<p>Fidelia got out the list of rehearsals and began to count. “It works only if all doors open equally easily,” she said after a while. “The trumpeters live on the hill.”</p>
+<p>“Then compare only trumpeters with trumpeters.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Playing better</td><td>The result, such as grades</td></tr>
+<tr><td>The people one plays with</td><td>Friends in a network</td></tr>
+<tr><td>Knocking on every door</td><td>The hidden trait that brings friends and also changes the result</td></tr>
+<tr><td>Fourteen each</td><td>The number of friends, which gives the trait away</td></tr>
+<tr><td>Trumpeters with trumpeters</td><td>Comparing people who also share visible traits</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the town, some doors open because a friend is already inside. The method leaves that out. It assumes a friendship depends only on the two people.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Friends often resemble each other. Maybe they influence each other. Or maybe a hidden trait, such as being outgoing, brings them together and also shapes how they do. Mixing the two up gives a wrong picture of the influence of friends.</p>
+<h3>What they did</h3><p>Ida Johnsson and Hyungsik Roger Moon use a simple idea. The more outgoing a person is, the more friends the person has. So people with equally many friends can be compared, as long as their visible traits match too. How the trait affects the result can stay open.</p>
+<h3>What they found</h3><p>In simulated networks, methods without this step raised far too many false alarms, up to 75% where 5% was the aim. With the step, it was about 5% to 7%.</p>
+<h3>Why it matters</h3><p>The paper does not study real friendships. It offers a tool for data in which every link is known.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are two versions. The first estimates the hidden trait of each person from the whole network and then takes it into account. It needs an exact idea of how links form.</p>
+<p>The second just uses the number of links and the visible traits. It needs less. In return, it can’t measure the effect of visible traits that also shape friendships.</p>
+<p>The influence of friends is measured with the help of friends of friends. They affect a person only through the friends.</p>
+<p>The key assumptions: a link depends only on the two people, there is one hidden trait, and more of it always brings more links. The network must be dense, meaning that people have many links. The authors also try sparse networks with few links. The method still held up there.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">my result = influence of friends’ results + own traits + friends’ traits + hidden trait + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>i</sub> = β<sub>1</sub>·ȳ<sub>friends</sub> + β<sub>2</sub>·x<sub>i</sub> + β<sub>3</sub>·x̄<sub>friends</sub> + h(a<sub>i</sub>) + chance</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ȳ<sub>friends</sub></td><td>Average result of the friends</td><td>How well the others play</td></tr>
+<tr><td>β<sub>1</sub></td><td>Influence of the friends’ results</td><td>What rubs off</td></tr>
+<tr><td>x</td><td>Visible traits</td><td>Playing the trumpet</td></tr>
+<tr><td>a<sub>i</sub></td><td>Hidden trait of a person</td><td>Knocking on every door</td></tr>
+<tr><td>h</td><td>Effect of the trait, in any shape</td><td>What daring does for a solo</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: β<sub>1</sub>. In the simulations it was set to 0.8. A test that wrongly rejects 0.8 is a false alarm.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>False alarms in simulated networks</h2>
+<p style="max-width:66ch;margin-bottom:18px">250 people with about 58 links each. 5% is the aim.</p>
+<div class="dbar"><span style="flex:0 0 9em">Hidden trait ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>75%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39%"></i><span>29%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New, trait estimated</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New, number of links</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>7%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the number of friends can stand in for a hidden trait that would otherwise spoil the measurement.</li>
+<li>If the hidden trait was ignored, false alarms rose to between 31% and 75% in dense networks of 250 people. The result depended on how the trait works.</li>
+<li>A correction that allows only a straight-line link was not enough. It still gave 23% to 32%.</li>
+<li>In networks with few links, false alarms without the step went up to 27%. The new methods stayed at 5% to 7%.</li>
+<li>With more people the false alarms of the old methods got worse, not better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It does not fit friendships that depend on other friendships, for example friends of friends who meet.</li>
+<li>The theory needs dense networks, in which people have many links.</li>
+<li>There is only one hidden trait in the model.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper has no real data, so we don’t learn how strong the influence of friends is in life.</li>
+<li>The names of all links must be known. Many surveys ask for only a few friends.</li>
+<li>We read the summer 2019 arXiv version. Its summary matches the journal’s, but we did not compare the full texts. We only skimmed the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Peer effect</dt><dd style="margin:0 0 18px">The influence of friends or classmates on a person.</dd>
+<dt style="font-weight:600">Endogenous network</dt><dd style="margin:0 0 18px">Links that depend on things that also affect the result.</dd>
+<dt style="font-weight:600">Control function</dt><dd style="margin:0 0 18px">An extra term that soaks up a hidden influence.</dd>
+<dt style="font-weight:600">Degree</dt><dd style="margin:0 0 18px">The number of links a person has.</dd>
+<dt style="font-weight:600">Dense network</dt><dd style="margin:0 0 18px">A network in which people are linked to many others.</dd>
+<dt style="font-weight:600">False alarm</dt><dd style="margin:0 0 18px">A test that rejects something true.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">The habit of similar people to link up.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Johnsson, I., & Moon, H. R. (2021). Estimation of peer effects in endogenous social networks: Control function approach. Review of Economics and Statistics, 103(2), 328–345. https://doi.org/10.1162/rest_a_00870</div>
+<div class="cite" data-cite="bib">@article{johnsson2021estimation,
+  author  = {Johnsson, Ida and Moon, Hyungsik Roger},
+  title   = {Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach},
+  journal = {Review of Economics and Statistics},
+  year    = {2021},
+  volume  = {103},
+  number  = {2},
+  pages   = {328--345},
+  doi     = {10.1162/rest_a_00870}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_00870" style="overflow-wrap:anywhere">10.1162/rest_a_00870</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the list of friends has gaps?</p><a href="../TA-0775/"><b>Estimating Peer Effects Using Partial Network Data</b></a><p style="font-size:17px;margin-top:4px">Then friends look less important than they are. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if friendships depend on other friendships?</p><a href="../TA-0781/"><b>Approximate Variational Estimation for a Model of Network Formation</b></a><p style="font-size:17px;margin-top:4px">That is the case this paper leaves out. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
