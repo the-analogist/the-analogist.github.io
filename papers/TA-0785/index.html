@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation of a Heterogeneous Demand Function with Berkson Errors | The Analogist</title>
+<meta name="description" content="Surveys often know only the average price in a county, not what a family really paid. That sounds harmless. For fuel in the United States, it can make people look much less sensitive to prices than they are, and make a tax look less costly.">
+<meta property="og:title" content="Estimation of a Heterogeneous Demand Function with Berkson Errors | The Analogist">
+<meta property="og:description" content="Surveys often know only the average price in a county, not what a family really paid. That sounds harmless. For fuel in the United States, it can make people look much less sensitive to prices than they are, and make a tax look less costly.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Energy" style="color:var(--mute)">Energy</a>, US household travel survey of 2001, with a model of the hidden price error</p><h1>Estimation of a Heterogeneous Demand Function with Berkson Errors</h1><p>Richard Blundell, Joel Horowitz and Matthias Parey. <i>Review of Economics and Statistics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1811.10690" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0785</p></div></section>
+<section class="line1">In one line: surveys often know only the average price in a county, not what a family really paid. That sounds harmless. For fuel in the United States, it can make people look much less sensitive to prices than they are, and make a tax look less costly.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The oven says 230</h2>
+<p>Yrsa wrote everything down: the number on the oven dial, and how dark each sourdough loaf came out.</p>
+<p>“Heat hardly matters,” she told Corvin after a month. “I turn the dial up and the crust gets a bit darker. Only a bit.”</p>
+<p>Corvin put a small thermometer in the back left corner. The dial said 230. The thermometer said 245. He moved it to the door. 215.</p>
+<p>“So the dial is wrong,” said Yrsa.</p>
+<p>“The dial is right on average. But no loaf bakes in the average. It bakes in its corner.”</p>
+<p>“Then the hot ones and the cool ones cancel out.”</p>
+<p>“They would, if the crust got darker by the same step with every degree. It doesn’t. Nothing much happens for a long time, and then it goes fast.” He drew a line with a steep bend. Then he rubbed his thumb over it, left and right, until the bend was a soft gray slope. “That’s what your notebook shows. My thumb.”</p>
+<p>Yrsa looked at the smear. “Can you get the bend back?”</p>
+<p>“If I know how far the corners differ from the dial. And we know one more thing for sure. More heat never makes a crust paler.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The number on the dial</td><td>The average fuel price in the county</td></tr>
+<tr><td>The heat in each corner</td><td>The price a family really paid</td></tr>
+<tr><td>How dark the crust gets</td><td>How much fuel a family buys</td></tr>
+<tr><td>The thumb smearing the bend</td><td>The error that hides how strongly people react</td></tr>
+<tr><td>“Never paler”</td><td>The rule from theory about how demand reacts to price</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Corvin can measure the corners of the same oven. The authors took the price differences inside counties from 2015 and applied them to families in 2001.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How strongly do people cut back when fuel gets more expensive? Many surveys give each family the average price of its area. The price it really paid is a little higher or lower. This is called a Berkson error.</p>
+<h3>What they did</h3><p>Richard Blundell, Joel Horowitz and Matthias Parey show that this error does no harm if demand follows a straight line. If it follows a curve, the results can be misleading. They build a method that corrects for it, and use it on 3,640 US households.</p>
+<h3>What they found</h3><p>With the correction, families in the middle react about twice as strongly to a price rise. The hidden loss from a fuel tax is also often more than twice as large.</p>
+<h3>Why it matters</h3><p>A rule from economic theory helps too. When it is built in, the results with and without the correction move closer together. So theory can partly protect against poor data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data come from the 2001 National Household Travel Survey. The families have at least two adults and one child. On average they used about 1,250 gallons a year at $1.33 per gallon.</p>
+<p>The authors used prices from almost all US gas stations in July 2015 to see how much prices differ inside a county. The gaps can reach about 10% in either direction.</p>
+<p>With the size of this error known, the method finds the demand curves that best explain the data. It treats light, middle and heavy users at once.</p>
+<p>The key assumption is that the true price scatters around the county average in a known, bell-shaped way. The authors also try a smaller and a larger scatter. The smaller one changes little, the larger one a lot. A test finds no sign that county prices themselves are driven by local demand.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true price = county average price + a gap we can’t see</p>
+<p style="max-width:66ch;margin-bottom:24px">Q = G(P + ε, Y, U)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Q</td><td>Fuel a family buys</td><td>How dark the crust gets</td></tr>
+<tr><td>P</td><td>Average price in the county</td><td>The number on the dial</td></tr>
+<tr><td>ε</td><td>Gap between the price paid and the average</td><td>How far a corner is from the dial</td></tr>
+<tr><td>Y</td><td>Family income</td><td>No match in the story</td></tr>
+<tr><td>U</td><td>Taste for driving, which nobody sees</td><td>How each loaf differs</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 0.21 against 0.11. That is how far demand falls over the same price rise, with and without the correction. Both are in log points, which are close to shares for small changes.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does fuel demand fall?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Middle user, middle income, same price rise, in log points.</p>
+<div class="dbar"><span style="flex:0 0 9em">With correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>0.11</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: ignoring the gap between average and true prices made the middle family look about half as sensitive to price.</li>
+<li>The hidden loss of a tax was 0.117 dollars per tax dollar with the correction and 0.062 without it.</li>
+<li>With the rule from theory built in, the two numbers were 0.139 and 0.092, so they lie closer together.</li>
+<li>For lower-income families there was hardly any difference: 0.067 against 0.074.</li>
+<li>The answers are not very exact. The corrected loss of 0.117 could be anywhere from 0.045 to 0.187, with 90% confidence.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The size of the price error comes from other data, and the results depend on it.</li>
+<li>The error is assumed to be bell-shaped.</li>
+<li>Without the rule from theory, the estimated curve rises with price in places. The authors put this down to chance in the sample.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The price gaps are from 2015, the families from 2001.</li>
+<li>The sample leaves out many households, such as those without children, those in most rural areas and all with a respondent who was not white. The result may not hold for them.</li>
+<li>We read the August 2019 arXiv version. Its summary is close to the journal’s.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Berkson error</dt><dd style="margin:0 0 18px">The error that arises when a group average stands in for each person’s true value.</dd>
+<dt style="font-weight:600">Demand function</dt><dd style="margin:0 0 18px">How much people buy at each price and income.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent demand changes if the price rises by 1%.</dd>
+<dt style="font-weight:600">Deadweight loss</dt><dd style="margin:0 0 18px">The loss from a tax that nobody receives, not even the state.</dd>
+<dt style="font-weight:600">Slutsky condition</dt><dd style="margin:0 0 18px">The rule that people don’t buy more of a thing when it gets dearer, once they are paid back for the loss.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A place in the ranking, such as the middle user.</dd>
+<dt style="font-weight:600">Log points</dt><dd style="margin:0 0 18px">A way to measure change. Small ones are close to percent divided by 100.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Blundell, R., Horowitz, J., & Parey, M. (2022). Estimation of a heterogeneous demand function with Berkson errors. Review of Economics and Statistics, 104(5), 877–889. https://doi.org/10.1162/rest_a_01018</div>
+<div class="cite" data-cite="bib">@article{blundell2022berkson,
+  author  = {Blundell, Richard and Horowitz, Joel and Parey, Matthias},
+  title   = {Estimation of a Heterogeneous Demand Function with {Berkson} Errors},
+  journal = {Review of Economics and Statistics},
+  year    = {2022},
+  volume  = {104},
+  number  = {5},
+  pages   = {877--889},
+  doi     = {10.1162/rest_a_01018}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01018" style="overflow-wrap:anywhere">10.1162/rest_a_01018</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do families do when fuel gets dearer?</p><a href="../TA-0080/"><b>Fungibility and Consumer Choice: Evidence from Commodity Price Shocks</b></a><p style="font-size:17px;margin-top:4px">They switch to the cheaper grade far more than the lost money explains. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much does it help to know that a curve can only fall?</p><a href="../TA-0426/"><b>Nonparametric Instrumental Variable Estimation Under Monotonicity</b></a><p style="font-size:17px;margin-top:4px">This paper shows what such a rule adds to noisy data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

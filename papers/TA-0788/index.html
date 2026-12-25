@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference in Auctions with Many Bidders Using Transaction Prices | The Analogist</title>
+<meta name="description" content="Often all we know about an auction is the final price. Sometimes only three or four similar auctions exist. If many people bid, that is still enough to say something honest about what the winner gained.">
+<meta property="og:title" content="Inference in Auctions with Many Bidders Using Transaction Prices | The Analogist">
+<meta property="og:description" content="Often all we know about an auction is the final price. Sometimes only three or four similar auctions exist. If many people bid, that is still enough to say something honest about what the winner gained.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory, simulations and license plate auctions in Hong Kong</p><h1>Inference in Auctions with Many Bidders Using Transaction Prices</h1><p>Federico A. Bugni and Yulong Wang. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2311.09972" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0788</p></div></section>
+<section class="line1">In one line: often all we know about an auction is the final price. Sometimes only three or four similar auctions exist. If many people bid, that is still enough to say something honest about what the winner gained.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Second place on the ski jump</h2>
+<p>In the clubhouse hung a list with four numbers: 62, 71, 77 and 78 meters. Four winters, four second places.</p>
+<p>“Why only the second places?” asked Tordis.</p>
+<p>“The winner takes the card home and frames it,” said Eskil. “We never wrote those down.”</p>
+<p>“And how many jumped?”</p>
+<p>“Crowds. About a hundred every year, half the valley.”</p>
+<p>Tordis tapped on the list. “How much farther did the winners go?”</p>
+<p>“Nobody can know that.”</p>
+<p>“Not exactly. But think. With three jumpers, second place could be anybody. With a hundred, it’s always somebody from the very top. So these four numbers all come from the same thin edge.” She laid a ruler beside them. “If the edge is a wall, because nobody can jump beyond the end of the slope, second places crowd together just below it. If there’s no wall, they lie far apart, and now and then somebody flies.”</p>
+<p>Eskil looked at the four numbers. “They’re not exactly crowded.”</p>
+<p>“But it’s only four. So I’ll give you a range for the winner’s lead. An honest one. It’ll be wide.”</p>
+<p>“How wide?”</p>
+<p>“You’ll laugh,” said Tordis.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The hundred jumpers</td><td>The many bidders</td></tr>
+<tr><td>Second place</td><td>The price paid, which is where the second-highest bidder gave up</td></tr>
+<tr><td>The winner’s lead</td><td>What the winner would have paid beyond the price</td></tr>
+<tr><td>The wall at the end of the slope</td><td>A highest possible value that no bidder goes beyond</td></tr>
+<tr><td>The wide range</td><td>The confidence interval</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jumpers try to go as far as they can, whoever else is there. At an auction, people stop when the price passes what the thing is worth to them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>At many auctions only the price is recorded. How much the winner would have been ready to pay stays hidden. The usual methods need many auctions and several bids from each.</p>
+<h3>What they did</h3><p>Federico Bugni and Yulong Wang turn this around. They need only three or more similar auctions, as long as many people bid. In a big crowd, the price always comes from the top edge of what people would pay. Known laws about extremes then describe how such prices scatter.</p>
+<h3>What they found</h3><p>They use it on license plates in Hong Kong. Only four plates with a single letter are on record, sold for 13.0 to 26.0 million Hong Kong dollars. The winner’s average gain was between 2.19 and 58.89 million. That is wide, but no other method known to the authors can say anything from four prices.</p>
+<h3>Why it matters</h3><p>The paper also offers a test of a common assumption, that there is a firm top value. For ordinary plates it was rejected in every year from 1997 to 2008.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method uses only the gaps between the prices, compared with the gap between the lowest and the highest. So it does not need to know the number of bidders or the scale of the values.</p>
+<p>From these gaps it finds the shortest honest range for the winner’s gain and the seller’s income. It allows for every shape of the top edge that the authors think plausible.</p>
+<p>The key assumption is that each bidder has a private value of their own and all auctions compared are alike. The crowd must also be large. People who had been at the auctions spoke of about 100 participants, and about 300 at the New Year sale.</p>
+<p>In 500 made-up data sets for each setting, the range held the truth in 92% to 99% of cases. A usual method that sees the two highest bids managed 78% to 96%.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what we look for = the average gap between the highest value and the price paid</p>
+<p style="max-width:66ch;margin-bottom:24px">μ<sub>K</sub> = (1/n) Σ E[ V<sub>(1),j</sub> − P<sub>j</sub> ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>V<sub>(1),j</sub></td><td>What auction j’s winner would have paid at most</td><td>The winner’s jump in winter j</td></tr>
+<tr><td>P<sub>j</sub></td><td>The price paid, equal to the second-highest value</td><td>The number on the list</td></tr>
+<tr><td>n</td><td>Number of auctions</td><td>Four winters</td></tr>
+<tr><td>μ<sub>K</sub></td><td>The winners’ average gain</td><td>The winners’ average lead</td></tr>
+<tr><td>ξ</td><td>Shape of the top edge (used to work out the range)</td><td>Wall or no wall</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 2.19 to 58.89 million Hong Kong dollars. The width is the honest price of having only four auctions.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with many bidders, three or more final prices are enough for honest ranges of the winner’s gain and the seller’s income.</li>
+<li>For single-letter plates, the government’s expected income per plate was between 8.70 and 37.65 million Hong Kong dollars.</li>
+<li>Knowing more would help a lot. If there were a firm top value that many people come close to, the winner’s gain would be 1.53 to 13.87 million.</li>
+<li>The authors also study 318 ordinary plates from 1997 to 2008. The middle of the range for the winner’s gain was about 1,500 to 7,000 Hong Kong dollars, depending on the year.</li>
+<li>The usual assumption about the top value was rejected for ordinary plates in all 12 years. For single-letter plates it was not, but four prices can’t show much.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method fails if a few bidders are of a wholly different kind, with far more extreme values than the rest.</li>
+<li>The auctions compared must be alike and have about the same number of bidders.</li>
+<li>With so few auctions, the ranges are wide unless one assumes more.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The number of bidders comes from talks with people who took part, not from records.</li>
+<li>A plate with one letter may be worth more than another, so “alike” is an assumption.</li>
+<li>We read the April 2026 arXiv version. We did not read the appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Transaction price</dt><dd style="margin:0 0 18px">The price at which a thing was really sold.</dd>
+<dt style="font-weight:600">Second-price auction</dt><dd style="margin:0 0 18px">The highest bidder wins and pays the second-highest bid. An open auction with rising bids ends in much the same way.</dd>
+<dt style="font-weight:600">Private values</dt><dd style="margin:0 0 18px">Each bidder knows what the thing is worth to them, whatever others think.</dd>
+<dt style="font-weight:600">Extreme value theory</dt><dd style="margin:0 0 18px">The part of statistics about the largest values in big crowds.</dd>
+<dt style="font-weight:600">Tail index</dt><dd style="margin:0 0 18px">A number for how far the most extreme values reach.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that holds the true value in, say, 95 of 100 studies.</dd>
+<dt style="font-weight:600">Reserve price</dt><dd style="margin:0 0 18px">The lowest price at which the seller agrees to sell.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bugni, F. A., & Wang, Y. (2026). Inference in auctions with many bidders using transaction prices. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1908</div>
+<div class="cite" data-cite="bib">@article{bugni2026auctions,
+  author  = {Bugni, Federico A. and Wang, Yulong},
+  title   = {Inference in Auctions with Many Bidders Using Transaction Prices},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1908}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1908" style="overflow-wrap:anywhere">10.1162/rest.a.1908</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if hardly anyone comes to an auction?</p><a href="../TA-0694/"><b>Recurring Auctions with Costly Entry: Theory and Evidence</b></a><p style="font-size:17px;margin-top:4px">Then a second one can help, because the empty first one is news. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should a town always take the lowest offer?</p><a href="../TA-0701/"><b>Optimal Procurement Design: A Reduced-Form Approach</b></a><p style="font-size:17px;margin-top:4px">Often not. The paper designs a better auction. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
