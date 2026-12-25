@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Dynamic Ordered Logit Model with Fixed Effects | The Analogist</title>
+<meta name="description" content="People who say their health is good mostly say so again next year. Is that their nature, or does one good year help the next? This method can separate the two with only four answers per person. Both matter.">
+<meta property="og:title" content="A Dynamic Ordered Logit Model with Fixed Effects | The Analogist">
+<meta property="og:description" content="People who say their health is good mostly say so again next year. Is that their nature, or does one good year help the next? This method can separate the two with only four answers per person. Both matter.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health economics</a>, New method, used on health answers from 27 European countries</p><h1>A Dynamic Ordered Logit Model with Fixed Effects</h1><p>Chris Muris, Pedro Raposo and Sotiris Vandoros. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2008.05517" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0766</p></div></section>
+<section class="line1">In one line: people who say their health is good mostly say so again next year. Is that their nature, or does one good year help the next? This method can separate the two with only four answers per person. Both matter.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How did you sleep?</h2>
+<p>Every morning Frieda asked her grandfather how he had slept. He could choose from four words: badly, all right, well, very well. She wrote them on the kitchen calendar.</p>
+<p>“He says ‘all right’ nearly every day,” she told her brother. “He’s an ‘all right’ person.”</p>
+<p>“Grandma says ‘very well’ nearly every day.”</p>
+<p>“She’s a ‘very well’ person. You can’t compare them. Maybe they sleep the same.”</p>
+<p>Jannik ran his finger along the squares. “But here he had a bad night. And the next one was bad too. And then it got better.”</p>
+<p>“A bad night makes him tired. He naps, and then he can’t fall asleep.”</p>
+<p>“So a night has something to do with the night before.”</p>
+<p>“Even for the same person,” said Frieda.</p>
+<p>“How do you want to prove that? You don’t know what his ‘all right’ means.”</p>
+<p>“I don’t need to. I look only at days when he changed his word. Then I ask if it matters what came before.” She turned the page. “Four mornings are enough, if I ask enough grandfathers.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The four words</td><td>Answers on one’s health, from bad to very good</td></tr>
+<tr><td>An “all right” person</td><td>A fixed trait that nobody can observe</td></tr>
+<tr><td>One night affects the next</td><td>State dependence</td></tr>
+<tr><td>One’s own meaning of “all right”</td><td>People judge the same health differently</td></tr>
+<tr><td>Days when the word changed</td><td>The only answers the method uses</td></tr>
+<tr><td>Four mornings</td><td>Four years of answers per person</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Frieda knows why a bad night leads to another. The data don’t show why one year’s health answer affects the next. It could be a lasting illness, or people getting used to it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Surveys ask people how their health is, often with a few answers from bad to very good. In the UK, most people give the same or a similar answer a year later. This can have two reasons. People differ for good, in their health or in how they judge it. Or one year really affects the next.</p>
+<h3>What they did</h3><p>Chris Muris, Pedro Raposo and Sotiris Vandoros offer a method that separates the two. It allows any lasting differences between people. It needs only four answers per person.</p>
+<h3>What they found</h3><p>They use it on 260,601 people in Europe from 2003 to 2016. Past health still matters after lasting differences are taken out. Without this step, the effect looks about three times as large.</p>
+<h3>Why it matters</h3><p>The link with income changes too. People with more income report better health. But when the same person’s income changes, the authors find no clear change in health answers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method looks only at people whose answer moved across a set line in the middle years. Among them, it compares those who went up with those who went down. In this comparison, each person’s fixed trait drops out.</p>
+<p>It does this for several lines between the four answers. That also shows how far apart the answers are, so the size of the effects can be read.</p>
+<p>The key assumptions: chance follows a certain curve, called logistic, and is independent from year to year. Income and work must not react to earlier health shocks. The authors don’t test this.</p>
+<p>They compare the results with five simpler methods and with several settings of their own.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">hidden health = own trait + income and life situation + bonus if health was good last year − chance</p>
+<p style="max-width:66ch;margin-bottom:24px">Y*<sub>it</sub> = α<sub>i</sub> + X<sub>it</sub>β + ρ · 1{Y<sub>i,t−1</sub> ≥ 3} − U<sub>it</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y*</td><td>Health on a hidden scale</td><td>How well someone really slept</td></tr>
+<tr><td>α</td><td>The person’s lasting trait</td><td>“An all right person”</td></tr>
+<tr><td>X</td><td>Income, children, marriage, work</td><td>What the day was like</td></tr>
+<tr><td>ρ</td><td>Effect of good health last year</td><td>Effect of the night before</td></tr>
+<tr><td>1{…}</td><td>1 if last year’s answer was good or very good, otherwise 0</td><td>Slept well or not</td></tr>
+<tr><td>U</td><td>Chance</td><td>Noise in the street</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: ρ = 0.73 (standard error 0.02). Neighboring answers are about 3.3 apart on the same scale. So a good year lifts the next by a bit more than a fifth of a step.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strong is the pull of last year?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect of last year’s good health compared with the distance between two answers. Without own traits, it looks far larger.</p>
+<div class="dbar"><span style="flex:0 0 9em">With own traits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35%"></i><span>0.22</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without own traits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.64</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with four answers per person, the method can tell lasting differences between people from the effect of last year.</li>
+<li>Good health last year makes good health this year more likely, also for the same person.</li>
+<li>Without lasting differences, this effect looks about three times as large.</li>
+<li>In a simple comparison, more income goes with better health. Within the same person, no clear link remains.</li>
+<li>Good health last year counts almost four times as much as becoming unemployed.</li>
+<li>Losing a job goes with worse health answers, in most of the settings.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Last year’s answer enters only as “good or better” or “worse”. A finer version didn’t work with this approach.</li>
+<li>Only people with four full years are used, about 80% of all yearly answers. The sample may not represent Europe.</li>
+<li>Health is what people say, not what a doctor measures.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>No clear link with income doesn’t prove that income doesn’t matter. Income changes little within four years.</li>
+<li>We read the first arXiv version of August 2020. The journal version of 2025 may differ. Its summary names only the effect of past health, not the income result.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same people over several years.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">Everything about a person that stays the same.</dd>
+<dt style="font-weight:600">State dependence</dt><dd style="margin:0 0 18px">What was before directly affects what comes after.</dd>
+<dt style="font-weight:600">Ordered outcome</dt><dd style="margin:0 0 18px">Answers with an order but no exact distances, such as bad, fair, good.</dd>
+<dt style="font-weight:600">Logit model</dt><dd style="margin:0 0 18px">A model for the chance of an answer.</dd>
+<dt style="font-weight:600">Threshold</dt><dd style="margin:0 0 18px">The line between two answers on the hidden scale.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences between people that the data don’t show.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Muris, C., Raposo, P., & Vandoros, S. (2025). A dynamic ordered logit model with fixed effects. Review of Economics and Statistics, 107(4), 1104–1114. https://doi.org/10.1162/rest_a_01336</div>
+<div class="cite" data-cite="bib">@article{muris2025dynamic,
+  author  = {Muris, Chris and Raposo, Pedro and Vandoros, Sotiris},
+  title   = {A Dynamic Ordered Logit Model with Fixed Effects},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  volume  = {107},
+  number  = {4},
+  pages   = {1104--1114},
+  doi     = {10.1162/rest_a_01336}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01336" style="overflow-wrap:anywhere">10.1162/rest_a_01336</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does illness in childhood lower income later?</p><a href="../TA-0703/"><b>The Impact of Childhood Health on Adult Labor Market Outcomes</b></a><p style="font-size:17px;margin-top:4px">It compares brothers and sisters. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do survey answers depend on who picks up?</p><a href="../TA-0204/"><b>Conclusions Regarding Cross-Group Differences in Happiness Depend on Difficulty of Reaching Respondents</b></a><p style="font-size:17px;margin-top:4px">It looks at happiness and people who are hard to reach. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

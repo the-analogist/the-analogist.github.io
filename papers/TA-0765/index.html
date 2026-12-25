@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Power of Tests for Detecting p-Hacking | The Analogist</title>
+<meta name="description" content="Some researchers try until a result looks good. Tests should reveal this from a large pile of published results. They often miss it. If a test finds nothing, that doesn’t mean that nobody cheated.">
+<meta property="og:title" content="The Power of Tests for Detecting p-Hacking | The Analogist">
+<meta property="og:description" content="Some researchers try until a result looks good. Tests should reveal this from a large pile of published results. They often miss it. If a test finds nothing, that doesn’t mean that nobody cheated.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory, computer simulations and published test results</p><h1>The Power of Tests for Detecting p-Hacking</h1><p>Graham Elliott, Nikolay Kudrin and Kaspar Wüthrich. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2205.07950" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0765</p></div></section>
+<section class="line1">In one line: some researchers try until a result looks good. Tests should reveal this from a large pile of published results. They often miss it. If a test finds nothing, that doesn’t mean that nobody cheated.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Five meters exactly</h2>
+<p>To get into the final, you had to jump five meters. Clubs held their own trials and mailed in one number for each jumper. Theda checked the lists.</p>
+<p>“Look at this one,” she said. “Nine jumpers between 5.00 and 5.05. Not one between 4.90 and 5.00.”</p>
+<p>“They kept jumping until they made it,” said Oskar. “Then they stopped.”</p>
+<p>“Yes. You can see the step in the list.” She put it on the left pile and took the next. “This one is clean.”</p>
+<p>Oskar laughed. “That’s my old club. Everyone jumps twenty times there, and the coach sends in the best one.”</p>
+<p>Theda looked at the list again. 4.80, 5.12, 5.31, 5.60. No step anywhere.</p>
+<p>“It looks like a list from a good club,” she said.</p>
+<p>“That’s the trouble. It could be a good club. Or an ordinary one with a lot of patience.”</p>
+<p>“Then how would I ever know?”</p>
+<p>“From the list? Only if they overdo it. If half of them jump seven meters.”</p>
+<p>Theda crossed out the word “clean” on the pile and wrote “nothing found.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A jump</td><td>A calculation in a study</td></tr>
+<tr><td>Five meters</td><td>The usual limit for a “significant” result, 0.05</td></tr>
+<tr><td>Jumping until it’s five meters</td><td>Trying until the result is just good enough</td></tr>
+<tr><td>Twenty jumps, best one sent in</td><td>Trying everything and reporting the best</td></tr>
+<tr><td>Theda’s lists</td><td>A pile of p-values from many studies</td></tr>
+<tr><td>The step in the list</td><td>A sudden jump in the pile at 0.05</td></tr>
+<tr><td>“Nothing found”</td><td>A test that doesn’t reject</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With jumps, more is better. With p-values, smaller looks better. And the tests need thousands of results, not one page per club.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A p-value says how surprising a result would be if there were no effect. Below 0.05, a result usually counts as significant. That tempts people to try several calculations. This is called p-hacking.</p>
+<h3>What they did</h3><p>There are tests that look for traces of this in large piles of p-values. Graham Elliott, Nikolay Kudrin and Kaspar Wüthrich ask how often these tests notice it.</p>
+<h3>What they found</h3><p>It depends on how people do it. If they stop as soon as they get below 0.05, there is a step in the pile. Good tests often find it. If they try everything and report the best, the pile only shifts smoothly. Then most tests see almost nothing.</p>
+<h3>Why it matters</h3><p>A widely used test, the binomial test, often misses even the easy kind. The best one combines several features of the pile. When the authors apply the tests to published studies, they find little. They warn that this doesn’t show there is little p-hacking.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors first work out what p-hacking does to the pile of p-values. They look at four common choices, such as which control variables to use.</p>
+<p>Then they let a computer make piles of 5,000 p-values, again and again. In each, they know how much p-hacking there is. They count how often each test notices it.</p>
+<p>The key assumption: the models used are right. With wrong models, p-values can vary more, and p-hacking could look different.</p>
+<p>Finally they apply the tests to results from published economics studies. Before that, they undo rounding. Rounded numbers pile up at certain points and set off false alarms.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">pile with p-hacking = (1 − share who do it) × honest pile + share who do it × pile of those who do it</p>
+<p style="max-width:66ch;margin-bottom:24px">g(p) = (1 − τ) · g<sub>honest</sub>(p) + τ · g<sub>hacked</sub>(p)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>p</td><td>A p-value</td><td>One jump</td></tr>
+<tr><td>g(p)</td><td>How often each p-value appears</td><td>The list Theda gets</td></tr>
+<tr><td>τ</td><td>Share of researchers who p-hack</td><td>Share of clubs that keep trying</td></tr>
+<tr><td>g<sub>honest</sub></td><td>The pile without p-hacking</td><td>One jump each</td></tr>
+<tr><td>g<sub>hacked</sub></td><td>The pile of those who p-hack</td><td>Many jumps, one number</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 5%. That is how often a test may sound the alarm when nobody p-hacks. In some settings, tests are hardly above that even when everybody does.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: tests for p-hacking can miss it often, and in some cases can’t see it at all.</li>
+<li>Stopping just below 0.05 is easier to find. Reporting the smallest p-value is much harder.</li>
+<li>The best test looks at two things at once: whether the pile falls steadily, and whether it’s higher than it could be without p-hacking.</li>
+<li>The common binomial test looks only at results just below 0.05. It often has little chance to find anything.</li>
+<li>With rounded numbers, the binomial test sounds the alarm in about three of four samples. After undoing the rounding, it does so in none.</li>
+<li>Journals that prefer significant results can leave similar traces. Usually this makes an alarm more likely, but not always.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The tests say only whether there are traces, not how many people p-hack or how far off results are.</li>
+<li>Rounding, choosing which results to collect and errors in the data are practical problems that the theory leaves out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The simulations cover four kinds of choices. Real research has many more.</li>
+<li>The published results come from one large collection.</li>
+<li>We read the August 2025 arXiv version, not its appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely a result at least this strong would be if there were no effect.</dd>
+<dt style="font-weight:600">p-hacking</dt><dd style="margin:0 0 18px">Trying several calculations and reporting the one that looks best.</dd>
+<dt style="font-weight:600">Power of a test</dt><dd style="margin:0 0 18px">How often a test finds something that is there.</dd>
+<dt style="font-weight:600">Publication bias</dt><dd style="margin:0 0 18px">Significant results get published more often than others.</dd>
+<dt style="font-weight:600">p-curve</dt><dd style="margin:0 0 18px">How often each p-value appears across many studies.</dd>
+<dt style="font-weight:600">Binomial test</dt><dd style="margin:0 0 18px">Here: compares two small ranges just below 0.05.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Artificial data where the truth is known.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">Something that a calculation takes into account.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Elliott, G., Kudrin, N., & Wüthrich, K. (2025). The power of tests for detecting p-hacking. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1688</div>
+<div class="cite" data-cite="bib">@article{elliott2025power,
+  author  = {Elliott, Graham and Kudrin, Nikolay and W{\"u}thrich, Kaspar},
+  title   = {The Power of Tests for Detecting p-Hacking},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1688}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1688" style="overflow-wrap:anywhere">10.1162/rest.a.1688</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How strict would the limit have to be?</p><a href="../TA-0751/"><b>Critical Values Robust to P-Hacking</b></a><p style="font-size:17px;margin-top:4px">It moves the bar so that trying again no longer helps. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the eye see such a step?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">It tests how people read jumps in graphs. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
