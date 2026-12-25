@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral Communities and the Atomic Structure of Networks | The Analogist</title>
+<meta name="description" content="Some habits only last if enough friends share them. Anyone who wants to spread such a habit should not scatter the first few people, but place them close together, in the right group.">
+<meta property="og:title" content="Behavioral Communities and the Atomic Structure of Networks | The Analogist">
+<meta property="og:description" content="Some habits only last if enough friends share them. Anyone who wants to spread such a habit should not scatter the first few people, but place them close together, in the right group.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new way to find groups in a network: who always does the same as whom?</p><h1>Behavioral Communities and the Atomic Structure of Networks</h1><p>Matthew O. Jackson and Evan C. Storms. <i>American Economic Journal: Microeconomics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/mic.20230304" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0685</p></div></section>
+<section class="line1">In one line: some habits only last if enough friends share them. Anyone who wants to spread such a habit should not scatter the first few people, but place them close together, in the right group.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Five embroidered vests</h2>
+<p>Tuva has sewn five embroidered vests. She wants the whole village to wear them again at midsummer, as in her grandmother’s time. Last year, she gave one to each lane.</p>
+<p>“And?” asks her nephew Joar.</p>
+<p>“All five looked around, saw no other vest and went home to change.”</p>
+<p>Joar draws the village on the back of a seed packet, with a line for every friendship. “Up in Mill Lane, they mostly know each other. Give all five vests there.”</p>
+<p>“Then the other lanes get none.”</p>
+<p>“They had one each last year.”</p>
+<p>So this June, five people from Mill Lane come in embroidered vests. Their friends see vests wherever they look and get their own out of the closet. By evening, the whole lane is wearing them.</p>
+<p>Two families by the pump have joined in as well. Tuva is surprised, because they hardly speak to each other.</p>
+<p>“They have the same friends,” says Joar. “Whatever one does, the other does too. It was like that with the wooden shoes.”</p>
+<p>In the lower lanes, nobody wears a vest. Tuva threads her needle for next year.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Wearing a vest</td><td>A behavior that needs company</td></tr>
+<tr><td>How many friends in vests it takes</td><td>Threshold q</td></tr>
+<tr><td>Joar’s drawing</td><td>The network of friends</td></tr>
+<tr><td>Mill Lane</td><td>A group that can keep a habit going by itself</td></tr>
+<tr><td>The two families by the pump</td><td>People in the same atom, even without a link</td></tr>
+<tr><td>One vest per lane</td><td>Scattered seeding, which dies out</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the village, people may simply like the vests. In the model, only the share of friends who take part counts.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People learn a language, use an app or start smoking partly because their friends do. Standard methods look for groups in a network by counting links. They don’t ask how people behave.</p>
+<h3>What they did</h3><p>Matthew O. Jackson and Evan C. Storms start from behavior. In their model, people join in if at least a certain share of their friends do. An “atom” is a set of people who act alike in every stable outcome. The authors study atoms with theory and with real networks, such as those in 35 Indian villages.</p>
+<h3>What they found</h3><p>In large networks, atoms reveal hidden groups, even if nobody knows which traits hold these groups together. They also show where to start. If the first adopters are placed by atom, a new behavior spreads further than with random placement. Friendships within atoms last longer, too: 61% of the loans between households in the same atom were still there five years later, against 34% of the others.</p>
+<h3>Why it matters</h3><p>This could help programs that rely on people joining in together. It also shows that groups are not fixed. They depend on how much company a behavior needs.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors first define stable outcomes: all who take part have enough friends who do, and all others have too few. The atoms are the smallest sets that these outcomes never split.</p>
+<p>They then prove what atoms look like in large random networks made of hidden blocks, and how seeding by atom compares with random seeding.</p>
+<p>For the test, they simulate the spread of a behavior in 35 Indian village networks of about 200 households, with 8 first adopters. They compare their method with the best possible choice, with random choice and with a standard method for finding groups.</p>
+<p>The key assumption is that people respond to the share of friends who take part. The authors also show how to estimate this share from data, and that a few people who act at random do little harm to the method.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">join in if (friends who take part ÷ all friends) is at least q</p>
+<p style="max-width:66ch;margin-bottom:24px">|N<sub>i</sub> ∩ S| / d<sub>i</sub> ≥ q</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>N<sub>i</sub> ∩ S</td><td>Friends of person i who take part</td><td>Friends in vests</td></tr>
+<tr><td>d<sub>i</sub></td><td>Number of friends of person i</td><td>All friends on Joar’s drawing</td></tr>
+<tr><td>q</td><td>Share of friends it takes</td><td>“Wherever they look”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is q. With q = 0.4 and five friends, two have to take part. The authors estimate q for a well-known karate club that broke in two. A value between 0.40 and 0.45 fits best, with less than 3% of members acting against the rule.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which links are still there years later?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of links that lasted. Village loans from 2007 to 2012, student friendships from second to third year.</p>
+<div class="dbar"><span style="flex:0 0 9em">Villages, same atom</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>61%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Villages, different atoms</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>34%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Students, same atom</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>53%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Students, different atoms</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>38%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in large networks, atoms are made up of whole hidden groups, and by changing q one can find each of them.</li>
+<li>In the theory, scattered first adopters achieve nothing when their number is limited. Seeding by atom wins over entire groups.</li>
+<li>In the village networks, the standard method does almost as well up to about q = 0.3. At q = 0.5, it reaches only about half as many people as seeding by atom.</li>
+<li>Links within atoms last longer than others, in Indian villages and among students at Caltech.</li>
+<li>Atoms predict this better than the standard groups. There, the gap was 54% against 39% in the villages, and 44% against 40% at Caltech.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Finding all atoms is a very hard computing problem. For large networks, the authors’ method may miss some.</li>
+<li>Friends often resemble each other for other reasons. That makes it difficult to estimate q from behavior.</li>
+<li>For the links that last, the authors give no formal test, because links depend on each other.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The spread in the villages was simulated on a computer. Nobody really introduced a new habit there.</li>
+<li>Longer friendships within atoms fit the idea, but don’t prove that shared behavior is the reason.</li>
+<li>We read the arXiv version of November 2023, without its extra appendices. The journal version appeared in 2026 and may differ in details.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">People and the links between them.</dd>
+<dt style="font-weight:600">Threshold</dt><dd style="margin:0 0 18px">The share of friends that must take part before someone joins in.</dd>
+<dt style="font-weight:600">Convention</dt><dd style="margin:0 0 18px">A stable outcome in which nobody wants to change.</dd>
+<dt style="font-weight:600">Atom</dt><dd style="margin:0 0 18px">A smallest set of people who act alike in every convention.</dd>
+<dt style="font-weight:600">Seeding</dt><dd style="margin:0 0 18px">Choosing the first people to receive something new.</dd>
+<dt style="font-weight:600">Stochastic block model</dt><dd style="margin:0 0 18px">A random network in which links depend on the group each person belongs to.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">The tendency to have friends who are like oneself.</dd>
+<dt style="font-weight:600">Complex contagion</dt><dd style="margin:0 0 18px">Spreading that takes more than one contact, unlike a flu.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Jackson, M. O., &amp; Storms, E. C. (2026). Behavioral communities and the atomic structure of networks. American Economic Journal: Microeconomics, 18(1), 146–173. https://doi.org/10.1257/mic.20230304</div>
+<div class="cite" data-cite="bib">@article{jackson2026behavioral,
+  author  = {Jackson, Matthew O. and Storms, Evan C.},
+  title   = {Behavioral Communities and the Atomic Structure of Networks},
+  journal = {American Economic Journal: Microeconomics},
+  year    = {2026},
+  volume  = {18},
+  number  = {1},
+  pages   = {146--173},
+  doi     = {10.1257/mic.20230304}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/mic.20230304" style="overflow-wrap:anywhere">10.1257/mic.20230304</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should hear about a new farming method first?</p><a href="../TA-0222/"><b>Can Network Theory-Based Targeting Increase Technology Adoption?</b></a><p style="font-size:17px;margin-top:4px">It tests such ideas with real farmers in Malawi. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who in the village knows best who spreads news?</p><a href="../TA-0505/"><b>Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">A simpler way to choose the first people. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

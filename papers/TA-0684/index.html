@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Percolation | The Analogist</title>
+<meta name="description" content="If people share what they know whenever they meet, everybody learns the truth. How fast this goes depends on how often each person meets others, not on how many sit at the table.">
+<meta property="og:title" content="Information Percolation | The Analogist">
+<meta property="og:description" content="If people share what they know whenever they meet, everybody learns the truth. How fast this goes depends on how often each person meets others, not on how many sit at the table.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of how knowledge spreads when people meet by chance</p><h1>Information Percolation</h1><p>Darrell Duffie, Gaston Giroux and Gustavo Manso. <i>American Economic Journal: Microeconomics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/mic.2.1.100" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0684</p></div></section>
+<section class="line1">In one line: if people share what they know whenever they meet, everybody learns the truth. How fast this goes depends on how often each person meets others, not on how many sit at the table.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One long table</h2>
+<p>The truck drivers all want to know the same thing: will the pass open before Easter? Each has seen a little on the way, some snow here, a snowplow there. At Signe’s rest stop, they tell each other.</p>
+<p>In February, Signe pushes the small tables together into one long one. “Now ten can talk instead of two,” she says to her brother. “By Sunday, everybody will know.”</p>
+<p>On Sunday, a driver comes in, shakes the snow off his boots and asks whether anyone has heard about the pass.</p>
+<p>“You really don’t know a thing?” asks Signe.</p>
+<p>“From whom? I haven’t stopped since Tuesday.”</p>
+<p>Her brother has been keeping count on the back of a menu. Before the long table and after it, there are equally many who come in without a clue.</p>
+<p>“But they learn so much more here,” says Signe.</p>
+<p>“Those who are here, yes,” says her brother. “The others are on the road.”</p>
+<p>Signe looks out at the parking lot, where there is room for four trucks.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Will the pass open?</td><td>The unknown fact</td></tr>
+<tr><td>Snow here, a snowplow there</td><td>Each person’s first signals</td></tr>
+<tr><td>A stop at Signe’s</td><td>A chance meeting</td></tr>
+<tr><td>Two or ten at the table</td><td>Group size</td></tr>
+<tr><td>Those still on the road</td><td>Why the last doubts take so long to fade</td></tr>
+<tr><td>Room for four trucks</td><td>How often people can meet</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Drivers might leave out what they saw or get it wrong. In the model, people pass on everything they know, and correctly.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many markets have no central place with one price. Traders meet in small groups and learn from each other. How long does it take until all know what is spread among them, and does it help if more people meet at once?</p>
+<h3>What they did</h3><p>Darrell Duffie, Gaston Giroux and Gustavo Manso build a model with very many people. Each starts with a few clues about a question with two possible answers. They meet by chance in groups of equal size and tell each other how likely they find each answer.</p>
+<h3>What they found</h3><p>The authors give an exact formula for how beliefs are spread at every moment. In the end, all come to believe the truth. The rate at which the group gets there equals the number of meetings per person, whatever the size of the groups.</p>
+<h3>Why it matters</h3><p>For anyone who wants knowledge to spread, the number of meetings is thus the first thing to look at.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is pure theory with proofs. The answer is either “high” or “low.” Each clue shifts a person’s belief, and when people meet, their clues add up.</p>
+<p>The authors first solve the case with two people per meeting and then extend it to groups of any size.</p>
+<p>The key assumption is that chance meetings bring together strangers whose clues don’t overlap. With very many people, this is plausible. In a small village, one would soon hear the same clue twice.</p>
+<p>The proof has two sides. Some have not met anyone yet, so it can’t go faster. And the others learn quickly enough that it doesn’t go slower.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share of people who have met nobody yet = shrinks by a fixed rate, which is the number of meetings per person and year</p>
+<p style="max-width:66ch;margin-bottom:24px">share(t) = e<sup>−λt</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>share(t)</td><td>Those without any meeting after time t</td><td>Drivers who haven’t stopped yet</td></tr>
+<tr><td>λ</td><td>Meetings per person and year</td><td>Stops at Signe’s</td></tr>
+<tr><td>t</td><td>Time in years</td><td>Weeks since February</td></tr>
+<tr><td>e</td><td>The number 2.718…, base of natural growth</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With 2 meetings a year, about 14% have met nobody after one year, and 2% after two years. This is our own example. The paper proves that all remaining doubt shrinks at the same rate, for groups of any size.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who has not met anyone yet?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Own calculation with the formula, for 2 meetings per person and year.</p>
+<div class="dbar"><span style="flex:0 0 9em">After half a year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>37%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After one year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>14%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After two years</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: beliefs come together at a steady rate, and this rate is simply how often each person meets others.</li>
+<li>Whether two or many people meet at once doesn’t change this rate.</li>
+<li>The authors give the first exact formula for how beliefs are spread at each moment in this model.</li>
+<li>In the long run, everybody is almost sure of the right answer.</li>
+<li>If the number of meetings per person stays the same, larger groups mean fewer events. What counts is total attendance.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper shows this for groups of a fixed size. For sizes that change by chance, the authors only report that a colleague found the same under some conditions.</li>
+<li>They don’t prove that such a random pattern of meetings exists in every case.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result is about the speed in the long run. Early on, a large group can still teach more than a small one.</li>
+<li>People in the model tell the truth. A trader who gains from silence might not.</li>
+<li>We read the arXiv version, whose results match the abstract in the journal.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Percolation</dt><dd style="margin:0 0 18px">Slow spreading through many small contacts, like water through coffee.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What someone believes after taking in new information.</dd>
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">A rule for how much a new clue should change a belief.</dd>
+<dt style="font-weight:600">Exponential convergence</dt><dd style="margin:0 0 18px">Coming closer by the same percentage in each period.</dd>
+<dt style="font-weight:600">Over-the-counter market</dt><dd style="margin:0 0 18px">A market in which people trade directly with each other, without an exchange.</dd>
+<dt style="font-weight:600">Poisson arrival</dt><dd style="margin:0 0 18px">Events that come at random moments, but with a fixed average rate.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Duffie, D., Giroux, G., &amp; Manso, G. (2010). Information percolation. American Economic Journal: Microeconomics, 2(1), 100–111. https://doi.org/10.1257/mic.2.1.100</div>
+<div class="cite" data-cite="bib">@article{duffie2010information,
+  author  = {Duffie, Darrell and Giroux, Gaston and Manso, Gustavo},
+  title   = {Information Percolation},
+  journal = {American Economic Journal: Microeconomics},
+  year    = {2010},
+  volume  = {2},
+  number  = {1},
+  pages   = {100--111},
+  doi     = {10.1257/mic.2.1.100}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/mic.2.1.100" style="overflow-wrap:anywhere">10.1257/mic.2.1.100</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some of what people pass on is false?</p><a href="../TA-0677/"><b>Debunking Rumors in Networks</b></a><p style="font-size:17px;margin-top:4px">It adds rumors and the effort to check them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the truth keeps changing?</p><a href="../TA-0528/"><b>Learning from Neighbours about a Changing State</b></a><p style="font-size:17px;margin-top:4px">Then it helps to ask people with different sources. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
