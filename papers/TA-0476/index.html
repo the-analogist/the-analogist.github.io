@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution Regression with Sample Selection and UK Wage Decomposition | The Analogist</title>
+<meta name="description" content="The wages we see belong only to people who work, and those who stay at home may be the ones who could have earned most.">
+<meta property="og:title" content="Distribution Regression with Sample Selection and UK Wage Decomposition | The Analogist">
+<meta property="og:description" content="The wages we see belong only to people who work, and those who stay at home may be the ones who could have earned most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, A new statistical method, applied to 36 years of British wage data</p><h1>Distribution Regression with Sample Selection and UK Wage Decomposition</h1><p>Victor Chernozhukov, Iván Fernández-Val and Siyi Luo. <i>Journal of Political Economy</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/738148" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0476</p></div></section>
+<section class="line1">In one line: the wages we see belong only to people who work, and those who stay at home may be the ones who could have earned most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The sweater nobody sold</h2>
+<p>At the harbor market, Signe was writing down what hand-knitted sweaters cost. She made one column for men who knit and one for women.</p>
+<p>“The men’s sweaters are dearer,” she told Hanne, who was pouring her some tea at home. “So the men in this town knit better.”</p>
+<p>Hanne went to the closet and took out a sweater. Signe ran her hand over the stitches. It was finer than anything she had seen that morning.</p>
+<p>“Why aren’t you at the market with this?”</p>
+<p>“Arne has a stall. He sells very well. We don’t need a second one.”</p>
+<p>“And your sister?”</p>
+<p>“Married to Jens. He has the most expensive sweaters of all.” Hanne laughed. “She knits better than he does.”</p>
+<p>Signe looked at her columns. “And the bachelors who aren’t at the market?”</p>
+<p>“You wouldn’t want to wear those.”</p>
+<p>So the men’s column was missing the worst sweaters, and the women’s column was missing some of the best. Signe drew two empty boxes next to them.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Prices at the market</td><td>Wages of people who work</td></tr>
+<tr><td>Hanne’s closet</td><td>A wage that someone could earn but that nobody sees</td></tr>
+<tr><td>Arne’s good stall</td><td>A partner with high pay, which makes a second job less urgent</td></tr>
+<tr><td>Bachelors who stay away</td><td>Low wages missing among single men</td></tr>
+<tr><td>The two empty boxes</td><td>The correction for people who do not work</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Signe could look into the closet. Researchers cannot see the missing wages. They need something that changes who works but not what the work would pay.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Wages are known only for people with a job. If workers differ from other people in ways we cannot see, a comparison of pay is distorted. The best-known correction, by Heckman, assumes that the distortion is the same for low and high wages.</p>
+<h3>What they did</h3><p>Chernozhukov, Fernández-Val and Luo loosen this. Their method lets the link between working and pay be different at each wage level. Yet it stays about as easy to use as the old one.</p>
+<h3>What they found</h3><p>In the UK, single men who work would earn more than similar single men who do not. For married women it is the reverse. Women’s wage offers are 21% to 40% below men’s at the same rank. At the top, about a third of the gap in observed pay comes from who works.</p>
+<h3>Why it matters</h3><p>Studies of the pay gap need to ask who is missing from the data. The answer matters most at the top.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are British household surveys from 1978 to 2013, with 258,900 people aged 23 to 59. Of these, 139,504 are women.</p>
+<p>For each wage level, the method asks two yes-or-no questions together: does this person work, and is the wage below this level?</p>
+<p>Income that a household would have without the person’s job helps to separate the two questions. It is computed from the tax and benefit rules.</p>
+<p>The key assumption: this income changes who works, but neither the wages offered nor how closely working and pay are linked. The authors note that experts disagree on this. They also try a sample without graduates and other orders of the breakdown.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share who work and earn at most y = joint chance of “offer at most y” and “works”, linked by ρ(y)</p>
+<p style="max-width:66ch;margin-bottom:24px">P(Y ≤ y, D = 1) = Φ₂(μ(y), ν; ρ(y))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y ≤ y</td><td>The wage is at most y</td><td>A sweater costs at most so much</td></tr>
+<tr><td>D = 1</td><td>The person works</td><td>Has a stall at the market</td></tr>
+<tr><td>μ(y), ν</td><td>Numbers that describe how common each of the two is</td><td>How many cheap sweaters, how many stalls</td></tr>
+<tr><td>ρ(y)</td><td>How closely the two are linked at this wage level</td><td>Whether the good knitters go to the market</td></tr>
+<tr><td>Φ₂</td><td>A standard formula for two linked events</td><td>The way the columns are combined</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: 60% of people work, and 50% of all offers are below 12 pounds. With no link, 0.6 × 0.5 = 30% of people work below 12 pounds. If we see only 20%, workers are better paid than average offers would suggest.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: in the UK the unseen link between work and pay is positive for men and negative for women. It comes mostly from single men and married women.</li>
+<li>This fits marriages in which people with high possible wages find each other, and the woman does not work for pay.</li>
+<li>Women’s offered wages are 21% to 40% lower than men’s at the same rank. Differences in age, education and family explain very little of this.</li>
+<li>At the top of observed wages, the negative link for women explains about 30% to 40% of the gap.</li>
+<li>Most of the gap comes from different pay for the same measured traits. The authors say this may point to discrimination.</li>
+<li>The link for women has become less negative over time, but in 2013 it was still below zero for most of the wage range.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The surveys do not measure work experience directly.</li>
+<li>Researchers do not agree on whether household income without the job is a fair way to separate the two questions.</li>
+<li>An earlier study with part of the same data and another method found a positive link for women.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Different pay for the same measured traits can have other causes besides discrimination, such as hours, jobs or experience.</li>
+<li>Staying at home need not be a free choice. Care duties and a lack of good jobs play a part.</li>
+<li>We read the main text of a corrected arXiv version from November 2026, not the supplement. Some numbers may differ from the printed article.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Sample selection</dt><dd style="margin:0 0 18px">Data are missing for some people, and not by accident.</dd>
+<dt style="font-weight:600">Latent wage</dt><dd style="margin:0 0 18px">The wage someone would be offered, whether they work or not.</dd>
+<dt style="font-weight:600">Heckman selection model</dt><dd style="margin:0 0 18px">The classic method to correct for missing wages.</dd>
+<dt style="font-weight:600">Distribution regression</dt><dd style="margin:0 0 18px">Studying the chance of being below each value, one value at a time, instead of the average.</dd>
+<dt style="font-weight:600">Assortative matching</dt><dd style="margin:0 0 18px">People marry others who are similar to them.</dd>
+<dt style="font-weight:600">Glass ceiling</dt><dd style="margin:0 0 18px">Unseen barriers that keep women out of top jobs.</dd>
+<dt style="font-weight:600">Decomposition</dt><dd style="margin:0 0 18px">Splitting a gap into parts with different causes.</dd>
+<dt style="font-weight:600">Exclusion restriction</dt><dd style="margin:0 0 18px">The assumption that something affects one thing but not another.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Fernández-Val, I., & Luo, S. (2025). Distribution regression with sample selection and UK wage decomposition. Journal of Political Economy, 133(12), 3952–3992. https://doi.org/10.1086/738148</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2025distribution,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Luo, Siyi},
+  title   = {Distribution Regression with Sample Selection and UK Wage Decomposition},
+  journal = {Journal of Political Economy},
+  volume  = {133},
+  number  = {12},
+  pages   = {3952--3992},
+  year    = {2025},
+  doi     = {10.1086/738148}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/738148" style="overflow-wrap:anywhere">10.1086/738148</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens under equal pay rules?</p><a href="../TA-0226/"><b>Equal Pay for Similar Work</b></a><p style="font-size:17px;margin-top:4px">It looks at laws on equal pay for similar work. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is the pay gap the same for everyone?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">It sorts people by how large the gap is for them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
