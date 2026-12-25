@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of Average Marginal Effects in Fixed Effects Dynamic Discrete Choice Models | The Analogist</title>
+<meta name="description" content="Do we buy the same brand again out of habit or because we like it best? Many thought a few purchases per person couldn’t answer that. This paper shows they can, and the people who switch hold the answer.">
+<meta property="og:title" content="Identification of Average Marginal Effects in Fixed Effects Dynamic Discrete Choice Models | The Analogist">
+<meta property="og:description" content="Do we buy the same brand again out of habit or because we like it best? Many thought a few purchases per person couldn’t answer that. This paper shows they can, and the people who switch hold the answer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, New proof, used on ketchup purchases in a US city</p><h1>Identification of Average Marginal Effects in Fixed Effects Dynamic Discrete Choice Models</h1><p>Victor Aguirregabiria and Jesús M. Carro. <i>Review of Economics and Statistics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2107.06141" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0755</p></div></section>
+<section class="line1">In one line: do we buy the same brand again out of habit or because we like it best? Many thought a few purchases per person couldn’t answer that. This paper shows they can, and the people who switch hold the answer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Locker 12</h2>
+<p>At the climbing hall, regulars nearly always take the same locker. Lorenz, who hands out the keys, wondered why.</p>
+<p>“Habit,” he said. “They had number 12 yesterday, so they take it today.”</p>
+<p>“Or they like it,” said Wanda. “It’s next to the window. They’d take it even if they had lost their memory overnight.”</p>
+<p>They opened the key book. One climber had locker 12 on every single visit. “She tells us nothing,” said Wanda. “It could be either.”</p>
+<p>“Then we’d have to ask each person how much they like windows.”</p>
+<p>“No. Look at the ones who change.” She put her finger on two climbers. Both had taken locker 12 twice in four visits. One went other, other, 12, 12. The other went other, 12, other, 12.</p>
+<p>“If yesterday didn’t matter, both orders would turn up equally often. Count them.”</p>
+<p>Lorenz counted. The first order was a little more common.</p>
+<p>“So there is some habit,” he said.</p>
+<p>“A little. Now count how many people switch there and back at all. Then you know how much it matters for the whole hall.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Climbers</td><td>Households</td></tr>
+<tr><td>Locker 12</td><td>A ketchup brand</td></tr>
+<tr><td>Liking the window</td><td>A fixed taste for the brand</td></tr>
+<tr><td>Taking it because of yesterday</td><td>Habit</td></tr>
+<tr><td>The key book</td><td>Records of each purchase</td></tr>
+<tr><td>The climber who never changes</td><td>Loyal buyers, who can’t show the cause</td></tr>
+<tr><td>Switching there and back</td><td>The histories used in the formula</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Wanda’s count works by simple comparison. The paper’s result needs a specific model of choice, called logit. And a locker may be taken by someone else, while ketchup is always on the shelf.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People often repeat what they did before. That can be habit: the last choice changes the next one. Or it can be taste, which was there all along. For a seller or a policy maker the difference matters.</p>
+<h3>What they did</h3><p>With few observations per person, nobody can measure each person’s taste. A common belief was that the average effect of the last choice then can’t be known either, unless one makes assumptions about tastes. Victor Aguirregabiria and Jesús M. Carro prove that this is wrong for a widely used model.</p>
+<h3>What they found</h3><p>Three periods can be enough. The average effect depends on two things only: the strength of habit and how often people switch there and back. In ketchup data, habit turns out to be small. Taste explains nearly all repeat purchases.</p>
+<h3>Why it matters</h3><p>Earlier studies that made assumptions about tastes found much more habit. The new formula lets researchers check this without such assumptions.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors work with a logit model. Each person has a fixed taste that the researcher doesn’t see, and it may follow any pattern across people.</p>
+<p>They write the average effect as a sum over tastes. Then they show when this sum can be rewritten using only the shares of choice histories, which can be counted. They give a condition that says exactly when this works.</p>
+<p>The proof also covers more than two options, ranked options, and cases where the time since the last change matters.</p>
+<p>As a test, they use scanner data on 996 households in Sioux Falls, South Dakota, from 1986 to 1988. They made 9,562 ketchup purchases.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average effect of the last choice = habit factor × share of people who switch there and back</p>
+<p style="max-width:66ch;margin-bottom:24px">AME = (e<sup>β</sup> − 1) × [P(0,1,0) + P(1,0,1)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>AME</td><td>Average change in the chance of choosing something because it was chosen last time</td><td>How much yesterday’s locker matters in the whole hall</td></tr>
+<tr><td>β</td><td>Strength of habit, the same for everyone</td><td>How much more common “other, other, 12, 12” is</td></tr>
+<tr><td>P(0,1,0)</td><td>Share of histories: no, yes, no</td><td>Other, 12, other</td></tr>
+<tr><td>P(1,0,1)</td><td>Share of histories: yes, no, yes</td><td>12, other, 12</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the formula for two options and three periods. If β is zero, the factor is zero and there is no habit. The number that matters: for Hunt’s ketchup β is about 0.23, so the factor is about 0.26 (our arithmetic).</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much more likely is a brand if it was bought last time?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Hunt’s ketchup, percentage points, by cause. Estimates with six purchases per household.</p>
+<div class="dbar"><span style="flex:0 0 9em">Taste</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>14.78</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Habit</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>1.89</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the average effect of the last choice can be found from short histories, with no assumption about how tastes are spread.</li>
+<li>Three observed periods are enough in the basic model.</li>
+<li>Households that bought Heinz bought it again next time in about 79% of cases. For the other brands it was between 27% and 34%.</li>
+<li>Habit adds between about 0.8 and 1.9 percentage points to the chance of buying the same brand again.</li>
+<li>For Heinz and Del Monte, the habit effect can’t be told apart from zero.</li>
+<li>Taste accounts for far more, between about 11 and 22 points.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof holds for logit models. For other models the question stays open.</li>
+<li>Some other average effects can’t be found this way, and the paper shows how to tell.</li>
+<li>The ketchup example leaves out prices.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The ketchup data are from the 1980s, one city and one product. They show how the method works, not how strong habits are in general.</li>
+<li>Half of the households made no more than 8 purchases, so the estimates are uncertain.</li>
+<li>We read the July 2024 arXiv version and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">Something about a person that stays the same and isn’t observed, such as taste.</dd>
+<dt style="font-weight:600">State dependence</dt><dd style="margin:0 0 18px">The last choice itself changes the next one. In plain words, habit.</dd>
+<dt style="font-weight:600">Average marginal effect</dt><dd style="margin:0 0 18px">How much a change shifts an outcome, averaged over people.</dd>
+<dt style="font-weight:600">Logit model</dt><dd style="margin:0 0 18px">A common formula that turns likes and dislikes into chances of choosing.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same people over time.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether data could reveal a value if there were enough of them.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Aguirregabiria, V., & Carro, J. M. (2024). Identification of average marginal effects in fixed effects dynamic discrete choice models. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest_a_01521</div>
+<div class="cite" data-cite="bib">@article{aguirregabiria2024identification,
+  author  = {Aguirregabiria, Victor and Carro, Jes{\'u}s M.},
+  title   = {Identification of Average Marginal Effects in Fixed Effects Dynamic Discrete Choice Models},
+  journal = {Review of Economics and Statistics},
+  year    = {2024},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest_a_01521}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01521" style="overflow-wrap:anywhere">10.1162/rest_a_01521</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can be learned from following the same people?</p><a href="../TA-0435/"><b>Average and Quantile Effects in Nonseparable Panel Models</b></a><p style="font-size:17px;margin-top:4px">It asks what must stay open and what need not. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does “more of it” work better?</p><a href="../TA-0244/"><b>Difference-in-Differences with a Continuous Treatment</b></a><p style="font-size:17px;margin-top:4px">It sorts out two questions that are often mixed up. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

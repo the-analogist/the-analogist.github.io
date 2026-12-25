@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Flexible Is that Functional Form? Quantifying the Restrictiveness of Theories | The Analogist</title>
+<meta name="description" content="A theory that fits the data well may be right. Or it may be so flexible that it would fit anything. This paper tells the two apart by letting the theory explain made-up data.">
+<meta property="og:title" content="How Flexible Is that Functional Form? Quantifying the Restrictiveness of Theories | The Analogist">
+<meta property="og:description" content="A theory that fits the data well may be right. Or it may be so flexible that it would fit anything. This paper tells the two apart by letting the theory explain made-up data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral economics</a>, New measure, tried on models of risk, games and small loans</p><h1>How Flexible Is that Functional Form? Quantifying the Restrictiveness of Theories</h1><p>Drew Fudenberg, Wayne Gao and Annie Liang. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2007.09213" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0760</p></div></section>
+<section class="line1">In one line: a theory that fits the data well may be right. Or it may be so flexible that it would fit anything. This paper tells the two apart by letting the theory explain made-up data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Horoscopes for people who don’t exist</h2>
+<p>Two people wrote horoscopes for the paper, and only one could stay. Tilda had asked fifty readers how well each text described them. “Aurelia wins,” she said. “Nearly all of them found themselves in hers.”</p>
+<p>Bence read it aloud. “You like company, but sometimes you need time alone. You have more talent than people see.” He put it down. “My dog could find himself in that.”</p>
+<p>“Readers say it fits.”</p>
+<p>“It fits everybody. That’s not the same as knowing something.” He took a sheet and began to invent people. A lighthouse keeper with seven sisters. A dentist who hated weekends. He rolled dice for the details, until he had a stack.</p>
+<p>Then they tried both texts on them. Aurelia’s fit most of the invented people too.</p>
+<p>The other text fit almost none. “And the real readers?” asked Bence.</p>
+<p>Tilda looked it up. “About a third.”</p>
+<p>“So who knows more about our readers?”</p>
+<p>She hesitated. “Aurelia is right more often.”</p>
+<p>“And the other one could have been wrong,” said Bence. “I’d write both numbers down.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A horoscope</td><td>An economic model</td></tr>
+<tr><td>The fifty readers</td><td>Real data</td></tr>
+<tr><td>How well it fits them</td><td>Completeness</td></tr>
+<tr><td>Invented people</td><td>Made-up data</td></tr>
+<tr><td>How badly it fits invented people</td><td>Restrictiveness</td></tr>
+<tr><td>Details from dice</td><td>Data drawn at random</td></tr>
+<tr><td>Both numbers</td><td>What the authors suggest reporting</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The models in the paper aren’t horoscopes. They say things that can turn out false. And the made-up data aren’t entirely free: they follow a few simple rules that any sensible model would obey.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a theory fits the data, people take it as a success. But a very flexible theory fits nearly everything, and then a good fit says little.</p>
+<h3>What they did</h3><p>Drew Fudenberg, Wayne Gao and Annie Liang measure this flexibility. They produce random data, let the model fit them, and see how large the errors are. Large errors mean that the model rules a lot out. They put this next to the fit on real data.</p>
+<h3>What they found</h3><p>A famous theory of how people judge risks reaches 95% of the possible fit on real lottery choices. But it also fits most made-up answers fairly well. A rival theory rules more out, but fits real choices much worse.</p>
+<h3>Why it matters</h3><p>Counting parameters doesn’t show this. The famous theory has only three, and is still very flexible. A detailed model of how news of small loans spreads through villages did worse on both counts than a simple line.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors first set out which data are allowed at all. For lotteries, the answer must lie between the two prizes, and a better lottery must be valued more. Then they draw data at random from everything that is left.</p>
+<p>For each draw, they find the version of the model that fits best. They compare its error with that of a simple benchmark, such as the average prize.</p>
+<p>The measure depends on the benchmark, the allowed data and the questions asked. The authors vary the allowed data and the way of drawing, and the results stay similar.</p>
+<p>They also list five simple requirements for such a measure and show that only this form meets all of them.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">restrictiveness = the model’s average error on made-up data ÷ the benchmark’s average error on the same data</p>
+<p style="max-width:66ch;margin-bottom:24px">r = E[d(F<sub>Θ</sub>, f)] / E[d(f<sub>base</sub>, f)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f</td><td>One made-up dataset</td><td>One invented person</td></tr>
+<tr><td>F<sub>Θ</sub></td><td>The model, with its best-fitting settings</td><td>The horoscope, read as kindly as possible</td></tr>
+<tr><td>f<sub>base</sub></td><td>A simple benchmark</td><td>A blank page</td></tr>
+<tr><td>d</td><td>Distance between prediction and data</td><td>How badly the text fits</td></tr>
+<tr><td>r</td><td>0 = fits everything, 1 = no better than the benchmark</td><td>How much the text rules out</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: r = 0.28 for the famous theory. Its error on made-up data is a little over a quarter of the benchmark’s.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do two theories of risk rule out?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Restrictiveness: 0 means the theory fits anything, 1 means it rules out a great deal.</p>
+<div class="dbar"><span style="flex:0 0 9em">Cumulative prospect theory</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>0.28</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Disappointment aversion</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>0.47</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: how much a model rules out can be measured with made-up data, without any proof about the model.</li>
+<li>Cumulative prospect theory reaches 95% of the possible fit on real choices between lotteries, but rules out little.</li>
+<li>Disappointment aversion rules out more, but reaches only 27%.</li>
+<li>One setting of prospect theory, the bend in how people weigh chances, improves the fit a lot and costs little. Another mostly adds flexibility.</li>
+<li>With lotteries of six outcomes, prospect theory rules out much more: 0.83 instead of 0.28.</li>
+<li>Three models of how people play a new game rule out nearly everything, with values of 0.97 and above. They still reach 44% to 73% of the possible fit.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The measure depends on which data are allowed, and someone has to choose this.</li>
+<li>It holds for one set of questions. The same model can be strict in one setting and loose in another.</li>
+<li>There is no rule for how to trade fit against flexibility.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A flexible model isn’t wrong. It just gets less credit for fitting.</li>
+<li>The village example has only 43 data points, so its fit is uncertain.</li>
+<li>We read the August 2023 arXiv version, not the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Restrictiveness</dt><dd style="margin:0 0 18px">How much a model rules out.</dd>
+<dt style="font-weight:600">Completeness</dt><dd style="margin:0 0 18px">How much of the possible improvement over a simple benchmark a model reaches.</dd>
+<dt style="font-weight:600">Parameter</dt><dd style="margin:0 0 18px">A setting of a model that is adjusted to the data.</dd>
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">The sure amount that someone finds just as good as a lottery.</dd>
+<dt style="font-weight:600">Prospect theory</dt><dd style="margin:0 0 18px">A theory in which people bend chances and value gains less and less.</dd>
+<dt style="font-weight:600">Synthetic data</dt><dd style="margin:0 0 18px">Made-up data, here drawn at random.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">A model follows accidents in the data instead of a pattern.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fudenberg, D., Gao, W., & Liang, A. (2026). How flexible is that functional form? Quantifying the restrictiveness of theories. Review of Economics and Statistics, 108(1), 194–209. https://doi.org/10.1162/rest_a_01401</div>
+<div class="cite" data-cite="bib">@article{fudenberg2026flexible,
+  author  = {Fudenberg, Drew and Gao, Wayne and Liang, Annie},
+  title   = {How Flexible Is that Functional Form? {Quantifying} the Restrictiveness of Theories},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  volume  = {108},
+  number  = {1},
+  pages   = {194--209},
+  doi     = {10.1162/rest_a_01401}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01401" style="overflow-wrap:anywhere">10.1162/rest_a_01401</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How good could a prediction be at best?</p><a href="../TA-0463/"><b>Measuring the Completeness of Economic Models</b></a><p style="font-size:17px;margin-top:4px">It introduces the measure of fit used here. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people take the same risks everywhere?</p><a href="../TA-0157/"><b>How General Are Risk Preferences? Choices under Uncertainty in Different Domains</b></a><p style="font-size:17px;margin-top:4px">It compares choices in different parts of life. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
