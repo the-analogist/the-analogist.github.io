@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervised Machine Learning for Eliciting Individual Demand | The Analogist</title>
+<meta name="description" content="People buy things at prices above the most they said they would pay. A computer that learns from their answers and their purchases can guess better what they will buy.">
+<meta property="og:title" content="Supervised Machine Learning for Eliciting Individual Demand | The Analogist">
+<meta property="og:description" content="People buy things at prices above the most they said they would pay. A computer that learns from their answers and their purchases can guess better what they will buy.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, An experiment with snacks that compares what people say they would pay with what they buy</p><h1>Supervised Machine Learning for Eliciting Individual Demand</h1><p>John A. Clithero, Jae Joon Lee and Joshua Tasoff. <i>American Economic Journal: Microeconomics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/mic.20210069" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0693</p></div></section>
+<section class="line1">In one line: people buy things at prices above the most they said they would pay. A computer that learns from their answers and their purchases can guess better what they will buy.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The sandwich trolley</h2>
+<p>Beata pushes her sandwich trolley through an office building, floor by floor. She would like to know what people would pay. So she asks.</p>
+<p>“For the cheese roll? Two crowns at most,” says Mr. Kern from accounting.</p>
+<p>The next day, the cheese roll costs two twenty-five. Mr. Kern takes one, pays and bites into it.</p>
+<p>“You said two at most,” says Beata.</p>
+<p>“Yes,” says Mr. Kern, with his mouth full. “At most.”</p>
+<p>Her nephew Kasimir comes along during the holidays. He asks nobody about prices. “Cheese roll or plum cake?” he asks. “Plum cake or nuts?” That takes two seconds each time, and everyone answers. He notes who buys what at which price, too.</p>
+<p>After three weeks, he has a thick notebook. “Mr. Kern likes the nuts better than the cheese roll,” he says. “And he bought the roll at two twenty-five. So put the nuts at two twenty-five.”</p>
+<p>“Did he say that?”</p>
+<p>“No. He says one fifty.”</p>
+<p>Beata writes 2.25 on the little sign. Mr. Kern takes two bags.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“Two crowns at most”</td><td>Stated willingness to pay</td></tr>
+<tr><td>Paying two twenty-five</td><td>The bias in such answers</td></tr>
+<tr><td>“Cheese roll or plum cake?”</td><td>Simple choices between two things</td></tr>
+<tr><td>The notebook of purchases</td><td>Data to learn from</td></tr>
+<tr><td>Kasimir’s guess about the nuts</td><td>Prediction by machine learning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Kasimir uses one thought. The computer in the study looks at hundreds of clues at once, and nobody can easily say why it guesses as it does.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>What is something worth to you? Economists like to ask in a way that makes honesty pay: you name your highest price, and a random price then decides whether you buy. In theory, this gives the true value. In practice, many people name too little.</p>
+<h3>What they did</h3><p>John A. Clithero, Jae Joon Lee and Joshua Tasoff invited 55 hungry people to a lab. Each named a highest price for 20 snacks, chose between all pairs of snacks and then decided 80 times whether to buy at a given price.</p>
+<h3>What they found</h3><p>When the price was exactly the highest price named, people still bought 62% of the time. A computer trained on answers and purchases predicted new purchases much better than the stated prices did. Choices between two snacks worked about as well as stated prices, and both together worked best.</p>
+<h3>Why it matters</h3><p>So sellers and researchers need not trust stated prices blindly. They can correct them, if they also have some real purchases to learn from.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each of the 55 people made 20 price statements, 190 choices between two snacks and 80 purchase decisions. One decision was drawn at random and carried out.</p>
+<p>The authors hid 10% of the purchases, trained several methods on the rest and checked how well they guessed the hidden ones. They repeated this 50 times.</p>
+<p>The key assumption is that purchases in the lab resemble the ones to be predicted. When the authors hid whole people or whole snacks, the errors grew, more so for new people.</p>
+<p>A simple statistical model already beats the stated prices. Methods that can handle hundreds of clues do better still, and more data does not make up for a weaker method.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error = average of (what happened − predicted chance of buying)²</p>
+<p style="max-width:66ch;margin-bottom:24px">MSE = average of (P − P̂)<sup>2</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P</td><td>1 if the person bought, 0 if not</td><td>Mr. Kern takes the roll: 1</td></tr>
+<tr><td>P̂</td><td>Chance of buying that a method had predicted</td><td>Kasimir’s guess</td></tr>
+<tr><td>MSE</td><td>Mean squared error. The smaller, the better</td><td>How often the notebook is wrong, and by how much</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">A blind guess has an error of 0.247. The stated prices bring it down to 0.147, and the best method, with all choices and prices, to 0.089.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wrong are the predictions?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Mean squared error for hidden purchases, times 1,000. Shorter is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">Blind guess</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>247</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Stated prices alone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>147</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple model on stated price</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>112</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Random forest, all stated prices</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>101</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Random forest, choices only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>101</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Random forest, both</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>89</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a computer that learns from answers and purchases predicts new purchases better than the highest prices people name.</li>
+<li>The stated prices were too low. At exactly that price, 62% still bought.</li>
+<li>Quick choices between two snacks predicted about as well as stated prices, although they contain no amounts of money.</li>
+<li>For people whose purchases the computer had never seen, all methods got worse. Choices suffered more than stated prices.</li>
+<li>With prices set by the computer, the authors estimate 27.6% more revenue than with the stated prices.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs real purchases to learn from. Asking for a highest price works without them.</li>
+<li>The revenue figure is an estimate from the authors’ best model. Nobody actually sold at these prices.</li>
+<li>People may have become hungrier during the session. The authors find no strong sign of it.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Fifty-five people at one American university are a small group, and snacks are cheap. For cars or medicine, things may be different.</li>
+<li>Prices set for each person can help sellers and hurt buyers. The paper looks at revenue.</li>
+<li>We read the arXiv version of February 2021. The journal version gives 29% instead of 28% in its abstract.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Willingness to pay</dt><dd style="margin:0 0 18px">The highest price at which someone would still buy.</dd>
+<dt style="font-weight:600">Becker-DeGroot-Marschak procedure</dt><dd style="margin:0 0 18px">A way of asking for this price in which a random price decides about the sale.</dd>
+<dt style="font-weight:600">Supervised machine learning</dt><dd style="margin:0 0 18px">Methods that learn from examples whose answer is known.</dd>
+<dt style="font-weight:600">Random forest</dt><dd style="margin:0 0 18px">A method that averages many simple decision trees.</dd>
+<dt style="font-weight:600">Out of sample</dt><dd style="margin:0 0 18px">Tested on data that the method has not seen before.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that goes in the same direction again and again.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Clithero, J. A., Lee, J. J., &amp; Tasoff, J. (2023). Supervised machine learning for eliciting individual demand. American Economic Journal: Microeconomics, 15(4), 146–182. https://doi.org/10.1257/mic.20210069</div>
+<div class="cite" data-cite="bib">@article{clithero2023supervised,
+  author  = {Clithero, John A. and Lee, Jae Joon and Tasoff, Joshua},
+  title   = {Supervised Machine Learning for Eliciting Individual Demand},
+  journal = {American Economic Journal: Microeconomics},
+  year    = {2023},
+  volume  = {15},
+  number  = {4},
+  pages   = {146--182},
+  doi     = {10.1257/mic.20210069}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/mic.20210069" style="overflow-wrap:anywhere">10.1257/mic.20210069</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one look into people’s heads instead?</p><a href="../TA-0674/"><b>Neural Activity Reveals Preferences without Choices</b></a><p style="font-size:17px;margin-top:4px">It tries to read preferences from brain activity. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a computer judge better than a person?</p><a href="../TA-0044/"><b>Human Decisions and Machine Predictions</b></a><p style="font-size:17px;margin-top:4px">It compares predictions with the decisions of judges. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
