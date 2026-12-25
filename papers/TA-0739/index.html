@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Recoding Ordered Treatments as Binary Indicators | The Analogist</title>
+<meta name="description" content="Researchers often count only whether someone got something, not how much. This can mislead. The paper shows when it is fine: when chance brings people from nothing to something, but doesn’t give more to those who already had some.">
+<meta property="og:title" content="On Recoding Ordered Treatments as Binary Indicators | The Analogist">
+<meta property="og:description" content="Researchers often count only whether someone got something, not how much. This can mislead. The paper shows when it is fine: when chance brings people from nothing to something, but doesn’t give more to those who already had some.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics (methods)</a>, Mathematical proof with data from the Oregon health insurance lottery</p><h1>On Recoding Ordered Treatments as Binary Indicators</h1><p>Evan K. Rose and Yotam Shem-Tov. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1162/rest_a_01462" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0739</p></div></section>
+<section class="line1">In one line: researchers often count only whether someone got something, not how much. This can mislead. The paper shows when it is fine: when chance brings people from nothing to something, but doesn’t give more to those who already had some.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A letter for the dance class</h2>
+<p>The town draws lots and sends out letters. Whoever gets one and has never danced before may come to the class for free, for as long as they like. Regulars can’t use it.</p>
+<p>In the spring, Hjalte gives the newcomers grades. Some came for six weeks, others for three months, and a few stayed all winter.</p>
+<p>He sorts them and frowns.</p>
+<p>“The ones who stayed longest dance the worst.”</p>
+<p>“So the class makes people worse?” asks the woman from the town.</p>
+<p>“They’re the ones who kept stepping on my feet in the first week. That’s why they stayed.”</p>
+<p>“And how did they dance before?”</p>
+<p>Hjalte leafs through his papers. He has a figure for people who didn’t get a letter. On average, newcomers would have danced worse than they do now. But who among those people would have stayed all winter? It doesn’t say.</p>
+<p>“For all of them together, the letter helped,” he says. “I can tell you that.”</p>
+<p>“And for the winter people?”</p>
+<p>“I know how they dance now.” He puts the papers down. “I’d need to know how they’d dance without me.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The letter drawn by lot</td><td>The lottery for health insurance</td></tr>
+<tr><td>Never danced before</td><td>No insurance without the lottery</td></tr>
+<tr><td>Weeks in the class</td><td>Months of insurance</td></tr>
+<tr><td>Regulars can’t use it</td><td>The lottery doesn’t extend anyone’s insurance</td></tr>
+<tr><td>The winter people</td><td>People with the longest insurance, who reported the worst health</td></tr>
+<tr><td>How they’d dance without him</td><td>The outcome without insurance, which can’t be known for each group</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hjalte remembers the first week. In the data, there is no such look back. And health depends on much more than dancing does.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some treatments come in doses: months of insurance, years of school. Researchers often turn this into yes or no. But if chance also gives more to those who already had some, the yes-or-no result mixes different things. It can even be larger than any real effect could be.</p>
+<h3>What they did</h3><p>Evan Rose and Yotam Shem-Tov work out when the shortcut is allowed. The condition: chance only moves people from nothing to something. Then the result is a clean average over groups that got different amounts.</p>
+<h3>What they found</h3><p>More can be learned, too: how each group did with its amount. The authors show this with the lottery for health insurance in Oregon. With insurance, people’s health was better on average. Those insured the longest had the worst health and used the most care.</p>
+<h3>Why it matters</h3><p>The effect for each single group can’t be calculated, only limited. Whether the condition holds has to be judged from the rules of each case.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proof divides people by what they would do with and without the lottery ticket. If the condition holds, only three kinds remain: people who never take part, people who always do, and people who move from zero to some amount because of the ticket.</p>
+<p>For the last kind, one can subtract the people without a ticket from the people with one, separately for each amount. What’s left is the average outcome of those who got just that amount.</p>
+<p>The key assumption is this condition. In Oregon, the rules support it: only people who had been uninsured for six months could join. A formal test doesn’t reject it either.</p>
+<p>The authors also show that the condition matches a choice in two steps: first whether, then how much. The lottery may affect only the first step.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">result with yes or no = average over all amounts d of (outcome with d − outcome with nothing), weighted by the size of each group</p>
+<p style="max-width:66ch;margin-bottom:24px">β = Σ<sub>d</sub> ω<sub>d</sub> E[Y(d) − Y(0) | D(1) = d, D(0) = 0]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β</td><td>The result when only yes or no is counted</td><td>What the letter does on average</td></tr>
+<tr><td>d</td><td>The amount, such as months of insurance</td><td>Weeks in the class</td></tr>
+<tr><td>ω<sub>d</sub></td><td>Share of the group that ends up with amount d</td><td>How many stayed all winter</td></tr>
+<tr><td>Y(d), Y(0)</td><td>Outcome with amount d and with nothing</td><td>Dancing with and without the class</td></tr>
+<tr><td>D(1), D(0)</td><td>Amount with and without a winning ticket</td><td>Weeks with a letter, zero without</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The part after the line is the condition: without a ticket, the amount is 0. The share ω<sub>d</sub> is 62% for 13 to 18 months in Oregon.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long were people insured because of the lottery?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of those who got insurance through the lottery, in percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">7 to 12 months</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>32.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">13 to 18 months</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>62.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">19 to 24 months</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>7.4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: counting only yes or no gives a clean average if chance brings people only from nothing to something.</li>
+<li>In Oregon, any insurance raised reported health by 0.18 standard deviations and use of care by 0.11.</li>
+<li>People insured for 7 to 12 months had better health than the average, 0.08 above it. For 19 to 24 months, it was 0.11 below, though this figure is imprecise.</li>
+<li>Use of care was higher for people insured longer than a year. So it wasn’t just a short rush to catch up.</li>
+<li>If the condition holds, common models with a single hidden trait usually don’t fit. Two are needed.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The effect for each group can only be given as a range, and the range is often wide.</li>
+<li>The tests can expose a wrong condition, but can’t prove a right one. Knowledge of the case matters more.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The group with the longest insurance is small, about 7% of these people. Its values are uncertain.</li>
+<li>“Worst health with the longest insurance” doesn’t mean that insurance harms. Sicker people probably stay longer.</li>
+<li>We read the free author manuscript with its proofs, but not the online appendix with the tests.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ordered treatment</dt><dd style="margin:0 0 18px">A treatment with an amount, such as months or doses.</dd>
+<dt style="font-weight:600">Binary</dt><dd style="margin:0 0 18px">With only two values, such as yes or no.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">A push by chance that changes who gets treated.</dd>
+<dt style="font-weight:600">Compliers</dt><dd style="margin:0 0 18px">People who take part because of this push.</dd>
+<dt style="font-weight:600">Extensive margin</dt><dd style="margin:0 0 18px">Whether at all.</dd>
+<dt style="font-weight:600">Intensive margin</dt><dd style="margin:0 0 18px">How much.</dd>
+<dt style="font-weight:600">Adverse selection</dt><dd style="margin:0 0 18px">When mainly those with high needs take insurance or keep it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Rose, E. K., &amp; Shem-Tov, Y. (2026). On recoding ordered treatments as binary indicators. Review of Economics and Statistics, 108(6), 1718–1728. https://doi.org/10.1162/rest_a_01462</div>
+<div class="cite" data-cite="bib">@article{rose2026recoding,
+  author  = {Rose, Evan K. and Shem-Tov, Yotam},
+  title   = {On Recoding Ordered Treatments as Binary Indicators},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  volume  = {108},
+  number  = {6},
+  pages   = {1718--1728},
+  doi     = {10.1162/rest_a_01462}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01462" style="overflow-wrap:anywhere">10.1162/rest_a_01462</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do two insurance studies disagree?</p><a href="../TA-0727/"><b>Reconciling Seemingly Contradictory Results from the Oregon Health Insurance Experiment and the Massachusetts Health Reform</b></a><p style="font-size:17px;margin-top:4px">It uses the same lottery and looks at who joined. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whose effect does a regression show?</p><a href="../TA-0737/"><b>Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights</b></a><p style="font-size:17px;margin-top:4px">It is another common shortcut with a hidden catch. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

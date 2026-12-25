@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racial Disparities in Voting Wait Times | The Analogist</title>
+<meta name="description" content="In the 2016 US election, voters in neighborhoods with only Black residents spent about five minutes longer at the polling place than voters in neighborhoods without Black residents. That is 29% more. Anonymous location data from phones make this visible across the country.">
+<meta property="og:title" content="Racial Disparities in Voting Wait Times | The Analogist">
+<meta property="og:description" content="In the 2016 US election, voters in neighborhoods with only Black residents spent about five minutes longer at the polling place than voters in neighborhoods without Black residents. That is 29% more. Anonymous location data from phones make this visible across the country.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public economics</a>, Location data from 154,489 smartphones on the day of the 2016 US election</p><h1>Racial Disparities in Voting Wait Times: Evidence from Smartphone Data</h1><p>M. Keith Chen, Kareem Haggag, Devin G. Pope and Ryne Rohla. <i>Review of Economics and Statistics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1909.00024" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0742</p></div></section>
+<section class="line1">In one line: in the 2016 US election, voters in neighborhoods with only Black residents spent about five minutes longer at the polling place than voters in neighborhoods without Black residents. That is 29% more. Anonymous location data from phones make this visible across the country.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Parking discs on Tuesday</h2>
+<p>On Tuesday, everyone in town has to pick up the new garbage tags. There are two counters, one at the mill, one at the park.</p>
+<p>“At the mill, you wait forever,” people say.</p>
+<p>“They always say that,” says the mayor.</p>
+<p>Fenna is a parking officer. She doesn’t ask anyone. She looks at the parking discs behind the windshields. When did they come? When was the space empty?</p>
+<p>The baker’s van next to the mill has been there since Monday. She crosses it out. A woman stops for a minute to make a call. Crossed out.</p>
+<p>In the evening, she has two columns. At the park, 18 minutes. At the mill, 23.</p>
+<p>“Five minutes,” says the mayor. “That’s nothing.”</p>
+<p>“On average.” She turns the page. More than half an hour: at the park, every sixth car. At the mill, more than every fourth.</p>
+<p>“Maybe they all came at the same time.”</p>
+<p>“I checked the hours too.”</p>
+<p>He reads the sheet to the end, then once more from the top.</p>
+<p>“And why is it like that?”</p>
+<p>“The discs don’t say,” says Fenna.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tuesday</td><td>Election day, November 8, 2016</td></tr>
+<tr><td>The parking discs</td><td>Location signals from phones</td></tr>
+<tr><td>The baker’s van</td><td>Phones that were also there on other days, such as staff or neighbors</td></tr>
+<tr><td>The mill and the park</td><td>Neighborhoods with different shares of Black residents</td></tr>
+<tr><td>More than half an hour</td><td>The limit that a US commission recommended</td></tr>
+<tr><td>“The discs don’t say”</td><td>The cause remains open</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Fenna compares two counters. The study compares more than 43,000 polling places, and most neighborhoods are mixed. And waiting to vote affects a basic right, not garbage tags.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Long lines can keep people from voting. In surveys, Black voters in the US report longer waits than White voters. But memories can be wrong, and nobody stands in every line with a stopwatch.</p>
+<h3>What they did</h3><p>M. Keith Chen, Kareem Haggag, Devin Pope and Ryne Rohla use anonymous location data from phones. They look for phones that came to a polling place on election day and weren’t there in the week before or after. That leaves 154,489 likely voters at 43,413 polling places.</p>
+<h3>What they found</h3><p>On average, voting took 19 minutes. Where all residents are Black, it took about five minutes longer than where none are. The chance of spending more than half an hour was 12 percentage points higher, or 74%.</p>
+<h3>Why it matters</h3><p>The gap remains within the same state and, smaller, within the same county. The authors find no single cause. Laws, parties and arrival times explain little. There are signs that crowded polling places lack staff or equipment.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A phone doesn’t send its location all the time. So the authors take the last signal before arrival and the first after leaving, and the first and last inside. The truth lies between the two. They use the middle.</p>
+<p>Then they compare how long people stayed with who lives around the polling place. The makeup of the neighborhood comes from the census, not from the phones.</p>
+<p>The key assumption is that the phones found really belong to voters. In support, on other days the same filter finds only about an eighth as many phones, and there is no such gap. The times also fit the opening hours and a large survey: across states, the correlation is 0.86.</p>
+<p>Other radii, other time limits and stricter filters change the gap little.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">time at the polling place = base time + β × share of Black residents + other traits of the area + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>i</sub> = α + βB<sub>i</sub> + X<sub>i</sub>γ + ε<sub>i</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>i</sub></td><td>Minutes person i spent at the polling place</td><td>Time on the parking disc</td></tr>
+<tr><td>B<sub>i</sub></td><td>Share of Black residents around it, from 0 to 1</td><td>Mill or park</td></tr>
+<tr><td>β</td><td>Extra minutes when the share goes from 0 to 1</td><td>The five minutes</td></tr>
+<tr><td>X<sub>i</sub></td><td>Other groups, population, density, poverty, state or county</td><td>The time of day and the street</td></tr>
+<tr><td>ε<sub>i</sub></td><td>Everything else</td><td>Someone chats at the counter</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We wrote the equation in this form ourselves. The paper describes it in words and in a table. The number that matters is β = 5.23 minutes. With all traits and within a county, it is 3.27.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large is the gap, depending on what is compared?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Extra minutes when all residents are Black instead of none.</p>
+<div class="dbar"><span style="flex:0 0 9em">Whole country</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.23</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Similar population and poverty</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:95%"></i><span>4.96</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Within the same state</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>4.84</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Within the same county</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:63%"></i><span>3.27</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in neighborhoods with only Black residents, voting took 29% longer than in those without Black residents.</li>
+<li>18% of all voters needed more than 30 minutes. In neighborhoods with only Black residents, the share was 12 percentage points higher than in those with none.</li>
+<li>For areas with many Hispanic residents, there is also a gap, but it is smaller.</li>
+<li>Average times by state range from 12 minutes in Delaware and Massachusetts to 28 in Utah.</li>
+<li>Most people came early in the morning or in the evening. The longest times were early in the morning.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The time includes both waiting and filling in the ballot.</li>
+<li>Phones don’t show who voted. A few passersby may remain in the data. That would tend to hide a gap rather than create one.</li>
+<li>About one in five polling places could not be located.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Few neighborhoods have only Black residents. The five minutes are calculated from many mixed ones along a straight line.</li>
+<li>It is one election. Since then, many more people have voted by mail.</li>
+<li>A gap between neighborhoods doesn’t prove that someone intended it.</li>
+<li>We read the version from October 2020 and only the first pages of its appendix. Its abstract matches the published one.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Polling place</dt><dd style="margin:0 0 18px">The building where people vote.</dd>
+<dt style="font-weight:600">Ping</dt><dd style="margin:0 0 18px">A single location signal from a phone.</dd>
+<dt style="font-weight:600">Census block group</dt><dd style="margin:0 0 18px">A small area in US statistics, about the size of a neighborhood.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">A way to compare only within the same state or county.</dd>
+<dt style="font-weight:600">Placebo test</dt><dd style="margin:0 0 18px">A test on days when there should be no effect.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The difference between two percentages, such as from 16% to 28%.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, M. K., Haggag, K., Pope, D. G., &amp; Rohla, R. (2022). Racial disparities in voting wait times: Evidence from smartphone data. Review of Economics and Statistics, 104(6), 1341–1350. https://doi.org/10.1162/rest_a_01012</div>
+<div class="cite" data-cite="bib">@article{chen2022racial,
+  author  = {Chen, M. Keith and Haggag, Kareem and Pope, Devin G. and Rohla, Ryne},
+  title   = {Racial Disparities in Voting Wait Times: Evidence from Smartphone Data},
+  journal = {Review of Economics and Statistics},
+  year    = {2022},
+  volume  = {104},
+  number  = {6},
+  pages   = {1341--1350},
+  doi     = {10.1162/rest_a_01012}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01012" style="overflow-wrap:anywhere">10.1162/rest_a_01012</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you measure unequal treatment by an authority?</p><a href="../TA-0112/"><b>Discrimination in Multi-Phase Systems: Evidence from Child Protection</b></a><p style="font-size:17px;margin-top:4px">It uses the chance of which worker gets a case. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What else can be measured from a distance?</p><a href="../TA-0043/"><b>Measuring Economic Growth from Outer Space</b></a><p style="font-size:17px;margin-top:4px">It uses light at night instead of phones. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
