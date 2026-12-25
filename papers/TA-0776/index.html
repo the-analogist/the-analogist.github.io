@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing Forecast Rationality for Measures of Central Tendency | The Analogist</title>
+<meta name="description" content="Ask people what they will earn, and their answers look wrong on average. But perhaps they don’t give an average. They seem to name the most likely number, and as that their answers hold up.">
+<meta property="og:title" content="Testing Forecast Rationality for Measures of Central Tendency | The Analogist">
+<meta property="og:description" content="Ask people what they will earn, and their answers look wrong on average. But perhaps they don’t give an average. They seem to name the most likely number, and as that their answers hold up.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Research methods</a>, New test, used on 3,916 income forecasts in the US</p><h1>Testing Forecast Rationality for Measures of Central Tendency</h1><p>Timo Dimitriadis, Andrew J. Patton and Patrick W. Schmidt. <i>Review of Economics and Statistics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1910.12545" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0776</p></div></section>
+<section class="line1">In one line: ask people what they will earn, and their answers look wrong on average. But perhaps they don’t give an average. They seem to name the most likely number, and as that their answers hold up.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How long does the ferry take?</h2>
+<p>“How long does the crossing take?” asked Philine.</p>
+<p>“Twenty minutes,” said the ferryman.</p>
+<p>Philine crossed every day for a month and wrote it all down. Then she showed the ferryman her notebook.</p>
+<p>“On average it’s twenty-seven. Your answer is wrong.”</p>
+<p>The ferryman turned the pages. “Twenty. Twenty. Twenty-one. Twenty. Here’s the fog, seventy-five. Twenty. Here a barge was in the way, an hour.”</p>
+<p>“Exactly. So on average …”</p>
+<p>“You didn’t ask for the average. You asked how long it takes. It takes twenty.”</p>
+<p>“Someone who has to catch a train needs to know more than that.”</p>
+<p>“Then ask how long it takes on a bad day.”</p>
+<p>Philine looked through the notebook once more. Twenty was indeed the number that came up most.</p>
+<p>“So you weren’t wrong,” she said. “You answered a different question.”</p>
+<p>The ferryman took a piece of chalk and wrote on the board at the pier: “Usually 20 minutes.”</p>
+<p>“Usually,” Philine read aloud. “That’s the word I was missing.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ferryman’s answer</td><td>A person’s forecast of their own income</td></tr>
+<tr><td>The notebook</td><td>What people really earned later</td></tr>
+<tr><td>Twenty-seven</td><td>The mean: the average of all outcomes</td></tr>
+<tr><td>Twenty</td><td>The mode: the most likely outcome</td></tr>
+<tr><td>Fog and barge</td><td>Rare events that pull the average away</td></tr>
+<tr><td>“Usually”</td><td>The word that the survey question leaves out</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The ferryman makes the same trip every day, so the most common time is easy to read off. In the survey, most people appear only once. The researchers must judge from many different people together.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Surveys ask people to predict one number, such as their income. They seldom say which number is meant. It could be the average, the middle value or the most likely value. If bad or good surprises are lopsided, these three differ.</p>
+<h3>What they did</h3><p>Timo Dimitriadis and coauthors build a test that works even if nobody knows which one people have in mind. It covers all three, and mixtures of them. For the most likely value, no such test existed for numbers like income.</p>
+<h3>What they found</h3><p>They use 3,916 pairs of forecasts and later incomes from a survey of the New York Fed. Read as averages or middle values, the forecasts fail the test. Read as the most likely value, they pass.</p>
+<h3>Why it matters</h3><p>Many studies conclude from such errors that people are careless. Some may simply have answered another question. Younger people with low incomes are an exception: their forecasts fail in every reading.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>People told the survey what they expected to earn in four months. Later they told what they earned. The data run from March 2015 to March 2018.</p>
+<p>A good forecast leaves no pattern in its errors. For an average, errors should add up to about zero. For the most likely value, forecasts should sit at the top of the hill that the outcomes form.</p>
+<p>Finding the top of a hill is hard with few data. The authors count how many outcomes lie close to the forecast, on either side. The more data, the narrower the window.</p>
+<p>If outcomes are evenly spread, all three readings are the same and can’t be told apart. The method then says so and gives a whole range. The key assumption is that people within a group answer in the same way. Simulations show false alarm rates mostly near the promised 5%.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = (weight on average) × average check + (weight on middle) × middle check + (weight on most likely) × most-likely check</p>
+<p style="max-width:66ch;margin-bottom:24px">φ(θ) = h · ( θ<sub>1</sub>V<sub>mean</sub> + θ<sub>2</sub>V<sub>median</sub> + θ<sub>3</sub>V<sub>mode</sub> )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>1</sub>, θ<sub>2</sub>, θ<sub>3</sub></td><td>Weights that add up to 1</td><td>What the ferryman means by “takes”</td></tr>
+<tr><td>V</td><td>A check of the forecast error for each reading</td><td>Notebook against answer</td></tr>
+<tr><td>h</td><td>Something known at the time of the forecast</td><td>The answer itself</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 0.77. This is the p-value for “most likely value”, so nothing speaks against it. For the average it is 0.01. We left out the scaling of the three checks.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: income forecasts in this survey fit the most likely value. They do not fit the average or the middle value.</li>
+<li>The p-values are 0.01 for the average, below 0.005 for the middle value and 0.77 for the most likely value.</li>
+<li>For people with middle and high incomes, both the average and the most likely value pass. For low incomes only the most likely value, or something very close, passes.</li>
+<li>For people under 40 with low incomes, no reading passes. Allowing for hopeful or gloomy answers does not help either.</li>
+<li>In their second round, forecasts of people with high incomes pass in every reading. This fits with learning. For low incomes little changes.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test for the most likely value is weaker than the others. It may miss some errors.</li>
+<li>A pass doesn’t prove that people think in this way. It means that the data don’t speak against it.</li>
+<li>Most people appear once, so differences between single persons can’t be studied.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The survey covers the US and incomes four months ahead. Forecasts of prices or growth may work differently.</li>
+<li>That people with low incomes fail more often says nothing about ability. Their incomes may simply be harder to predict.</li>
+<li>We read the July 2024 arXiv version and not the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mean</dt><dd style="margin:0 0 18px">The average: the sum divided by the number of values.</dd>
+<dt style="font-weight:600">Median</dt><dd style="margin:0 0 18px">The middle value: half lie above, half below.</dd>
+<dt style="font-weight:600">Mode</dt><dd style="margin:0 0 18px">The most likely value.</dd>
+<dt style="font-weight:600">Rational forecast</dt><dd style="margin:0 0 18px">A forecast that makes good use of what the person knew.</dd>
+<dt style="font-weight:600">Skewed</dt><dd style="margin:0 0 18px">Lopsided, with a longer tail on one side.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">A small number means that the data speak against the idea being tested.</dd>
+<dt style="font-weight:600">Survey of Consumer Expectations</dt><dd style="margin:0 0 18px">A regular US survey run by the New York Fed.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dimitriadis, T., Patton, A. J., & Schmidt, P. W. (2024). Testing forecast rationality for measures of central tendency. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest_a_01535</div>
+<div class="cite" data-cite="bib">@article{dimitriadis2024testing,
+  author  = {Dimitriadis, Timo and Patton, Andrew J. and Schmidt, Patrick W.},
+  title   = {Testing Forecast Rationality for Measures of Central Tendency},
+  journal = {Review of Economics and Statistics},
+  year    = {2024},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest_a_01535}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01535" style="overflow-wrap:anywhere">10.1162/rest_a_01535</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can we find out what people really believe?</p><a href="../TA-0570/"><b>Belief Identification by Proxy</b></a><p style="font-size:17px;margin-top:4px">Sometimes it helps to ask about something else. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do people notice that prices are rising?</p><a href="../TA-0225/"><b>The Inflation Attention Threshold and Inflation Surges</b></a><p style="font-size:17px;margin-top:4px">In the US, above about 4% a year. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

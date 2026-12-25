@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Design in Experiments with Unknown Interference | The Analogist</title>
+<meta name="description" content="If people pass good information on, not everyone has to receive it directly. A small up-and-down test shows how many are enough. For weather forecasts in Pakistan, about 70% of the farmers seemed to be enough.">
+<meta property="og:title" content="Policy Design in Experiments with Unknown Interference | The Analogist">
+<meta property="og:description" content="If people pass good information on, not everyone has to receive it directly. A small up-and-down test shows how many are enough. For weather forecasts in Pakistan, about 70% of the farmers seemed to be enough.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Development" style="color:var(--mute)">Research methods</a>, New design, tried with 287,487 farmers in Pakistan, 2022</p><h1>Policy Design in Experiments with Unknown Interference</h1><p>Davide Viviano and Jess Rudder. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2011.08174" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0774</p></div></section>
+<section class="line1">In one line: if people pass good information on, not everyone has to receive it directly. A small up-and-down test shows how many are enough. For weather forecasts in Pakistan, about 70% of the farmers seemed to be enough.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Slugs in two garden colonies</h2>
+<p>The garden association had a leaflet on keeping slugs off lettuce. It worked. But printing cost money.</p>
+<p>“One for every garden,” said Zdenka, the chair.</p>
+<p>“Why?” asked Ivo, who paid the printer. “People talk over the fence. My neighbor told me the trick before I had the leaflet.”</p>
+<p>“Then one for every second garden.”</p>
+<p>“Or for every third. We don’t know.”</p>
+<p>There were two colonies, one on each side of the railway, much alike. Zdenka drew two circles. “Half the gardens is our guess. On the left, we give out a few more. On the right, a few less. Then we count holes in the lettuce.”</p>
+<p>In June the left side had far fewer holes. Even gardens without a leaflet looked better.</p>
+<p>“So half was too few,” said Ivo.</p>
+<p>In August they tried again, around seven in ten. This time the two sides looked the same.</p>
+<p>“And now?” asked Zdenka.</p>
+<p>“Now a few more leaflets change nothing. Whoever has none hears it over the fence.”</p>
+<p>He called the printer and ordered seven for every ten gardens.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The leaflet</td><td>A free weather forecast by phone</td></tr>
+<tr><td>Talking over the fence</td><td>Farmers who share the forecast</td></tr>
+<tr><td>The two colonies</td><td>Similar regions</td></tr>
+<tr><td>A few more, a few less</td><td>Shares slightly above and below the guess</td></tr>
+<tr><td>Holes in the lettuce</td><td>Errors in guessing tomorrow’s weather</td></tr>
+<tr><td>Seven in ten</td><td>The share where more brings little</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Two colonies are enough for the story. The study used 25 regions in the main experiment, because two may differ by chance. And holes in lettuce can be counted, while the farmers’ guesses came from fairly small surveys.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Help often spreads. If one farmer hears a forecast, the neighbors hear it too. Then testing person against person misleads, because the comparison group gets some of the help. The real question is what share of people should receive it.</p>
+<h3>What they did</h3><p>Davide Viviano and Jess Rudder suggest a simple design. Take similar regions. In one, treat slightly more people than planned, in the other slightly fewer. If the first does better, the share should rise. If both do the same, it is about right.</p>
+<h3>What they found</h3><p>With a nonprofit in Pakistan they tested free phone forecasts on 287,487 farmers. Around a share of 50%, reaching more farmers clearly helped. Around 70% it no longer did.</p>
+<h3>Why it matters</h3><p>Treating 70% and not everyone would save about $1 million a year if all of about ten million farmers were covered. Going to 100% would improve results by no more than about 3%.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The regions are 25 tehsils, which are administrative areas. In the first wave of 2022, either 40% or 60% of the farmers got forecasts. In the second wave it was 60% or 80%.</p>
+<p>The outcome comes from surveys: how far was the farmer’s guess for tomorrow’s temperature from the provider’s forecast? The surveys reached 259 farmers in the first wave and 583 in the second.</p>
+<p>The gap between higher and lower regions, divided by the change in the share, is the marginal effect. It includes what spreads between farmers. Nobody needs to know who talks to whom.</p>
+<p>The key assumption is that regions would react alike and don’t influence each other. Regions looked similar in known facts. The authors also describe a version with many rounds that moves step by step to the best share.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect of a higher share = (result with slightly more − result with slightly less) ÷ difference in share</p>
+<p style="max-width:66ch;margin-bottom:24px">M(β) ≈ [ Ȳ(β + η) − Ȳ(β − η) ] ÷ 2η</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>M(β)</td><td>How much a slightly higher share helps</td><td>Do more leaflets still help?</td></tr>
+<tr><td>β</td><td>The share of people treated</td><td>Half, then seven in ten</td></tr>
+<tr><td>η</td><td>The small step up or down</td><td>A few more, a few less</td></tr>
+<tr><td>Ȳ</td><td>The average result in a region</td><td>Holes per lettuce</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 70%. Around this share the marginal effect is −0.31 and can’t be told apart from zero. Around 50% it is −4.00.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Do more forecasts still help?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Drop in the error of farmers’ guesses when the share treated goes up (marginal effect).</p>
+<div class="dbar"><span style="flex:0 0 9em">Around 50% treated</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>4.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Around 70% treated</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>0.31 (could be chance)</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: small steps up and down in similar regions show whether to treat more people, spreading included.</li>
+<li>Around 50% treated, a higher share reduces farmers’ errors by 4.00 (one-sided p-value 0.02). Around 70% the number is 0.31 (p-value 0.41).</li>
+<li>At 50%, the gain comes mostly from farmers without a forecast of their own. For them the effect is −6.39 (p-value 0.06).</li>
+<li>80% of the farmers asked said that they share weather information with others.</li>
+<li>A forecast costs $0.29 per farmer and year.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Regions must react in the same way and must not influence each other.</li>
+<li>There were no survey data from before the start, so the authors couldn’t check whether regions gave equal answers then.</li>
+<li>The step-by-step version works best if each extra treated person helps less than the one before.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The surveys are small compared with the experiment. “No clear effect” at 70% is not proof of no effect.</li>
+<li>The outcome is how well farmers know the forecast. It isn’t harvest or income.</li>
+<li>We read the main text of the October 2026 arXiv version and not the long appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Interference</dt><dd style="margin:0 0 18px">When the treatment of one person affects another.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect on people who were not treated themselves.</dd>
+<dt style="font-weight:600">Marginal effect</dt><dd style="margin:0 0 18px">What changes if a little more is done.</dd>
+<dt style="font-weight:600">Cluster</dt><dd style="margin:0 0 18px">A group that is treated together, here a region.</dd>
+<dt style="font-weight:600">Tehsil</dt><dd style="margin:0 0 18px">An administrative area in Pakistan, part of a district.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">A small planned change up or down.</dd>
+<dt style="font-weight:600">One-sided p-value</dt><dd style="margin:0 0 18px">The chance of a result this good if there were no effect.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Viviano, D., & Rudder, J. (2026). Policy design in experiments with unknown interference. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1911</div>
+<div class="cite" data-cite="bib">@article{viviano2026policy,
+  author  = {Viviano, Davide and Rudder, Jess},
+  title   = {Policy Design in Experiments with Unknown Interference},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1911}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1911" style="overflow-wrap:anywhere">10.1162/rest.a.1911</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should you treat if help spreads?</p><a href="../TA-0510/"><b>Policy Targeting under Network Interference</b></a><p style="font-size:17px;margin-top:4px">It learns the rule from a small experiment. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can farmers protect themselves from the weather?</p><a href="../TA-0145/"><b>Barriers to Household Risk Management: Evidence from India</b></a><p style="font-size:17px;margin-top:4px">Few buy rainfall insurance, though it is cheap. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
