@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Decisions Under Model Misspecification | The Analogist</title>
+<meta name="description" content="All models are wrong, yet we need them to decide. This paper shows how to use several models and still stay on guard against the chance that none of them is right.">
+<meta property="og:title" content="Making Decisions Under Model Misspecification | The Analogist">
+<meta property="og:description" content="All models are wrong, yet we need them to decide. This paper shows how to use several models and still stay on guard against the chance that none of them is right.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical theory of careful choice, built from a short list of simple rules</p><h1>Making Decisions Under Model Misspecification</h1><p>Simone Cerreia-Vioglio, Lars Peter Hansen, Fabio Maccheroni and Massimo Marinacci. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdaf046" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0526</p></div></section>
+<section class="line1">In one line: all models are wrong, yet we need them to decide. This paper shows how to use several models and still stay on guard against the chance that none of them is right.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Potato salad for the reunion</h2>
+<p>Eighty people had said yes to the family reunion, and Nadja and her cousin Emil were in charge of the potato salad.</p>
+<p>“Aunt Vera’s rule is a bowl for every ten,” said Emil. “So eight.”</p>
+<p>“The cookbook says a bowl for every eight. So ten.”</p>
+<p>They looked at each other over the list.</p>
+<p>“Which one is right?” he asked.</p>
+<p>“Neither. Aunt Vera never had teenagers. And the cookbook has never met Uncle Bruno.”</p>
+<p>“Then why look at them at all?”</p>
+<p>“Because the truth won’t be far off. It could be eleven. It could be twelve, if the fish comes late.” She wrote both on the back of an envelope. “I’ll worry about eleven quite a lot. About twelve a bit less.”</p>
+<p>“And if two buses of strangers turn up?”</p>
+<p>“I won’t cook for that.”</p>
+<p>“But you can’t rule it out.”</p>
+<p>“No,” said Nadja. “But it’s so far from everything we know that I’d need a very good reason to lose sleep over it.” She underlined the eleven. “How much do you trust Aunt Vera, on the whole?”</p>
+<p>Emil thought about it for longer than she had expected. “Make it eleven,” he said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Aunt Vera’s rule and the cookbook</td><td>Structured models: the ones with a reason behind them</td></tr>
+<tr><td>Neither is right</td><td>Misspecification: the true model is not on the list</td></tr>
+<tr><td>Eleven or twelve bowls</td><td>Unstructured models close to the list</td></tr>
+<tr><td>Two buses of strangers</td><td>A model so far away that it hardly counts</td></tr>
+<tr><td>How much do you trust Aunt Vera?</td><td>The fear of misspecification, set by one number</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nadja weighs her worries by feeling. The paper gives an exact rule: every possible model counts, but its harm is softened by its distance from the models on the list.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A government that plans climate policy looks at several climate models. Usual theory says: one of them is right, we just do not know which. But the people who build models know that all of them are simplified. Perhaps none is right.</p>
+<h3>What they did</h3><p>The four authors ask how a careful person should decide in this case. They start from simple rules about good choices, called axioms. Then they prove which formula follows from them.</p>
+<h3>What they found</h3><p>The result looks at the worst case, but not at any worst case. A model far away from the list gets a large penalty, so it matters little. One number says how much we fear that the list is wrong. Without this fear we get a well-known older rule: choose the best worst case among the models on the list.</p>
+<h3>Why it matters</h3><p>The rule separates two worries: which of my models is best, and are all of them wrong? It is also easy to compute in common cases.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The person has two kinds of judgment. The first is firm: option A beats option B under every model on the list, even if each model may be somewhat wrong. It cannot always decide.</p>
+<p>The second is the actual choice, which must always decide. Two rules join them: follow the firm judgment when there is one, and prefer the sure thing when there is not.</p>
+<p>Other rules give models on the list a special place. The authors prove that these rules hold if, and only if, the person uses their formula.</p>
+<p>The key assumption is caution. The authors also show what happens without it. Then one can use an average over models in place of the worst one.</p>
+<p>The paper is pure theory. It has no data and no experiment.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of an option = the worst case over all models of (expected benefit + penalty for distance from the list)</p>
+<p style="max-width:66ch;margin-bottom:24px">V(f) = min<sub>p</sub> { E<sub>p</sub>[u(f)] + λ min<sub>q in Q</sub> R(p‖q) }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f</td><td>An option, such as a policy</td><td>Number of bowls</td></tr>
+<tr><td>u</td><td>How good a result is</td><td>Happy guests, few leftovers</td></tr>
+<tr><td>Q</td><td>The list of models that have reasons behind them</td><td>Aunt Vera and the cookbook</td></tr>
+<tr><td>p</td><td>Any possible model</td><td>Eleven, twelve or a hundred bowls</td></tr>
+<tr><td>R(p‖q)</td><td>Distance between two models</td><td>How far a worry is from what we know</td></tr>
+<tr><td>λ</td><td>Trust in the list: a low number means a lot of fear</td><td>How much we trust Aunt Vera</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example with our own numbers. One model says that an option gives 10 or 0 with equal chance. With full trust its value is 5. With λ = 10 it is 3.80, so a sure 4 is better. This is the best-known version of the rule. The paper’s result is more general.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Less trust, lower value</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example: value of an option that gives 10 or 0 with equal chance, according to the only model on the list.</p>
+<div class="dbar"><span style="flex:0 0 9em">Full trust in the model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Some fear (λ = 10)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>3.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">More fear (λ = 5)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57%"></i><span>2.83</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a short list of rules about sensible choice leads exactly to this formula, and the formula always obeys the rules.</li>
+<li>The older rule of the best worst case is the special case without fear of wrong models. The authors prove that no other member of this family has this property.</li>
+<li>In a large class of cases, a person who fears wrong models still trusts them for simple bets. If every model says that A is more likely than B, the person bets on A.</li>
+<li>If the trust number stays the same, a longer list of models never makes the person better off, because there is more to be unsure about.</li>
+<li>Without the caution rule, the theory also covers averages over models. A weight can then mean the belief that a model is the closest to the truth.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The trust number does not change when the list grows. The authors say that this is a real restriction, since more models could also reduce fear.</li>
+<li>The distance between a model and the list is measured by the closest model. Other ways of measuring are left for later work.</li>
+<li>The list of models is given. The paper does not say how to make a good one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The theory says how a careful person should choose. It does not claim that people really choose so.</li>
+<li>The paper does not tell us which trust number to use. In practice this is a hard choice, and the result can depend on it.</li>
+<li>We worked from the August 2022 version on arXiv, and the title differs in one small word. We read the main text, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">When the true process is not among the models we use.</dd>
+<dt style="font-weight:600">Model ambiguity</dt><dd style="margin:0 0 18px">Not knowing which of several models is right.</dd>
+<dt style="font-weight:600">Structured model</dt><dd style="margin:0 0 18px">A model with a theory or evidence behind it.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple rule that is accepted as a starting point.</dd>
+<dt style="font-weight:600">Max-min rule</dt><dd style="margin:0 0 18px">Choosing the option whose worst case is best.</dd>
+<dt style="font-weight:600">Relative entropy</dt><dd style="margin:0 0 18px">A common measure of the distance between two probability models.</dd>
+<dt style="font-weight:600">Ambiguity aversion</dt><dd style="margin:0 0 18px">Disliking situations in which the chances are unknown.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">A belief about how likely each model is, held before seeing data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cerreia-Vioglio, S., Hansen, L. P., Maccheroni, F., & Marinacci, M. (2026). Making decisions under model misspecification. Review of Economic Studies, 93(2), 892–925. https://doi.org/10.1093/restud/rdaf046</div>
+<div class="cite" data-cite="bib">@article{cerreiavioglio2026making,
+  author  = {Cerreia-Vioglio, Simone and Hansen, Lars Peter and Maccheroni, Fabio and Marinacci, Massimo},
+  title   = {Making Decisions Under Model Misspecification},
+  journal = {Review of Economic Studies},
+  volume  = {93},
+  number  = {2},
+  pages   = {892--925},
+  year    = {2026},
+  doi     = {10.1093/restud/rdaf046}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdaf046" style="overflow-wrap:anywhere">10.1093/restud/rdaf046</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do people learn when their model is wrong?</p><a href="../TA-0346/"><b>Berk-Nash Equilibrium: A Framework for Modeling Agents With Misspecified Models</b></a><p style="font-size:17px;margin-top:4px">It studies players who learn from experience with a wrong model. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How good are the climate parts of economic models?</p><a href="../TA-0518/"><b>The Climate in Climate Economics</b></a><p style="font-size:17px;margin-top:4px">It checks models that guide climate policy. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

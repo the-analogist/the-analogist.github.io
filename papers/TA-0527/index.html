@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Theory for Treatment Choice Problems with Partial Identification | The Analogist</title>
+<meta name="description" content="Sometimes even perfect data cannot tell us if a policy will help. The paper shows that the usual tests of a good decision then stop working well, and it offers a rule that hedges as rarely as possible.">
+<meta property="og:title" content="Decision Theory for Treatment Choice Problems with Partial Identification | The Analogist">
+<meta property="og:description" content="Sometimes even perfect data cannot tell us if a policy will help. The paper shows that the usual tests of a good decision then stop working well, and it offers a rule that hedges as rarely as possible.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs about how to turn uncertain evidence into a yes, a no, or a partial yes</p><h1>Decision Theory for Treatment Choice Problems with Partial Identification</h1><p>José Luis Montiel Olea, Chen Qiu and Jörg Stoye. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag015" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0527</p></div></section>
+<section class="line1">In one line: sometimes even perfect data cannot tell us if a policy will help. The paper shows that the usual tests of a good decision then stop working well, and it offers a rule that hedges as rarely as possible.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Dogs on the houseboats</h2>
+<p>Maren and Folke hired out ten houseboats, and no dogs were allowed on any of them.</p>
+<p>“Cousin Jette let dogs on last summer,” said Maren. “She earned ten a week more on every boat.”</p>
+<p>“On her lake.”</p>
+<p>“Yes. On her lake.”</p>
+<p>Folke looked at the ten boats. “How different can our lake be?”</p>
+<p>“Up to nineteen a week, I’d say. In either direction.”</p>
+<p>“So it could be twenty-nine more. Or nine less.”</p>
+<p>“And another summer of Jette’s books won’t help us. She’ll only tell us more about her lake.”</p>
+<p>A heron walked along the pier. Neither of them spoke until it had passed.</p>
+<p>“If she’d earned thirty more, I’d say dogs on all ten,” said Folke. “If she’d lost thirty, on none.”</p>
+<p>“And with ten?”</p>
+<p>“Then I’d be sorry whatever we did. All ten boats could be a big mistake. So could none.” He took ten slips of paper from the drawer. “So let’s be a little sorry. Dogs on eight boats, and we draw which.”</p>
+<p>“Why eight, and not five?”</p>
+<p>“Because ten more is still ten more.”</p>
+<p>Maren was already folding the slips.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Dogs on the boats</td><td>The new policy</td></tr>
+<tr><td>Jette’s ten a week</td><td>An estimate from another place</td></tr>
+<tr><td>Up to nineteen in either direction</td><td>Partial identification: the data only give a range</td></tr>
+<tr><td>Being sorry afterwards</td><td>Regret: the loss from not choosing the best option</td></tr>
+<tr><td>Dogs on eight boats, drawn by lot</td><td>A randomized decision</td></tr>
+<tr><td>All ten if Jette had earned thirty more</td><td>No hedging when the whole range is positive</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Folke hedges by feeling. The paper derives the share from a formula, which also needs the size of the statistical error in the estimate. With the paper’s example values, an estimate of ten gives a share of about 77%.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A policy maker has estimates from other countries and must decide for a new one. Or a study may miss an important factor. In both cases more data does not settle the question: the effect could be positive or negative. This is called partial identification.</p>
+<h3>What they did</h3><p>The authors take three classic tests of a good decision rule and ask what each one says in such cases.</p>
+<h3>What they found</h3><p>The first test throws out rules that are never better and sometimes worse than another rule. Here it throws out nothing, not even strange rules. The second test looks at the worst possible welfare. It says: ignore the data and change nothing. The third test limits the worst regret. It is more useful, but when the range is wide, many rules pass it equally well. They can give different advice for the same data.</p>
+<h3>Why it matters</h3><p>The authors then pick one rule from this group. It gives a clear yes or no as often as possible, and hedges only when the estimate is small compared with the doubt.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The setting is general. A policy maker sees estimates with normally distributed errors and knows how precise they are. The estimates limit the policy effect but do not pin it down.</p>
+<p>The first two results hold widely. The results on regret need more structure: effects must be linear, and the set of possible worlds must be symmetric around zero.</p>
+<p>The key assumption is that the policy maker can say how far the truth may lie from the estimate. In the main example, this is a limit on how fast effects change with a country’s features.</p>
+<p>The authors apply the results to three problems: evidence from other countries, effects measured for only some people, and studies with a missing factor.</p>
+<p>There is no new data. One example uses values that fit an earlier study.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share that gets the policy = (estimate + limit) ÷ (2 × limit), but never below 0 or above 1</p>
+<p style="max-width:66ch;margin-bottom:24px">d(Y) = (Y + ρ*) / (2ρ*) for −ρ* ≤ Y ≤ ρ*</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>d(Y)</td><td>Share of people who get the new policy</td><td>Share of boats with dogs</td></tr>
+<tr><td>Y</td><td>Estimate from the most similar place</td><td>Jette’s ten a week</td></tr>
+<tr><td>ρ*</td><td>Limit beyond which there is no hedging</td><td>A little under nineteen</td></tr>
+<tr><td>0 or 1</td><td>Nobody or everybody</td><td>No boats or all ten</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the paper’s example, the truth may differ from the estimate by up to 18.75, and the standard error is 3.9. We calculated ρ*: it is almost exactly 18.75. So an estimate of 10 gives a share of about 77%. The equation is shortened to one estimate.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A clear yes only when the estimate is large</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own calculation with the paper’s example values: share of people who get the policy, by the size of the estimate.</p>
+<div class="dbar"><span style="flex:0 0 9em">Estimate −20</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:0%"></i><span>0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Estimate −10</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>23%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Estimate 0</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Estimate 10</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>77%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Estimate 20</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if the range of possible effects is wide enough, infinitely many rules share the lowest worst-case regret. Those based on the best summary of the data must all hedge for some data.</li>
+<li>With partial identification, every decision rule passes the first test (admissibility). So this test cannot help us choose.</li>
+<li>Under a mild condition, the rule with the best worst-case welfare ignores the data and keeps the old policy.</li>
+<li>In the main example, hedging starts when the possible difference between places is more than about 1.25 standard errors. Below that, one simple rule is best: adopt if the weighted estimate is positive.</li>
+<li>Among a broad group of rules with the lowest worst-case regret, exactly one hedges least. It hedges only if the estimated range of effects includes zero.</li>
+<li>For studies with a missing factor, the new rule allows a full yes under more doubt than an earlier method does. The gap is largest for small estimates.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The errors are treated as exactly normal with known size. In real data this is only roughly true.</li>
+<li>The authors do not know if one of their technical conditions is needed for the first result.</li>
+<li>The results on regret hold when the problem is far enough from a clear answer. How they work as an approximation in large samples is left for later research.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The rule needs a number for how different two places can be. The data cannot supply it, and the advice depends on it.</li>
+<li>Giving a policy to a random share of people may be unfair or not allowed. The rule reduces hedging but does not remove it.</li>
+<li>We worked from the June 2025 version on arXiv, and we did not check the proofs in the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">When even unlimited data give a range for an effect and not one value.</dd>
+<dt style="font-weight:600">Decision rule</dt><dd style="margin:0 0 18px">A plan that says what to do for every possible result in the data.</dd>
+<dt style="font-weight:600">Admissible</dt><dd style="margin:0 0 18px">Not beaten by any other rule in every situation.</dd>
+<dt style="font-weight:600">Maximin</dt><dd style="margin:0 0 18px">Choosing the rule with the best worst case.</dd>
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">The loss compared with the best choice, if we had known the truth.</dd>
+<dt style="font-weight:600">Minimax regret</dt><dd style="margin:0 0 18px">Choosing the rule with the smallest worst regret.</dd>
+<dt style="font-weight:600">Randomized rule</dt><dd style="margin:0 0 18px">A rule that sometimes gives the policy to a random share of people.</dd>
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">An error that appears when a study misses a factor that matters.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Montiel Olea, J. L., Qiu, C., & Stoye, J. (2026). Decision theory for treatment choice problems with partial identification. Review of Economic Studies, 93(6), 3981–4011. https://doi.org/10.1093/restud/rdag015</div>
+<div class="cite" data-cite="bib">@article{montielolea2026decision,
+  author  = {Montiel Olea, Jos{\'e} Luis and Qiu, Chen and Stoye, J{\"o}rg},
+  title   = {Decision Theory for Treatment Choice Problems with Partial Identification},
+  journal = {Review of Economic Studies},
+  volume  = {93},
+  number  = {6},
+  pages   = {3981--4011},
+  year    = {2026},
+  doi     = {10.1093/restud/rdag015}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag015" style="overflow-wrap:anywhere">10.1093/restud/rdag015</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should we decide when every model may be wrong?</p><a href="../TA-0526/"><b>Making Decisions Under Model Misspecification</b></a><p style="font-size:17px;margin-top:4px">It gives a careful rule for a similar worry. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can statistics serve real decisions?</p><a href="../TA-0355/"><b>Econometrics for Decision Making: Building Foundations Sketched by Haavelmo and Wald</b></a><p style="font-size:17px;margin-top:4px">It explains why estimates and decisions are different tasks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
