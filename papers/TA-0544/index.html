@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robustly Optimal Mechanisms for Selling Multiple Goods | The Analogist</title>
+<meta name="description" content="Why do firms sell news channels in one package and sports in another? This paper gives a reason: sellers often know what a whole group of goods is worth to buyers, but not each item. Then selling by group is the safest plan.">
+<meta property="og:title" content="Robustly Optimal Mechanisms for Selling Multiple Goods | The Analogist">
+<meta property="og:description" content="Why do firms sell news channels in one package and sports in another? This paper gives a reason: sellers often know what a whole group of goods is worth to buyers, but not each item. Then selling by group is the safest plan.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of a seller who plans for the worst</p><h1>Robustly Optimal Mechanisms for Selling Multiple Goods</h1><p>Yeon-Koo Che and Weijie Zhong. <i>Review of Economic Studies</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdae107" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0544</p></div></section>
+<section class="line1">In one line: why do firms sell news channels in one package and sports in another? This paper gives a reason: sellers often know what a whole group of goods is worth to buyers, but not each item. Then selling by group is the safest plan.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Uncle Bertil’s records</h2>
+<p>Uncle Bertil had left them twelve jazz records and eight of marching bands. Signe set them on the table, one by one, and began to write price tags.</p>
+<p>“How do you know what each is worth?” asked Tobit.</p>
+<p>“I don’t. I only have the shop’s old sales book, and it lists boxes. So much for a box of jazz, so much for a box of marches.”</p>
+<p>“Then don’t price them one by one. Someone will love the trumpet and hate the piano, and the next one the other way round. Each takes one record and leaves eleven.”</p>
+<p>“All twenty in one crate, then.”</p>
+<p>Tobit held up a march. “And the woman who’d pay well for the jazz? You’d make her pay for this as well. She’ll go home with nothing.”</p>
+<p>Signe pushed the records into two heaps. “Two boxes. As in the book.”</p>
+<p>“As in the book.”</p>
+<p>“And what do I ask for the jazz? If I’m wrong by a little, we sell nothing.”</p>
+<p>He tore a sheet into slips and wrote a different price on each, more low ones than high ones. “Draw one for the jazz and another for the marches. Then no single price can ruin us.”</p>
+<p>Signe drew two slips, read them, and went to open the door.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two boxes</td><td>Bundles, one for each category</td></tr>
+<tr><td>The sales book that lists only boxes</td><td>What the seller knows: average and spread of the value of each category</td></tr>
+<tr><td>Someone who loves the trumpet and hates the piano</td><td>Values within a category that move in opposite directions</td></tr>
+<tr><td>The woman who wants only jazz</td><td>A buyer whose values differ strongly between categories</td></tr>
+<tr><td>The slips with prices</td><td>A random price for each bundle</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Signe sells once. The paper’s random price can also be read as a menu, where a buyer pays less for a smaller chance of getting the bundle.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A seller with many goods can sell each one alone, all in one package, or something in between. Theory usually assumes that the seller knows how buyers’ values are spread. Real sellers know much less.</p>
+<h3>What they did</h3><p>In this model, the seller knows only the average and the spread of what buyers would pay for each category of goods. The seller wants the plan that earns the most in the worst case that fits these facts.</p>
+<h3>What they found</h3><p>The best plan is to sell each category as its own bundle, each at its own random price. Splitting a category is worse, and so, in general, is joining two of them.</p>
+<h3>Why it matters</h3><p>Known results appear as special cases. If the seller has facts about each good, separate sale is best. If the seller only knows about the total, one big package is best. So the shape of the seller’s knowledge can explain the shape of the packages.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors treat the problem as a game. The seller picks a way to sell, and an opponent called nature picks the worst spread of values that fits the known facts.</p>
+<p>They find a pair of moves where neither side can do better. That gives the seller’s safest income.</p>
+<p>The key assumption is that the value of several goods is the sum of their values. The result also holds if goods outside a full category lose some value.</p>
+<p>As a check, they replace averages and spreads by much more general kinds of knowledge. Selling by category stays the safest plan.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">safest income = the most a seller can earn when nature picks the worst values that fit the known facts</p>
+<p style="max-width:66ch;margin-bottom:24px">R* = max<sub>M</sub> min<sub>F</sub> R(M, F)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>R*</td><td>The safest income</td><td>What the two boxes bring at least, on average</td></tr>
+<tr><td>M</td><td>A way to sell</td><td>Tags, one crate, or two boxes</td></tr>
+<tr><td>F</td><td>A possible spread of buyers’ values</td><td>Who might walk in</td></tr>
+<tr><td>R(M, F)</td><td>Average income from M when values follow F</td><td>The money in the tin</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The paper’s example has three goods with average values 0.5, 0.3 and 0.3. The spread is known for good 1, and for goods 2 and 3 only together. The answer: sell good 1 alone and goods 2 and 3 as a pair. “Max” and “min” are shortened; the paper uses their more careful forms.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: when a seller knows only facts about each category, selling each category as one bundle at its own random price is the safest plan.</li>
+<li>Any plan that sells parts of a category separately gives a lower safe income. The danger is a buyer who values one item highly and the other not at all.</li>
+<li>Joining two categories also gives less, unless they are alike in a precise sense. The danger is values that differ strongly between categories.</li>
+<li>Safe income rises when average values rise, and falls when they are more spread out. So market research that narrows the spread has a value one can compute.</li>
+<li>One big package is also safest when the seller knows the true values but not what the buyer knows, if each good’s expected share of the total is fixed.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There is one buyer. How to deal with many buyers is still open.</li>
+<li>The model does not explain menus that offer the same goods both alone and in a package.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real firms may bundle for other reasons, such as lower costs or keeping rivals out. The paper has no data to compare these.</li>
+<li>Planning for the worst case is careful. A seller with good data could earn more with another plan.</li>
+<li>We worked from the 2024 version on arXiv, read the main text, and did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bundle</dt><dd style="margin:0 0 18px">Several goods sold together at one price.</dd>
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A full set of rules for selling.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Working well even in the worst case that fits what we know.</dd>
+<dt style="font-weight:600">Ambiguity set</dt><dd style="margin:0 0 18px">All the possibilities the seller cannot rule out.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">A summary number such as an average or a measure of spread.</dd>
+<dt style="font-weight:600">Partition</dt><dd style="margin:0 0 18px">A split into groups where each good is in exactly one group.</dd>
+<dt style="font-weight:600">Saddle point</dt><dd style="margin:0 0 18px">A pair of moves where neither side can do better alone.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Che, Y.-K., & Zhong, W. (2025). Robustly optimal mechanisms for selling multiple goods. Review of Economic Studies, 92(5), 2923–2951. https://doi.org/10.1093/restud/rdae107</div>
+<div class="cite" data-cite="bib">@article{che2025robustly,
+  author  = {Che, Yeon-Koo and Zhong, Weijie},
+  title   = {Robustly Optimal Mechanisms for Selling Multiple Goods},
+  journal = {Review of Economic Studies},
+  volume  = {92},
+  number  = {5},
+  pages   = {2923--2951},
+  year    = {2025},
+  doi     = {10.1093/restud/rdae107}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdae107" style="overflow-wrap:anywhere">10.1093/restud/rdae107</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a package beat separate sale if the seller knows the values?</p><a href="../TA-0336/"><b>Multidimensional Screening With Precise Seller Information</b></a><p style="font-size:17px;margin-top:4px">It asks the same question for a well-informed seller. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the seller could learn more before selling?</p><a href="../TA-0352/"><b>Strong Duality for a Multiple-Good Monopolist</b></a><p style="font-size:17px;margin-top:4px">It looks at a seller of several goods from another side. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
