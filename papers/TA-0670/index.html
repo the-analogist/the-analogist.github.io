@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min(d)ing the President | The Analogist</title>
+<meta name="description" content="A computer read almost 70 years of US presidents’ speeches and measured how much they talk about lower or higher taxes. This talk predicts tax changes. If a tax cut is still far away, the economy first shrinks a little.">
+<meta property="og:title" content="Min(d)ing the President | The Analogist">
+<meta property="og:description" content="A computer read almost 70 years of US presidents’ speeches and measured how much they talk about lower or higher taxes. This talk predicts tax changes. If a tax cut is still far away, the economy first shrinks a little.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, 59,214 texts of US presidents, 1949–2017</p><h1>Min(d)ing the President: A Text Analytic Approach to Measuring Tax News</h1><p>Lenard Lieb, Adam Jassem, Rui Jorge Almeida, Nalan Baştürk, Stephan Smeekes. <i>American Economic Journal: Macroeconomics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/mac.20210226" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0670</p></div></section>
+<section class="line1">In one line: a computer read almost 70 years of US presidents’ speeches and measured how much they talk about lower or higher taxes. This talk predicts tax changes. If a tax cut is still far away, the economy first shrinks a little.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Green pencil, red pencil</h2>
+<p>The bridge has a toll, and the mayor likes to talk. Bodil, the town clerk, types up all the speeches.</p>
+<p>She reads them with two pencils. Lines about a lower toll get a green mark, lines about a higher one a red mark. That isn’t as easy as it sounds, for “toll” is in both. She looks at the words around it.</p>
+<p>Then she counts. In spring there was hardly any green. By June it’s one line in ten.</p>
+<p>“They’ll lower it,” she tells her brother Asger, who keeps the bridge. “Within a year or so.”</p>
+<p>Asger has news too. “Fewer carts this week. The timber dealer says the load can wait.”</p>
+<p>“Until it’s cheaper?”</p>
+<p>“Until it’s cheaper.”</p>
+<p>The summer is quiet on the bridge, and the autumn too. The next year the toll goes down, and the carts come back, more of them than before.</p>
+<p>“So a lower toll brings more carts,” says Asger.</p>
+<p>“Yes,” says Bodil. “And talking about it a year ahead brings fewer.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The mayor’s speeches</td><td>All public texts of US presidents</td></tr>
+<tr><td>Green and red pencil</td><td>The topics “tax cut” and “tax increase”</td></tr>
+<tr><td>Share of green lines in June</td><td>The measure of tax news per quarter</td></tr>
+<tr><td>Carts that wait</td><td>Work and spending put off</td></tr>
+<tr><td>More carts after the cut</td><td>Growth once taxes are lower</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bodil understands what she reads. The computer only counts which words occur together, so “we will not raise taxes” can look like a tax increase to it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People often hear about a tax change long before it becomes law, and they may react early. A study that only looks at the date of the change then measures the wrong thing. But when exactly does the news arrive?</p>
+<h3>What they did</h3><p>Five researchers had a computer read 59,214 texts of US presidents from 1949 to 2017. For each quarter of a year, it measured how much of the text was about tax cuts and how much about tax increases. The researchers then looked at how output moved after such news.</p>
+<h3>What they found</h3><p>Talk about taxes predicts later tax changes, even some that others had counted as surprises. If a cut comes within a year, output hardly moves at first, then grows and peaks after ten quarters. If the cut is more than a year away, output first falls for about a year.</p>
+<h3>Why it matters</h3><p>Announcing a tax cut early can slow the economy until it starts, and the later growth is smaller too. The method could also be used for other plans that leaders talk about.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The texts were cut into about 1.1 million paragraphs. A topic model sorted their words into 25 topics, without being told what to look for. One of them was tax.</p>
+<p>A normal topic model can’t tell cuts from increases. So the authors gave it a hint in a second step: a short list of words typical for each direction. The texts themselves still decide most of the result.</p>
+<p>The share of tax talk has no value in dollars. The authors therefore use it to predict real tax changes, and use only the predicted part. This is called using an instrument.</p>
+<p>The key assumption is that tax talk is not a reaction to the economy, once past data are taken into account. In support, growth and other economic data did not predict the talk; only public debt did.</p>
+<p>The early fall in output remains after controls for party, elections and the president’s popularity.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">output some quarters after the news = usual level + effect × tax changes expected in a later window + effects of past data + unexplained rest</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t+h</sub> = γ<sub>h</sub> + β<sub>1,h</sub> x<sub>1,t</sub> + x′<sub>2,t</sub> β<sub>2,h</sub> + u<sub>t,h</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t+h</sub></td><td>Output h quarters after the news</td><td>Carts on the bridge some months later</td></tr>
+<tr><td>x<sub>1,t</sub></td><td>Tax changes in a later window, predicted from the talk</td><td>The lower toll next year</td></tr>
+<tr><td>β<sub>1,h</sub></td><td>Effect of the news after h quarters</td><td>How many carts stay away or come</td></tr>
+<tr><td>x<sub>2,t</sub></td><td>Past output, spending, debt, interest rate and other controls</td><td>What else moves traffic</td></tr>
+<tr><td>γ<sub>h</sub></td><td>Constant and trend</td><td>Normal traffic</td></tr>
+<tr><td>u<sub>t,h</sub></td><td>What stays unexplained</td><td>Weather and chance</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β<sub>1,h</sub>. For cuts one to four quarters away it is near zero at first and then positive. For cuts five to eight quarters away it is negative for about a year.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How well tax talk predicts later tax changes</h2>
+<p style="max-width:66ch;margin-bottom:18px">F-statistic by when the change takes effect. Above 10 is often called strong.</p>
+<div class="dbar"><span style="flex:0 0 9em">0 to 3 quarters later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>1.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1 to 4 quarters later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:55%"></i><span>16.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3 to 6 quarters later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>30.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 to 8 quarters later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>3.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">6 to 9 quarters later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: news of a tax cut that is still more than a year away first lowers output, from about two quarters after the news and for about a year.</li>
+<li>When the cut comes within the next four quarters, output stays flat for about a year. Then it rises and peaks after ten quarters.</li>
+<li>The further away the cut, the deeper the early fall and the smaller the later growth.</li>
+<li>Tax talk predicts every measure of tax changes that was tested. The reverse is not true: past tax changes did not predict the talk.</li>
+<li>The simple topic “tax”, without a direction, predicts little. Splitting it into cuts and increases makes the difference.</li>
+<li>Tax talk also seems to come before the bond market’s view of future taxes, though this evidence is weaker (p = 0.075).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The computer ignores word order, so a promise not to raise taxes can be counted as talk of an increase.</li>
+<li>The method can’t separate true news from plans that never happen. It assumes that people are right on average.</li>
+<li>If a sudden downturn made presidents talk about tax cuts at once, the results could be off. Other orderings of the data gave similar shapes.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>For cuts five to eight quarters away, the talk is a weak predictor (F = 3.4). So the main result on early falls stands on thinner ground than the result for cuts within a year.</li>
+<li>The sizes of the effects appear only in charts, so we describe directions and timing.</li>
+<li>We read the arXiv version of late 2024, but not its online appendices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Fiscal foresight</dt><dd style="margin:0 0 18px">People know about tax or spending changes before they happen, and act on it.</dd>
+<dt style="font-weight:600">Topic model</dt><dd style="margin:0 0 18px">A method that finds groups of words that often occur together in texts.</dd>
+<dt style="font-weight:600">Prevalence</dt><dd style="margin:0 0 18px">Here, the share of a quarter’s texts that is about a topic.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that moves the cause we study but has no other link to the outcome.</dd>
+<dt style="font-weight:600">Granger causality</dt><dd style="margin:0 0 18px">One series helps to predict another beyond what the other’s own past tells. It is about prediction, not proof of cause.</dd>
+<dt style="font-weight:600">F-statistic</dt><dd style="margin:0 0 18px">Here, a number for how strongly the talk predicts tax changes.</dd>
+<dt style="font-weight:600">Local projection</dt><dd style="margin:0 0 18px">A separate estimate of the effect for each later quarter.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lieb, L., Jassem, A., Almeida, R. J., Baştürk, N., & Smeekes, S. (2025). Min(d)ing the president: A text analytic approach to measuring tax news. American Economic Journal: Macroeconomics, 17(2), 285–314. https://doi.org/10.1257/mac.20210226</div>
+<div class="cite" data-cite="bib">@article{lieb2025minding,
+  author  = {Lieb, Lenard and Jassem, Adam and Almeida, Rui Jorge and Ba{\c{s}}t{\"u}rk, Nalan and Smeekes, Stephan},
+  title   = {Min(d)ing the President: A Text Analytic Approach to Measuring Tax News},
+  journal = {American Economic Journal: Macroeconomics},
+  year    = {2025},
+  volume  = {17},
+  number  = {2},
+  pages   = {285--314},
+  doi     = {10.1257/mac.20210226}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/mac.20210226" style="overflow-wrap:anywhere">10.1257/mac.20210226</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What did people do with tax rebates in 2008?</p><a href="../TA-0181/"><b>Did the 2008 Tax Rebates Stimulate Spending?</b></a><p style="font-size:17px;margin-top:4px">Here the money had already arrived. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do people pay attention to inflation?</p><a href="../TA-0225/"><b>The Inflation Attention Threshold and Inflation Surges</b></a><p style="font-size:17px;margin-top:4px">It is also about news and how people react to it. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
