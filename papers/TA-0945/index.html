@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-information estimation of heterogeneous agent models using macro and micro data | The Analogist</title>
+<meta name="description" content="National totals tell how the economy moves. Surveys tell how households differ. Models with both rich and poor households need both, but most studies boil the surveys down to a few averages. This paper shows how to use every answer.">
+<meta property="og:title" content="Full-information estimation of heterogeneous agent models using macro and micro data | The Analogist">
+<meta property="og:description" content="National totals tell how the economy moves. Surveys tell how households differ. Models with both rich and poor households need both, but most studies boil the surveys down to a few averages. This paper shows how to use every answer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can one model learn from national totals and household surveys at once?</p><h1>Full-information estimation of heterogeneous agent models using macro and micro data</h1><p>Laura Liu and Mikkel Plagborg-Møller. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2101.04771" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0945</p></div></section>
+<section class="line1">In one line: national totals tell how the economy moves. Surveys tell how households differ. Models with both rich and poor households need both, but most studies boil the surveys down to a few averages. This paper shows how to use every answer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The mulled wine till</h2>
+<p>Emmerich runs the mulled wine stall. Every evening he writes down one number, the takings. On three evenings his niece Thea also wrote down what each single guest spent.</p>
+<p>Now he wants to understand his guests. Do they come because it’s cold, or because they have money?</p>
+<p>“Take the average from Thea’s lists,” says Siegbert. “One number per evening. That goes nicely with the till.”</p>
+<p>“Then why did I write down four hundred guests?” asks Thea.</p>
+<p>Nobody noted how cold it was. That’s the trouble. So Thea guesses. “Suppose this was a frosty evening. Would these takings fit? Would these four hundred guests fit?” She tries mild, cool, frosty and bitter. A guess that fits the till badly is dropped at once. For the others she checks guest by guest.</p>
+<p>“How many guesses do you need?”</p>
+<p>“A few hundred. But I don’t have to pick one. I take the average over all that make sense.”</p>
+<p>In the end the till has told them about the frost. The lists have told them about the guests. Neither could have done both.</p>
+<p>“And the average?” asks Siegbert.</p>
+<p>“It would have hidden the man who bought a round for everyone.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nightly takings</td><td>National time series, such as output</td></tr>
+<tr><td>Thea’s lists</td><td>Repeated surveys of households or firms</td></tr>
+<tr><td>The cold nobody noted</td><td>The hidden state of the economy</td></tr>
+<tr><td>Trying many evenings</td><td>Drawing many likely paths of the hidden state</td></tr>
+<tr><td>Only the average</td><td>The usual practice of matching a few survey moments</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story one could look up the temperature. The hidden state in these models includes how wealth is spread over all households, and no one records that. The authors also test their method on invented data only.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Newer models of the whole economy contain many unequal households or firms. Two kinds of data can teach us about them: national series over time, and surveys of single households. Most studies use only a few summary numbers from the surveys. Which ones is a matter of taste.</p>
+<h3>What they did</h3><p>The authors use everything. For a given model, they ask how likely the national series are. Then they ask how likely each single survey answer is. The second step needs the hidden state of the economy. They draw it many times and average.</p>
+<h3>What they found</h3><p>They prove that this average is right however many draws one takes. More draws only make the computer’s search smoother.</p>
+<h3>Why it matters</h3><p>Two small models with invented data show what is gained. In one, households differ in income and savings. In the other, firms differ in productivity. Some features of the model can be learned only from the surveys, and others only from the totals. Using a few survey averages can give much vaguer answers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method is Bayesian. One starts with a rough belief about the model’s numbers and lets the data sharpen it, with the help of a random search.</p>
+<p>The household model has 100 periods and a survey of 1,000 households in ten of them. The firm model has 50 periods and 1,000 firms per survey. Each test uses 10 invented data sets.</p>
+<p>Key assumption: the model is right, including its description of measurement error and of who is in the survey.</p>
+<p>A further test keeps only the largest tenth of firms, as in data on listed companies. If the method knows this rule, it still finds the right answers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how well the model fits = fit to the totals × average fit to all survey answers, over likely hidden states</p>
+<p style="max-width:66ch;margin-bottom:24px">p(x, y | θ) = p(x | θ) · E[ ∏ p(y<sub>i,t</sub> | z<sub>t</sub>, θ) | x ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>The national time series</td><td>The nightly takings</td></tr>
+<tr><td>y<sub>i,t</sub></td><td>Answer of household i at time t</td><td>What one guest spent</td></tr>
+<tr><td>z<sub>t</sub></td><td>Hidden state of the economy</td><td>How cold it was</td></tr>
+<tr><td>θ</td><td>The model’s unknown numbers</td><td>What makes guests come</td></tr>
+<tr><td>E[…]</td><td>Average over likely hidden states</td><td>Thea’s average over her guesses</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is how fast the fit falls when θ is wrong. If it hardly moves, the data say nothing about θ.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: totals and single survey answers can be used together, and the result is valid with any number of draws.</li>
+<li>In the household model, the totals alone pin down patience only loosely. With the surveys it becomes much more exact.</li>
+<li>How far households differ in lasting income can be learned only from the surveys. Measurement error in the totals can be learned only from the totals.</li>
+<li>In the firm model the totals are almost silent about the cost of investing. When this cost varies, the fit to the totals hardly moves (0.14). The fit to the firm data moves a great deal (18.7).</li>
+<li>Boiling the surveys down to averages, spreads and lopsidedness can lead to much less exact answers. In one version the answers were also clearly off target.</li>
+<li>It also works with 100 households per survey in place of 1,000, only less exactly.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The two models are small. No real data are used.</li>
+<li>The model has to be solved by a method that treats swings in the whole economy as small.</li>
+<li>Surveys that follow the same households for a long time are too heavy for the computer. For two periods the authors show a way.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>If the model is wrong, using all the data can also go wrong in ways that a few well-chosen averages might avoid.</li>
+<li>We read the arXiv version of June 2022 and did not check the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Heterogeneous agent model</dt><dd style="margin:0 0 18px">A model of the economy in which households or firms differ.</dd>
+<dt style="font-weight:600">Macro data</dt><dd style="margin:0 0 18px">Totals for a whole country.</dd>
+<dt style="font-weight:600">Micro data</dt><dd style="margin:0 0 18px">Data on single households or firms.</dd>
+<dt style="font-weight:600">Likelihood</dt><dd style="margin:0 0 18px">How probable the data are if the model is right.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">Everything one must know today to predict tomorrow.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">A summary number such as an average or a spread.</dd>
+<dt style="font-weight:600">Bayesian inference</dt><dd style="margin:0 0 18px">Updating a first belief with data.</dd>
+<dt style="font-weight:600">MCMC</dt><dd style="margin:0 0 18px">A random search that visits good answers more often.</dd>
+<dt style="font-weight:600">Selection</dt><dd style="margin:0 0 18px">Only some kinds of firms or people get into the data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Liu, L., & Plagborg-Møller, M. (2023). Full-information estimation of heterogeneous agent models using macro and micro data. Quantitative Economics, 14(1), 1–35. https://doi.org/10.3982/qe1810</div>
+<div class="cite" data-cite="bib">@article{liu2023fullinformation,
+  author  = {Liu, Laura and Plagborg-M{\o}ller, Mikkel},
+  title   = {Full-Information Estimation of Heterogeneous Agent Models Using Macro and Micro Data},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {1},
+  pages   = {1--35},
+  doi     = {10.3982/qe1810}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1810" style="overflow-wrap:anywhere">10.3982/qe1810</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How are such models solved?</p><a href="../TA-0933/"><b>DeepHAM: A Global Solution Method for Heterogeneous Agent Models with Aggregate Shocks</b></a><p style="font-size:17px;margin-top:4px">A computer learns what is worth knowing about everyone’s wealth. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do differences between firms matter?</p><a href="../TA-0056/"><b>Monetary Shocks in Models with Inattentive Producers</b></a><p style="font-size:17px;margin-top:4px">An average hides the firms that check late. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

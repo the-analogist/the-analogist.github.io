@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic ordered panel logit models | The Analogist</title>
+<meta name="description" content="Many surveys ask people to choose from steps such as poor, fair, good and excellent. This paper finds formulas in which each person’s own nature drops out. What remains shows how last year’s answer affects this year’s. Four rounds of answers are enough.">
+<meta property="og:title" content="Dynamic ordered panel logit models | The Analogist">
+<meta property="og:description" content="Many surveys ask people to choose from steps such as poor, fair, good and excellent. This paper finds formulas in which each person’s own nature drops out. What remains shows how last year’s answer affects this year’s. Four rounds of answers are enough.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Does feeling well this year help next year, or are some people simply well?</p><h1>Dynamic ordered panel logit models</h1><p>Bo E. Honoré, Chris Muris, and Martin Weidner. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2107.03253" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0946</p></div></section>
+<section class="line1">In one line: many surveys ask people to choose from steps such as poor, fair, good and excellent. This paper finds formulas in which each person’s own nature drops out. What remains shows how last year’s answer affects this year’s. Four rounds of answers are enough.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four nights in the bunk room</h2>
+<p>In the bunk room of the hut hangs a list. Each morning every guest puts down how they slept: badly, all right or well.</p>
+<p>After four nights the warden, Notburga, reads it. “Whoever slept well sleeps well again the next night. Sleep feeds on itself.”</p>
+<p>“Or Florentin is simply a good sleeper,” says Wolfram. “He would sleep in a cement mixer.”</p>
+<p>“How do you want to tell those apart? You can’t look inside Florentin.”</p>
+<p>“I don’t have to.” Wolfram takes two rows from the list. They have the same good and bad nights, only in a different order. “A good sleeper is good in either order. So his nature makes neither order likelier. If one order still turns up more often, then something was passed on from night to night.”</p>
+<p>Notburga counts the rows. One order does turn up more often.</p>
+<p>“And whether they drank coffee?”</p>
+<p>“That goes in as well. It changes from evening to evening. Their nature doesn’t.”</p>
+<p>“So what kind of sleeper is Florentin?”</p>
+<p>“That we’ll never learn this way,” says Wolfram.</p>
+<p>From the bunk room comes a sound like a cement mixer.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Badly, all right, well</td><td>Ordered answers, such as poor to excellent health</td></tr>
+<tr><td>The nature of a sleeper</td><td>The fixed trait of each person, which nobody observes</td></tr>
+<tr><td>Passed on from night to night</td><td>State dependence: last answer affects the next</td></tr>
+<tr><td>Coffee in the evening</td><td>Things that change, such as income or age</td></tr>
+<tr><td>Rows that differ only in order</td><td>Formulas in which the fixed trait cancels</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Swapping the order is the idea behind simpler models of this kind. With several steps and an effect of the past, no plain swap works. The authors found their formulas with computer algebra. They say themselves that they have no simple explanation for their exact shape.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Answers such as poor, fair, good and excellent often stay the same from year to year. There are two reasons. People differ in lasting ways. Or last year’s state itself matters for this year. A policy that improves one year has lasting effects only in the second case.</p>
+<h3>What they did</h3><p>With few years per person, one can’t measure each person’s nature. A common way out is to assume how it is spread among people. If this guess is wrong, the results may be too.</p>
+<h3>What they found</h3><p>The authors look for combinations of answers whose average is zero whatever a person’s nature is. They find such formulas and prove that they hold. Then they use them to estimate the model.</p>
+<h3>Why it matters</h3><p>In invented data the new method stays close to the truth when the common guess fails. As an example they take 5,093 adults in Britain who rated their health five times. Last year’s health matters even after each person’s nature is taken out. Health ratings also fall with age.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each person one needs the starting answer and at least three more.</p>
+<p>The formulas are turned into averages that should be zero. The computer then searches for the values that bring them closest to zero.</p>
+<p>Key assumption: the random part of each answer follows one particular bell-like curve, the logistic one. The authors expect that with most other curves such formulas do not exist.</p>
+<p>The method is compared with the common one in three invented worlds with 500 to 2,000 people. The margins of error come from repeated draws.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the average of a certain combination of a person’s answers = zero, whatever the person’s nature</p>
+<p style="max-width:66ch;margin-bottom:24px">E[ m(Y, X, θ) | Y<sub>0</sub>, X, A ] = 0 for every value of A</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>A person’s answers over time</td><td>A row on the list</td></tr>
+<tr><td>Y<sub>0</sub></td><td>The first answer</td><td>The first night</td></tr>
+<tr><td>X</td><td>Things that are recorded and change</td><td>Coffee</td></tr>
+<tr><td>A</td><td>The person’s lasting nature</td><td>What kind of sleeper Florentin is</td></tr>
+<tr><td>θ</td><td>What we want to know: how strongly the past, X and the steps count</td><td>How much is passed on</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the pull of last year’s answer inside θ. If it is zero for every step, the past does not matter by itself. The full formula for m is long, so we leave it out.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: for ordered answers there are formulas free of each person’s nature, and four rounds of answers are enough to use them.</li>
+<li>Health: compared with good health last year, poor health pulls this year’s rating down (−1.43, standard error 0.25). Fair health also pulls down (−0.76). Excellent health pulls up (0.40).</li>
+<li>In all versions, ratings get worse with age. There is no sign that this speeds up or slows down.</li>
+<li>If the common method’s guess is right, it is more exact. The new method loses, but not much.</li>
+<li>If that guess is wrong, the common method can fail badly. With 2,000 people, its 90 percent range for one number never held the truth. The new method’s range did so in 83 percent of cases.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It does not tell what each person is like, nor the average effect in percentage points.</li>
+<li>That the list of formulas is complete was checked by computer in many cases but not proved.</li>
+<li>The method’s margins of error behave unevenly, even with many people.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper says that income has a significant positive effect in all versions. In its Table 7 this holds only for the common method. With the new method the results are too vague to tell (0.05 with a standard error of 0.20, and 0.13 with 0.09).</li>
+<li>The first five rounds of the British survey date from the 1990s.</li>
+<li>We read the arXiv version of April 2024 and not the proofs. No JEL codes are printed there, so the codes are our suggestion.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ordered outcome</dt><dd style="margin:0 0 18px">An answer on steps with a clear order.</dd>
+<dt style="font-weight:600">State dependence</dt><dd style="margin:0 0 18px">Today’s state affects tomorrow’s by itself.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Lasting differences between people that no one records.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A separate, unknown value for each person.</dd>
+<dt style="font-weight:600">Random effects</dt><dd style="margin:0 0 18px">A method that assumes how these values are spread.</dd>
+<dt style="font-weight:600">Logit</dt><dd style="margin:0 0 18px">A model in which chance follows the logistic curve.</dd>
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">A formula whose average is zero at the right answer.</dd>
+<dt style="font-weight:600">GMM</dt><dd style="margin:0 0 18px">A method that picks the values bringing such averages closest to zero.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Honoré, B. E., Muris, C., & Weidner, M. (2025). Dynamic ordered panel logit models. Quantitative Economics, 16(3), 899–945. https://doi.org/10.3982/qe2052</div>
+<div class="cite" data-cite="bib">@article{honore2025dynamic,
+  author  = {Honor{\'e}, Bo E. and Muris, Chris and Weidner, Martin},
+  title   = {Dynamic Ordered Panel Logit Models},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {3},
+  pages   = {899--945},
+  doi     = {10.3982/qe2052}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2052" style="overflow-wrap:anywhere">10.3982/qe2052</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is there another way to separate the two?</p><a href="../TA-0766/"><b>A Dynamic Ordered Logit Model with Fixed Effects</b></a><p style="font-size:17px;margin-top:4px">The same question about health, with a different method. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can’t be pinned down with few years?</p><a href="../TA-0807/"><b>Bounds on Average Effects in Discrete Choice Panel Data Models</b></a><p style="font-size:17px;margin-top:4px">Average effects may only have a floor and a ceiling. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

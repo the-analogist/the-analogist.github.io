@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unconditional quantile regression with high-dimensional data | The Analogist</title>
+<meta name="description" content="An average effect does not say whom a policy helps. This paper measures the effect at each step of the wage ladder, even with dozens of facts per person and only a few hundred people. In a US training program, a longer stay goes with higher wages near the bottom.">
+<meta property="og:title" content="Unconditional quantile regression with high-dimensional data | The Analogist">
+<meta property="og:description" content="An average effect does not say whom a policy helps. This paper measures the effect at each step of the wage ladder, even with dozens of facts per person and only a few hundred people. In a US training program, a longer stay goes with higher wages near the bottom.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Would longer training lift low wages, high wages, or both?</p><h1>Unconditional quantile regression with high-dimensional data</h1><p>Yuya Sasaki, Takuya Ura, and Yichong Zhang. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2007.13659" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0949</p></div></section>
+<section class="line1">In one line: an average effect does not say whom a policy helps. This paper measures the effect at each step of the wage ladder, even with dozens of facts per person and only a few hundred people. In a US training program, a longer stay goes with higher wages near the bottom.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Holding your breath with a snorkel</h2>
+<p>At the end of the snorkel course each child holds their breath, and Dietlinde stops the time. Some had come for three days, some for ten.</p>
+<p>“If everybody had one day more,” she asks, “would the weakest get better or only the strongest?”</p>
+<p>Gundula has a card for each child. Forty lines on every card. Age, breakfast, older brothers, plays the trumpet. “Children who come often are different anyway. We must take that into account.”</p>
+<p>“All forty? We have thirty children.”</p>
+<p>“Then I look for the few lines that count. Which ones tell me who can hold their breath?” She finds three. “But I may have picked the wrong ones.”</p>
+<p>“And then it’s all wrong?”</p>
+<p>“That’s why I make a second list. Which lines tell me who comes often?” She lays the two lists next to each other. “If the first has a small mistake, the second makes up for it. And the other way round. It only goes badly if both are far off.”</p>
+<p>They do the sum for the weakest third and for the strongest.</p>
+<p>“The weakest gain a little,” says Gundula. “With the strongest I can’t say.”</p>
+<p>The trumpet player is still under water.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>One day more for everybody</td><td>A small shift in the length of training for all</td></tr>
+<tr><td>The weakest and the strongest</td><td>Low and high steps (quantiles) of the wage ladder</td></tr>
+<tr><td>Forty lines per card</td><td>Many recorded traits per person</td></tr>
+<tr><td>The first and the second list</td><td>Two helper models, one for the outcome and one for the training length</td></tr>
+<tr><td>Each makes up for the other</td><td>The doubly robust score</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The children in the story can be watched before and after. In the data each person has one length of stay and one wage. And the weakest children stay the same children, while the bottom of a wage ladder may be filled by other people after a change.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A training program can raise wages on average and still miss the people it was made for. So one asks what happens to the low, middle and high steps of the wage ladder if everyone stays a little longer. A popular method answers this. It breaks down when there are many facts per person.</p>
+<h3>What they did</h3><p>The authors repair it. A computer picks the facts that matter for wages. It also works out a second correction, based on who stays longer. Small mistakes in one part are then caught by the other. A resampling step gives honest margins of error for all steps at once.</p>
+<h3>What they found</h3><p>In invented data with 500 people and 100 facts, the new method’s margins are about right. The old method fails completely with only 50.</p>
+<h3>Why it matters</h3><p>They apply it to Job Corps, a large US program for disadvantaged young people. More days in the program go with higher wages near the bottom. At the top the result is unclear. When only days in class are counted, this pattern disappears.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The effect at each step is found in three stages. First comes the wage at that step. Then comes how likely people are to earn less. Last comes the average push from a longer stay.</p>
+<p>The selection uses the lasso, a method that keeps few facts and drops the rest.</p>
+<p>Key assumption: among people with the same recorded traits, the length of stay is as good as random. And only a few of the traits really matter.</p>
+<p>The wage results use 347 people, 42 recorded traits and their powers. The authors look at wages and at the logarithm of wages, and at days in the program and days in class.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect on a wage step = − (change in the share earning less than this step) ÷ (how crowded the ladder is there)</p>
+<p style="max-width:66ch;margin-bottom:24px">UQPE(τ) = − θ(τ) / f<sub>Y</sub>(q<sub>τ</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>The step of the ladder; 0.2 means one fifth earn less</td><td>The weakest fifth</td></tr>
+<tr><td>q<sub>τ</sub></td><td>The wage at that step</td><td>The time they manage</td></tr>
+<tr><td>θ(τ)</td><td>How the share below this wage changes if all stay longer</td><td>Fewer children who give up early</td></tr>
+<tr><td>f<sub>Y</sub></td><td>How many people earn about this wage</td><td>How many children have about this time</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is θ(τ). If it is negative, fewer people are left below this wage, and the step moves up.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: effects along the whole wage ladder can be estimated with many facts per person, and the margins of error can be trusted.</li>
+<li>One more day in the program goes with an hourly wage about 0.12 cents higher at the lowest step studied (one fifth from the bottom). For 100 days that would be 12 cents.</li>
+<li>At the step one fifth from the top the estimate is larger, 0.46 cents a day. But it is so uncertain that zero can’t be ruled out.</li>
+<li>With days in class in place of days in the program, no single step shows a clear effect. A joint test still says that the effect is not zero everywhere.</li>
+<li>The authors conclude that the gain may come from other parts of the program than the lessons.</li>
+<li>In invented data with 50 facts, the old method’s ranges for the whole ladder never held the truth. The new ones, with 100 facts, held it in about 95 percent of cases.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs extra assumptions that the older one does not.</li>
+<li>It says how each step of the ladder moves, not how single people move.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>How long people stayed was not decided by a lottery. Those who stay may be more determined, and the 42 traits may not capture this.</li>
+<li>Only 347 people have complete data, out of more than 14,000 who were interviewed. They may not be typical.</li>
+<li>With the logarithm of wages, only the lowest of the four steps is clearly above zero. So the finding for low earners rests mainly on that step.</li>
+<li>We read the arXiv version of February 2022. We did not check the online supplement. No JEL codes are printed there, so the codes are our suggestion.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A step of the ladder, such as the wage that one fifth of people stay below.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would happen if something were different.</dd>
+<dt style="font-weight:600">High-dimensional data</dt><dd style="margin:0 0 18px">Many facts per person compared with the number of people.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that keeps only the facts that matter most.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Still right if one of two helper models is wrong.</dd>
+<dt style="font-weight:600">Confidence band</dt><dd style="margin:0 0 18px">A range meant to hold the whole curve, not one point.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Measuring chance by reshuffling or reweighting the data many times.</dd>
+<dt style="font-weight:600">Job Corps</dt><dd style="margin:0 0 18px">A US program with job training for disadvantaged young people.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Sasaki, Y., Ura, T., & Zhang, Y. (2022). Unconditional quantile regression with high-dimensional data. Quantitative Economics, 13(3), 955–978. https://doi.org/10.3982/qe1896</div>
+<div class="cite" data-cite="bib">@article{sasaki2022unconditional,
+  author  = {Sasaki, Yuya and Ura, Takuya and Zhang, Yichong},
+  title   = {Unconditional Quantile Regression with High-Dimensional Data},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {3},
+  pages   = {955--978},
+  doi     = {10.3982/qe1896}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1896" style="overflow-wrap:anywhere">10.3982/qe1896</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did earlier youth programs pay off?</p><a href="../TA-0038/"><b>The Lifetime Impacts of the New Deal’s Youth Employment Program</b></a><p style="font-size:17px;margin-top:4px">Work camps of the 1930s, followed over a lifetime. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What about the most extreme cases?</p><a href="../TA-0514/"><b>Inference for Extremal Conditional Quantile Models, with an Application to Market and Birthweight Risks</b></a><p style="font-size:17px;margin-top:4px">At the very ends, honest margins need another method. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
