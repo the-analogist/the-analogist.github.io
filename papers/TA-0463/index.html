@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the Completeness of Economic Models | The Analogist</title>
+<meta name="description" content="How good is a theory? Counting its errors is not enough. One must also know how good anyone could be with the same information.">
+<meta property="og:title" content="Measuring the Completeness of Economic Models | The Analogist">
+<meta property="og:description" content="How good is a theory? Counting its errors is not enough. One must also know how good anyone could be with the same information.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, Three sets of experiments on risk, games and chance, checked with a simple computer method</p><h1>Measuring the Completeness of Economic Models</h1><p>Drew Fudenberg, Jon Kleinberg, Annie Liang and Sendhil Mullainathan. <i>Journal of Political Economy</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1086/718371" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0463</p></div></section>
+<section class="line1">In one line: how good is a theory? Counting its errors is not enough. One must also know how good anyone could be with the same information.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twenty coats</h2>
+<p>The opera was over, and twenty people were pushing toward the cloakroom. Tilda had a game: before they showed their ticket, she guessed the coat.</p>
+<p>“Seven right,” she said afterward, disappointed. “I thought my rule was good. Short people, short coats. Red scarf, red lining.”</p>
+<p>Old Osvald had stood at this counter for thirty years. He kept a thick notebook of who had worn what. “With all that in my head, I get eight.”</p>
+<p>“Only eight?”</p>
+<p>“You can’t get more out of a face and a scarf. People buy the strangest coats.” He hung up the last hanger. “And with your eyes shut?”</p>
+<p>“One, perhaps.”</p>
+<p>“Then there were seven to be gained, and you got six of them. That’s a very good rule.”</p>
+<p>Tilda brightened. “So I don’t need to improve it?”</p>
+<p>“Not the rule,” said Osvald. “If you want more, you have to look at something else.” He bent over the counter. “Shoes, for instance.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tilda’s rule</td><td>An economic model</td></tr>
+<tr><td>One with your eyes shut</td><td>A naive guess</td></tr>
+<tr><td>Eight from the thick notebook</td><td>The best that is possible with these features</td></tr>
+<tr><td>Six out of seven</td><td>Completeness</td></tr>
+<tr><td>Strange coats</td><td>Chance that nobody can predict</td></tr>
+<tr><td>The shoes</td><td>New information</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Osvald’s notebook holds thirty years. The method needs many cases of the same kind as well. If almost every case is different, there is no such notebook.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A model that predicts people’s behavior always makes mistakes. Are they due to a poor model, or is more simply impossible with the information at hand?</p>
+<h3>What they did</h3><p>Fudenberg, Kleinberg, Liang and Mullainathan propose a measure. They compare a model with a blind guess and with the best possible prediction. For the best prediction they look up what people did in exactly the same situation. The share of the possible gain that a model reaches is its completeness.</p>
+<h3>What they found</h3><p>The results differ widely. A well-known model of risk reaches 95%. A model of first moves in games reaches about 68%. Models of how people imagine chance reach only 14%, although their error looks small.</p>
+<h3>Why it matters</h3><p>So one knows where to search. If a model is nearly complete, only new information helps. If it is far from complete, there are patterns nobody has described yet.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are three sets of data: 8,906 valuations of lotteries, 23,137 first moves in 486 games, and 21,975 made-up series of eight coin flips.</p>
+<p>Each model learns from nine tenths of the data and is tested on the last tenth. This is done ten times.</p>
+<p>The best possible prediction comes from a simple table: for each situation it holds the average or most common answer of other people.</p>
+<p>As a check the authors use another method from machine learning. The table does slightly better.</p>
+<p>The key assumption: there are enough answers for each situation. Then the table is close to the best that anyone can do.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">completeness = (error of a blind guess − error of the model) ÷ (error of a blind guess − smallest possible error)</p>
+<p style="max-width:66ch;margin-bottom:24px">(E<sub>naive</sub> − E<sub>model</sub>) / (E<sub>naive</sub> − E<sub>best</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>E<sub>naive</sub></td><td>Error of a simple guess</td><td>Eyes shut: one coat right</td></tr>
+<tr><td>E<sub>model</sub></td><td>Error of the model</td><td>Tilda: seven right</td></tr>
+<tr><td>E<sub>best</sub></td><td>Error that remains even with the best rule</td><td>Osvald: eight right</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the smallest possible error. For the lotteries it is 65.58. The best model has 67.38 and a simple guess 103.81. So hardly anything is left to gain.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px">Completeness of the best model in each area, in percent. The bars begin at zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">Value of lotteries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:95%"></i><span>95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First moves in games</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>68</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Made-up coin flips</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>14</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the same size of error can mean a nearly perfect model in one area and a poor one in another.</li>
+<li>For lotteries, Cumulative Prospect Theory reaches 95% and Expected Utility only 11%.</li>
+<li>In two groups of games the model errs in 49% and 44% of cases. Yet its completeness is almost equal, at 68% and 67%.</li>
+<li>In games with one especially obvious move, the model reaches 97%.</li>
+<li>For coin flips the error falls only from 0.25 to 0.2492. The best possible is 0.2441, so much is still unexplained.</li>
+<li>The number of heads so far alone gives 59% of the possible gain, far more than the known models.</li>
+<li>If people are first sorted into three types, the lottery model stays nearly complete and predicts better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Completeness belongs to one set of data. With other lotteries or games it could be different.</li>
+<li>With few data or many different situations the table does not work, and other methods are needed.</li>
+<li>A very flexible model may be complete simply because it can fit almost anything.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Most answers come from students in Zurich and from paid online workers.</li>
+<li>A complete model predicts well. It need not explain why people act that way.</li>
+<li>We read the October 2019 version on arXiv. Its introduction gives 24% where its table shows 14%, and we use the table. The published version may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Completeness</dt><dd style="margin:0 0 18px">The share of the possible gain in prediction that a model reaches.</dd>
+<dt style="font-weight:600">Irreducible error</dt><dd style="margin:0 0 18px">Mistakes that remain even with the best rule.</dd>
+<dt style="font-weight:600">Feature</dt><dd style="margin:0 0 18px">A piece of information used for a prediction.</dd>
+<dt style="font-weight:600">Cross-validation</dt><dd style="margin:0 0 18px">Testing a model on data it has not seen.</dd>
+<dt style="font-weight:600">Lookup table</dt><dd style="margin:0 0 18px">A list with the usual answer for each situation.</dd>
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">The sure amount that is worth as much to someone as a lottery.</dd>
+<dt style="font-weight:600">Cumulative Prospect Theory</dt><dd style="margin:0 0 18px">A model in which people judge gains and losses differently and bend probabilities.</dd>
+<dt style="font-weight:600">Level-k thinking</dt><dd style="margin:0 0 18px">A model in which players think a limited number of steps ahead.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fudenberg, D., Kleinberg, J., Liang, A., & Mullainathan, S. (2022). Measuring the completeness of economic models. Journal of Political Economy, 130(4), 956–990. https://doi.org/10.1086/718371</div>
+<div class="cite" data-cite="bib">@article{fudenberg2022measuring,
+  author  = {Fudenberg, Drew and Kleinberg, Jon and Liang, Annie and Mullainathan, Sendhil},
+  title   = {Measuring the Completeness of Economic Models},
+  journal = {Journal of Political Economy},
+  volume  = {130},
+  number  = {4},
+  pages   = {956--990},
+  year    = {2022},
+  doi     = {10.1086/718371}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1086/718371" style="overflow-wrap:anywhere">10.1086/718371</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer find where a theory fails?</p><a href="../TA-0322/"><b>From Predictive Algorithms to the Automatic Generation of Anomalies</b></a><p style="font-size:17px;margin-top:4px">It searches for cases that a model gets wrong. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people see patterns in pure chance?</p><a href="../TA-0303/"><b>Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers</b></a><p style="font-size:17px;margin-top:4px">It looks again at a famous claim about lucky streaks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
