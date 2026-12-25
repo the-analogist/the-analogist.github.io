@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ℓ2-Relaxation | The Analogist</title>
+<meta name="description" content="Many experts give a forecast. Whom should you trust, and how much? Weights learned from old mistakes often do worse than a plain average. This paper finds a middle way: stay close to equal weights, but let clear lessons from the past count.">
+<meta property="og:title" content="ℓ2-Relaxation | The Analogist">
+<meta property="og:description" content="Many experts give a forecast. Whom should you trust, and how much? Weights learned from old mistakes often do worse than a plain average. This paper finds a middle way: stay close to equal weights, but let clear lessons from the past count.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory, simulations and forecasts for films, prices and shares</p><h1>ℓ2-Relaxation: With Applications to Forecast Combination and Portfolio Analysis</h1><p>Zhentao Shi, Liangjun Su and Tian Xie. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2010.09477" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0784</p></div></section>
+<section class="line1">In one line: many experts give a forecast. Whom should you trust, and how much? Weights learned from old mistakes often do worse than a plain average. This paper finds a middle way: stay close to equal weights, but let clear lessons from the past count.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>When does the ice go?</h2>
+<p>Every March the village bet on the day the ice on the lake would break. Seven people gave a date.</p>
+<p>“We take the average,” said Bram. “As always.”</p>
+<p>“Five of them listen to the same radio man,” said Ottilie. “That’s one opinion counted five times. Only Gesine watches the beavers, and only Tilman drills holes.”</p>
+<p>“Then let’s use the old lists and calculate the best weights.”</p>
+<p>Ottilie did. It took her all evening. “Gesine counts triple. Tilman counts double. And one of the radio people counts minus one.”</p>
+<p>“Minus one?”</p>
+<p>“That fits the last eight winters perfectly.”</p>
+<p>Bram laughed. “And next winter it’ll be nonsense.”</p>
+<p>“So the average is too simple, and this is too clever.” She rubbed out the numbers. “Let’s start with equal weights. We only move away from them where the lists push hard. A small mismatch we let pass.”</p>
+<p>She began again. The five radio people ended up with nearly the same small share each. Nobody had told her sums that they belonged together. Gesine and Tilman got more.</p>
+<p>“And how much mismatch do we let pass?” asked Bram.</p>
+<p>“We cover up two winters and see which answer would have done best.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The seven people</td><td>Forecast models, or shares in a portfolio</td></tr>
+<tr><td>The five radio listeners</td><td>A group whose errors move together</td></tr>
+<tr><td>The weights with minus one</td><td>Weights fitted too closely to the past</td></tr>
+<tr><td>Letting a small mismatch pass</td><td>The relaxation in the method’s name</td></tr>
+<tr><td>Covering two winters</td><td>Cross-validation, to choose how much to relax</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Seven people and eight winters keep the story small. The method is made for many forecasters and little past data, where weights fitted to the past go most wrong.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When many forecasts exist, it pays to combine them. In theory one can calculate the best weights from past errors. In practice a plain average often wins, because calculated weights chase accidents of the past.</p>
+<h3>What they did</h3><p>Zhentao Shi, Liangjun Su and Tian Xie offer a middle way. Their method looks for weights that are as even as possible, but it must come close to the rules for the best weights. How close is set by one dial. At one end you get the classic weights, at the other the plain average.</p>
+<h3>What they found</h3><p>If forecasters fall into groups that err together, the method gives nearly equal weights inside each group. Nobody has to say who belongs to which group.</p>
+<h3>Why it matters</h3><p>For film earnings, the error was 14% to 31% lower than with the best earlier averaging method. For inflation two years ahead, it was 27% to 40% lower than with a plain average. It also did well with share portfolios.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The computer minimizes the sum of the squared weights. This keeps them even. The weights must add up to one, and the rules for the best weights may be missed by no more than a small tolerance.</p>
+<p>The tolerance is chosen by testing: part of the old data is covered, and the value that would have forecast it best wins.</p>
+<p>The key assumption is that errors have a group pattern: inside a group they move together about equally. Then theory shows that the weights come close to the ideal ones, even with more forecasters than past periods.</p>
+<p>Three real cases test it. The first uses 94 Hollywood films. The second uses the European Central Bank’s survey of forecasters from 1999 to 2018. The third uses 100 US stock portfolios from 2001 to 2020. In simulations, only an ideal method that knows the groups does better.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">make the weights as even as possible, while missing the best-weight rules by at most τ</p>
+<p style="max-width:66ch;margin-bottom:24px">min ½‖w‖² subject to Σ w<sub>i</sub> = 1 and ‖Σ̂w + γ‖<sub>∞</sub> ≤ τ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w<sub>i</sub></td><td>The weight of forecaster i</td><td>How much Gesine’s date counts</td></tr>
+<tr><td>Σ̂</td><td>How the past errors move together</td><td>The old lists</td></tr>
+<tr><td>τ</td><td>How much mismatch is allowed</td><td>What Ottilie lets pass</td></tr>
+<tr><td>γ</td><td>A helper number that makes the rules fit together</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 0.60 to 0.73. That is the error for inflation two years ahead, if the plain average is set to 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which weights forecast inflation best?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Error two years ahead, euro area. The plain average is 1. Lower is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">Classic best weights</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plain average</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lasso</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>0.75</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, three versions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>0.60 to 0.73</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: weights that stay as even as a small tolerance allows beat the plain average and the classic weights in most tests.</li>
+<li>For film earnings, the error was 0.863 times that of the best earlier averaging method with 10 test films, and 0.692 times with 40.</li>
+<li>For inflation one year ahead, the error was 0.777 to 0.908 times that of a plain average. The classic weights were about twice as bad as the average.</li>
+<li>With share portfolios, the method gave the best gain for the risk in four of six cases.</li>
+<li>In simulations it came second only to a method that knew the true groups.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There is no full theory for choosing the tolerance. The authors use tests on covered data.</li>
+<li>The method works best when errors have a group pattern.</li>
+<li>Weights can be negative.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Good past results with share portfolios are no promise of future gains, and this page is no investment advice.</li>
+<li>We read the August 2022 arXiv version. Its summary matches the journal’s. We did not read the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Forecast combination</dt><dd style="margin:0 0 18px">Mixing several forecasts into one.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">How much each forecast counts in the mix.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Learning the accidents of the past as if they were rules.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that sets many weights to exactly zero.</dd>
+<dt style="font-weight:600">Cross-validation</dt><dd style="margin:0 0 18px">Covering part of the data to test which setting works best.</dd>
+<dt style="font-weight:600">Sharpe ratio</dt><dd style="margin:0 0 18px">The gain of a portfolio compared with its ups and downs.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how much numbers swing.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Shi, Z., Su, L., & Xie, T. (2025). ℓ2-relaxation: With applications to forecast combination and portfolio analysis. Review of Economics and Statistics, 107(2), 523–538. https://doi.org/10.1162/rest_a_01261</div>
+<div class="cite" data-cite="bib">@article{shi2025l2relaxation,
+  author  = {Shi, Zhentao and Su, Liangjun and Xie, Tian},
+  title   = {$\ell_2$-Relaxation: With Applications to Forecast Combination and Portfolio Analysis},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  volume  = {107},
+  number  = {2},
+  pages   = {523--538},
+  doi     = {10.1162/rest_a_01261}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01261" style="overflow-wrap:anywhere">10.1162/rest_a_01261</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do people mean when they give a forecast?</p><a href="../TA-0776/"><b>Testing Forecast Rationality for Measures of Central Tendency</b></a><p style="font-size:17px;margin-top:4px">They seem to name the most likely number, not the average. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can a computer choose among hundreds of facts?</p><a href="../TA-0372/"><b>Program Evaluation and Causal Inference With High-Dimensional Data</b></a><p style="font-size:17px;margin-top:4px">It chooses them and still gives honest margins of error. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

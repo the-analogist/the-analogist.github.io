@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal Inference in Possibly Nonlinear Factor Models | The Analogist</title>
+<meta name="description" content="Firms differ in things nobody can measure, such as how well they are led. But these things leave many blurry traces. This paper uses hundreds of traces to find true look-alikes and then compares them.">
+<meta property="og:title" content="Causal Inference in Possibly Nonlinear Factor Models | The Analogist">
+<meta property="og:description" content="Firms differ in things nobody can measure, such as how well they are led. But these things leave many blurry traces. This paper uses hundreds of traces to find true look-alikes and then compares them.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory, simulations and stock prices of 583 financial firms</p><h1>Causal Inference in Possibly Nonlinear Factor Models</h1><p>Yingjie Feng. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2008.13651" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0782</p></div></section>
+<section class="line1">In one line: firms differ in things nobody can measure, such as how well they are led. But these things leave many blurry traces. This paper uses hundreds of traces to find true look-alikes and then compares them.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Sled dogs and the new harness</h2>
+<p>Six of the forty sled dogs had been given the new harness. They were faster than the rest.</p>
+<p>“So we order thirty-four more,” said Tarjei.</p>
+<p>Maren kept feeding. “Who chose the six?”</p>
+<p>“The drivers.”</p>
+<p>“Then they chose the keen ones. Those would be faster in a rope.”</p>
+<p>“You can’t measure keen.”</p>
+<p>“No. But it shows.” Maren took down the kennel book. Every day of the winter had a line for each dog: how fast, how much it ate, how it slept. “One line says little. A dog can have a sore paw. But two hundred lines?”</p>
+<p>They took Flint, who had the harness. In the lines up to January they looked for dogs that had run most like Flint, day after day. They found five.</p>
+<p>“Now the lines from February on,” said Maren. “What goes up and down in all six at once? That’s the keen part. The rest is sore paws.”</p>
+<p>“Why not use the same lines for both?”</p>
+<p>“Because then we’d pick dogs that had their sore paws on the same day as Flint.”</p>
+<p>Tarjei compared Flint with the five. The gap was still there, but it was much smaller.</p>
+<p>“Order ten,” said Maren.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The dogs</td><td>Firms, people or towns</td></tr>
+<tr><td>The new harness</td><td>The treatment, here a link to a powerful politician</td></tr>
+<tr><td>Being keen</td><td>A hidden trait that nobody measures</td></tr>
+<tr><td>The lines in the kennel book</td><td>Many noisy traces, such as daily stock returns</td></tr>
+<tr><td>The five dogs like Flint</td><td>The nearest neighbors</td></tr>
+<tr><td>Lines before and after January</td><td>The data are split into two halves</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story each dog is compared by eye. The paper turns the shared pattern into numbers and corrects twice for differences: once for who gets the treatment and once for the result.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A fair comparison needs firms or people who are alike before the treatment. Often what matters can’t be seen. There may be hundreds of blurry traces of it, but any single one is mostly noise.</p>
+<h3>What they did</h3><p>Yingjie Feng shows how to use them all, even if the link between trait and trace is bent and unknown. First, look-alikes are found with one half of the traces. Then the pattern they share is drawn from the other half. The noise largely cancels out.</p>
+<h3>What they found</h3><p>An example: in November 2008, Timothy Geithner was named as the next US Treasury Secretary. 22 of 583 financial firms had ties to Geithner. Compared with look-alikes, their shares rose by about 4.9% to 10.7% more over two days.</p>
+<h3>Why it matters</h3><p>In simulations, the method’s 95% ranges held the truth in about 94% to 95% of cases. Known methods reached 82% to 92%.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are daily stock returns of 583 financial firms over 250 days before the news. They stand in for hidden traits such as risk and leadership. Firms with ties to Geithner count as treated.</p>
+<p>For each firm, the nearest neighbors are found with one half of the days. Within this small group, a standard tool pulls out the common pattern from the other half. A bent link looks almost straight when you zoom in, so this works locally.</p>
+<p>The last step combines two corrections. If one of them is a bit off, the other can still save the result.</p>
+<p>The key assumption is that the traces together reveal all hidden traits that matter. Some traces may be useless, and nobody has to know which. The assumption can’t be proved from the data. The author varies the number of neighbors and adds known facts about the firms as a check.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">trace = hidden trait, seen through an unknown lens + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">x<sub>il</sub> = η<sub>l</sub>(α<sub>i</sub>) + u<sub>il</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>il</sub></td><td>Trace l of firm i</td><td>One line in the kennel book</td></tr>
+<tr><td>α<sub>i</sub></td><td>The hidden trait of firm i</td><td>How keen a dog is</td></tr>
+<tr><td>η<sub>l</sub></td><td>The unknown lens of trace l</td><td>How keenness shows on that day</td></tr>
+<tr><td>u<sub>il</sub></td><td>Noise</td><td>A sore paw</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 22 of 583. So few firms had ties to Geithner that the result stays fairly rough.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the 95% range hold the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulations with 500 units and 250 traces. The promise is 95%.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>94% to 95%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Known methods, best case</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>92%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Known methods, worst case</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>82%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: many blurry traces together can stand in for a hidden trait, even if the link between them is unknown and bent.</li>
+<li>Firms with ties to Geithner gained more in the two days after the news. The estimates run from 4.9% to 10.7%, depending on the details.</li>
+<li>When known facts about the firms are added, the gain falls from 10.5% to 4.9% in one version. The smaller number is quite uncertain, with a standard error of 2.7 points.</li>
+<li>An earlier study of the same event found about 6% for its main sample. For that sample, the new method gives 7.4% to 8.7%.</li>
+<li>In simulations the typical error was about 0.10. For the other methods it was 0.15 to 0.20.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The traces must together reveal every hidden trait that matters. This can’t be tested directly.</li>
+<li>The method needs many traces and enough similar units.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only 22 firms were treated, so a few of them can move the result.</li>
+<li>A jump in share prices shows what investors expected. It doesn’t show that any firm received a favor.</li>
+<li>We read the September 2026 arXiv version. Its summary matches the journal’s. We did not read the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Latent confounder</dt><dd style="margin:0 0 18px">A hidden trait that affects both the treatment and the result.</dd>
+<dt style="font-weight:600">Proxy</dt><dd style="margin:0 0 18px">A measurable trace of something that can’t be seen.</dd>
+<dt style="font-weight:600">Factor model</dt><dd style="margin:0 0 18px">A model in which a few hidden traits drive many measurements.</dd>
+<dt style="font-weight:600">Nearest neighbors</dt><dd style="margin:0 0 18px">The units most similar to a given one.</dd>
+<dt style="font-weight:600">Principal component analysis</dt><dd style="margin:0 0 18px">A tool that finds the common pattern in many columns of data.</dd>
+<dt style="font-weight:600">Doubly robust</dt><dd style="margin:0 0 18px">Still right if one of two corrections is wrong.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should hold the truth with a promised rate.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Feng, Y. (2026). Causal inference in possibly nonlinear factor models. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1903</div>
+<div class="cite" data-cite="bib">@article{feng2026causal,
+  author  = {Feng, Yingjie},
+  title   = {Causal Inference in Possibly Nonlinear Factor Models},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1903}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1903" style="overflow-wrap:anywhere">10.1162/rest.a.1903</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How strong would a missing trait have to be?</p><a href="../TA-0770/"><b>Long Story Short: Omitted Variable Bias in Causal Machine Learning</b></a><p style="font-size:17px;margin-top:4px">It gives a simple answer to that question. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why not let the computer pick a few background facts?</p><a href="../TA-0769/"><b>Omitted Variable Bias of Lasso-Based Inference Methods: A Finite Sample Analysis</b></a><p style="font-size:17px;margin-top:4px">It may drop the middling ones, and these can add up. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

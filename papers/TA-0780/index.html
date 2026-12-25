@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty Quantification in Synthetic Controls with Staggered Treatment Adoption | The Analogist</title>
+<meta name="description" content="What would a country’s income have been without a reform? Nobody can see it, so researchers mix other countries to imitate it. This paper says how far off such a guess may be. Most effects of opening the economy in Africa then disappear in the fog.">
+<meta property="og:title" content="Uncertainty Quantification in Synthetic Controls with Staggered Treatment Adoption | The Analogist">
+<meta property="og:description" content="What would a country’s income have been without a reform? Nobody can see it, so researchers mix other countries to imitate it. This paper says how far off such a guess may be. Most effects of opening the economy in Africa then disappear in the fog.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory and data on 16 countries, 1963 to 2000</p><h1>Uncertainty Quantification in Synthetic Controls with Staggered Treatment Adoption</h1><p>Matias D. Cattaneo, Yingjie Feng, Filippo Palomba and Rocío Titiunik. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2210.05026" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0780</p></div></section>
+<section class="line1">In one line: what would a country’s income have been without a reform? Nobody can see it, so researchers mix other countries to imitate it. This paper says how far off such a guess may be. Most effects of opening the economy in Africa then disappear in the fog.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The zither school with the new hall</h2>
+<p>Three years after the new hall was built, the zither school had 74 pupils.</p>
+<p>“Without the hall it would be 60,” said Quirin. “I worked it out. We always moved like the flute school and the choir school mixed together. So the hall brought us 14.”</p>
+<p>Swantje pulled the old lists toward her. “Always? Show me the years before the hall.”</p>
+<p>Quirin showed her. In one year the mixture was five too high. In another it was four too low.</p>
+<p>“So your recipe wobbles,” said Swantje. “How many old years did you mix it from?”</p>
+<p>“Nine.”</p>
+<p>“With nine years you could have found a slightly different recipe, too.” She drew a gray strip around the 60. “That’s for the recipe.”</p>
+<p>“Fine.”</p>
+<p>“And since then? The flute teacher had twins. The choir went on tour. Things like that happen to us as well, hall or no hall.” She drew a second strip around the first. “That’s for surprises.”</p>
+<p>Now the strip reached from 49 to 71.</p>
+<p>“74 is still outside,” said Quirin.</p>
+<p>“This year, yes,” said Swantje. “Last year you had 68.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The zither school</td><td>A country that opens its economy</td></tr>
+<tr><td>The new hall</td><td>The reform</td></tr>
+<tr><td>The mixture of two schools</td><td>The synthetic control</td></tr>
+<tr><td>The first gray strip</td><td>Doubt about the weights</td></tr>
+<tr><td>The second gray strip</td><td>Surprises after the reform</td></tr>
+<tr><td>74 outside the strip</td><td>An effect that chance can hardly explain</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Swantje draws her strips by eye. The paper computes them so that they hold with a promised probability, even with few years of data. It also handles many countries that start in different years.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To judge a reform in one country, researchers build a stand-in: a weighted mix of countries without the reform. The gap between the two is the effect. But the stand-in is a guess, and most studies say little about how unsure it is.</p>
+<h3>What they did</h3><p>Matias Cattaneo, Yingjie Feng, Filippo Palomba and Rocío Titiunik work out honest ranges for this guess. They cover several countries that start in different years, and effects averaged over years or over countries.</p>
+<h3>What they found</h3><p>They look again at 16 countries in Sub-Saharan Africa that opened their economies. In 13 of them the average effect on income per person over five years can’t be told apart from zero. Botswana, Guinea and Mauritius look better, but the result changes with other choices.</p>
+<h3>Why it matters</h3><p>Averaging over all countries makes the ranges narrower. An effect then shows up after two years, but it isn’t stable either. The methods come as free software.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data give income per person for the years 1963 to 2000. For each country that opened, the weights are chosen so that the mix follows it closely before the reform.</p>
+<p>Two kinds of error are measured. The first comes from the weights, which are learned from a limited number of years. The second comes from surprises after the reform. Each gets its own margin, and the two are added.</p>
+<p>The key assumption is that the link between the countries stays the same after the start, apart from the reform. No country may be touched by another country’s reform or react before its own.</p>
+<p>As a check, the authors match on investment as well as income, and they change how the weights are chosen. The good results for Botswana, Guinea and Mauritius don’t survive all of this.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error of the guess = error from the weights + surprise after the reform</p>
+<p style="max-width:66ch;margin-bottom:24px">τ̂ − τ = in-sample error + out-of-sample error (our short form)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ̂</td><td>The estimated effect</td><td>The 14 extra pupils</td></tr>
+<tr><td>τ</td><td>The true effect, which nobody sees</td><td>What the hall really did</td></tr>
+<tr><td>In-sample error</td><td>Doubt about the weights</td><td>The first gray strip</td></tr>
+<tr><td>Out-of-sample error</td><td>Surprises after the start</td><td>The second gray strip</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 13 of 16. For so many countries, the 90% range of the average effect over five years includes zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a guess from a synthetic control needs two margins, one for the weights and one for later surprises. Together they give a range that holds in small samples.</li>
+<li>In 13 of 16 African countries, the average effect of opening the economy over five years can’t be told apart from zero.</li>
+<li>In Botswana, Guinea and Mauritius income lies above the range after some years. This doesn’t hold when investment is matched too, or when weights are chosen in another way.</li>
+<li>Averaged over all countries, there is an effect after two years. It also depends on what is matched.</li>
+<li>For the group that opened before 1987, the effect looks positive, but the stand-ins fit poorly.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The ranges are cautious, so they can be wider than needed.</li>
+<li>The method can’t check whether other countries felt the reform too.</li>
+<li>For Botswana the mix fits badly even before the reform.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>On Botswana the paper isn’t quite of one voice. One passage says that its effect can’t be told apart from zero, another counts it among the three better cases.</li>
+<li>“Can’t be told apart from zero” is not proof that opening did nothing.</li>
+<li>We read the February 2025 arXiv version, not its long appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Synthetic control</dt><dd style="margin:0 0 18px">A weighted mix of places that imitates another place.</dd>
+<dt style="font-weight:600">Prediction interval</dt><dd style="margin:0 0 18px">A range that should contain an unseen value with a given probability.</dd>
+<dt style="font-weight:600">Staggered adoption</dt><dd style="margin:0 0 18px">Different places start a reform in different years.</dd>
+<dt style="font-weight:600">Economic liberalization</dt><dd style="margin:0 0 18px">Opening an economy to trade and markets.</dd>
+<dt style="font-weight:600">GDP per capita</dt><dd style="margin:0 0 18px">What a country produces in a year, divided by its people.</dd>
+<dt style="font-weight:600">Weights</dt><dd style="margin:0 0 18px">How much each country counts in the mix.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect that reaches places without the reform.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cattaneo, M. D., Feng, Y., Palomba, F., & Titiunik, R. (2025). Uncertainty quantification in synthetic controls with staggered treatment adoption. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest_a_01588</div>
+<div class="cite" data-cite="bib">@article{cattaneo2025uncertainty,
+  author  = {Cattaneo, Matias D. and Feng, Yingjie and Palomba, Filippo and Titiunik, Roc{\'i}o},
+  title   = {Uncertainty Quantification in Synthetic Controls with Staggered Treatment Adoption},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest_a_01588}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01588" style="overflow-wrap:anywhere">10.1162/rest_a_01588</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if you look at several results at once?</p><a href="../TA-0750/"><b>Using Multiple Outcomes to Improve the Synthetic Control Method</b></a><p style="font-size:17px;margin-top:4px">One mix for all results is safer than a new mix for each. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the place for a trial be chosen well from the start?</p><a href="../TA-0773/"><b>Synthetic Controls for Experimental Design</b></a><p style="font-size:17px;margin-top:4px">Choose places that, mixed together, look like the whole. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
