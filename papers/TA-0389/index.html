@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Inference in a Class of Regression Models | The Analogist</title>
+<meta name="description" content="How narrow can an honest margin of error be? It depends on how sharply a curve may bend where nobody has measured. Many methods read this off the data. The paper shows that this cannot work: one gains almost nothing, or the margin is no longer honest.">
+<meta property="og:title" content="Optimal Inference in a Class of Regression Models | The Analogist">
+<meta property="og:description" content="How narrow can an honest margin of error be? It depends on how sharply a curve may bend where nobody has measured. Many methods read this off the data. The paper shows that this cannot work: one gains almost nothing, or the margin is no longer honest.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, Mathematical proof, computer trials, and 6,558 elections to the US House of Representatives, 1946 to 1998</p><h1>Optimal Inference in a Class of Regression Models</h1><p>Timothy B. Armstrong and Michal Kolesár. <i>Econometrica</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta14434" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0389</p></div></section>
+<section class="line1">In one line: how narrow can an honest margin of error be? It depends on how sharply a curve may bend where nobody has measured. Many methods read this off the data. The paper shows that this cannot work: one gains almost nothing, or the margin is no longer honest.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The post under the houseboat</h2>
+<p>Jonna builds jetties. For the last post she needed the depth at one spot, and over that spot lay a houseboat whose owner was in Portugal.</p>
+<p>So she measured around it. Three meters on this side, three on that. Farther out, also about three.</p>
+<p>“Then it is three,” said Piet, her apprentice. “Look how even it is. We cut it at three and a little.”</p>
+<p>“Even where we measured,” said Jonna.</p>
+<p>“But it tells you what kind of lake it is.”</p>
+<p>“It tells you what it is like beside the boat.”</p>
+<p>She leafed through the old survey. Nowhere in this lake did the ground fall by more than one in four. The nearest sounding was two meters from the spot. So there could be half a meter more under the boat, and no line on earth would have shown it to them.</p>
+<p>She added half a meter, and a hand’s width for the shaky plumb line.</p>
+<p>“And if it is even after all?” asked Piet.</p>
+<p>“Then we saw a bit off.”</p>
+<p>In May the houseboat moved. They sawed a bit off. Piet kept the piece and used it as a doorstop.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The spot under the houseboat</td><td>The point where one wants an effect</td></tr>
+<tr><td>Soundings beside it</td><td>Data near the point</td></tr>
+<tr><td>The shaky plumb line</td><td>Chance error</td></tr>
+<tr><td>One in four, from the old survey</td><td>A limit on how sharply the curve may bend</td></tr>
+<tr><td>“Look how even it is”</td><td>Reading that limit off the data</td></tr>
+<tr><td>Half a meter more</td><td>Room for the largest possible bias</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the lake, the survey sets the limit. In research there is often no survey. The authors advise trying several limits and showing how the result changes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many studies want to know a curve at one point. An example is a rule with a cutoff: what happens right at the line? There are few data exactly there, so one uses data close by. That brings an error which depends on how strongly the curve bends.</p>
+<h3>What they did</h3><p>Armstrong and Kolesár ask for the narrowest margin of error that keeps its promise for every curve within a stated limit. They solve this exactly for a wide class of problems.</p>
+<h3>What they found</h3><p>The best margin adds up chance and the largest possible bias. It is nearly as narrow as one that bets on a smooth curve: in a standard case, that bet would save only about 5%. So nobody can do much better by first estimating from the data how smooth the curve is.</p>
+<h3>Why it matters</h3><p>In elections to the US House, a narrow win by the Democrats brought them about 6 to 7 points more votes next time.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The setting is a regression: outcomes are a curve plus chance errors. The curve is unknown, but it belongs to a stated family, for example all curves that bend no more than a limit C.</p>
+<p>The authors look for the two curves in this family that are hardest to tell apart from the data although they differ most at the point of interest. This pair shows how good any method can be at best.</p>
+<p>The key assumption is that the family is symmetrical: if a curve is allowed, so is its mirror image. With one-sided knowledge, such as “the curve never falls”, better margins may be possible.</p>
+<p>The limit C cannot be learned from the data. One can only find out that some values are too small.</p>
+<p>Computer trials with 500 made-up points each show what happens to common methods that choose their window from the data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">margin of error = standard error × a factor that grows with the largest possible bias</p>
+<p style="max-width:66ch;margin-bottom:24px">L̂ ± cv<sub>α</sub>( bias / sd ) × sd</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L̂</td><td>Estimate at the point</td><td>A jump of 6 to 7 points</td></tr>
+<tr><td>sd</td><td>Chance error of the estimate</td><td>Shaky plumb line</td></tr>
+<tr><td>bias</td><td>Largest possible systematic error</td><td>Half a meter, set by the limit C</td></tr>
+<tr><td>cv<sub>α</sub></td><td>Factor for 95% certainty</td><td>1.960 without bias</td></tr>
+<tr><td>C</td><td>How strongly the curve may bend</td><td>Chosen beforehand</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is bias divided by sd. At 0 the factor is the familiar 1.960. At 0.5 it is 2.181, and at 1 it is 2.646. So some bias does little harm if one admits it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the 95% range hold the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computer trial, shape 1, moderate bending. It should be 95%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Window chosen from the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10.1%"></i><span>10.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The same, with bias correction</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64.4%"></i><span>64.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">What was promised</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:95%"></i><span>95%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a fixed margin that allows for the worst case is close to the best possible, even if the curve is in fact smooth.</li>
+<li>For the value of a curve at a point with limited slope, it is 95.6% as good as a margin made for a flat curve. For one-sided ranges it is 95.2%.</li>
+<li>So one cannot avoid stating beforehand how strongly the curve may bend.</li>
+<li>In computer trials, one common method held the truth in only 10.1% of cases instead of 95%. Another common choice stayed above 90% at moderate bending, but its ranges were longer.</li>
+<li>In the election data, the advantage of holding the seat was between 5.8 and 7.4 points for all but very small limits C.</li>
+<li>The familiar method of fitting straight lines on both sides loses only about 3%, if the margin is computed properly.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The exact results assume normal errors with known spread. For other cases they hold approximately in large samples.</li>
+<li>Someone must choose the limit C. The paper advises showing the results for a range of values.</li>
+<li>With knowledge of the direction, such as a curve that never falls, the conclusion does not apply.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The bad result of 10.1% comes from one made-up shape. In ordinary data, the common methods may do better.</li>
+<li>The election result applies to seats that were won narrowly.</li>
+<li>We read the main text and the section on computer trials in the arXiv version of November 2017, but not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that is meant to hold the true value in, say, 95% of cases.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often it really does.</dd>
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing cases just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Bandwidth</dt><dd style="margin:0 0 18px">How far from the point one still uses data.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">Systematic error, here from using data beside the point.</dd>
+<dt style="font-weight:600">Smoothness</dt><dd style="margin:0 0 18px">How little a curve bends.</dd>
+<dt style="font-weight:600">Minimax</dt><dd style="margin:0 0 18px">Best in the worst case.</dd>
+<dt style="font-weight:600">Adaptive</dt><dd style="margin:0 0 18px">A method that adjusts itself to easy cases.</dd>
+<dt style="font-weight:600">Incumbency advantage</dt><dd style="margin:0 0 18px">The head start of a party that already holds the seat.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Armstrong, T. B., & Kolesár, M. (2018). Optimal inference in a class of regression models. Econometrica, 86(2), 655–683. https://doi.org/10.3982/ecta14434</div>
+<div class="cite" data-cite="bib">@article{armstrong2018optimal,
+  author  = {Armstrong, Timothy B. and Koles{\'a}r, Michal},
+  title   = {Optimal Inference in a Class of Regression Models},
+  journal = {Econometrica},
+  volume  = {86},
+  number  = {2},
+  pages   = {655--683},
+  year    = {2018},
+  doi     = {10.3982/ecta14434}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta14434" style="overflow-wrap:anywhere">10.3982/ecta14434</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the cutoff only makes something more likely?</p><a href="../TA-0314/"><b>Bias-Aware Inference in Fuzzy Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">The same idea for rules that are not strictly followed. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if age is recorded only in whole years?</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">Honest margins when the data are coarse. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
