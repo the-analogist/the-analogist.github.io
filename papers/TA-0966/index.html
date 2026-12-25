@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nonparametric test for diurnal variation in spot correlation processes | The Analogist</title>
+<meta name="description" content="In the morning, each stock goes more its own way. During the day they move together more and more. This paper gives a test for such a daily pattern and finds it in most months. Traders who protect themselves with the whole market can lower their risk by taking it into account.">
+<meta property="og:title" content="A nonparametric test for diurnal variation in spot correlation processes | The Analogist">
+<meta property="og:description" content="In the morning, each stock goes more its own way. During the day they move together more and more. This paper gives a test for such a daily pattern and finds it in most months. Traders who protect themselves with the whole market can lower their risk by taking it into account.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Do stocks move together more closely in the afternoon than in the morning?</p><h1>A nonparametric test for diurnal variation in spot correlation processes</h1><p>Kim Christensen, Ulrich Hounyo, and Zhi Liu. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2408.02757" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0966</p></div></section>
+<section class="line1">In one line: in the morning, each stock goes more its own way. During the day they move together more and more. This paper gives a test for such a daily pattern and finds it in most months. Traders who protect themselves with the whole market can lower their risk by taking it into account.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The geese on the common</h2>
+<p>Emmerich looks after the village geese. There are thirty, and one of them wears a red ribbon.</p>
+<p>“I only watch the one with the ribbon,” he tells his niece Traudl. “Where she goes, the others go.”</p>
+<p>“Always?”</p>
+<p>“Mostly.”</p>
+<p>Early in the morning, Traudl sits on the wall and watches. The goose with the ribbon waddles to the pond. One of the others has found clover and stays. Two are quarreling by the fence. One is standing on one leg and wants nothing.</p>
+<p>“They’re not following her at all.”</p>
+<p>“Wait.”</p>
+<p>At noon it is already better. When the ribbon goes left, most of them go left after a while.</p>
+<p>Then the milk truck honks on the road. All thirty heads go up. All thirty geese run to the pond.</p>
+<p>“Now,” says Emmerich.</p>
+<p>“Because of the truck.”</p>
+<p>“Because of the truck. And because it’s getting late.”</p>
+<p>Toward evening they walk home in one long line, the ribbon in front.</p>
+<p>“So in the morning you have to watch each one,” says Traudl, “and in the evening one is enough.”</p>
+<p>Emmerich has been doing this for forty years. He takes off his cap and scratches his head.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The geese</td><td>Single stocks</td></tr>
+<tr><td>The one with the ribbon</td><td>A fund that follows the whole market</td></tr>
+<tr><td>Clover, quarrel, standing on one leg</td><td>News about single companies</td></tr>
+<tr><td>The milk truck</td><td>A decision by the central bank</td></tr>
+<tr><td>Watching the ribbon only</td><td>Protecting oneself with the market fund</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Geese follow a leader. Stocks do not follow the fund. It is made of the stocks, and they move together because the same news hits them all.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How closely two stocks move together matters for spreading risk. It is known that prices swing more in the morning and evening than at noon. Whether the link between stocks also has a daily rhythm was much less clear.</p>
+<h3>What they did</h3><p>The authors build a test for this. They first remove the swings of each single stock, so that only the link is left. Then they average the link for each time of day over many days. If there were no rhythm, the curve would be flat. The test says whether it is further from flat than chance allows.</p>
+<h3>What they found</h3><p>They use prices for each minute from 2010 to 2023, for 30 large US companies and a fund that follows the market. The link rises almost in a straight line, from morning to close. In a typical case the test finds the rhythm in about two of three months.</p>
+<h3>Why it matters</h3><p>News changes the picture. After decisions by the central bank, stocks suddenly move together more. A company’s own profit report loosens its link in the morning.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The day is cut into three blocks for the test. Very large single price changes are removed.</p>
+<p>To judge what chance allows, the authors draw many random curves with the same amount of noise as in the data.</p>
+<p>Key assumption: the rhythm repeats from day to day, at least on average. The rest of the link must not wander off forever.</p>
+<p>With invented prices they check false alarms and hits, for weak and strong links and for uneven trading times.</p>
+<p>Because 160 months are tested, they use a stricter threshold for each one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">link between two stocks now = its level these days × the factor for this time of day</p>
+<p style="max-width:66ch;margin-bottom:24px">ρ<sub>t</sub> = ρ<sub>sc,t</sub> · k<sub>u,t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ρ<sub>t</sub></td><td>Correlation at this moment</td><td>How closely the geese follow right now</td></tr>
+<tr><td>ρ<sub>sc,t</sub></td><td>Level that changes slowly and by chance</td><td>No match in the story</td></tr>
+<tr><td>k<sub>u,t</sub></td><td>Factor for the time of day</td><td>Morning loose, evening close</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is k<sub>u,t</sub>. If it is 1 all day, there is no rhythm. The straight line fitted by the authors runs from 0.60 at the opening to about 1.40 at the close.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How closely do stocks move together during the day?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Factor for the time of day, read from the paper’s fitted line. 1 is the average of the day.</p>
+<div class="dbar"><span style="flex:0 0 9em">Opening, 9:30</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:43%"></i><span>0.60</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Middle of the day</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Close, 4:00</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.40</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the link between US stocks has a clear daily rhythm. It is weak in the morning and strong in the afternoon.</li>
+<li>Tested against the market fund, the rhythm shows up in 31 to 79 percent of months, depending on the company.</li>
+<li>For pairs of single companies the test finds it less often, but still far more often than chance.</li>
+<li>The link jumps at 10 in the morning and around 2 in the afternoon, when economic news and central bank decisions come out.</li>
+<li>Someone who owns a stock and bets against the market for protection can cut the remaining risk by almost 18 percent.</li>
+<li>With invented data for one month, the test raises a false alarm in 2 percent of cases, where 1 is the target. It finds a strong rhythm in 99 percent.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With a weak link between two stocks or very few days, the test often misses the rhythm.</li>
+<li>The authors use one price per minute. Finer data would contain too much noise from trading itself.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The 18 percent assume that the trader already knows the risk of the next five minutes. In real trading the gain would be smaller.</li>
+<li>The curves for days with news rest on few days and are less certain. The authors say so too.</li>
+<li>The paper describes the rhythm. It does not test what causes it.</li>
+<li>We read the authors’ version of November 2026 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two things move together, from −1 to 1.</dd>
+<dt style="font-weight:600">Diurnal</dt><dd style="margin:0 0 18px">Repeating every day.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly a price swings.</dd>
+<dt style="font-weight:600">Hedge</dt><dd style="margin:0 0 18px">A second bet that makes up for losses on the first.</dd>
+<dt style="font-weight:600">High-frequency data</dt><dd style="margin:0 0 18px">Prices for every minute or second.</dd>
+<dt style="font-weight:600">Exchange-traded fund</dt><dd style="margin:0 0 18px">A basket of stocks that is traded like one stock.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a fixed shape.</dd>
+<dt style="font-weight:600">Null hypothesis</dt><dd style="margin:0 0 18px">The statement being tested, here “no rhythm.”</dd>
+<dt style="font-weight:600">FOMC</dt><dd style="margin:0 0 18px">The committee that sets US interest rates.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Christensen, K., Hounyo, U., & Liu, Z. (2026). A nonparametric test for diurnal variation in spot correlation processes. Quantitative Economics, 17(4), 1143–1202. https://doi.org/10.3982/qe2690</div>
+<div class="cite" data-cite="bib">@article{christensen2026nonparametric,
+  author  = {Christensen, Kim and Hounyo, Ulrich and Liu, Zhi},
+  title   = {A Nonparametric Test for Diurnal Variation in Spot Correlation Processes},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {4},
+  pages   = {1143--1202},
+  doi     = {10.3982/qe2690}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2690" style="overflow-wrap:anywhere">10.3982/qe2690</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one notice a slide in prices while it happens?</p><a href="../TA-0964/"><b>Real-time detection of local no-arbitrage violations</b></a><p style="font-size:17px;margin-top:4px">An alarm for minutes in which prices stop trembling. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do worries jump from bank to bank?</p><a href="../TA-0745/"><b>Asymmetric Network Connectedness of Fears</b></a><p style="font-size:17px;margin-top:4px">Ten large US banks and the fear of swings. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

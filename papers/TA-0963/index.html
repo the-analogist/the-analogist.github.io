@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating local interactions among many agents who observe their neighbors | The Analogist</title>
+<meta name="description" content="Usual models assume that everyone knows the entire network. This paper lets people see only their neighbors and guess the rest by assuming that others think as they do. This makes the influence measurable, even if the researcher sees only part of the network. In Colombia, towns with well-staffed neighbors hire more public employees themselves.">
+<meta property="og:title" content="Estimating local interactions among many agents who observe their neighbors | The Analogist">
+<meta property="og:description" content="Usual models assume that everyone knows the entire network. This paper lets people see only their neighbors and guess the rest by assuming that others think as they do. This makes the influence measurable, even if the researcher sees only part of the network. In Colombia, towns with well-staffed neighbors hire more public employees themselves.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do neighbors influence each other if nobody sees the whole network?</p><h1>Estimating local interactions among many agents who observe their neighbors</h1><p>Nathan Canen, Jacob Schwartz, and Kyungchul Song. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1704.02999" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0963</p></div></section>
+<section class="line1">In one line: usual models assume that everyone knows the entire network. This paper lets people see only their neighbors and guess the rest by assuming that others think as they do. This makes the influence measurable, even if the researcher sees only part of the network. In Colombia, towns with well-staffed neighbors hire more public employees themselves.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Lights in Lime Tree Lane</h2>
+<p>In December, every family in Lime Tree Lane lights up its windows. Dietlinde stands on the sidewalk with a box of candles and calculates.</p>
+<p>“How many are you putting up?” asks Eckbert, her husband.</p>
+<p>“That depends on the Hubers and on Waltraud. Next to a bright house ours looks sad.”</p>
+<p>“And what are they putting up?”</p>
+<p>“I can see their boxes. The Hubers have bought a lot.”</p>
+<p>“But the Hubers look at the people next door too. And those look at the ones on the corner.”</p>
+<p>Dietlinde peers down the lane. It bends behind the bakery. She has never known who lives at the far end.</p>
+<p>“I can’t think through the whole lane.”</p>
+<p>“So?”</p>
+<p>“So I assume the Hubers think the way I do. They care about their own box first, and about the boxes next door. That will do.”</p>
+<p>She takes out nine candles, then two more because of the Hubers.</p>
+<p>“And if someone at the far end puts up a hundred?”</p>
+<p>“Then I’ll hear about it in spring.”</p>
+<p>Across the lane, Mr. Huber is holding a candle and looking at Dietlinde’s window.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The families</td><td>Towns, or any people who influence each other</td></tr>
+<tr><td>The boxes next door</td><td>What one knows about one’s neighbors</td></tr>
+<tr><td>“They think the way I do”</td><td>Belief projection</td></tr>
+<tr><td>Two more candles because of the Hubers</td><td>The influence of neighbors</td></tr>
+<tr><td>The bend in the lane</td><td>The part of the network one does not see</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The real best guess has one more turn. Dietlinde’s own box also affects the Hubers, and that comes back to her. The paper’s formula includes this echo.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People adapt to those around them. To measure this, economists often model a game in which everyone correctly expects what everyone else does. In a large network this demands far too much. The researcher would also need data on all players, but often has only some.</p>
+<h3>What they did</h3><p>The authors choose simpler people. Each one sees part of what drives the neighbors. About the rest, each assumes that neighbors weigh others as they do themselves. From this follows one clear formula for what everybody does.</p>
+<h3>What they found</h3><p>In the formula, only people close to each other in the network act alike. So a researcher can measure the influence with a sample of players. It need not even be known exactly how the sample was drawn. If the influence is not too strong, the results are close to those of the usual model.</p>
+<h3>Why it matters</h3><p>The authors apply it to about 1,000 towns in Colombia. Towns hire more public employees if their neighbors do.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The strength of influence is tested value by value. All values that fit the data form the range that is reported.</p>
+<p>As helpers, the authors use old facts about the neighboring towns, such as the number of colonial officials. These must affect a town only through its neighbors’ choices.</p>
+<p>Key assumptions: the network did not form because of hidden traits, and nobody has too many neighbors. The sample must not be chosen by the outcome itself.</p>
+<p>In invented networks with 500 to 5,000 members the authors check how often their range contains the truth.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what I do = my own reasons + strength of influence × what I expect my neighbors to do, on average</p>
+<p style="max-width:66ch;margin-bottom:24px">s<sub>i</sub> = τ<sub>i</sub> + (β<sub>0</sub> / n<sub>i</sub>) · Σ E[ s<sub>k</sub> | I<sub>i</sub> ] + η<sub>i</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s<sub>i</sub></td><td>What person i does</td><td>Candles in the window</td></tr>
+<tr><td>τ<sub>i</sub></td><td>Own reasons that neighbors can see</td><td>The box</td></tr>
+<tr><td>η<sub>i</sub></td><td>Own reasons that nobody else sees</td><td>No match in the story</td></tr>
+<tr><td>n<sub>i</sub></td><td>Number of neighbors</td><td>The houses next door</td></tr>
+<tr><td>I<sub>i</sub></td><td>What person i knows</td><td>What can be seen before the bend</td></tr>
+<tr><td>β<sub>0</sub></td><td>Strength of influence</td><td>The two extra candles</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β<sub>0</sub>. Above zero, people do more if their neighbors do more. Below zero, they lean on their neighbors and do less.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if people see only their neighbors and project their own thinking onto them, influence can be measured without seeing the whole network.</li>
+<li>Colombian towns: the strength of influence lies between 0.16 and 0.31 in the basic version. It is above zero in all four versions.</li>
+<li>An earlier study assumed that towns know everything about each other. The direction is the same here, but the effect is smaller.</li>
+<li>Being the capital of a department also spills over to neighboring towns.</li>
+<li>In invented networks, ranges meant to be right 95 percent of the time are right in 94.4 to 97.1 percent of cases.</li>
+<li>If people think more steps ahead and know more, the results move toward those of the usual model.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not work if the network itself formed because of hidden traits.</li>
+<li>When influence is very strong, the simple model differs clearly from the usual one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result for Colombia depends on the old facts being fair helpers. If colonial offices also shaped neighboring towns directly, it would be off.</li>
+<li>Public employees are counted in logs, so the 0.16 to 0.31 are roughly percent for percent.</li>
+<li>People really guessing in this way is an assumption. The paper does not observe their guesses.</li>
+<li>We read the arXiv version of November 2019, without the supplement.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">Who is linked to whom.</dd>
+<dt style="font-weight:600">Strategic interaction</dt><dd style="margin:0 0 18px">My best choice depends on yours.</dd>
+<dt style="font-weight:600">Belief projection</dt><dd style="margin:0 0 18px">Assuming that others weigh things as I do.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">Everyone does their best and expects the others correctly.</dd>
+<dt style="font-weight:600">Complements</dt><dd style="margin:0 0 18px">I do more if you do more.</dd>
+<dt style="font-weight:600">Free riding</dt><dd style="margin:0 0 18px">Doing less because others do enough.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside fact that moves one thing and nothing else directly.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values that fit the data well enough.</dd>
+<dt style="font-weight:600">State capacity</dt><dd style="margin:0 0 18px">How well a state can provide services and keep order.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Canen, N., Schwartz, J., & Song, K. (2020). Estimating local interactions among many agents who observe their neighbors. Quantitative Economics, 11(3), 917–956. https://doi.org/10.3982/qe923</div>
+<div class="cite" data-cite="bib">@article{canen2020estimating,
+  author  = {Canen, Nathan and Schwartz, Jacob and Song, Kyungchul},
+  title   = {Estimating Local Interactions among Many Agents Who Observe Their Neighbors},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {3},
+  pages   = {917--956},
+  doi     = {10.3982/qe923}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe923" style="overflow-wrap:anywhere">10.3982/qe923</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we do not know the rule of influence at all?</p><a href="../TA-0942/"><b>The local approach to causal inference under network interference</b></a><p style="font-size:17px;margin-top:4px">Compare people whose surroundings look alike. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do friends copy each other or just like the same things?</p><a href="../TA-0858/"><b>Revealed Social Networks</b></a><p style="font-size:17px;margin-top:4px">Watch the same person in different groups. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

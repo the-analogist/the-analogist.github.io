@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time detection of local no-arbitrage violations | The Analogist</title>
+<meta name="description" content="Prices normally tremble up and down without a clear direction. Sometimes they slide one way for several minutes, as in a flash crash. This paper builds an alarm that notices this within minutes, while it happens. In US stock futures such slides are common and mostly short.">
+<meta property="og:title" content="Real-time detection of local no-arbitrage violations | The Analogist">
+<meta property="og:description" content="Prices normally tremble up and down without a clear direction. Sometimes they slide one way for several minutes, as in a flash crash. This paper builds an alarm that notices this within minutes, while it happens. In US stock futures such slides are common and mostly short.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Can an alarm go off while a market is still slipping?</p><h1>Real-time detection of local no-arbitrage violations</h1><p>Torben G. Andersen, Viktor Todorov, and Bo Zhou. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2307.10872" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0964</p></div></section>
+<section class="line1">In one line: prices normally tremble up and down without a clear direction. Sometimes they slide one way for several minutes, as in a flash crash. This paper builds an alarm that notices this within minutes, while it happens. In US stock futures such slides are common and mostly short.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The air mattress</h2>
+<p>Florentin is lying on his air mattress in the lake and sleeping. On the jetty sits Adelheid, the lifeguard, with a whistle.</p>
+<p>“Is he drifting out?” asks a boy.</p>
+<p>“He’s rocking. A bit out, a bit in. That’s the waves.”</p>
+<p>“Now he’s moving out.”</p>
+<p>“If I whistle at every wave, nobody will listen to me by noon.”</p>
+<p>She looks at the wind gauge on the jetty. Light breeze. So the waves can move him about a meter each time, no more.</p>
+<p>Then she counts. The last few pushes: out, in, out, out. Nothing special. She counts back further, five minutes, ten, twenty.</p>
+<p>“Out, out, in, out, out, out,” the boy counts along.</p>
+<p>“That’s eight meters. For so little wind that’s too much.” She whistles.</p>
+<p>Florentin jerks upright and falls into the water.</p>
+<p>“Why didn’t you whistle at once?” asks the boy. “He was already moving out before.”</p>
+<p>“Because I couldn’t know that before.”</p>
+<p>“And if it was only the waves after all?”</p>
+<p>“Then he’s wet for nothing. That happens to me now and then.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rocking</td><td>Normal, random price changes</td></tr>
+<tr><td>Drifting out</td><td>A steady slide of the price</td></tr>
+<tr><td>The wind gauge</td><td>Price swings as read from options</td></tr>
+<tr><td>Counting back five, ten, twenty minutes</td><td>The search over recent windows</td></tr>
+<tr><td>Getting wet for nothing</td><td>A false alarm</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Florentin wakes up, and all is well. The alarm in the paper stops nothing. It only reports, and it does not know what caused the slide.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Most models of finance assume that prices move randomly, with rare sudden jumps. Then there is no easy profit. But sometimes prices slide steadily for minutes, for instance in a flash crash. This does not fit the models and also spoils the usual measures of risk.</p>
+<h3>What they did</h3><p>Until now, researchers mostly found such moments afterward. The authors want to spot them live. After each new price, their alarm looks back over the last half hour. If the total movement in any stretch is too large for normal trembling, it goes off.</p>
+<h3>What they found</h3><p>One must know how strong the normal trembling is. Recent prices cannot tell, since the slide itself disturbs them. So the authors use the prices of options. They also calculate how often false alarms occur.</p>
+<h3>Why it matters</h3><p>They test the alarm on 3,524 trading days of S&P 500 futures. It finds about 2,200 slides. Most last less than 20 minutes. They are spread fairly evenly over the day and over the years.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The alarm uses the size of the movement, divided by what is normal for a stretch of that length. It takes the largest value over all recent stretches.</p>
+<p>A higher threshold means fewer false alarms but later detection. The authors choose one that gives a false alarm on about 6 percent of days.</p>
+<p>Stretches shorter than five minutes are ignored, so that single wild minutes do not set it off.</p>
+<p>Key assumption: option prices still show the normal swings correctly during a slide.</p>
+<p>The speed is checked with invented prices in which the authors build in slides of different strength.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">alarm value = largest movement over a recent stretch ÷ normal movement for a stretch of that length</p>
+<p style="max-width:66ch;margin-bottom:24px">alarm at time l if max<sub>k</sub> |W<sub>k,l</sub>| / √((l − k)Δ) &gt; ξ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>l</td><td>Now</td><td>The moment on the jetty</td></tr>
+<tr><td>k</td><td>Start of the stretch</td><td>How far she counts back</td></tr>
+<tr><td>W<sub>k,l</sub></td><td>Movement since k, measured in normal swings</td><td>How far out he has moved, given the wind</td></tr>
+<tr><td>Δ</td><td>Time between two prices, here one minute</td><td>One wave</td></tr>
+<tr><td>ξ</td><td>Threshold</td><td>When she whistles</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is ξ. The authors mostly use 4. With 3.5 the alarm would be wrong on 30 percent of normal days, with 4.5 on about 1 percent.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>When do the slides start?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of slides found in S&P 500 futures, 2007 to 2020, threshold 4.</p>
+<div class="dbar"><span style="flex:0 0 9em">Morning</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>824</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Midday</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>738</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Afternoon</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>624</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a steady slide in prices can be noticed within minutes, with a known rate of false alarms.</li>
+<li>In 3,524 days of S&P 500 futures the alarm finds 2,186 slides at the main threshold. With the strictest one it finds 994.</li>
+<li>Every year has some, from 89 in 2009 to 241 in 2014. They do not pile up in crisis years.</li>
+<li>In the hour after a slide begins, risk measured from prices is about 20 percent higher than risk measured from options. Before, the two are almost equal.</li>
+<li>Invented prices, one per minute: strong slides are caught in about 98 percent of cases, after roughly 7 minutes. For weak ones it is about half, after 12 minutes.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With very fine data, small frictions in trading get in the way.</li>
+<li>Slides shorter than five minutes are easily missed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Despite the title, a slide is not always free money. Trading costs and doubt may eat up the profit, as the authors say themselves.</li>
+<li>The version we read says in its introduction that there are a little more than 1,000 slides. Its tables show 2,186, and the yearly counts add up to that. We use the tables.</li>
+<li>The text also gives a gap of 35 percent between the two risk measures. The averages in the table give about 20.</li>
+<li>We read the arXiv version of July 2023. The published article may differ in such details.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Arbitrage</dt><dd style="margin:0 0 18px">A profit without risk.</dd>
+<dt style="font-weight:600">Semimartingale</dt><dd style="margin:0 0 18px">A class of price paths that rules out easy profit.</dd>
+<dt style="font-weight:600">Flash crash</dt><dd style="margin:0 0 18px">A very fast fall in prices that is soon reversed.</dd>
+<dt style="font-weight:600">Gradual jump</dt><dd style="margin:0 0 18px">A price change that looks sudden from afar but is a quick slide.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly prices swing.</dd>
+<dt style="font-weight:600">Option</dt><dd style="margin:0 0 18px">A right to buy or sell later at a fixed price.</dd>
+<dt style="font-weight:600">Futures</dt><dd style="margin:0 0 18px">A contract to trade later at a price agreed now.</dd>
+<dt style="font-weight:600">False alarm rate</dt><dd style="margin:0 0 18px">How often the alarm goes off for no reason.</dd>
+<dt style="font-weight:600">Detection delay</dt><dd style="margin:0 0 18px">Time from the start of the slide to the alarm.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andersen, T. G., Todorov, V., & Zhou, B. (2025). Real-time detection of local no-arbitrage violations. Quantitative Economics, 16(2), 459–495. https://doi.org/10.3982/qe2585</div>
+<div class="cite" data-cite="bib">@article{andersen2025realtime,
+  author  = {Andersen, Torben G. and Todorov, Viktor and Zhou, Bo},
+  title   = {Real-Time Detection of Local No-Arbitrage Violations},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {2},
+  pages   = {459--495},
+  doi     = {10.3982/qe2585}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2585" style="overflow-wrap:anywhere">10.3982/qe2585</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did the market really jump at that very minute?</p><a href="../TA-0957/"><b>Permutation-based tests for discontinuities in event studies</b></a><p style="font-size:17px;margin-top:4px">Shuffle the minutes and look. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do worries jump from bank to bank?</p><a href="../TA-0745/"><b>Asymmetric Network Connectedness of Fears</b></a><p style="font-size:17px;margin-top:4px">Ten large US banks and the fear of swings. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
