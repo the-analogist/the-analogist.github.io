@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Model of Nonbelief in the Law of Large Numbers | The Analogist</title>
+<meta name="description" content="A thousand tosses of a fair coin give very close to half heads. Many people don’t feel this. They think a thousand tosses can stray as far as ten. The paper shows what follows: they learn too little from big data, prefer a friend’s story, and turn down good bets.">
+<meta property="og:title" content="A Model of Nonbelief in the Law of Large Numbers | The Analogist">
+<meta property="og:description" content="A thousand tosses of a fair coin give very close to half heads. Many people don’t feel this. They think a thousand tosses can stray as far as ten. The paper shows what follows: they learn too little from big data, prefer a friend’s story, and turn down good bets.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral</a>, Builds a model of people who don’t see how reliable very large samples are</p><h1>A Model of Nonbelief in the Law of Large Numbers</h1><p>Daniel J. Benjamin, Matthew Rabin, and Collin Raymond. <i>Journal of the European Economic Association</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4833119/" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0871</p></div></section>
+<section class="line1">In one line: a thousand tosses of a fair coin give very close to half heads. Many people don’t feel this. They think a thousand tosses can stray as far as ten. The paper shows what follows: they learn too little from big data, prefer a friend’s story, and turn down good bets.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Where the marmots are</h2>
+<p>There were two paths from the mountain hut, and Valentin wanted to see marmots.</p>
+<p>On the shelf lay a thick book. For thirty years guests had written down which path they took and whether they saw any. Rosalie had once added it all up. Of the thousands who took the east path, about six in ten had seen marmots. On the west path it was four in ten.</p>
+<p>“East, then,” she said, and laced her boots.</p>
+<p>Valentin turned the pages. “It could still be chance,” he said. “Some years are odd. If I toss a coin, I may get six heads out of ten.”</p>
+<p>“Out of ten, yes. Not out of five thousand.”</p>
+<p>“Why not? A coin doesn’t know how often I toss it.”</p>
+<p>Rosalie opened her mouth and closed it again. At the next table a man said he’d gone west that morning and nearly tripped over a marmot. A fat one, he said, with a dandelion.</p>
+<p>Valentin put the book back.</p>
+<p>He went west. In the evening Rosalie asked how it had been. He’d heard a whistle, he said, quite far off. She’d seen eleven. “Well,” said Valentin. “One of these odd years.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The book with thousands of entries</td><td>A very large sample</td></tr>
+<tr><td>Six in ten and four in ten</td><td>Two possible rates that one wants to tell apart</td></tr>
+<tr><td>“Six heads out of ten”</td><td>What is true for a small sample</td></tr>
+<tr><td>“Why not?”</td><td>Expecting large samples to stray as far as small ones</td></tr>
+<tr><td>The man at the next table</td><td>A single story, a sample of one</td></tr>
+<tr><td>“One of these odd years”</td><td>Staying unsure even after strong evidence</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The book tells of past years, and marmots may really move. In the model the true rate never changes, so a large sample settles the matter.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>The law of large numbers says that the share of heads in many tosses comes very close to the true rate. Older experiments show that people don’t use this. Asked about 10, 100 or 1,000 tosses, they gave nearly the same answers.</p>
+<h3>What they did</h3><p>The authors turn this into a formal model. Their biased person, called Barney, knows the coin is fair. But Barney acts as if each sample had its own rate, drawn anew around one half. The authors compare Barney with Tommy, who reasons correctly.</p>
+<h3>What they found</h3><p>With one signal, both think alike. With many signals, Barney learns too little and stays unsure forever. So first opinions keep their weight. Barney would pay less than Tommy for a very large body of data and may ask a friend instead. A Barney who dislikes losses may also refuse a good bet even if it could be repeated without end.</p>
+<h3>Why it matters</h3><p>This helps to explain why statistics often persuade less than stories. It is a theory. How large the error is in real markets is left open.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The work is mathematical. The authors state what they assume about Barney’s picture of a sample and prove what follows. The assumptions are meant to match older experiments.</p>
+<p>The key assumption is that Barney’s picture is right on average and too wide around it. The authors say openly that this does not always fit. For a coin with 80% heads, people’s average guess was only about 60%.</p>
+<p>For examples with numbers they use one parameter, ψ. A small ψ means a strong error. From earlier experiments they judge it to be between 7 and 15.</p>
+<p>The model covers how many heads come up, but not their order. For orders people make a different error, the gambler’s fallacy.</p>
+<p>It also matters whether evidence is seen as one large pile or many small ones. The authors discuss this in words and leave the details to an appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Barney’s chance for a sample = average, over all rates the sample might have, of the correct chance at that rate</p>
+<p style="max-width:66ch;margin-bottom:24px">f<sup>ψ</sup>(s | θ) = ∫ f(s | β) · f<sup>ψ</sup>(β | θ) dβ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s</td><td>The sample seen</td><td>The entries in the book</td></tr>
+<tr><td>θ</td><td>The true rate, for example 0.5</td><td>How often marmots really show up on a path</td></tr>
+<tr><td>β</td><td>The rate Barney imagines for this one sample</td><td>The luck of an odd year</td></tr>
+<tr><td>f(s | β)</td><td>The correct chance of the sample if the rate were β</td><td>What Rosalie would work out</td></tr>
+<tr><td>ψ</td><td>How small the error is. Tommy is the case of an endless ψ</td><td>How far Valentin lets a year stray</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is ψ. With ψ = 10 and two possible rates of 60% and 40%, even endless data leave Barney only 69% sure of the right one. Tommy is that sure after 6 heads and 4 tails.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: Barney never becomes certain, however much evidence there is. What Barney believed at the start keeps its influence.</li>
+<li>If the two rates are far apart, 80% and 20%, the error hardly matters. With ψ = 10 Barney then ends up 99.98% sure.</li>
+<li>Barney’s demand for very large samples is too low. If the first opinion is strong enough, it is zero.</li>
+<li>Barney overrates extreme results. So a lottery with many numbers to guess looks better than it is, and spreading risk looks less useful.</li>
+<li>In an older experiment, people put the chance of losing money after 150 rounds of a good bet at 24% on average. The right answer was 0.3%.</li>
+<li>The model explains only part of such refusals. With ψ = 10, people would have to feel losses about 15 times as strongly as gains, far more than usual estimates.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model leaves out other errors, such as reading too much into very small samples. An appendix combines them.</li>
+<li>There is no direct evidence that people think this way in real markets. The clean evidence comes from abstract experiments.</li>
+<li>It says nothing about the chance of one exact order of heads and tails.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The range of 7 to 15 for ψ is a judgment from older studies. The authors do not call it a careful estimate.</li>
+<li>Doubting large data can be wise when the data are biased. The model covers only data drawn fairly.</li>
+<li>We read the main text of the free author manuscript. The proofs and the review of experiments are in online appendices that we did not check.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Law of large numbers</dt><dd style="margin:0 0 18px">In a large random sample, the share comes very close to the true rate.</dd>
+<dt style="font-weight:600">Sample</dt><dd style="margin:0 0 18px">The cases one has looked at.</dd>
+<dt style="font-weight:600">Law of small numbers</dt><dd style="margin:0 0 18px">A joking name for the error of trusting tiny samples too much.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one believes before seeing the evidence.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What one believes afterward.</dd>
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">The correct way to update a belief with new evidence.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">One piece of evidence, such as one toss.</dd>
+<dt style="font-weight:600">Loss aversion</dt><dd style="margin:0 0 18px">Feeling a loss more strongly than a gain of the same size.</dd>
+<dt style="font-weight:600">Gambler’s fallacy</dt><dd style="margin:0 0 18px">Believing that tails is due after a run of heads.</dd>
+<dt style="font-weight:600">Diversification</dt><dd style="margin:0 0 18px">Spreading money over many risks.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Benjamin, D. J., Rabin, M., & Raymond, C. (2016). A model of nonbelief in the law of large numbers. Journal of the European Economic Association, 14(2), 515–544. https://doi.org/10.1111/jeea.12139</div>
+<div class="cite" data-cite="bib">@article{benjamin2016model,
+  author  = {Benjamin, Daniel J. and Rabin, Matthew and Raymond, Collin},
+  title   = {A Model of Nonbelief in the Law of Large Numbers},
+  journal = {Journal of the European Economic Association},
+  year    = {2016},
+  volume  = {14},
+  number  = {2},
+  pages   = {515--544},
+  doi     = {10.1111/jeea.12139}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/jeea.12139" style="overflow-wrap:anywhere">10.1111/jeea.12139</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are lucky streaks in sports only imagined?</p><a href="../TA-0303/"><b>Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers</b></a><p style="font-size:17px;margin-top:4px">It finds a hidden flaw in how small samples were read. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do two people expect evidence to unite them?</p><a href="../TA-0588/"><b>Information Validates the Prior: A Theorem on Bayesian Updating and Applications</b></a><p style="font-size:17px;margin-top:4px">It studies what people expect from better information. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
