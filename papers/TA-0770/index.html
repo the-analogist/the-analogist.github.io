@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Story Short | The Analogist</title>
+<meta name="description" content="A study can always have missed something. The useful question is how strong the missing thing would have to be to overturn the result. This paper gives a simple answer, even when the result comes from machine learning.">
+<meta property="og:title" content="Long Story Short | The Analogist">
+<meta property="og:description" content="A study can always have missed something. The useful question is how strong the missing thing would have to be to overturn the result. This paper gives a simple answer, even when the result comes from machine learning.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Theory and a test case on US retirement plans, 1991</p><h1>Long Story Short: Omitted Variable Bias in Causal Machine Learning</h1><p>Victor Chernozhukov, Carlos Cinelli, Whitney K. Newey, Amit Sharma and Vasilis Syrgkanis. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2112.13398" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0770</p></div></section>
+<section class="line1">In one line: a study can always have missed something. The useful question is how strong the missing thing would have to be to overturn the result. This paper gives a simple answer, even when the result comes from machine learning.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The kite with the new tail</h2>
+<p>Nadja’s kite had flown nine meters higher than the others. It was the only one with a silk tail.</p>
+<p>“It’s the tail,” said Nadja.</p>
+<p>“It’s the wind,” said Oskari, who kept the score sheet. “There may have been a gust that nobody wrote down.”</p>
+<p>“You can say that about any kite.”</p>
+<p>“True.”</p>
+<p>“Then say how strong the gust was.”</p>
+<p>“How should I know? Nobody wrote it down.”</p>
+<p>“Turn it around,” said Nadja. “How strong would it have to be so that my tail did nothing at all?”</p>
+<p>Oskari did the sum on the back of the sheet. “Strong enough to carry off a hat.”</p>
+<p>“Did anyone lose a hat?”</p>
+<p>“One. At noon, in the strongest wind on the sheet. We all ran after it.”</p>
+<p>“A gust a quarter as strong as the one at noon wouldn’t be enough,” said Oskari slowly. “One as strong as noon would.”</p>
+<p>“And who would have missed that one?”</p>
+<p>He crossed out “It’s the wind” and wrote: “Tail helps, unless we all missed a gust like the one at noon.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The silk tail</td><td>A job that offers a retirement plan</td></tr>
+<tr><td>Height of the kite</td><td>Savings of a household</td></tr>
+<tr><td>Wind on the score sheet</td><td>Known facts such as income and age</td></tr>
+<tr><td>The gust nobody wrote down</td><td>A hidden trait, such as what kind of firm it is</td></tr>
+<tr><td>The gust that takes a hat</td><td>The smallest hidden factor that overturns the result</td></tr>
+<tr><td>The wind at noon</td><td>Income, the strongest known factor</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the beach, others would have felt the gust. In real data nobody may ever notice the hidden factor. The method doesn’t say whether there is one. It only says how strong it would have to be.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Studies without a real experiment compare people who are alike in what is known about them. Something important may still be missing. For simple straight-line models, a formula shows how large this error is. For modern machine learning there was no such general formula.</p>
+<h3>What they did</h3><p>Victor Chernozhukov and coauthors provide one. The largest possible error depends on two shares. One is how much the hidden factor explains of who gets the treatment. The other is how much it explains of the outcome.</p>
+<h3>What they found</h3><p>They test it on US data from 1991. Workers whose employer offers a 401(k) retirement plan have about $9,000 more in savings than similar workers. A hidden factor would have to explain about 5.4% of what is unexplained on both sides to put this in doubt.</p>
+<h3>Why it matters</h3><p>The authors then look at a plausible hidden factor: money that firms add to the plan. It could change the number by up to $4,196. The effect would shrink but stay above zero.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data come from a US survey of 1991. The outcome is savings minus most debts. Known facts include age, income, family size, schooling and home ownership. A machine learning method, random forests, takes them into account.</p>
+<p>The key assumption is mild: known facts and the hidden factor together would be enough for a fair comparison.</p>
+<p>The researcher sets an upper limit for the two shares. The formula turns it into a lowest and a highest effect. Both come with margins of error.</p>
+<p>To judge the limits, one can compare with known facts: is it likely that something hidden is as strong as income? The authors repeat all steps with two models and get similar results.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">largest error = how the errors go together × link with the outcome × link with the treatment × scale</p>
+<p style="max-width:66ch;margin-bottom:24px">|θ − θ<sub>s</sub>| ≤ |ρ| · C<sub>Y</sub> · C<sub>D</sub> · S</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The true effect</td><td>What the tail really does</td></tr>
+<tr><td>θ<sub>s</sub></td><td>The estimate without the hidden factor</td><td>Nine meters</td></tr>
+<tr><td>ρ</td><td>How closely the two errors go together, at most 1</td><td>Did the gust hit just this kite?</td></tr>
+<tr><td>C<sub>Y</sub></td><td>How much the hidden factor moves the outcome</td><td>How far a gust lifts a kite</td></tr>
+<tr><td>C<sub>D</sub></td><td>How strongly it is linked to the treatment</td><td>Did the silk tail fly in the gust?</td></tr>
+<tr><td>S</td><td>A scale that the data show</td><td>How much the kites differ</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: $4,196. That is the largest error in the main case, against an estimate of $9,002.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much of the effect would remain?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect on savings in US dollars, simpler model.</p>
+<div class="dbar"><span style="flex:0 0 9em">Estimate, nothing hidden</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$9,002</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lowest effect with the hidden factor</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>$4,808</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The same, with margin of error</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>$2,497</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: two shares and one correlation are enough to limit the error from something hidden, also for flexible models.</li>
+<li>The plain gap in savings between workers with and without a plan is $19,559. With known facts taken into account, it is about $9,000, or $8,000 in the more flexible model.</li>
+<li>A hidden factor must explain at least 5.4% of the unexplained part on both sides to put the result in doubt. In the flexible model it is 4.5%.</li>
+<li>With the firm’s extra money as the hidden factor, the lowest plausible effect is $2,497, margin of error included.</li>
+<li>Something hidden and as strong as income could overturn the result. A quarter as strong would not.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The formula shows what a hidden factor could do. It can’t say whether there is one.</li>
+<li>Limits for the hidden factor rest on judgment.</li>
+<li>The method covers average effects of a certain kind. Others, such as effects on the middle person, are left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The margin of $2,497 holds for the worst case, in which the errors go together perfectly. With half of that, more of the effect remains.</li>
+<li>We read the September 2026 arXiv version, which matches the journal summary. We did not read the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">An error that arises because something important was left out.</dd>
+<dt style="font-weight:600">Machine learning</dt><dd style="margin:0 0 18px">Methods in which a computer finds patterns in data by itself.</dd>
+<dt style="font-weight:600">Confounder</dt><dd style="margin:0 0 18px">Something that influences both the treatment and the outcome.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Checks how much a result changes if an assumption is wrong.</dd>
+<dt style="font-weight:600">Robustness value</dt><dd style="margin:0 0 18px">The smallest strength of a hidden factor that puts a result in doubt.</dd>
+<dt style="font-weight:600">401(k)</dt><dd style="margin:0 0 18px">A US retirement plan offered by employers, with tax benefits.</dd>
+<dt style="font-weight:600">Random forest</dt><dd style="margin:0 0 18px">A method that averages the forecasts of many decision trees.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Cinelli, C., Newey, W. K., Sharma, A., & Syrgkanis, V. (2026). Long story short: Omitted variable bias in causal machine learning. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1705</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2026long,
+  author  = {Chernozhukov, Victor and Cinelli, Carlos and Newey, Whitney K. and Sharma, Amit and Syrgkanis, Vasilis},
+  title   = {Long Story Short: Omitted Variable Bias in Causal Machine Learning},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1705}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1705" style="overflow-wrap:anywhere">10.1162/rest.a.1705</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a computer leave out when it chooses?</p><a href="../TA-0769/"><b>Omitted Variable Bias of Lasso-Based Inference Methods: A Finite Sample Analysis</b></a><p style="font-size:17px;margin-top:4px">Many middling facts that are dropped can add up. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do workers take the money their firm adds?</p><a href="../TA-0704/"><b>$100 Bills on the Sidewalk: Suboptimal Investment in 401(k) Plans</b></a><p style="font-size:17px;margin-top:4px">At several US firms, many older workers leave some of it. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

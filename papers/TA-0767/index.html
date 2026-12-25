@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects | The Analogist</title>
+<meta name="description" content="Two common methods often give different numbers for the same question. Many blame hidden differences between people. But the two methods also look at different people and at different school years. This paper shows how much each reason counts.">
+<meta property="og:title" content="Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects | The Analogist">
+<meta property="og:description" content="Two common methods often give different numbers for the same question. Many blame hidden differences between people. But the two methods also look at different people and at different school years. This paper shows how much each reason counts.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, New method, tried on three ways to measure what schooling pays</p><h1>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects</h1><p>Shoya Ishimaru. <i>Review of Economics and Statistics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2101.04346" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0767</p></div></section>
+<section class="line1">In one line: two common methods often give different numbers for the same question. Many blame hidden differences between people. But the two methods also look at different people and at different school years. This paper shows how much each reason counts.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two numbers for one tin of ski wax</h2>
+<p>“Six seconds,” said Arvid. “That’s what the new wax brings.”</p>
+<p>“Two seconds,” said Signe. “I timed it.”</p>
+<p>Both had a list of runs. Both had done honest work. The ski shop wanted one number for the sign.</p>
+<p>“You timed customers who bought the wax,” said Signe. “Good skiers buy good wax. They’d be faster on butter.”</p>
+<p>“Maybe,” said Arvid. “And you?”</p>
+<p>“I gave tins away by raffle. So nobody chose the wax.”</p>
+<p>“Where was the raffle?”</p>
+<p>Signe looked at her list. “At the beginners’ hill.”</p>
+<p>“So your people are beginners, and mine race. And how many coats did yours put on?”</p>
+<p>“One. It was a small tin.”</p>
+<p>“Mine put on three. The third coat may do more than the first.”</p>
+<p>They sat down on the bench and started again. First Arvid counted his skiers as if they had been Signe’s mix of people. Then he counted only the first coat.</p>
+<p>His six seconds became three.</p>
+<p>“One second left,” said Signe. “That one is your good skiers.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Seconds gained</td><td>Extra pay</td></tr>
+<tr><td>Coats of wax</td><td>Years of school</td></tr>
+<tr><td>Arvid’s list</td><td>OLS, a plain comparison</td></tr>
+<tr><td>Signe’s raffle</td><td>IV, a push from outside</td></tr>
+<tr><td>Beginners and racers</td><td>Different groups of people</td></tr>
+<tr><td>The last second</td><td>Hidden differences between those who choose more and those who don’t</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A raffle is really random. A nearby college or a new school law is only close to that. And in the story the rest is small. In the paper it is sometimes large, and it can’t be measured precisely.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does one more year of school raise pay? A plain comparison (OLS) can mislead, because those who stay longer in school may differ in other ways. So researchers also use an outside push, such as a new school law. This is called IV. The two numbers often differ.</p>
+<h3>What they did</h3><p>Many read the gap as hidden differences between people. Shoya Ishimaru shows that this is only one of three reasons. The two methods also give different weight to groups of people. And they give different weight to school years.</p>
+<h3>What they found</h3><p>The paper splits the gap into these three parts. In US data based on college costs, both methods give almost the same number. But that hides two parts that pull up and one that pulls down. With US school laws, nearly the whole gap comes from the weights.</p>
+<h3>Why it matters</h3><p>So a small gap doesn’t prove that a plain comparison is fine. A large gap doesn’t prove that it is wrong.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method takes the plain comparison and gives it new weights in two steps. First it counts the groups of people as the IV method does. Then it does the same with the school years. What is still left is the third part.</p>
+<p>Three examples follow. One uses college costs for 4,719 men and 4,986 women in the US. One uses the British law that raised the leaving age from 14 to 15 in 1947. One uses US school laws and the pay of white men in their forties.</p>
+<p>The key assumption: the outside push changes pay only through schooling. The paper takes this as given and doesn’t test it.</p>
+<p>The order of the steps can matter. A Stata package lets others repeat the split.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gap = other people counted + other school years counted + hidden differences</p>
+<p style="max-width:66ch;margin-bottom:24px">β<sub>IV</sub> − β<sub>OLS</sub> = Δ<sub>CW</sub> + Δ<sub>TW</sub> + Δ<sub>ME</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β<sub>IV</sub></td><td>Result with an outside push</td><td>Signe’s two seconds</td></tr>
+<tr><td>β<sub>OLS</sub></td><td>Result of the plain comparison</td><td>Arvid’s six seconds</td></tr>
+<tr><td>Δ<sub>CW</sub></td><td>Part from counting other groups of people</td><td>Beginners, not racers</td></tr>
+<tr><td>Δ<sub>TW</sub></td><td>Part from counting other school years</td><td>First coat, not third</td></tr>
+<tr><td>Δ<sub>ME</sub></td><td>Rest: hidden differences</td><td>Good skiers buy good wax</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers that matter, for US college costs: 0.011 + 0.018 − 0.032 gives about −0.004. A gap near zero hides three larger parts.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the gap between the two methods has three parts, and all three can be estimated.</li>
+<li>With US college costs, one school year goes with about 6.5% more pay in OLS and 6.2% in IV. The hidden part is −3.2 points, but its margin of error is far larger than that.</li>
+<li>In OLS, a year up to grade 12 goes with 3.1% more pay, a later year with 7.1%. The college-cost method mostly counts the later years.</li>
+<li>In Britain, IV is 2.1 points below OLS. Once people and years are counted alike, it is 2.3 points above.</li>
+<li>The British law gives nearly all its weight to the tenth school year. For OLS that year goes with 3.7% more pay.</li>
+<li>With US school laws, IV is 1.7 points higher. Most of that comes from the weights.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The third part can mix two things: hidden bias, and gains that differ between people for reasons nobody sees.</li>
+<li>The result can depend on which weights are changed first.</li>
+<li>The method needs a valid outside push. It can’t show that there is one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In the first two examples the hidden part is so uncertain that zero fits too.</li>
+<li>We read the June 2022 arXiv version, not the final journal text or the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">OLS</dt><dd style="margin:0 0 18px">Ordinary least squares. Draws the line that fits the data best.</dd>
+<dt style="font-weight:600">Instrumental variable (IV)</dt><dd style="margin:0 0 18px">An outside push that changes schooling but not pay directly.</dd>
+<dt style="font-weight:600">Endogeneity bias</dt><dd style="margin:0 0 18px">An error that arises because those who choose more of something also differ in other ways.</dd>
+<dt style="font-weight:600">Covariate</dt><dd style="margin:0 0 18px">A known trait of a person, such as region or parents’ schooling.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">How much a group counts in an average.</dd>
+<dt style="font-weight:600">Marginal effect</dt><dd style="margin:0 0 18px">What one more unit adds, here one more school year.</dd>
+<dt style="font-weight:600">Decomposition</dt><dd style="margin:0 0 18px">Splitting a number into parts that add up to it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ishimaru, S. (2024). Empirical decomposition of the IV–OLS gap with heterogeneous and nonlinear effects. Review of Economics and Statistics, 106(2), 505–520. https://doi.org/10.1162/rest_a_01169</div>
+<div class="cite" data-cite="bib">@article{ishimaru2024empirical,
+  author  = {Ishimaru, Shoya},
+  title   = {Empirical Decomposition of the {IV--OLS} Gap with Heterogeneous and Nonlinear Effects},
+  journal = {Review of Economics and Statistics},
+  year    = {2024},
+  volume  = {106},
+  number  = {2},
+  pages   = {505--520},
+  doi     = {10.1162/rest_a_01169}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01169" style="overflow-wrap:anywhere">10.1162/rest_a_01169</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom does a simple regression really describe?</p><a href="../TA-0737/"><b>Interpreting OLS Estimands When Treatment Effects Are Heterogeneous: Smaller Groups Get Larger Weights</b></a><p style="font-size:17px;margin-top:4px">Its answer leans toward the smaller of two groups. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains from college?</p><a href="../TA-0173/"><b>Estimating Marginal Returns to Education</b></a><p style="font-size:17px;margin-top:4px">The gain differs a lot from person to person. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

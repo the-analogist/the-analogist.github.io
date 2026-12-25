@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust Design and Evaluation of Predictive Algorithms under Unobserved Confounding | The Analogist</title>
+<meta name="description" content="A bank learns who repays only from people who got a loan. The others stay unknown. If they differ, a computer score trained on the first group can be wrong. This paper shows how much, step by step.">
+<meta property="og:title" content="Robust Design and Evaluation of Predictive Algorithms under Unobserved Confounding | The Analogist">
+<meta property="og:description" content="A bank learns who repays only from people who got a loan. The others stay unknown. If they differ, a computer score trained on the first group can be wrong. This paper shows how much, step by step.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, New method, used on 372,346 loan applications in Australia</p><h1>Robust Design and Evaluation of Predictive Algorithms under Unobserved Confounding</h1><p>Ashesh Rambachan, Amanda Coston and Edward H. Kennedy. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2212.09844" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0772</p></div></section>
+<section class="line1">In one line: a bank learns who repays only from people who got a loan. The others stay unknown. If they differ, a computer score trained on the first group can be wrong. This paper shows how much, step by step.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Snowshoes on trust</h2>
+<p>The mountain hut lent snowshoes without a deposit. Of a hundred pairs, two didn’t come back.</p>
+<p>“Two in a hundred,” said Matthis. “Then we can lend to everyone.”</p>
+<p>“We didn’t lend to everyone,” said Ragna, who ran the hut. “Two out of three left without any.”</p>
+<p>“Some of them didn’t want ours. And the shoes are the same.”</p>
+<p>“The people aren’t. What do you know about those who walked off?”</p>
+<p>Matthis looked at the guest book. Name, home town, boot size. “They look just like the others.”</p>
+<p>“In the book.”</p>
+<p>“So we know nothing about them.”</p>
+<p>“We know something. Say they lose shoes just as often as the ones we lent to. Then it’s two in a hundred. Say they lose them twice as often. Then it’s four.”</p>
+<p>“Which one is it?”</p>
+<p>“I can’t tell you. But you want to buy forty new pairs. Is that a good idea if it’s two?”</p>
+<p>“Yes.”</p>
+<p>“And if it’s four?”</p>
+<p>He did the sum. “Still yes.”</p>
+<p>“Then buy them,” said Ragna. “And if it had been no, you’d have had to find out more first.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Lending snowshoes</td><td>Granting a loan</td></tr>
+<tr><td>A pair that doesn’t come back</td><td>A loan that isn’t repaid</td></tr>
+<tr><td>Guests who left without shoes</td><td>Applications without a loan</td></tr>
+<tr><td>The guest book</td><td>What the bank knows about an applicant</td></tr>
+<tr><td>“Twice as often”</td><td>The assumed limit for hidden differences</td></tr>
+<tr><td>“Still yes”</td><td>A result that holds under both assumptions</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ragna uses one number for all guests. The method in the paper allows a different range for each type of applicant. And a wrong loan costs more than a pair of snowshoes, for both sides.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Computer scores help decide who gets a loan, a medical test or release before a trial. They learn from past cases. But the outcome is known only for those who were chosen. This is called the selective labels problem.</p>
+<h3>What they did</h3><p>Many assume that the others would have turned out the same if they look the same on paper. Ashesh Rambachan and coauthors drop this. The user states how much the others may differ. The method then gives a lowest and a highest value.</p>
+<h3>What they found</h3><p>They use 372,346 loan applications at a large Australian bank. About a third got a loan. The authors allow those without a loan to fail twice as often. If only the safest third got a loan, one application in ten would then be decided differently.</p>
+<h3>Why it matters</h3><p>The score also seemed less accurate for people with lower incomes. If those without a loan fail at least 1.69 times as often, that gap may not exist.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The central quantity is the difference in risk between people with and without a loan who look the same on paper. Nobody can see it. So the user sets a limit for it.</p>
+<p>There are three ways to do so. One is a multiple of the known rate. Another is a related outcome that is known for all. The third uses chance in who decides, such as judges assigned by lot.</p>
+<p>Machine learning then estimates the limits. The authors prove that small errors in the first steps do little harm to the result.</p>
+<p>The bank data cover July 2017 to July 2019. The outcome is a failure to pay within five months. About 2.0% of the loans failed. Tests on made-up data are in the appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">risk of a type of applicant = known risk + share without a loan × hidden difference</p>
+<p style="max-width:66ch;margin-bottom:24px">μ*(x) = μ<sub>1</sub>(x) + π<sub>0</sub>(x) · δ(x)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>What is known about an applicant</td><td>The guest book</td></tr>
+<tr><td>μ*(x)</td><td>Risk among all such applicants</td><td>Shoes lost if everyone got some</td></tr>
+<tr><td>μ<sub>1</sub>(x)</td><td>Risk among those with a loan</td><td>Two in a hundred</td></tr>
+<tr><td>π<sub>0</sub>(x)</td><td>Share without a loan</td><td>Two out of three guests</td></tr>
+<tr><td>δ(x)</td><td>Hidden difference between the groups</td><td>Do the others lose more?</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: 1.69. From there on, the gap in accuracy between income groups may be gone.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: scores can be built and judged without the claim that people with and without a loan are alike.</li>
+<li>The common score is compared with one that allows twice the risk. Of the applications in the fifth tenth by risk, 18.7% move to a clearly different place.</li>
+<li>If only the safest third got a loan, 10.1% would be decided the other way.</li>
+<li>The common error measure of the score is 0.143 if there is no hidden difference. With twice the risk it lies between 0.138 and 0.182.</li>
+<li>The error is larger for lower incomes (0.169) than for higher ones (0.136). From a factor of 1.69 this may no longer hold.</li>
+<li>A second measure shows how well the score ranks people. It is almost the same in both groups: 0.616 and 0.603.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The user must choose the limit. The data can’t say which one is right.</li>
+<li>People whom the bank’s rules exclude altogether are not covered.</li>
+<li>The method takes the score as given. It doesn’t cover building and judging it with the same data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Failing to pay within five months is a narrow outcome. Later problems aren’t seen.</li>
+<li>We read the November 2025 arXiv version, not the final journal text or the appendix. The summary is the same in both.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Selective labels</dt><dd style="margin:0 0 18px">The outcome is known only for cases that were chosen earlier.</dd>
+<dt style="font-weight:600">Confounding</dt><dd style="margin:0 0 18px">Hidden differences between groups that distort a comparison.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">A lowest and a highest value that fit the data and the assumptions.</dd>
+<dt style="font-weight:600">Default</dt><dd style="margin:0 0 18px">A loan is not paid back as agreed.</dd>
+<dt style="font-weight:600">Mean square error</dt><dd style="margin:0 0 18px">The average squared distance between forecast and outcome.</dd>
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">A fixed set of steps that a computer follows.</dd>
+<dt style="font-weight:600">Proxy</dt><dd style="margin:0 0 18px">Something known that stands in for something unknown.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Rambachan, A., Coston, A., & Kennedy, E. H. (2026). Robust design and evaluation of predictive algorithms under unobserved confounding. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1815</div>
+<div class="cite" data-cite="bib">@article{rambachan2026robust,
+  author  = {Rambachan, Ashesh and Coston, Amanda and Kennedy, Edward H.},
+  title   = {Robust Design and Evaluation of Predictive Algorithms under Unobserved Confounding},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1162/rest.a.1815}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1815" style="overflow-wrap:anywhere">10.1162/rest.a.1815</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Could a computer guess better than a judge?</p><a href="../TA-0044/"><b>Human Decisions and Machine Predictions</b></a><p style="font-size:17px;margin-top:4px">Most of the work is in making the comparison fair. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which patients should be tested for a heart attack?</p><a href="../TA-0289/"><b>Diagnosing Physician Error: A Machine Learning Approach to Low-Value Health Care</b></a><p style="font-size:17px;margin-top:4px">A computer model points to tests that were missed and tests nobody needed. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
