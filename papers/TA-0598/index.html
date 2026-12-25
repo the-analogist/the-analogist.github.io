@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing with Algorithms | The Analogist</title>
+<meta name="description" content="Two sellers let programs react to each other’s prices. They never talk. In this model prices still end up above the competitive level, and often as high as if there were only one seller.">
+<meta property="og:title" content="Pricing with Algorithms | The Analogist">
+<meta property="og:description" content="Two sellers let programs react to each other’s prices. They never talk. In this model prices still end up above the competitive level, and often as high as if there were only one seller.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of two sellers who hand their prices over to programs</p><h1>Pricing with Algorithms</h1><p>Rohit Lamba, Sergey Zhuk. <i>American Economic Review: Insights</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aeri.20240436" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0598</p></div></section>
+<section class="line1">In one line: two sellers let programs react to each other’s prices. They never talk. In this model prices still end up above the competitive level, and often as high as if there were only one seller.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Christmas trees on both sides of the road</h2>
+<p>On the left side of the road Mr. Ferch sold Christmas trees, on the right side Mrs. Quist. Both had to be in the forest during the day. So each left a nephew at the stall with an instruction.</p>
+<p>“Twenty,” Mr. Ferch had told his. “Always twenty, whatever they do over there.”</p>
+<p>Mrs. Quist stood by the road for a while and watched. Then she bent down to her nephew. “Take what the other one takes,” she said. “If he goes up, you go up. If he goes down, you go down. At once.”</p>
+<p>That day all trees cost twenty.</p>
+<p>In the evening Mr. Ferch came back from the forest. He looked across. He changed his own sign to thirty, just to see. Two breaths later the sign on the other side said thirty.</p>
+<p>He changed it back to twenty. Twenty.</p>
+<p>Mr. Ferch scratched his beard. “Tomorrow you do it like the boy over there,” he told his nephew. “And you start with thirty.”</p>
+<p>The next day all trees cost thirty. The people grumbled and paid. They went to the other side and grumbled there.</p>
+<p>Mr. Ferch and Mrs. Quist had never exchanged a word. At noon he lifted his hat to her across the road.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nephews</td><td>Pricing programs</td></tr>
+<tr><td>“Take what the other one takes”</td><td>A tit-for-tat program</td></tr>
+<tr><td>“At once”</td><td>Programs react within moments</td></tr>
+<tr><td>Instructions stay for the day</td><td>A program stays until it is changed</td></tr>
+<tr><td>Twenty and thirty</td><td>Competitive and monopoly price</td></tr>
+<tr><td>Never exchanged a word</td><td>No agreement that the law could punish</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Real programs use much more data than one price. In the paper, sellers can change their programs at random moments. There are only two of them, and no third stall can open.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many shops leave prices to programs. Authorities fear that prices will rise without any secret deal. Could simple rules be enough for that?</p>
+<h3>What they did</h3><p>The authors build a model with two sellers. Each picks a rule that sets their own price according to the price of the other. The rules react very fast, and the sellers can change them from time to time.</p>
+<h3>What they found</h3><p>With two possible prices and usual assumptions about demand, the monopoly price is the only lasting result. With more prices, both sellers earn at least as much as under competition. In the long run, at least one earns roughly the monopoly profit or more.</p>
+<h3>Why it matters</h3><p>The reason is simple. A rule that copies the other makes undercutting useless and higher prices safe. Current law looks for agreements, and here there are none.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A rule is a table: if the other takes this price, I take that one. With three prices there are already 27 such rules.</p>
+<p>Because the rules react quickly, only the prices at which they settle count.</p>
+<p>The authors look for behavior in which each seller responds in the best way to the current rule of the other.</p>
+<p>The key assumption is that sellers look only at the current rule, not at the whole past. If they also use the past, many results are possible, even competition.</p>
+<p>The result for two prices also holds if prices may move in circles.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a rule = (1 − weight of the future) × profit now + weight of the future × what comes after the other’s next change</p>
+<p style="max-width:66ch;margin-bottom:24px">u<sub>k</sub> = (1 − β)·π(s<sub>k</sub>, s<sub>k−1</sub>) + β·v<sub>k+1</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s<sub>k</sub></td><td>The rule chosen at the k-th change</td><td>The instruction to the nephew</td></tr>
+<tr><td>π( )</td><td>Profit per customer once prices have settled</td><td>Earned on a tree</td></tr>
+<tr><td>β</td><td>Weight of the future</td><td>How often the instruction can be changed</td></tr>
+<tr><td>u<sub>k</sub></td><td>Value for the seller who is changing the rule</td><td>Mr. Ferch in the evening</td></tr>
+<tr><td>v<sub>k+1</sub></td><td>Value once the other one is next to change</td><td>What Mrs. Quist will do then</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is β. With an interest rate of 5% a year and five changes a year, it is about 0.99.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: competitive prices never last in the model with two prices.</li>
+<li>With linear demand, or with a demand form common in applied work, prices always reach the monopoly level.</li>
+<li>With any number of price steps, both sellers earn at least the competitive profit.</li>
+<li>In the long run, at least one seller earns close to the monopoly profit or more.</li>
+<li>The best answer to “always cheap” is “I copy you”. It costs nothing now and invites the other to go up.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There are only two sellers.</li>
+<li>The programs see only the current price of the other seller.</li>
+<li>The result needs sellers who do not react to the whole past.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The model does not show how often this happens in real shops.</li>
+<li>We read the June 2022 version on arXiv. The journal version of 2026 states the same main results, but may differ in details. We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">Here: a fixed rule that turns the other’s price into one’s own.</dd>
+<dt style="font-weight:600">Duopoly</dt><dd style="margin:0 0 18px">A market with two sellers.</dd>
+<dt style="font-weight:600">Collusion</dt><dd style="margin:0 0 18px">Sellers keep prices high together.</dd>
+<dt style="font-weight:600">Monopoly price</dt><dd style="margin:0 0 18px">The price a single seller would choose.</dd>
+<dt style="font-weight:600">Tit-for-tat</dt><dd style="margin:0 0 18px">Do what the other one has done.</dd>
+<dt style="font-weight:600">Antitrust law</dt><dd style="margin:0 0 18px">Rules that protect competition.</dd>
+<dt style="font-weight:600">Markov perfect equilibrium</dt><dd style="margin:0 0 18px">Everyone responds in the best way to the current state, not to the whole past.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Lamba, R., & Zhuk, S. (2026). Pricing with algorithms. American Economic Review: Insights, 8(3), 320–340. https://doi.org/10.1257/aeri.20240436</div>
+<div class="cite" data-cite="bib">@article{lamba2026pricing,
+  author  = {Lamba, Rohit and Zhuk, Sergey},
+  title   = {Pricing with Algorithms},
+  journal = {American Economic Review: Insights},
+  year    = {2026},
+  volume  = {8},
+  number  = {3},
+  pages   = {320--340},
+  doi     = {10.1257/aeri.20240436}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aeri.20240436" style="overflow-wrap:anywhere">10.1257/aeri.20240436</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do airlines set different prices for the same flight?</p><a href="../TA-0524/"><b>Price Discrimination in International Airline Markets</b></a><p style="font-size:17px;margin-top:4px">It looks at real price setting. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do platforms do with our data?</p><a href="../TA-0237/"><b>Data, Competition, and Digital Platforms</b></a><p style="font-size:17px;margin-top:4px">It studies sellers and data online. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

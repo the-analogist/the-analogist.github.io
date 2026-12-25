@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpreting TSLS Estimators in Information Provision Experiments | The Analogist</title>
+<meta name="description" content="Researchers often tell some people a fact and see whether they act differently. The same fact pushes some beliefs up and others down. Two common ways to evaluate such tests can mix this up. The paper shows which ways are safe.">
+<meta property="og:title" content="Interpreting TSLS Estimators in Information Provision Experiments | The Analogist">
+<meta property="og:description" content="Researchers often tell some people a fact and see whether they act differently. The same fact pushes some beliefs up and others down. Two common ways to evaluate such tests can mix this up. The paper shows which ways are safe.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A statistical argument, tested on data from earlier experiments</p><h1>Interpreting TSLS Estimators in Information Provision Experiments</h1><p>Vod Vilfort, Whitney Zhang. <i>American Economic Review: Insights</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aeri.20240353" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0599</p></div></section>
+<section class="line1">In one line: researchers often tell some people a fact and see whether they act differently. The same fact pushes some beliefs up and others down. Two common ways to evaluate such tests can mix this up. The paper shows which ways are safe.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The sign at the start of the trail</h2>
+<p>The mountain club wanted to know whether people pack more food if they expect a longer walk. So Yrsa put a sign at the start of the trail, but only on even days: “Four hours to the lake.”</p>
+<p>On all days she asked the walkers how long they thought the walk would take. Then she looked into their backpacks.</p>
+<p>On Sunday she laid her papers on the table. “The sign does nothing,” she said. “With it or without it, there are three sandwiches in every backpack.”</p>
+<p>“On average?” asked Halvard.</p>
+<p>“On average.”</p>
+<p>He looked through the papers. “Here’s one who thought it was two hours. He saw the sign and bought another roll. Here’s one who thought it was six. She put a whole cheese back into the car.”</p>
+<p>Yrsa was silent. Then she took two paper clips. She put all those who had expected too little on the left, and all those who had expected too much on the right.</p>
+<p>On the left the backpacks had become heavier. On the right they had become lighter.</p>
+<p>“So it does do something,” she said.</p>
+<p>“To each one something different,” said Halvard. He ate the roll that was left over from the test.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Even days with a sign, odd days without</td><td>Random groups with and without information</td></tr>
+<tr><td>“How long do you think?”</td><td>Beliefs before the information</td></tr>
+<tr><td>Four hours</td><td>The signal</td></tr>
+<tr><td>Two hours and six hours</td><td>Beliefs below and above the signal</td></tr>
+<tr><td>Three sandwiches on average</td><td>An effect hidden by mixing</td></tr>
+<tr><td>Two paper clips</td><td>Splitting by the direction of the surprise</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the effects cancel out exactly. In the paper the danger is more subtle. Some people get a negative weight in the final number, which can shrink, enlarge or even flip it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Do people act differently if they believe something else? To find out, researchers give a random group a fact, for example a forecast. Then they compare beliefs and actions. A standard method, two-stage least squares, turns this into one number.</p>
+<h3>What they did</h3><p>The authors ask what this number means if people react differently. It is always a weighted average of many personal effects. The question is whether all weights are positive.</p>
+<h3>What they found</h3><p>If two groups get different facts, the weights are fine under mild conditions. If one group gets nothing, only two of four common versions are safe. The other two can give some people a negative weight. In data on firms, the safe versions gave much smaller effects.</p>
+<h3>Why it matters</h3><p>The advice is clear: use a version that takes into account whether the fact lies above or below what a person believed.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors write each personal effect as the change in action per change in belief. They then work out the weight each person gets.</p>
+<p>They assume that a higher signal never lowers a belief.</p>
+<p>They also assume that hearing exactly what one already believes changes nothing. This is the key assumption for tests with an uninformed group.</p>
+<p>For tests with two different facts, both must seem equally credible.</p>
+<p>They then run all four versions on data from two earlier studies, one on firms and one on German workers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">measured effect = average of (weight of a person × effect of belief on action for this person)</p>
+<p style="max-width:66ch;margin-bottom:24px">β = E[w<sub>i</sub> · β<sub>i</sub>], w<sub>i</sub> ∝ |change in belief<sub>i</sub>|</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β<sub>i</sub></td><td>Effect of belief on action for person i</td><td>Rolls per expected hour</td></tr>
+<tr><td>w<sub>i</sub></td><td>Weight of person i in the final number</td><td>How much one backpack counts</td></tr>
+<tr><td>change in belief<sub>i</sub></td><td>Belief with the fact minus belief without it</td><td>From two hours toward four</td></tr>
+<tr><td>∝</td><td>Is proportional to</td><td>Those who learn more count more</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The weights shown are those of the version that uses only the direction of the surprise. What matters is that none is below zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: two of four common versions for tests with an uninformed group can give people a negative weight. The authors advise against them.</li>
+<li>The two safe versions use the direction or the size of the gap between fact and prior belief.</li>
+<li>The version with the size of the gap counts people who were far off even more.</li>
+<li>In data on firms and growth forecasts, the safe versions gave effects of one third to two thirds of the size. For advertising budgets the effect could no longer be told apart from zero.</li>
+<li>In data on German workers, the choice changed the estimate by 30 to 40%, though this difference could be chance.</li>
+<li>Tests with two different facts give positive weights if both facts seem equally credible.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Information must act through one belief only. If a fact changes several beliefs at once, the result does not hold.</li>
+<li>The authors cannot prove that negative weights caused the difference in the firm data.</li>
+<li>Emotional reactions to a fact can break the logic.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The advice is for researchers. It does not say that earlier studies were wrong in their direction.</li>
+<li>We read the June 2024 version on arXiv. It has two applications, while the journal abstract mentions simulations and one application.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Two-stage least squares</dt><dd style="margin:0 0 18px">A method that uses a random push to measure the effect of something else.</dd>
+<dt style="font-weight:600">Prior belief</dt><dd style="margin:0 0 18px">What someone thinks before getting information.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What someone thinks afterwards.</dd>
+<dt style="font-weight:600">Passive control</dt><dd style="margin:0 0 18px">The comparison group gets no information.</dd>
+<dt style="font-weight:600">Active control</dt><dd style="margin:0 0 18px">The comparison group gets different information.</dd>
+<dt style="font-weight:600">Weighted average</dt><dd style="margin:0 0 18px">An average in which some cases count more.</dd>
+<dt style="font-weight:600">Perception gap</dt><dd style="margin:0 0 18px">The distance between the fact and what a person believed.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Vilfort, V., & Zhang, W. (2025). Interpreting TSLS estimators in information provision experiments. American Economic Review: Insights, 7(3), 376–395. https://doi.org/10.1257/aeri.20240353</div>
+<div class="cite" data-cite="bib">@article{vilfort2025interpreting,
+  author  = {Vilfort, Vod and Zhang, Whitney},
+  title   = {Interpreting {TSLS} Estimators in Information Provision Experiments},
+  journal = {American Economic Review: Insights},
+  year    = {2025},
+  volume  = {7},
+  number  = {3},
+  pages   = {376--395},
+  doi     = {10.1257/aeri.20240353}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aeri.20240353" style="overflow-wrap:anywhere">10.1257/aeri.20240353</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do people start to notice inflation?</p><a href="../TA-0225/"><b>The Inflation Attention Threshold and Inflation Surges</b></a><p style="font-size:17px;margin-top:4px">A study with information experiments and surveys. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a random push really identify?</p><a href="../TA-0478/"><b>Instrumental Variable Identification of Dynamic Variance Decompositions</b></a><p style="font-size:17px;margin-top:4px">It looks at the same method in general. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
