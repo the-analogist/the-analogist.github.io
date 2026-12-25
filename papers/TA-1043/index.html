@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity to missing data assumptions | The Analogist</title>
+<meta name="description" content="About a quarter of the wages in the US census are missing. Most studies assume the silent are like the others. This paper asks how wrong that may be before a result falls. The rise in the reward for schooling in the 1980s stands firm. The changes of the 1990s don’t.">
+<meta property="og:title" content="Sensitivity to missing data assumptions | The Analogist">
+<meta property="og:description" content="About a quarter of the wages in the US census are missing. Most studies assume the silent are like the others. This paper asks how wrong that may be before a result falls. The rise in the reward for schooling in the 1980s stands firm. The changes of the 1990s don’t.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, What if the people who hide their wage are different from the rest?</p><h1>Sensitivity to missing data assumptions: Theory and an evaluation of the U.S. wage structure</h1><p>Patrick Kline; Andres Santos. <i>Quantitative Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2013/07/01/Sensitivity-to-missing-data-assumptions-Theory-and-an-evaluation-of-the-US-wage-structure" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1043</p></div></section>
+<section class="line1">In one line: about a quarter of the wages in the US census are missing. Most studies assume the silent are like the others. This paper asks how wrong that may be before a result falls. The rise in the reward for schooling in the 1980s stands firm. The changes of the 1990s don’t.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The two summers in the photo album</h2>
+<p>Waltraud’s album covers three summers at the cabin. A pipe burst above the shelf, and now about every fourth photo is a gray smear.</p>
+<p>“The second summer was sunnier than the first,” says Hauke. He has counted. Sun, sun, rain, sun.</p>
+<p>“You counted the ones you can see,” says Waltraud. “What if the smears were all rain?”</p>
+<p>“All of them? Why would the pipe pick those?”</p>
+<p>“I don’t know. Do you?”</p>
+<p>So they turn it around. Hauke lays coins on the smears, one for each that would have to be odd. How many until the second summer is no longer sunnier?</p>
+<p>He lays and lays. In the end nearly every fifth smear has a coin.</p>
+<p>“That’s a fussy pipe,” says Waltraud. “All right. I believe you.”</p>
+<p>“And the third summer had wilder weather than the second,” says Hauke. He’s already sure of it.</p>
+<p>He lays one coin on every twentieth smear. Then he stops and counts again. It’s enough.</p>
+<p>“Oh,” he says.</p>
+<p>“So was it wilder?”</p>
+<p>Hauke closes the album. “Perhaps. Ask me something about the second one.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The smeared photos</td><td>Workers whose wage is missing</td></tr>
+<tr><td>The pipe picks at random</td><td>The missing at random assumption</td></tr>
+<tr><td>Coins on the smears</td><td>The share of missing people who may be different (k)</td></tr>
+<tr><td>Second summer sunnier than the first</td><td>Schooling paid more in 1990 than in 1980</td></tr>
+<tr><td>Third summer wilder than the second</td><td>The new pattern across wages in 2000</td></tr>
+<tr><td>Enough coins to change the story</td><td>The breakdown point</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hauke counts sun and rain. The paper works with whole wage distributions in many small groups and adds a margin for chance. The album is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many people don’t tell surveys what they earn. In the US census, missing weekly wages rose from 19% in 1980 to 28% in 2000. Studies usually assume that the silent earn like others of the same age, race and schooling.</p>
+<h3>What they did</h3><p>Patrick Kline and Andres Santos don’t replace this assumption with another one. They measure how far it may fail before a finding breaks. Their scale runs from 0, no difference, to 1, anything goes. They apply it to 322,463 men in three censuses.</p>
+<h3>What they found</h3><p>The finding that schooling paid more in 1990 than in 1980 survives up to 0.175. The changes from 1990 to 2000 are gone at 0.05.</p>
+<h3>Why it matters</h3><p>Is 0.05 a lot? Tax records for a 1973 survey suggest that differences of this size do occur. So the later changes are less certain than many thought.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The scale is the largest gap between the wage distribution of those who answer and those who don’t, in any group.</p>
+<p>One can read it as the share of silent people who may be completely different.</p>
+<p>For each value, the authors compute the highest and lowest reward for schooling that fits the data.</p>
+<p>A resampling method then adds the margin for chance.</p>
+<p>The method needs groups that are clearly defined, such as age, race and years of school. Groups with fewer than 20 men are dropped.</p>
+<p>To judge real gaps, they use 15,027 men from a 1973 survey whose wages are known from tax records.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">largest gap between the wages of those who answer and those who don’t ≤ k</p>
+<p style="max-width:66ch;margin-bottom:24px">S(F) = sup<sub>x</sub> sup<sub>y</sub> | F<sub>y|0,x</sub>(y) − F<sub>y|1,x</sub>(y) | ≤ k</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>S(F)</td><td>Size of the gap, from 0 to 1</td><td>How fussy the pipe was</td></tr>
+<tr><td>F<sub>y|1,x</sub></td><td>Wages of those who answer in group x</td><td>Photos one can see</td></tr>
+<tr><td>F<sub>y|0,x</sub></td><td>Wages of those who don’t</td><td>The gray smears</td></tr>
+<tr><td>sup</td><td>The largest value found</td><td>No match in the story</td></tr>
+<tr><td>k</td><td>The gap one is willing to allow</td><td>Coins on the table</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">k is the number that matters: 0.175 is needed to undo the 1980s result, 0.05 is enough for the 1990s.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Missing weekly wages in the US census</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of men aged 40 to 49 in the sample.</p>
+<div class="dbar"><span style="flex:0 0 9em">1980</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>19.49%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>23.09%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>27.70%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: to explain away the whole rise in the reward for schooling in the 1980s, a gap of 0.175 or more would be needed.</li>
+<li>With a gap of only 0.05, one can no longer say that anything changed between 1990 and 2000.</li>
+<li>Results for low wages are the most fragile. For the lowest tenth, a gap of about 0.03 is enough. In the middle it takes about 0.2.</li>
+<li>With no assumption at all, the median reward for a year of school in 1990 could be anywhere from 1.5% to 16.3%.</li>
+<li>If the gap is at most 0.05, it is between 10.2% and 11.8%.</li>
+<li>Men with very low and very high wages were the least likely to report them in 1973.</li>
+<li>The largest gap in 1973 was 0.17 across all groups, and 0.09 for men aged 40 to 49, in the authors’ preferred kind of model.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The estimate of the real gap depends on the model. A more flexible one gives 0.67, which the authors don’t trust.</li>
+<li>The tax records cover one year only. They can’t show how the gap changed over time.</li>
+<li>The method needs a limited number of clear groups.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The census part covers only native-born black and white men in their forties. It says nothing about women.</li>
+<li>The survey with tax records is from 1973, long before the censuses studied.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Missing at random</dt><dd style="margin:0 0 18px">The assumption that those who don’t answer are like those who do, within the same group.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A cut in a ranked list. The 0.1 quantile has a tenth of all people below it.</dd>
+<dt style="font-weight:600">Returns to schooling</dt><dd style="margin:0 0 18px">How much more people earn with one more year of school.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Checking how a result changes when an assumption is loosened.</dd>
+<dt style="font-weight:600">Breakdown point</dt><dd style="margin:0 0 18px">The smallest error in an assumption that undoes a result.</dd>
+<dt style="font-weight:600">Kolmogorov–Smirnov distance</dt><dd style="margin:0 0 18px">The largest gap between two distributions.</dd>
+<dt style="font-weight:600">Imputation</dt><dd style="margin:0 0 18px">Filling a missing answer with a guess.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Redrawing the data many times to see how much chance matters.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kline, P., &amp; Santos, A. (2013). Sensitivity to missing data assumptions: Theory and an evaluation of the U.S. wage structure. Quantitative Economics, 4(2), 231–267. https://doi.org/10.3982/qe176</div>
+<div class="cite" data-cite="bib">@article{kline2013sensitivity,
+  author  = {Kline, Patrick and Santos, Andres},
+  title   = {Sensitivity to Missing Data Assumptions: Theory and an Evaluation of the U.S. Wage Structure},
+  journal = {Quantitative Economics},
+  year    = {2013},
+  volume  = {4},
+  number  = {2},
+  pages   = {231--267},
+  doi     = {10.3982/qe176}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe176" style="overflow-wrap:anywhere">10.3982/qe176</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How badly may assumptions fail before a finding falls?</p><a href="../TA-0925/"><b>Inference on Breakdown Frontiers</b></a><p style="font-size:17px;margin-top:4px">Draws the line for two assumptions at once. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does one more year of school pay for everyone?</p><a href="../TA-0444/"><b>Returns to Education: The Causal Effects of Education on Earnings, Health, and Smoking</b></a><p style="font-size:17px;margin-top:4px">Follows people through every step of their education. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

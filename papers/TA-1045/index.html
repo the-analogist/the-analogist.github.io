@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of counterfactuals in dynamic discrete choice models | The Analogist</title>
+<meta name="description" content="Economists watch what firms and farmers do and then ask: what if there were a subsidy? Often the data can’t pin down all costs. This paper shows that some what-if answers are safe anyway, such as adding a fixed sum. Others, such as cutting a cost by 10%, can even point the wrong way.">
+<meta property="og:title" content="Identification of counterfactuals in dynamic discrete choice models | The Analogist">
+<meta property="og:description" content="Economists watch what firms and farmers do and then ask: what if there were a subsidy? Often the data can’t pin down all costs. This paper shows that some what-if answers are safe anyway, such as adding a fixed sum. Others, such as cutting a cost by 10%, can even point the wrong way.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Which “what if” questions can data answer, and which can they not?</p><h1>Identification of counterfactuals in dynamic discrete choice models</h1><p>Myrto Kalouptsidi; Paul T. Scott; Eduardo Souza-Rodrigues. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/05/01/Identification-of-counterfactuals-in-dynamic-discrete-choice-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1045</p></div></section>
+<section class="line1">In one line: economists watch what firms and farmers do and then ask: what if there were a subsidy? Often the data can’t pin down all costs. This paper shows that some what-if answers are safe anyway, such as adding a fixed sum. Others, such as cutting a cost by 10%, can even point the wrong way.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two suitcases on a bathroom scale</h2>
+<p>The scale in the hall is broken. It no longer starts at zero, and nobody knows where it starts.</p>
+<p>Tammo weighs his blue suitcase, then the green one. The needle says the blue one is two kilos heavier.</p>
+<p>“So what do they weigh?” asks Birte.</p>
+<p>“No idea. Two more, two less. That’s all it’ll tell me.”</p>
+<p>He’s to carry the heavier one down the stairs. She gets the other.</p>
+<p>“And if I put my boots in the green one?” she asks. The boots weigh one kilo. It says so on the box.</p>
+<p>“Then the blue one’s still heavier. By one.” He doesn’t need the scale for that.</p>
+<p>“And if you take a tenth out of the blue one?”</p>
+<p>Tammo opens his mouth. Then he shuts it again.</p>
+<p>“If it’s ten kilos, I’d take out one,” he says slowly. “Then I still have the heavy one. If it’s forty, I’d take out four. Then you have.”</p>
+<p>“And which is it?”</p>
+<p>He looks at the needle. The needle doesn’t say.</p>
+<p>“Let’s just say the scale starts at zero,” says Birte.</p>
+<p>“We can say that,” says Tammo. “It’ll even give us an answer.” He lifts the blue suitcase a little and puts it down again. “Just not about this suitcase.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The needle that shows only differences</td><td>Observed choices, which reveal only differences in value</td></tr>
+<tr><td>“Let’s say it starts at zero”</td><td>Setting an unknown cost to zero</td></tr>
+<tr><td>Boots of one kilo</td><td>A subsidy of a fixed amount</td></tr>
+<tr><td>Taking out a tenth</td><td>A subsidy of 10% of the cost</td></tr>
+<tr><td>Who carries the heavier one</td><td>What people choose after the change</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo compares two things once. In the paper, people decide again and again and look ahead, which makes even more questions unanswerable. The suitcases are our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Models of repeated decisions are used to forecast the effect of policies. But many sets of hidden costs explain the same behavior. Researchers get around this by fixing one cost, often at zero. Does that change the forecast?</p>
+<h3>What they did</h3><p>Myrto Kalouptsidi, Paul Scott and Eduardo Souza-Rodrigues work out exactly when it does. Their condition covers nearly any change: in payoffs, in choices, or in how the future unfolds. They try it on an artificial firm and on real US farmland.</p>
+<h3>What they found</h3><p>Adding a known sum is safe. So is removing an option, as long as the future unfolds as before. Changing a cost by a percentage or giving one group the costs of another is safe only in rare cases.</p>
+<h3>Why it matters</h3><p>With land prices as extra data, a tax that is like one on fertilizer lowers cropland. The usual shortcut said it would raise it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors write all unknown payoffs in terms of those of one option. The data fix everything else.</p>
+<p>A forecast is safe if it doesn’t change when those free payoffs change. This gives a condition one can check.</p>
+<p>The artificial firm enters or leaves a market. Its true costs are known, so errors are visible.</p>
+<p>The farm model uses satellite data on land use in 515 US counties from 2010 to 2013, some from 2008.</p>
+<p>A key assumption is that patience and the shape of random influences are known.</p>
+<p>For farms, prices of land sold stand in for its value to the owner. This replaces the guess that some costs are zero.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of an option = known matrix × value of the reference option + known part from the data</p>
+<p style="max-width:66ch;margin-bottom:24px">π<sub>a</sub> = A<sub>a</sub>π<sub>J</sub> + b<sub>a</sub>(p), and the forecast is safe if H<sub>aa</sub>A<sub>a</sub> = Ã<sub>a</sub>H<sub>JJ</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π<sub>a</sub></td><td>Payoff of option a</td><td>Weight of the green suitcase</td></tr>
+<tr><td>π<sub>J</sub></td><td>Payoff of the reference option, not known</td><td>Where the scale starts</td></tr>
+<tr><td>p</td><td>How often each option is chosen</td><td>What the needle shows</td></tr>
+<tr><td>H</td><td>How the policy changes payoffs</td><td>Boots in, or a tenth out</td></tr>
+<tr><td>A<sub>a</sub>, Ã<sub>a</sub></td><td>How the future unfolds, before and after</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">π<sub>J</sub> is the unknown that matters: a forecast is safe only if it drops out. The condition is for changes that touch each option separately.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Chance that an outside firm enters a weak market</h2>
+<p style="max-width:66ch;margin-bottom:18px">Artificial example with a 10% cut in entry costs. Before the cut it is 72.99%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Truth</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>80.33%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">If scrap value is set to zero</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>72.53%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">If fixed cost is set to zero</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>99.81%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a forecast can be right even if the costs in the model are wrong, but only for certain kinds of change.</li>
+<li>Safe without looking at the data: adding a known sum, and scaling all payoffs by the same factor.</li>
+<li>In the example, a fixed subsidy gives the same answer under every shortcut.</li>
+<li>A 10% subsidy doesn’t. One shortcut says fewer firms enter, the other that almost all do.</li>
+<li>For farms, a lasting rise in crop returns has the same effect in both versions: an elasticity of 0.57.</li>
+<li>The change that resembles a fertilizer tax raises cropland by 0.32% with the shortcut and lowers it by 0.16% with land prices.</li>
+<li>To know whether people gain or lose, one needs even more than for forecasting what they do.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results assume that people’s patience is known.</li>
+<li>Games between firms are harder and are left to another paper.</li>
+<li>The farm model leaves out hidden differences between fields, which may inflate the costs of switching.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The farm forecasts for the fertilizer case come without margins of error in the table we read.</li>
+<li>Land prices bring their own assumption: that a field sells for what it is worth to its owner.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would happen under a different policy.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether data could in principle pin down an answer.</dd>
+<dt style="font-weight:600">Dynamic discrete choice</dt><dd style="margin:0 0 18px">Choosing among a few options again and again while thinking of the future.</dd>
+<dt style="font-weight:600">Payoff</dt><dd style="margin:0 0 18px">What an option brings in one period, minus its cost.</dd>
+<dt style="font-weight:600">Entry cost</dt><dd style="margin:0 0 18px">What it takes to start in a market.</dd>
+<dt style="font-weight:600">Scrap value</dt><dd style="margin:0 0 18px">What a firm gets when it closes.</dd>
+<dt style="font-weight:600">Parametric restriction</dt><dd style="margin:0 0 18px">A limit on the form a model may take.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">The percentage change in one thing when another rises by 1%.</dd>
+<dt style="font-weight:600">Welfare</dt><dd style="margin:0 0 18px">How well off people are, measured in money.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kalouptsidi, M., Scott, P. T., &amp; Souza-Rodrigues, E. (2021). Identification of counterfactuals in dynamic discrete choice models. Quantitative Economics, 12(2), 351–403. https://doi.org/10.3982/qe1253</div>
+<div class="cite" data-cite="bib">@article{kalouptsidi2021identification,
+  author  = {Kalouptsidi, Myrto and Scott, Paul T. and Souza-Rodrigues, Eduardo},
+  title   = {Identification of Counterfactuals in Dynamic Discrete Choice Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {2},
+  pages   = {351--403},
+  doi     = {10.3982/qe1253}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1253" style="overflow-wrap:anywhere">10.3982/qe1253</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we measure how patient people are?</p><a href="../TA-0932/"><b>Identifying the Discount Factor in Dynamic Discrete Choice Models</b></a><p style="font-size:17px;margin-top:4px">Shows that two degrees of patience may fit the same behavior. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we learn what options are worth from what people pick?</p><a href="../TA-0936/"><b>Duality in dynamic discrete-choice models</b></a><p style="font-size:17px;margin-top:4px">Turns the question into a matching puzzle. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

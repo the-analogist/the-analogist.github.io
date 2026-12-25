@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessing Rothstein’s critique of teacher value-added models | The Analogist</title>
+<meta name="description" content="A famous test said no: scores seemed to depend on teachers the children hadn’t met yet. This paper checks the test itself. With few pupils per teacher, it raises the alarm almost always, even when all is well. A better test, with a more realistic model, finds no such problem.">
+<meta property="og:title" content="Assessing Rothstein’s critique of teacher value-added models | The Analogist">
+<meta property="og:description" content="A famous test said no: scores seemed to depend on teachers the children hadn’t met yet. This paper checks the test itself. With few pupils per teacher, it raises the alarm almost always, even when all is well. A better test, with a more realistic model, finds no such problem.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Can test scores tell us fairly how good a teacher is?</p><h1>Assessing Rothstein’s critique of teacher value-added models</h1><p>Josh Kinsler. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/07/01/Assessing-Rothsteins-critique-of-teacher-value-added-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1044</p></div></section>
+<section class="line1">In one line: a famous test said no: scores seemed to depend on teachers the children hadn’t met yet. This paper checks the test itself. With few pupils per teacher, it raises the alarm almost always, even when all is well. A better test, with a more realistic model, finds no such problem.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The alarm in the camp kitchen</h2>
+<p>The alarm in the camp kitchen goes off at breakfast. It goes off at lunch. The cook stands on a chair and fans it with a tray.</p>
+<p>“There’s a fire,” says the inspector on the phone. “It says so.”</p>
+<p>“There’s an omelet,” says the cook.</p>
+<p>Swantje, who runs the camp, takes the thing to a shed and tests it. No pan, no flame, nothing. It howls. She tries it in the big barn. There it’s quiet. In small rooms, it seems, it howls at anything.</p>
+<p>She buys another one and tries it in the shed. Empty shed: quiet. Then she lights a candle under it. It howls at once.</p>
+<p>“That’s the one,” says Swantje and screws it to the kitchen ceiling.</p>
+<p>It howls.</p>
+<p>The cook sits down on the chair. “So there is a fire.”</p>
+<p>Swantje reads the leaflet. It takes a while. On page four it says: set how long smells stay in the room. Someone has set it to “forever.”</p>
+<p>“It still smells last week’s toast,” she says.</p>
+<p>She turns the wheel to a few hours. They all look at the ceiling. The cook breaks an egg into the pan.</p>
+<p>Quiet.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Fire</td><td>Pupils sorted to teachers in a way that spoils the measure</td></tr>
+<tr><td>The old alarm</td><td>The earlier test</td></tr>
+<tr><td>A small room</td><td>Few pupils per teacher</td></tr>
+<tr><td>The empty shed and the candle</td><td>Simulations where the truth is known</td></tr>
+<tr><td>The new alarm</td><td>The paper’s F-test</td></tr>
+<tr><td>Smells that stay forever</td><td>A teacher’s effect that never fades</td></tr>
+<tr><td>Turning the wheel to a few hours</td><td>Letting the effect fade</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A quiet alarm in the kitchen doesn’t prove there is no fire. It’s the same with the paper: the test finds no sign of a problem, which is weaker than showing there is none. The kitchen is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many plans tie teachers’ pay to pupils’ test scores. That is fair only if pupils are not placed in ways that distort the score. Jesse Rothstein tested this in a clever way: next year’s teacher can’t have caused this year’s score. In North Carolina, next year’s teacher seemed to matter. So the measure looked biased.</p>
+<h3>What they did</h3><p>Josh Kinsler builds artificial schools in which the truth is known. With 10 pupils per teacher, the old test rejects fair placement in 97% of the runs, although it is fair. The new test does so in 6%.</p>
+<h3>What they found</h3><p>On the real data, the new test still rejects the usual model. That model says a teacher’s effect lasts forever. Once the effect may fade, the test finds no sign of unfair placement.</p>
+<h3>Why it matters</h3><p>The measure may thus be more useful than the critique suggested. But it needs the right model.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The artificial data have 300 schools with 3 teachers per grade, and 10 to 100 pupils per teacher. Each case is run 250 times.</p>
+<p>In one set, pupils are placed by lasting ability, which is harmless here. In the other, last year’s luck counts too, which is harmful.</p>
+<p>The new test works with the level of scores, not with gains. It compares a model with and without next year’s teachers.</p>
+<p>The real data are the fifth graders of 2001 in North Carolina and their scores since grade 3.</p>
+<p>A key assumption is that chance swings in scores are about equally large for all pupils.</p>
+<p>As a check, the author breaks several assumptions on purpose and counts false alarms.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test statistic = gain in fit per added teacher ÷ unexplained part per spare observation</p>
+<p style="max-width:66ch;margin-bottom:24px">F = [(R<sub>u</sub><sup>2</sup> − R<sub>r</sub><sup>2</sup>)/J] / [(1 − R<sub>u</sub><sup>2</sup>)/(n − k)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>R<sub>u</sub><sup>2</sup></td><td>Fit when next year’s teachers are included</td><td>What the alarm smells with a candle</td></tr>
+<tr><td>R<sub>r</sub><sup>2</sup></td><td>Fit without them</td><td>What it smells in an empty shed</td></tr>
+<tr><td>J</td><td>Number of next year’s teachers added</td><td>No match in the story</td></tr>
+<tr><td>n − k</td><td>Observations left over</td><td>Size of the room</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The p-value is what matters. With fading effects it is 0.87 or more, far above the usual line of 0.05.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often each test raised a false alarm</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated schools with fair placement. About 5% would be right.</p>
+<div class="dbar"><span style="flex:0 0 9em">Old test, 10 pupils per teacher</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>97%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Old test, 20 pupils</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>49%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Old test, 100 pupils</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test, 10 pupils</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with fading teacher effects, the new test finds no sign of harmful sorting in North Carolina, for math or for reading.</li>
+<li>If effects fade to 35% each year, the p-values are 0.87 and 0.99. If they vanish within a year, they are 0.99 and 1.00.</li>
+<li>If effects are assumed to last forever, the new test also rejects, with values of 0.003 or less.</li>
+<li>When sorting really is harmful, the new test finds it in every run.</li>
+<li>It gives too many false alarms, up to 28%, when the model of fading is wrong.</li>
+<li>Even with harmful sorting, estimates were almost as close to the truth: a correlation of 0.47 instead of 0.48 with 10 pupils.</li>
+<li>Tests that allow for uneven swings in scores still reject. The author shows that they do poorly in small samples.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The new test needs equally large chance swings. If they differ strongly with class size, false alarms rise to 16%.</li>
+<li>That assumption is hard to drop when each teacher has few pupils.</li>
+<li>Which standard error is right can’t be settled with one group of pupils.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Failing to find a problem isn’t proof that there is none. Also, the paper’s text gives 96% where its table shows 97% for the old test.</li>
+<li>The data follow one cohort in one state. The paper doesn’t study what happens when pay depends on scores.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Value added</dt><dd style="margin:0 0 18px">What a teacher adds to pupils’ scores beyond what they would have reached anyway.</dd>
+<dt style="font-weight:600">Random assignment</dt><dd style="margin:0 0 18px">Placing pupils by chance.</dd>
+<dt style="font-weight:600">Falsification test</dt><dd style="margin:0 0 18px">A check that should find nothing if the assumptions hold.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A separate number for each pupil or teacher that captures what stays the same.</dd>
+<dt style="font-weight:600">F-test</dt><dd style="margin:0 0 18px">A test of whether added factors improve the fit by more than chance.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely such a result would be if there were no effect.</dd>
+<dt style="font-weight:600">Homoskedastic</dt><dd style="margin:0 0 18px">Having chance swings of the same size for everyone.</dd>
+<dt style="font-weight:600">Monte Carlo simulation</dt><dd style="margin:0 0 18px">Repeating an artificial experiment many times on a computer.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kinsler, J. (2012). Assessing Rothstein’s critique of teacher value-added models. Quantitative Economics, 3(2), 333–362. https://doi.org/10.3982/qe132</div>
+<div class="cite" data-cite="bib">@article{kinsler2012assessing,
+  author  = {Kinsler, Josh},
+  title   = {Assessing Rothstein's Critique of Teacher Value-Added Models},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {2},
+  pages   = {333--362},
+  doi     = {10.3982/qe132}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe132" style="overflow-wrap:anywhere">10.3982/qe132</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much do classmates teach each other?</p><a href="../TA-1003/"><b>Identifying peer achievement spillovers: Implications for desegregation and the achievement gap</b></a><p style="font-size:17px;margin-top:4px">Uses schools in the same state, North Carolina. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do school grades mean the same everywhere?</p><a href="../TA-0876/"><b>Sorting and Grading</b></a><p style="font-size:17px;margin-top:4px">A model of sorting pupils and grading them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
