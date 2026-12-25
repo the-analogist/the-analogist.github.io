@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for Parameters Identified by Conditional Moment Restrictions Using a Generalized Bierens Maximum Statistic | The Analogist</title>
+<meta name="description" content="A good theory leaves only errors that nobody could have foreseen. This paper searches the errors for any pattern that was visible beforehand. To avoid chasing ghosts, each extra clue comes at a price.">
+<meta property="og:title" content="Inference for Parameters Identified by Conditional Moment Restrictions Using a Generalized Bierens Maximum Statistic | The Analogist">
+<meta property="og:description" content="A good theory leaves only errors that nobody could have foreseen. This paper searches the errors for any pattern that was visible beforehand. To avoid chasing ghosts, each extra clue comes at a price.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Theory, simulations and US yearly data from 1891 to 1995</p><h1>Inference for Parameters Identified by Conditional Moment Restrictions Using a Generalized Bierens Maximum Statistic</h1><p>Xiaohong Chen, Sokbae Lee, Myung Hwan Seo and Myunghyun Song. <i>Review of Economics and Statistics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2008.11140" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0804</p></div></section>
+<section class="line1">In one line: a good theory leaves only errors that nobody could have foreseen. This paper searches the errors for any pattern that was visible beforehand. To avoid chasing ghosts, each extra clue comes at a price.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The radiator that knocks at random</h2>
+<p>“The radiator knocks at random,” the caretaker had written. “Nothing can be done.”</p>
+<p>Ottilie had kept a list for three months. “I don’t believe in random,” she said.</p>
+<p>Kasimir read over her shoulder. Next to each night stood what they had known the evening before: frost, a full laundry room, visitors upstairs, a Monday.</p>
+<p>“It knocks after frost,” he said. “A bit.”</p>
+<p>“After frost with laundry it’s clearer.”</p>
+<p>“And after frost with laundry on Mondays without visitors, it knocked every time.”</p>
+<p>“How many nights was that?”</p>
+<p>“Two.”</p>
+<p>Ottilie took the pencil away from him. “If you mix enough things, you always find something. From now on every clue costs a point.”</p>
+<p>He tried again. Mondays weren’t worth their point. Neither were the visitors. Frost stayed, and it still stood out.</p>
+<p>“But does it stand out enough?”</p>
+<p>Ottilie fetched a coin. For each night she tossed whether the knocking counted or not, and Kasimir searched again under the same rules. They did it forty times. The best pattern in the tossed lists was almost always weaker.</p>
+<p>“So it isn’t random,” said Kasimir.</p>
+<p>“No,” said Ottilie. “And if I’d let you keep the Mondays, we’d never have been sure.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The knocking</td><td>What a theory fails to explain</td></tr>
+<tr><td>“At random”</td><td>The claim that the theory is right</td></tr>
+<tr><td>Frost, laundry, visitors</td><td>Facts known in advance</td></tr>
+<tr><td>A point per clue</td><td>The penalty for complicated patterns</td></tr>
+<tr><td>The coin tosses</td><td>Computer runs that show what chance can do</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ottilie wants to know if there is a pattern. The authors use the same search to test many values of a number. A value survives if its errors show no pattern.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many theories say: whatever is left unexplained could not have been foreseen. That allows a test. Take all facts known in advance and see if they predict the leftovers.</p>
+<h3>What they did</h3><p>But which facts, and in which mix? Researchers often don’t know which ones matter. Useless facts make the search noisy.</p>
+<h3>What they found</h3><p>Xiaohong Chen, Sokbae Lee, Myung Hwan Seo and Myunghyun Song build on an old idea by Herman Bierens. They look for the mix that predicts best, and each added fact lowers its score. The size of this penalty is chosen by the data. Repeated random draws show how high a score chance can reach.</p>
+<h3>Why it matters</h3><p>In 105 years of US data, they ask how people’s spending reacts to interest rates. Two well-known methods had given no limits at all. The new range runs from −0.30 to 0.15.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each candidate value, the leftovers are computed. Then the method searches over weighted mixes of the known facts for the strongest link.</p>
+<p>A penalty grows with the size of the weights. Its strength is set so that the test notices small errors as often as possible in the worst case considered.</p>
+<p>The key assumption is that the theory itself is right and that the known facts together pin down one value. It need not be known which of them help.</p>
+<p>The authors prove that false alarms stay at the chosen level in large samples. They also run 5,000 simulated data sets modeled on the US example.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">score = strongest link between the leftovers and a mix of known facts − price × size of the mix</p>
+<p style="max-width:66ch;margin-bottom:24px">T(λ) = max<sub>γ</sub> [ Q(γ) − λ·|γ| ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>γ</td><td>The weights in the mix</td><td>How much frost and laundry count</td></tr>
+<tr><td>Q(γ)</td><td>How strongly this mix predicts the leftovers</td><td>How well the clue fits the list</td></tr>
+<tr><td>λ</td><td>The price per unit of weight</td><td>A point per clue</td></tr>
+<tr><td>T(λ)</td><td>The best score after the price</td><td>What Kasimir may keep</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: λ. At zero, this is the old test. A little above zero, useless facts drop out by themselves.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a wrong value noticed?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated data with six known facts, of which two are useless. More is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test with penalty</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>66%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common test for weak clues</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>57%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Old test without penalty</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>46%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a price on complicated mixes makes the test sharper, and it needs no prior knowledge of which facts matter.</li>
+<li>For the reaction of spending growth to interest rates, the range with penalty was −0.30 to 0.15. Without it, it was −0.43 to 0.13.</li>
+<li>A common test for weak clues had given −0.49 to 0.46 with the same data. Two others had given no limits.</li>
+<li>Two useless facts cost the new test 7 points of power. The old one lost 18.</li>
+<li>If the links were purely straight lines, the common test was better: it noticed 68% of wrong values, against 62%.</li>
+<li>In a second example, 347 people said if they were disabled. The new test found that these answers differed from the officials’ decisions in foreseeable ways. An earlier version had not found that at the usual 5% level.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The form of the penalty was chosen for convenience. Which form is best remains open.</li>
+<li>The number of known facts may be fairly large, but it must not grow along with the data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The range still contains zero. So these data do not show if people spend more or less when interest rates rise.</li>
+<li>We read the October 2024 arXiv version with its appendix, not the final journal version. We did not read the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Conditional moment restriction</dt><dd style="margin:0 0 18px">The claim that errors can’t be foreseen from known facts.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">A known fact used to test or estimate something.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">A fact that says very little.</dd>
+<dt style="font-weight:600">Penalty</dt><dd style="margin:0 0 18px">A price on complicated answers.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Learning what chance can do by repeated random draws.</dd>
+<dt style="font-weight:600">Elasticity of intertemporal substitution</dt><dd style="margin:0 0 18px">How strongly spending growth reacts to the interest rate.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test notices that something is wrong.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, X., Lee, S., Seo, M. H., & Song, M. (2025). Inference for parameters identified by conditional moment restrictions using a generalized Bierens maximum statistic. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest_a_01550</div>
+<div class="cite" data-cite="bib">@article{chen2025inference,
+  author  = {Chen, Xiaohong and Lee, Sokbae and Seo, Myung Hwan and Song, Myunghyun},
+  title   = {Inference for Parameters Identified by Conditional Moment Restrictions Using a Generalized {Bierens} Maximum Statistic},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  doi     = {10.1162/rest_a_01550},
+  note    = {Advance online publication}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01550" style="overflow-wrap:anywhere">10.1162/rest_a_01550</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can people’s own forecasts be tested like this?</p><a href="../TA-0776/"><b>Testing Forecast Rationality for Measures of Central Tendency</b></a><p style="font-size:17px;margin-top:4px">First ask which kind of middle they mean. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the curve may bend freely?</p><a href="../TA-0426/"><b>Nonparametric Instrumental Variable Estimation Under Monotonicity</b></a><p style="font-size:17px;margin-top:4px">One simple piece of knowledge calms it. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

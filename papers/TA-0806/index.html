@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for Heterogeneous Effects using Low-Rank Estimation of Factor Slopes | The Analogist</title>
+<meta name="description" content="An average effect near zero can hide large effects that cancel out. This paper lets the effect differ for every place and every time. A simple pattern behind these differences keeps the task manageable.">
+<meta property="og:title" content="Inference for Heterogeneous Effects using Low-Rank Estimation of Factor Slopes | The Analogist">
+<meta property="og:description" content="An average effect near zero can hide large effects that cancel out. This paper lets the effect differ for every place and every time. A simple pattern behind these differences keeps the task manageable.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Research methods</a>, Theory, simulations and US state data from 1990 to 2006</p><h1>Inference for Heterogeneous Effects using Low-Rank Estimation of Factor Slopes</h1><p>Victor Chernozhukov, Christian Hansen, Yuan Liao and Yinchu Zhu. <i>Review of Economics and Statistics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1812.08089" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0806</p></div></section>
+<section class="line1">In one line: an average effect near zero can hide large effects that cancel out. This paper lets the effect differ for every place and every time. A simple pattern behind these differences keeps the task manageable.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bakery van’s bell</h2>
+<p>“The bell does nothing,” said Joscha. He drove the bakery van and had tried it for a year. Some days he rang it in the villages, some days he didn’t. “On average I sell the same.”</p>
+<p>Bertille ran the bakery. “In every village?”</p>
+<p>“On average.”</p>
+<p>“In every week?”</p>
+<p>He sighed and fetched the book. Twelve villages, fifty weeks. “I can’t look at six hundred single stops. I only passed each one once a week.”</p>
+<p>She read for a while. “In November they came running when you rang. Everywhere. In July you’d have done better to keep quiet.”</p>
+<p>“It was hot. People were asleep.”</p>
+<p>“And Oberau comes running more than the others. But in July, Oberau is also the most annoyed.”</p>
+<p>Joscha bent over the page. “Oberau is just more of everything.”</p>
+<p>“So each village has a temper, and each week has a mood,” said Bertille. “Multiply them, and you have your bell. That’s twelve numbers and fifty numbers. You needn’t guess six hundred.”</p>
+<p>“And for Oberau in March, when I had a flat tire?”</p>
+<p>“You know Oberau. And you know March from the other eleven.”</p>
+<p>Joscha hung the bell back up. “And on average it does nothing,” he muttered.</p>
+<p>“On average,” said Bertille, “it’s neither November nor July.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The villages</td><td>US states</td></tr>
+<tr><td>The weeks</td><td>Quarters of a year</td></tr>
+<tr><td>Ringing the bell</td><td>A change in the minimum wage</td></tr>
+<tr><td>Temper times mood</td><td>The simple pattern behind all effects</td></tr>
+<tr><td>“On average it does nothing”</td><td>The usual single estimate</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Joscha chose freely when to ring. States don’t raise wages at random. So other causes may be mixed into the measured effects, as the authors themselves warn.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Most studies report one effect. But a policy may help in one place and harm in another, or change its effect over time.</p>
+<h3>What they did</h3><p>Victor Chernozhukov, Christian Hansen, Yuan Liao and Yinchu Zhu let the effect differ for each unit and each period. That gives as many unknowns as data points. To make it possible, they assume that each effect is a place’s sensitivity times the state of the period, perhaps with a few such pairs.</p>
+<h3>What they found</h3><p>A first estimate finds this pattern but shrinks all effects toward zero. Further steps remove that error. They also split the data so that the same numbers aren’t used twice. In the end, each effect gets a sound margin of error.</p>
+<h3>Why it matters</h3><p>In US data on young people’s jobs, a single effect of the minimum wage was small and uncertain. The flexible method found positive effects in the early 1990s, negative ones in the late 1990s, and little on average after 2000.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A computer looks for the simplest table of effects that still fits the data. Simple means that few pairs of place and time patterns are enough.</p>
+<p>Then ordinary regressions are run again in turn: first for the periods, then for the places. Common movements in the wage itself are removed beforehand.</p>
+<p>The key assumption is this simple pattern. The second one is that nothing else pushes both wages and jobs in the leftover part.</p>
+<p>The data cover the 50 US states and Washington, D.C., over 66 quarters. The authors compare states with higher and lower minimum wages.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect in this place at this time = the place’s sensitivity × the state of the period</p>
+<p style="max-width:66ch;margin-bottom:24px">θ<sub>it</sub> = λ<sub>i</sub> · f<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>it</sub></td><td>Effect in place i in period t</td><td>What the bell does in Oberau in July</td></tr>
+<tr><td>λ<sub>i</sub></td><td>Sensitivity of place i</td><td>Oberau’s temper</td></tr>
+<tr><td>f<sub>t</sub></td><td>State of period t</td><td>The mood in July</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters: how many such pairs are needed. In the wage example, two were enough. One pair that never changes would be the usual single effect.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the range hold the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated data, 100 places and 100 periods. 95% is the aim.</p>
+<div class="dbar"><span style="flex:0 0 9em">Full method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>94%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without removing common movements</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>79%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First estimate only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>78%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: effects can differ by place and time and still get reliable margins of error.</li>
+<li>The usual single estimate for the minimum wage was −0.11, with a margin of error of 0.06. That is too uncertain to call.</li>
+<li>In states with lower minimum wages, the average was 0.48 from 1990 to 1993. A 10% higher minimum wage went with about 5% more young people in work.</li>
+<li>From 1994 to 1999, it was −0.56 in the same states. So the sign turned around.</li>
+<li>From 2000 to 2006, the averages were close to zero in both groups. In states with higher minimum wages, swings were smaller throughout.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The large swings may be a sign that something else is mixed in. The authors say so plainly.</li>
+<li>The method can’t say what a higher minimum wage would do next year.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In our copy, the text and the table differ on which group had the larger effect after 2000. We use the table.</li>
+<li>We read the September 2019 arXiv version. It is much older than the journal version of 2026, so the example and its numbers may have changed. We did not read the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data on the same places or people over time.</dd>
+<dt style="font-weight:600">Heterogeneous effect</dt><dd style="margin:0 0 18px">An effect that is not the same for all.</dd>
+<dt style="font-weight:600">Low rank</dt><dd style="margin:0 0 18px">A large table that can be built from a few simple patterns.</dd>
+<dt style="font-weight:600">Factor</dt><dd style="margin:0 0 18px">A common pattern over time.</dd>
+<dt style="font-weight:600">Shrinkage bias</dt><dd style="margin:0 0 18px">An error that pulls all estimates toward zero.</dd>
+<dt style="font-weight:600">Sample splitting</dt><dd style="margin:0 0 18px">Using one part of the data to choose and another to measure.</dd>
+<dt style="font-weight:600">Minimum wage</dt><dd style="margin:0 0 18px">The lowest hourly pay the law allows.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Hansen, C., Liao, Y., & Zhu, Y. (2026). Inference for heterogeneous effects using low-rank estimation of factor slopes. Review of Economics and Statistics. Advance online publication. https://doi.org/10.1162/rest.a.1735</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2026inference,
+  author  = {Chernozhukov, Victor and Hansen, Christian and Liao, Yuan and Zhu, Yinchu},
+  title   = {Inference for Heterogeneous Effects using Low-Rank Estimation of Factor Slopes},
+  journal = {Review of Economics and Statistics},
+  year    = {2026},
+  doi     = {10.1162/rest.a.1735},
+  note    = {Advance online publication}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest.a.1735" style="overflow-wrap:anywhere">10.1162/rest.a.1735</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can I show effects that differ by person?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">Line them up from smallest to largest. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if places were on different paths before?</p><a href="../TA-0795/"><b>Finitely Heterogeneous Treatment Effect in Event-study</b></a><p style="font-size:17px;margin-top:4px">Sort them by their past first. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
