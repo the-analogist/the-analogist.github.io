@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Identification of Nonparametric and Semiparametric Models | The Analogist</title>
+<meta name="description" content="Could two different answers explain the same data equally well? For a few unknown numbers there is a simple check. This paper shows why the check can fail for unknown curves, and what repairs it.">
+<meta property="og:title" content="Local Identification of Nonparametric and Semiparametric Models | The Analogist">
+<meta property="og:description" content="Could two different answers explain the same data equally well? For a few unknown numbers there is a simple check. This paper shows why the check can fail for unknown curves, and what repairs it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof, with three worked examples from economics</p><h1>Local Identification of Nonparametric and Semiparametric Models</h1><p>Xiaohong Chen, Victor Chernozhukov, Sokbae Lee and Whitney K. Newey. <i>Econometrica</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta9988" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0432</p></div></section>
+<section class="line1">In one line: could two different answers explain the same data equally well? For a few unknown numbers there is a simple check. This paper shows why the check can fail for unknown curves, and what repairs it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Forty lamps for the last act</h2>
+<p>For the last act the village theater wanted the same light as the year before. There was a photograph of it, and forty lamps.</p>
+<p>In front of each lamp sat a round disc of colored glass. Turn it a little and the light changed. After a whole turn it was as before.</p>
+<p>The first lamp lit up half the stage. Each one after that was weaker. The last few hung far back behind the curtain.</p>
+<p>“I have it,” said Nils after three hours. “It looks exactly like the photograph.”</p>
+<p>Karin compared. “True. But are these last year’s settings?”</p>
+<p>“What else could they be? If I turn any disc a little, one sees it.”</p>
+<p>“A little, yes. And if you turned lamp forty all the way round?”</p>
+<p>Nils thought. “Then it would look the same again. But that one’s so weak it hardly counts.”</p>
+<p>“Exactly. You may be very close to last year, and still have a different setting.”</p>
+<p>“So we’ll never know.”</p>
+<p>“We will, if we agree on something. No disc was more than a quarter turn from yours. Then it’s the only one.”</p>
+<p>Nils wrote it on the lid of the box, under the forty numbers.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Settings of forty discs</td><td>An unknown curve, built from many parts</td></tr>
+<tr><td>The photograph</td><td>What the data reveal</td></tr>
+<tr><td>A small turn is visible</td><td>The rank condition</td></tr>
+<tr><td>A whole turn looks the same</td><td>Nonlinearity</td></tr>
+<tr><td>Weak lamps at the back</td><td>Parts of the curve that hardly show in the data</td></tr>
+<tr><td>At most a quarter turn</td><td>Limits on how far each part may differ</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The theater has forty lamps. A curve has endlessly many parts, and there are always weaker ones. Only then does the simple check really break down.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Before anyone estimates a model, it should be clear that the data can point to one answer. This is called identification. Near the true answer it is easy to test if the model has only a few unknown numbers.</p>
+<h3>What they did</h3><p>The test looks at a table of slopes. If every small change of the numbers changes the predictions, the true answer is the only one nearby.</p>
+<h3>What they found</h3><p>Many modern models contain whole unknown curves. The authors prove that this test is not enough there. Some parts of a curve hardly show in the data. A small effect of the model’s bends can then hide them completely.</p>
+<h3>Why it matters</h3><p>The remedy is a limit on how far possible curves may lie from the true one. Parts that hardly show must differ only a little. The authors apply their results to three models. One of them explains share prices by the habits of consumers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model says that a certain average is zero for every value of helper variables, called instruments. This average depends on the unknown curve.</p>
+<p>The model is replaced by a straight-line version near the true curve. Then the authors bound the error made by this.</p>
+<p>If the visible effect is larger than this error, no second solution can lie there.</p>
+<p>The curve is broken into simple patterns. For each one there is a number that says how clearly it shows in the data.</p>
+<p>The key assumption: every deviation leaves some trace in the straight-line version. The authors argue that this almost always holds when the data are rich enough.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">visible effect of a deviation > largest possible error from treating the model as straight</p>
+<p style="max-width:66ch;margin-bottom:24px">‖m′(α − α<sub>0</sub>)‖ > L ‖α − α<sub>0</sub>‖<sup>r</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>α</td><td>A possible curve</td><td>A setting of all discs</td></tr>
+<tr><td>α<sub>0</sub></td><td>The true curve</td><td>Last year’s setting</td></tr>
+<tr><td>m′</td><td>Straight-line version of the model near the truth</td><td>What a small turn does to the light</td></tr>
+<tr><td>L</td><td>How strongly the model bends</td><td>How soon the glass repeats its color</td></tr>
+<tr><td>r</td><td>How fast the error shrinks near the truth, often 2</td><td></td></tr>
+<tr><td>‖ ‖</td><td>Size of a deviation</td><td>How far the settings differ</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is L. If L = 0, the model is straight and the simple check is enough. The larger L is, the smaller the set of curves among which the true one is the only solution.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: for unknown curves, the simple check of slopes does not guarantee a single answer nearby. A limit on the deviations must be added.</li>
+<li>The paper gives an example in which other solutions lie as close to the truth as one likes, although the check is passed.</li>
+<li>With the limit, the truth is the only solution. Such limits often mean that the curves must be smooth.</li>
+<li>First example: curves for the middle or any other quantile, estimated with instruments. The result corrects an earlier theorem by two of the authors and a coauthor.</li>
+<li>Second example: a model in which several causes act through one index. Two instruments can be enough.</li>
+<li>Third example: share prices and habits. Here one can even show that there is only one solution at all, if a positive risk-free return exists.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The conditions are sufficient, not necessary. A model that fails them may still have only one answer.</li>
+<li>The results apply mostly near the truth. Another solution far away is not ruled out.</li>
+<li>Identification says nothing about how much data would be needed for a useful estimate.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The limits depend on the true curve, which nobody knows. So they can rarely be checked with data.</li>
+<li>We read the main text of the May 2013 arXiv version, not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">The data can be explained by only one answer.</dd>
+<dt style="font-weight:600">Local identification</dt><dd style="margin:0 0 18px">Only one answer within a neighborhood of the truth.</dd>
+<dt style="font-weight:600">Rank condition</dt><dd style="margin:0 0 18px">Every small change of the unknowns changes the prediction.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">The shape of a curve is left open.</dd>
+<dt style="font-weight:600">Semiparametric</dt><dd style="margin:0 0 18px">Some unknowns are numbers and some are curves.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">A variable that moves the cause without affecting the outcome directly.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">The value below which a given share lies.</dd>
+<dt style="font-weight:600">Ill-posed problem</dt><dd style="margin:0 0 18px">Small errors in the data can cause large errors in the answer.</dd>
+<dt style="font-weight:600">Completeness</dt><dd style="margin:0 0 18px">The instruments are rich enough to reveal every curve.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, X., Chernozhukov, V., Lee, S., & Newey, W. K. (2014). Local identification of nonparametric and semiparametric models. Econometrica, 82(2), 785–809. https://doi.org/10.3982/ecta9988</div>
+<div class="cite" data-cite="bib">@article{chen2014local,
+  author  = {Chen, Xiaohong and Chernozhukov, Victor and Lee, Sokbae and Newey, Whitney K.},
+  title   = {Local Identification of Nonparametric and Semiparametric Models},
+  journal = {Econometrica},
+  volume  = {82},
+  number  = {2},
+  pages   = {785--809},
+  year    = {2014},
+  doi     = {10.3982/ecta9988}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta9988" style="overflow-wrap:anywhere">10.3982/ecta9988</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one estimate such a curve?</p><a href="../TA-0426/"><b>Nonparametric Instrumental Variable Estimation Under Monotonicity</b></a><p style="font-size:17px;margin-top:4px">A rising or falling shape makes the task easier. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if many answers fit the data?</p><a href="../TA-0429/"><b>Monte Carlo Confidence Sets for Identified Sets</b></a><p style="font-size:17px;margin-top:4px">It gives honest ranges in that case. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
