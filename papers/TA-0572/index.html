@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Bailouts in Diversified Financial Networks | The Analogist</title>
+<meta name="description" content="When many linked firms are about to fail and money is short, who should get it? This paper finds that the firms closest to safety are often better left to be saved by the others.">
+<meta property="og:title" content="Optimal Bailouts in Diversified Financial Networks | The Analogist">
+<meta property="og:description" content="When many linked firms are about to fail and money is short, who should get it? This paper finds that the firms closest to safety are often better left to be saved by the others.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proofs and computer experiments with networks of up to 750 firms</p><h1>Optimal Bailouts in Diversified Financial Networks</h1><p>Krishna Dasaratha, Santosh S. Venkatesh, Rakesh Vohra. <i>Review of Economic Studies</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdag120" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0572</p></div></section>
+<section class="line1">In one line: when many linked firms are about to fail and money is short, who should get it? This paper finds that the firms closest to safety are often better left to be saved by the others.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ten sandbags</h2>
+<p>The wind had come up at noon. All the market stalls on the quay were tied to each other, so when one moved, its neighbors moved as well.</p>
+<p>“We’ve got ten sandbags,” said Doro. “Where do they go?”</p>
+<p>Milan was already running. “To the honey stall. Look, it needs almost nothing.”</p>
+<p>“Leave the honey stall.”</p>
+<p>“But one bag and it’s safe.”</p>
+<p>“It only shakes because the lamp stall pulls at it.” Doro was walking along the ropes and counting. “If the lamps stand, the honey stands. The lamps need two.”</p>
+<p>“The hats need five,” said Milan.</p>
+<p>“Then the hats fall down. I’m sorry about the hats.”</p>
+<p>They took the bags to the lamps, the olives and the brushes. Those stood in the middle, and each of them had a lot of ropes. Milan kept looking at the honey stall. Its poles were trembling.</p>
+<p>“It’s going,” he said.</p>
+<p>“Wait.”</p>
+<p>Doro put the last bag on the brush stall and pulled the rope tight. One after another, the poles in the row became quiet. The honey seller had been holding on to a pole with both hands. Now they let go of it, carefully, and looked around to see who had helped them.</p>
+<p>Nobody had. Milan went to pick up the hats.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Stalls tied together</td><td>Firms that own shares in each other</td></tr>
+<tr><td>A stall that falls</td><td>A firm that fails and causes extra costs</td></tr>
+<tr><td>Ten sandbags</td><td>A limited amount of rescue money</td></tr>
+<tr><td>The honey stall</td><td>A firm just below the limit that is saved by the others</td></tr>
+<tr><td>Many ropes</td><td>A central group of firms</td></tr>
+<tr><td>The hats</td><td>Firms that are too expensive to save</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Doro can see every rope. In real networks one often knows only which types of firms are linked, and how likely this is. The paper’s rule is made for this case and needs many firms.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Firms often own parts of each other. This spreads risk, but when one fails, it pulls down the value of the others. A government can stop this with money. To find the best way for any possible network is extremely hard for a computer.</p>
+<h3>What they did</h3><p>The authors study networks in which firms belong to groups, such as a core and a periphery. The chance of a link depends only on the groups. When there are many firms, such a network behaves almost like a smooth, regular one.</p>
+<h3>What they found</h3><p>In this simpler world they find the best plan. In each group, money goes to a middle band of firms. Those just below the limit get nothing, because the rescue of others saves them. Those far below are given up.</p>
+<h3>Why it matters</h3><p>In a test with 750 firms, the plan saved 31% more firms than a simple step-by-step rule with the same money.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each firm has some cash and shares in others. If its value falls below a limit, it fails and loses an extra amount.</p>
+<p>The authors prove that values in a large random network are close to those in a regular network. They then treat firms as a continuous line, which makes the best plan easy to describe.</p>
+<p>The key condition is that links are many and firms are small. No single firm may bring down the system. One failure must also not set off an endless chain.</p>
+<p>In the computer tests they compare the plan with the true best plan for up to 100 firms, and with a step-by-step rule for larger networks.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a firm = its cash + its shares in other firms − extra loss if it fails</p>
+<p style="max-width:66ch;margin-bottom:24px">V<sub>i</sub> = e<sub>i</sub> + Σ<sub>j</sub> C<sub>ij</sub> V<sub>j</sub> − β (only if V<sub>i</sub> &lt; v*)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>V<sub>i</sub></td><td>Value of firm i</td><td>How firmly a stall stands</td></tr>
+<tr><td>e<sub>i</sub></td><td>Its own cash</td><td>Its own weight</td></tr>
+<tr><td>C<sub>ij</sub></td><td>Share of firm j that firm i holds</td><td>A rope to another stall</td></tr>
+<tr><td>β</td><td>Extra loss when a firm fails</td><td>The pull of a falling stall</td></tr>
+<tr><td>v*</td><td>The limit below which a firm fails</td><td>The point where the poles give way</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example with a limit of 3: a firm has 2 in cash and half of another firm worth 3. Its value is 3.5, and it is safe. If the other firm drops to 1.8, the value is 2.9. Now it fails too, and with an extra loss of 0.5 only 2.4 is left.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: in each group, the best plan helps a band of firms below the limit, but not those right next to it.</li>
+<li>More firms are helped in groups that are central and in groups where a small sum can save many.</li>
+<li>More money does not simply mean the same firms plus some others. A firm that gets help from a small budget may get none from a large one, because it is then saved indirectly.</li>
+<li>With 750 firms, the plan saved 316.9 firms on average over ten networks. The step-by-step rule saved 242.1.</li>
+<li>With few firms the plan is poor. In networks with only dozens of firms it saved about 5% as many as the best possible plan.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model leaves out that firms may take more risk when they expect to be rescued.</li>
+<li>A few very large firms need a separate treatment, which works only if their number is small.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All tests use artificial networks. The plan has not been tried on data from a real crisis.</li>
+<li>We read the December 2026 version and did not check the proofs in the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bailout</dt><dd style="margin:0 0 18px">Money given to a firm to keep it from failing.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">A set of firms and the links between them.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect on one firm that comes from what happens to another.</dd>
+<dt style="font-weight:600">Default</dt><dd style="margin:0 0 18px">When a firm cannot meet its obligations.</dd>
+<dt style="font-weight:600">Centrality</dt><dd style="margin:0 0 18px">How much a firm or group influences the rest of the network.</dd>
+<dt style="font-weight:600">Core and periphery</dt><dd style="margin:0 0 18px">A network with a tightly linked center and an outer group linked mainly to the center.</dd>
+<dt style="font-weight:600">Greedy algorithm</dt><dd style="margin:0 0 18px">A rule that always takes the step that looks best right now.</dd>
+<dt style="font-weight:600">Budget</dt><dd style="margin:0 0 18px">The total amount of money that can be spent.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dasaratha, K., Venkatesh, S. S., & Vohra, R. (2026). Optimal bailouts in diversified financial networks. Review of Economic Studies. Advance online publication. https://doi.org/10.1093/restud/rdag120</div>
+<div class="cite" data-cite="bib">@article{dasaratha2026optimal,
+  author  = {Dasaratha, Krishna and Venkatesh, Santosh S. and Vohra, Rakesh},
+  title   = {Optimal Bailouts in Diversified Financial Networks},
+  journal = {Review of Economic Studies},
+  year    = {2026},
+  note    = {Advance online publication},
+  doi     = {10.1093/restud/rdag120}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdag120" style="overflow-wrap:anywhere">10.1093/restud/rdag120</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do banks fail in the first place?</p><a href="../TA-0297/"><b>Failing Banks</b></a><p style="font-size:17px;margin-top:4px">It looks at bank failures over a long time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should we influence in a network?</p><a href="../TA-0304/"><b>Targeting Interventions in Networks</b></a><p style="font-size:17px;margin-top:4px">It asks the same question for people and behavior. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
