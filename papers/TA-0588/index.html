@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Validates the Prior | The Analogist</title>
+<meta name="description" content="Two people disagree, and both look forward to better evidence. Each expects that it will bring the other around, and the better the evidence, the more so. This helps to explain tests, certificates and showing off.">
+<meta property="og:title" content="Information Validates the Prior | The Analogist">
+<meta property="og:description" content="Two people disagree, and both look forward to better evidence. Each expects that it will bring the other around, and the better the evidence, the more so. This helps to explain tests, certificates and showing off.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A theorem about two people who disagree and wait for new information</p><h1>Information Validates the Prior: A Theorem on Bayesian Updating and Applications</h1><p>Navin Kartik, Frances Xu Lee, Wing Suen. <i>American Economic Review: Insights</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1257/aeri.20200284" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0588</p></div></section>
+<section class="line1">In one line: two people disagree, and both look forward to better evidence. Each expects that it will bring the other around, and the better the evidence, the more so. This helps to explain tests, certificates and showing off.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How old is the chest?</h2>
+<p>Between the two sisters stood a chest of drawers, and they did not agree about it.</p>
+<p>“A hundred years,” said Swantje. “At most.”</p>
+<p>“Two hundred,” said Elke. “Look at the feet.”</p>
+<p>Their brother suggested the book from the library, the one with the drawings of furniture. Swantje shrugged. “It’ll help Elke a little,” she said.</p>
+<p>“It’ll help Swantje a little,” said Elke.</p>
+<p>“Or we ask the man from the museum,” said their brother. “He takes out a drawer and looks at the nails. Then he knows.”</p>
+<p>Both of them sat up.</p>
+<p>“Yes,” said Swantje. “Ask him. Then Elke will see.”</p>
+<p>“Do ask him,” said Elke. “I’m only sorry for Swantje.”</p>
+<p>Their brother looked from one to the other. He had seldom seen them so much of one mind. He went to the telephone in the hall and heard how behind him they were already laying the table for the man. Elke fetched the good cups. Swantje was cutting the cake, and she hummed.</p>
+<p>“On Thursday,” he said when he came back.</p>
+<p>“Good,” they both said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A hundred, two hundred</td><td>Two different first beliefs</td></tr>
+<tr><td>The book with drawings</td><td>Weak information</td></tr>
+<tr><td>The man who looks at the nails</td><td>Very good information</td></tr>
+<tr><td>“Then Elke will see”</td><td>Each expects the other to move toward them</td></tr>
+<tr><td>They both want the man</td><td>Better information promises less disagreement</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On Thursday the man can prove only one of them right, or neither. The theorem is about what people expect before the news. Real people may also cling to their view, while those in the paper weigh every fact correctly.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>No one can expect to be moved in a certain direction by honest new information. Otherwise they could change their mind right away. But what do they expect for somebody else who sees things differently?</p>
+<h3>What they did</h3><p>The authors prove a general answer for two people who start from different beliefs and update correctly.</p>
+<h3>What they found</h3><p>Each expects the other to move toward their own view on average. The better the information, the larger the expected step. So both expect to disagree less afterward.</p>
+<h3>Why it matters</h3><p>This is useful for situations in which one side knows more. People who know their own quality avoid a very good test more often. And when others are well informed anyway, it pays less to pretend.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper proves a theorem and applies it to two games. There are no data.</p>
+<p>In the first game, someone can pay for a test of their quality. The market then pays what it believes the quality to be.</p>
+<p>In the second game, someone can exaggerate at a cost, while the other side also gets a signal of its own.</p>
+<p>The key assumption is an order: a higher signal always speaks for a higher true value, and one person is more optimistic across the board. With only two possible truths, this always holds.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what Swantje expects Elke to believe = (1 − weight of the evidence) × Elke’s belief + weight of the evidence × Swantje’s belief</p>
+<p style="max-width:66ch;margin-bottom:24px">E<sub>A</sub>[m<sub>B</sub> after] = (1 − α) m<sub>B</sub> + α m<sub>A</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>m<sub>A</sub></td><td>What A believes on average before the news</td><td>A hundred years</td></tr>
+<tr><td>m<sub>B</sub></td><td>What B believes on average before the news</td><td>Two hundred years</td></tr>
+<tr><td>α</td><td>Weight of the evidence, from 0 to 1</td><td>Book: small. Museum: large</td></tr>
+<tr><td>E<sub>A</sub>[ ]</td><td>What A expects</td><td>“Then Elke will see”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This simple form holds for a common special case, such as bell-shaped beliefs. Our example: with α = 0.2 Swantje expects Elke to end at 180 years. With α = 0.9 she expects 110.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: on average, people expect others to move toward them, and more so with better information. They never expect them to go past their own view.</li>
+<li>Both sides therefore expect less disagreement after better information.</li>
+<li>The better a voluntary test, the fewer people take it. The person who is just willing to take it fears being taken for worse than the others in the group.</li>
+<li>A company that sells certificates may therefore prefer tests that say little.</li>
+<li>When others have better information of their own, people spend less on exaggeration, and all are better off.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Without the order between beliefs and signals, the result can fail.</li>
+<li>Disagreement is measured only by the gap between average beliefs.</li>
+<li>In the test game there can be several outcomes. The result holds for the stable ones.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>People in the paper weigh information perfectly. Real people often do not.</li>
+<li>We read the July 2020 version on arXiv, without the full proofs. The abstract matches the journal.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What somebody believes before new information.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What somebody believes after it.</dd>
+<dt style="font-weight:600">Bayesian updating</dt><dd style="margin:0 0 18px">Changing beliefs by the exact rules of probability.</dd>
+<dt style="font-weight:600">Blackwell more informative</dt><dd style="margin:0 0 18px">A source from which one could always make the other source by adding noise.</dd>
+<dt style="font-weight:600">Signaling</dt><dd style="margin:0 0 18px">Showing something costly to make others believe in one’s quality.</dd>
+<dt style="font-weight:600">Asymmetric information</dt><dd style="margin:0 0 18px">When one side knows more than the other.</dd>
+<dt style="font-weight:600">Certification</dt><dd style="margin:0 0 18px">A test by a third party whose result others can see.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kartik, N., Lee, F. X., & Suen, W. (2021). Information validates the prior: A theorem on Bayesian updating and applications. American Economic Review: Insights, 3(2), 165–182. https://doi.org/10.1257/aeri.20200284</div>
+<div class="cite" data-cite="bib">@article{kartik2021information,
+  author  = {Kartik, Navin and Lee, Frances Xu and Suen, Wing},
+  title   = {Information Validates the Prior: A Theorem on Bayesian Updating and Applications},
+  journal = {American Economic Review: Insights},
+  year    = {2021},
+  volume  = {3},
+  number  = {2},
+  pages   = {165--182},
+  doi     = {10.1257/aeri.20200284}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1257/aeri.20200284" style="overflow-wrap:anywhere">10.1257/aeri.20200284</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Will two people with the same news end up agreeing?</p><a href="../TA-0497/"><b>Consensus and Disagreement: Information Aggregation under (Not So) Naive Learning</b></a><p style="font-size:17px;margin-top:4px">It asks when shared information leads to shared beliefs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do employers learn from a diploma?</p><a href="../TA-0261/"><b>Signaling and Employer Learning with Instruments</b></a><p style="font-size:17px;margin-top:4px">It measures how much a diploma signals and how fast employers learn. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
