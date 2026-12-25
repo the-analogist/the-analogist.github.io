@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The endogenous grid method for discrete-continuous dynamic choice models with (or without) taste shocks | The Analogist</title>
+<meta name="description" content="How much should you spend this year if you may also retire? That one yes-or-no choice makes the best spending plan jump up and down. This paper shows a fast way to compute such plans without missing the jumps.">
+<meta property="og:title" content="The endogenous grid method for discrete-continuous dynamic choice models with (or without) taste shocks | The Analogist">
+<meta property="og:description" content="How much should you spend this year if you may also retire? That one yes-or-no choice makes the best spending plan jump up and down. This paper shows a fast way to compute such plans without missing the jumps.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Why can a yes-or-no choice make spending jump?</p><h1>The endogenous grid method for discrete-continuous dynamic choice models with (or without) taste shocks</h1><p>Fedor Iskhakov, Thomas H. Jørgensen, John Rust and Bertel Schjerning. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/07/01/The-endogenous-grid-method-for-discretecontinuous-dynamic-choice-models-with-or-without-taste-shocks" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0999</p></div></section>
+<section class="line1">In one line: how much should you spend this year if you may also retire? That one yes-or-no choice makes the best spending plan jump up and down. This paper shows a fast way to compute such plans without missing the jumps.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The deckchair rental</h2>
+<p>Ilsebill rents out deckchairs by the lake. Every autumn she sits down with Armgard, who is good with figures, and asks two things. How much may I spend this winter? And do I open again next summer?</p>
+<p>“Start at the back,” says Armgard. “How much do you want left in spring? From that we work out what you need now.” That saves a lot of guessing.</p>
+<p>For small sums it goes smoothly. A little more money, a little more spending.</p>
+<p>Then Armgard frowns. “If you have 30,000, you open one more summer. New money comes in, so you can have the good coffee. If you have 31,000, you sell the chairs. Then it has to last, and you spend less.”</p>
+<p>“I’m richer and drink worse coffee?”</p>
+<p>“But you sleep in.”</p>
+<p>It gets odder. The year before, the same jump is already in the figures, and another one next to it. Armgard’s list gives two answers for some sums. She works out how good each life would be and strikes the worse one.</p>
+<p>“And if I’m simply in a bad mood that day?” asks Ilsebill.</p>
+<p>“That helps,” says Armgard. “Then nobody can say to the euro when you’ll stop.” With her pencil she rounds off the edge.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>How much to spend this winter</td><td>The continuous choice</td></tr>
+<tr><td>Open again or sell the chairs</td><td>The discrete choice (work or retire)</td></tr>
+<tr><td>Starting from what is left in spring</td><td>The endogenous grid method</td></tr>
+<tr><td>More money, less coffee</td><td>A jump in the best spending plan</td></tr>
+<tr><td>Striking the worse answer</td><td>Keeping only the upper envelope</td></tr>
+<tr><td>Ilsebill’s mood</td><td>Taste shocks, which smooth the kinks</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ilsebill’s jump comes from one autumn. In the model the jumps of all later years travel back to today and pile up, so a young worker’s plan can have many. And the smoothing with moods is often a trick for the computer. It doesn’t claim that people are really moody.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many life choices come in pairs: how much to save, and whether to retire, move or buy a house. Models with only the first kind are easy to compute. Add a yes-or-no choice, and the usual shortcut can give several answers for the same person.</p>
+<h3>What they did</h3><p>Fedor Iskhakov and three co-authors extend a well-known shortcut. It starts with savings at the end of the year and works out backwards how much a person must have had. Where this gives two answers, the new method compares the two lives and drops the worse one. The authors test it on a retirement model that can also be solved exactly on paper.</p>
+<h3>What they found</h3><p>The computed plan matches the exact one closely, jumps included. A plain method blurs the jumps, and takes about 20 times as long. Small random moods make things easier still. With the right amount, 50 points on the savings scale did about as well as 500.</p>
+<h3>Why it matters</h3><p>This makes it practical to study retirement, housing or having children together with saving. Several studies already used it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A model of a worker with a fixed wage who saves and may retire once and for all.</p>
+<p>First the authors solve it on paper. That gives them the true answer to compare with.</p>
+<p>Then they add uncertain income and random moods.</p>
+<p>For the estimation test, the computer invents 50,000 workers over 44 periods, 200 times. The method must find out how much these workers dislike work.</p>
+<p>Key assumption: what is left at the end of the period tells everything that matters for the next one.</p>
+<p>Check: data from a world without moods, analyzed as if there were some. The error stayed small if the moods were small.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of this year = the better of (retire now) and (work on), with the best spending in each case</p>
+<p style="max-width:66ch;margin-bottom:24px">V<sub>t</sub>(M) = max{ v<sub>t</sub>(M, 0), v<sub>t</sub>(M, 1) }, &nbsp; v<sub>t</sub>(M, 1) = max<sub>c</sub> [ log(c) − δ + βV<sub>t+1</sub>(R(M − c) + y) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>M</td><td>Money at the start of the period</td><td>The 30,000 or 31,000</td></tr>
+<tr><td>v<sub>t</sub>(M, 0), v<sub>t</sub>(M, 1)</td><td>Value of retiring, value of working on</td><td>Selling the chairs, opening again</td></tr>
+<tr><td>c</td><td>Spending</td><td>Coffee and the rest of the winter</td></tr>
+<tr><td>δ</td><td>How much work is disliked</td><td>Not sleeping in</td></tr>
+<tr><td>β, R</td><td>Weight of the future, interest</td><td>The look ahead to spring</td></tr>
+<tr><td>y</td><td>Wage</td><td>Income from next summer</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The “max” of two smooth curves has a kink where they cross. In front of that kink no one should stop: spending jumps.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the method finds the best plan of a 20-period retirement model, with all its jumps, almost exactly.</li>
+<li>It took about 0.17 seconds on a laptop. A plain search over all spending levels took about 20 times as long.</li>
+<li>In the exact solution, spending falls at each point where more money means an earlier retirement.</li>
+<li>Lives in the model still run smoothly. When interest and impatience balance, a person’s spending stays flat although the plan is full of jumps.</li>
+<li>The estimated dislike of work was already accurate with 50 points. More points made it better quickly.</li>
+<li>With small invented moods, 50 points gave about the same error as 500 points without them.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The example is very simple. The appendix shows how to go further.</li>
+<li>Too much smoothing gives a wrong picture. The user has to find the right amount.</li>
+<li>It works best if the formula for the value of spending can be turned round on paper.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Nothing here is estimated with real people. The numbers describe computed workers.</li>
+<li>The simple comparison method could be improved, as the authors admit. So “20 times” isn’t a contest with the best rival.</li>
+<li>The proofs in the appendix were not checked by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">A choice between separate options, such as work or retire.</dd>
+<dt style="font-weight:600">Continuous choice</dt><dd style="margin:0 0 18px">A choice of an amount, such as spending.</dd>
+<dt style="font-weight:600">Backward induction</dt><dd style="margin:0 0 18px">Solving a plan from its last period to today.</dd>
+<dt style="font-weight:600">Endogenous grid method</dt><dd style="margin:0 0 18px">Fixing what is left over and computing what one must have had.</dd>
+<dt style="font-weight:600">Kink</dt><dd style="margin:0 0 18px">A corner in a curve.</dd>
+<dt style="font-weight:600">Taste shock</dt><dd style="margin:0 0 18px">A random mood that tips a choice.</dd>
+<dt style="font-weight:600">Upper envelope</dt><dd style="margin:0 0 18px">The best of several curves at each point.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Iskhakov, F., Jørgensen, T. H., Rust, J., & Schjerning, B. (2017). The endogenous grid method for discrete-continuous dynamic choice models with (or without) taste shocks. Quantitative Economics, 8(2), 317–365. https://doi.org/10.3982/qe643</div>
+<div class="cite" data-cite="bib">@article{iskhakov2017endogenous,
+  author  = {Iskhakov, Fedor and J{\o}rgensen, Thomas H. and Rust, John and Schjerning, Bertel},
+  title   = {The Endogenous Grid Method for Discrete-Continuous Dynamic Choice Models with (or without) Taste Shocks},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {2},
+  pages   = {317--365},
+  doi     = {10.3982/qe643}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe643" style="overflow-wrap:anywhere">10.3982/qe643</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people really spend less when they retire?</p><a href="../TA-0719/"><b>Changes in Consumption at Retirement: Evidence from Panel Data</b></a><p style="font-size:17px;margin-top:4px">What shopping data say about retirement. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How often do people really decide?</p><a href="../TA-0970/"><b>Identification and estimation of continuous-time dynamic discrete choice games</b></a><p style="font-size:17px;margin-top:4px">Another model of a yes-or-no choice over time. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

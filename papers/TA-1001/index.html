@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avoiding the curse of dimensionality in dynamic stochastic games | The Analogist</title>
+<meta name="description" content="If 14 rivals can all change in the same step, there are millions of possible next steps. If time flows, only one thing changes at any moment. That turns a computation of over a year into one of 20 minutes.">
+<meta property="og:title" content="Avoiding the curse of dimensionality in dynamic stochastic games | The Analogist">
+<meta property="og:description" content="If 14 rivals can all change in the same step, there are millions of possible next steps. If time flows, only one thing changes at any moment. That turns a computation of over a year into one of 20 minutes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How can one compute a contest between many firms?</p><h1>Avoiding the curse of dimensionality in dynamic stochastic games</h1><p>Ulrich Doraszelski and Kenneth L. Judd. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/03/01/Avoiding-the-curse-of-dimensionality-in-dynamic-stochastic-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1001</p></div></section>
+<section class="line1">In one line: if 14 rivals can all change in the same step, there are millions of possible next steps. If time flows, only one thing changes at any moment. That turns a computation of over a year into one of 20 minutes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The snowman contest</h2>
+<p>Five teams are building snowmen in the schoolyard. Every ten minutes Merle blows a whistle, and everyone looks up. By then each snowman may have grown, stayed the same, or lost its head.</p>
+<p>Folkert’s team wants a plan for whatever they might see. He starts a list. Ours has grown, theirs too, the third has no head. Ours has grown, theirs too, the third as well.</p>
+<p>After a page he does the sum. Three possibilities for each of five snowmen make 243.</p>
+<p>“And if two more teams join in?” asks Merle.</p>
+<p>He works it out and puts down his pencil. 2,187.</p>
+<p>Merle puts her whistle in her pocket. “Then don’t wait for me. Just keep looking.”</p>
+<p>He tries. A head rolls off on the left. A while later someone on the right lifts a new ball into place. Never both in the same instant. At any moment there are only ten things that can happen next: one of the five grows, or one of the five loses its head.</p>
+<p>He has to look up far more often now, and his fingers are cold. But his list fits on a mitten.</p>
+<p>“And when the bell rings at noon?” he asks. “All of them will stop at once.”</p>
+<p>“That,” says Merle, “isn’t on your list.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Snowmen that grow or lose their heads</td><td>Firms whose products get better or worse</td></tr>
+<tr><td>Looking up at the whistle</td><td>Discrete time</td></tr>
+<tr><td>243 combinations</td><td>The curse of dimensionality</td></tr>
+<tr><td>Never both in the same instant</td><td>Continuous time: changes come one by one</td></tr>
+<tr><td>Looking up more often</td><td>More rounds until the solution settles</td></tr>
+<tr><td>The bell at noon</td><td>Fixed dates, which the method can’t handle</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Folkert only writes a list. In the model every firm also decides how much to invest, and that depends on what all others would do in every case. The number of such cases stays just as large as before. The trick shortens the look ahead from each case, not the number of cases.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Firms invest, improve and watch their rivals. Models of such contests in steps of a year or so are common. But they can be solved for a few firms only. In each step everyone may move at once, so the number of possible futures multiplies with each firm.</p>
+<h3>What they did</h3><p>Ulrich Doraszelski and Kenneth L. Judd let time flow instead. Two changes then never fall in the same instant. If each of 14 firms has 3 possible next positions, the look ahead shrinks from nearly 5 million cases to 28. They also show how the computer can look up addresses in advance.</p>
+<h3>What they found</h3><p>One round of computing took over 84 hours with steps, and 2.93 seconds with flowing time. More rounds are needed, so part of the gain is lost. In the end it was about 20 minutes against more than a year.</p>
+<h3>Why it matters</h3><p>Researchers can study markets with a dozen rivals. Which kind of time fits better depends on the question. Yearly model changes in the car industry suit steps.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>No data. Both versions are computed for a known model: firms invest to climb a ladder of quality.</p>
+<p>The number of firms runs from 2 to 14, with 9 or 18 rungs.</p>
+<p>Time is measured for one round, and separately the number of rounds until the answer is close to the true one.</p>
+<p>Key assumption: what happens to one firm by chance is independent of the others.</p>
+<p>Check: a new rule for when to stop. The usual one stopped too early, with errors up to 1,000 times larger than intended.</p>
+<p>For the largest cases with steps, the total time is an estimate. It assumes 119 rounds, about as many as with fewer firms.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">cases to add up: with steps, options multiplied by themselves once per firm; with flowing time, (options − 1) × firms</p>
+<p style="max-width:66ch;margin-bottom:24px">K<sup>N</sup> &nbsp; versus &nbsp; (K − 1) · N</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>K</td><td>Places a firm can be in after a change</td><td>Grown, same, headless</td></tr>
+<tr><td>N</td><td>Number of firms</td><td>Five teams</td></tr>
+<tr><td>K<sup>N</sup></td><td>All combinations at the next step</td><td>243</td></tr>
+<tr><td>(K − 1) · N</td><td>All single changes</td><td>Ten</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With K = 3 and N = 14, that is 4,782,969 against 28. We worked out these two figures from the formula.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to solve the model, 9 firms</h2>
+<p style="max-width:66ch;margin-bottom:18px">Minutes, 9 quality levels.</p>
+<div class="dbar"><span style="flex:0 0 9em">With steps</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>166</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With flowing time</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.8</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with 14 firms, flowing time is about 30,000 times faster. It took some 20 minutes instead of an estimated 600,000.</li>
+<li>One round alone was over 100,000 times faster.</li>
+<li>With 2 or 3 firms the total gain was only about 60 percent.</li>
+<li>Flowing time needed up to about 3.5 times as many rounds in this setting. With more patient firms it was up to about 6 times.</li>
+<li>With 6 or more firms, the step version spent nearly all its time looking ahead.</li>
+<li>The two versions behave alike in the main. With flowing time a weak firm invests more, since it can catch up faster, and a big lead is lost sooner.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Fixed dates and seasons are hard to fit in, since a clock would be needed.</li>
+<li>Changes that are certain once paid for don’t fit either.</li>
+<li>Neither version is guaranteed to reach a solution. Failures were about equally common.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The number of cases still grows quickly with the number of firms. Above 14 firms new ideas are needed.</li>
+<li>The times are from an old laptop. The ratios matter, not the minutes.</li>
+<li>The online appendix, with entry and exit of firms, was not checked by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Stochastic game</dt><dd style="margin:0 0 18px">A contest over time in which chance plays a part.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">The work explodes as more things can vary.</dd>
+<dt style="font-weight:600">Discrete time</dt><dd style="margin:0 0 18px">Time in steps.</dd>
+<dt style="font-weight:600">Continuous time</dt><dd style="margin:0 0 18px">Time that flows.</dd>
+<dt style="font-weight:600">Hazard rate</dt><dd style="margin:0 0 18px">How likely something is to happen in the next instant.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which no one wants to change their plan alone.</dd>
+<dt style="font-weight:600">Iteration</dt><dd style="margin:0 0 18px">One round of a repeated calculation.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Doraszelski, U., & Judd, K. L. (2012). Avoiding the curse of dimensionality in dynamic stochastic games. Quantitative Economics, 3(1), 53–93. https://doi.org/10.3982/qe153</div>
+<div class="cite" data-cite="bib">@article{doraszelski2012avoiding,
+  author  = {Doraszelski, Ulrich and Judd, Kenneth L.},
+  title   = {Avoiding the Curse of Dimensionality in Dynamic Stochastic Games},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {1},
+  pages   = {53--93},
+  doi     = {10.3982/qe153}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe153" style="overflow-wrap:anywhere">10.3982/qe153</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one forecast a contest without a heavy model?</p><a href="../TA-0906/"><b>A Decomposition Approach to Counterfactual Analysis in Game-Theoretic Models</b></a><p style="font-size:17px;margin-top:4px">A simple comparison for US airlines. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can data from many markets be pooled?</p><a href="../TA-0965/"><b>Testing homogeneity in dynamic discrete games in finite samples</b></a><p style="font-size:17px;margin-top:4px">A test for models of firms over many years. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

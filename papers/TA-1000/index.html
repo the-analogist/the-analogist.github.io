@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating matching games with transfers | The Analogist</title>
+<meta name="description" content="We often see which firms work together, but not what they pay each other. This paper learns from imagined swaps: if two pairs had traded partners, would they be better off? In the car industry, suppliers gain most from making many parts for one model.">
+<meta property="og:title" content="Estimating matching games with transfers | The Analogist">
+<meta property="og:description" content="We often see which firms work together, but not what they pay each other. This paper learns from imagined swaps: if two pairs had traded partners, would they be better off? In the car industry, suppliers gain most from making many parts for one model.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What does it tell us who works with whom?</p><h1>Estimating matching games with transfers</h1><p>Jeremy T. Fox. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/03/01/Estimating-matching-games-with-transfers" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1000</p></div></section>
+<section class="line1">In one line: we often see which firms work together, but not what they pay each other. This paper learns from imagined swaps: if two pairs had traded partners, would they be better off? In the car industry, suppliers gain most from making many parts for one model.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Blueberries for four cafés</h2>
+<p>Four cafés on the island bake blueberry cake, and four farms deliver the berries. Eilert would like to know why each café has just this farm. Nobody will tell him. “And don’t ask about prices,” says the woman at the harbor café.</p>
+<p>So he takes what everyone can see: the names on the crates.</p>
+<p>In the evening he lays out slips of paper with Roswitha. She picks up two and swaps them. “If the hill farm delivered to the harbor, and the marsh farm to the mill?”</p>
+<p>“Then both would have farther to go,” says Eilert. “They could have swapped long ago. They didn’t.”</p>
+<p>He makes a stroke: short trips seem to matter.</p>
+<p>With the next swap it’s the other way round. The trips would be shorter, but one farm would have to bring three small loads to three doors instead of one large load to one. They hadn’t done that either.</p>
+<p>After forty swaps he has two rules. One explains 25 of them, the other 33. “Then I’ll take the second,” he says.</p>
+<p>“And the other seven?” asks Roswitha.</p>
+<p>“Cousins, perhaps. Or an old quarrel.” He gathers up the slips. “You’ll never get them all.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Names on the crates</td><td>Observed matches</td></tr>
+<tr><td>“Don’t ask about prices”</td><td>Transfers that nobody can see</td></tr>
+<tr><td>Swapping two slips</td><td>A matching inequality</td></tr>
+<tr><td>“They could have swapped long ago”</td><td>Matches are stable, nobody gains from a change</td></tr>
+<tr><td>Counting strokes for each rule</td><td>The maximum score</td></tr>
+<tr><td>Cousins and quarrels</td><td>Reasons that are not in the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the island a swap that would help everyone may fail because of a quarrel. In the model all firms bargain freely and money settles everything. Also, a farm with one large load is a simple case. A real supplier has hundreds of parts, and each new one changes what the others are worth.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Couples, firms and suppliers, buyers and targets: we see who ends up with whom. We rarely see the terms. And with hundreds of firms, computing every possible outcome is out of reach.</p>
+<h3>What they did</h3><p>Jeremy T. Fox proposes a simple count. Take two real deals and swap the partners. If the model is right, the real deals should usually be worth more together than the swapped ones. The best guess about what firms value is the one that makes most of these comparisons come out right. Prices aren’t needed.</p>
+<h3>What they found</h3><p>The test case is 34,836 car parts from 941 suppliers. Suppliers gain from specializing, most of all in one car model, then in one brand. Working for one large group counts for less. So when General Motors considered selling Opel in 2009, suppliers had little to fear: the average loss was 0.04 percent. Whether parts makers gain from working for Asian brands stays open.</p>
+<h3>Why it matters</h3><p>The method opens markets to study in which money changes hands unseen.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Data from an analyst firm on parts for 260 car models built in Europe and North America, in 30 groups such as windshields or gearboxes.</p>
+<p>About 298,000 imagined swaps, each between two parts made by different suppliers.</p>
+<p>Specialization is measured from 0 to 1. A supplier who sells everything to one customer gets a 1.</p>
+<p>Key assumption: hidden reasons concern the kind of partner, not one particular partner, and none of them is favored in advance.</p>
+<p>Check: a proof that the true values win the count when there are very many firms. The count for the best guess: 82 percent of the swaps come out right.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of deal A + value of deal B ≥ value of the same deals with partners swapped</p>
+<p style="max-width:66ch;margin-bottom:24px">max<sub>θ</sub> Σ<sub>g</sub> 1[ Z<sub>g</sub>′θ ≥ 0 ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g</td><td>One imagined swap</td><td>Two exchanged slips</td></tr>
+<tr><td>Z<sub>g</sub></td><td>How the features change: real deals minus swapped deals</td><td>Longer trips, smaller loads</td></tr>
+<tr><td>θ</td><td>How much each feature is worth</td><td>Eilert’s rule</td></tr>
+<tr><td>1[ ]</td><td>Counts 1 if the comparison is right, 0 if not</td><td>A stroke</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Only relative values can be found. So specialization in one car group is set to 1 and everything else is compared with it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Value of specialization for suppliers</h2>
+<p style="max-width:66ch;margin-bottom:18px">Compared with specializing in one car group (= 1).</p>
+<div class="dbar"><span style="flex:0 0 9em">One car model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3.76</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One brand</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64%"></i><span>2.39</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One home continent</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>1.04</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One car group</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for suppliers, specializing in one car model is worth 3.76 times as much as specializing in one car group. For one brand it is 2.39 times.</li>
+<li>For the car makers, no clear gain from having few suppliers was found.</li>
+<li>If GM had sold Opel, half of the affected suppliers would have lost 0.04 percent of their value or less. The hardest hit would have lost 0.32 percent.</li>
+<li>Suppliers that work a lot for Asian brands looked slightly better able to win other customers. But the range was so wide that nothing can be concluded.</li>
+<li>The best guess got 82.3 percent of 298,272 swaps right.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Effects on others are left out, such as two car makers competing for the same buyers.</li>
+<li>GM may also have feared losing size or know-how. This data can’t show that.</li>
+<li>The Asian brands may have picked good suppliers and not made them good.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The ranges are wide. For one car model the value may lie anywhere from 2.8 to 9.3.</li>
+<li>Value is measured on a scale with no money unit, so “0.04 percent” can’t be turned into dollars.</li>
+<li>The text gives 0.18 as the spread for car groups. In Table 1 that number belongs to continents. The online appendices were not checked by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Who ends up with whom.</dd>
+<dt style="font-weight:600">Transfer</dt><dd style="margin:0 0 18px">Money that partners pay each other.</dd>
+<dt style="font-weight:600">Maximum score</dt><dd style="margin:0 0 18px">Choosing the guess that gets most comparisons right.</dd>
+<dt style="font-weight:600">Valuation</dt><dd style="margin:0 0 18px">What a deal is worth to someone, before payment.</dd>
+<dt style="font-weight:600">Specialization</dt><dd style="margin:0 0 18px">Doing much of the same for few customers.</dd>
+<dt style="font-weight:600">Herfindahl index</dt><dd style="margin:0 0 18px">A number from 0 to 1 that shows how concentrated something is.</dd>
+<dt style="font-weight:600">Divestiture</dt><dd style="margin:0 0 18px">Selling off a part of a company.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fox, J. T. (2018). Estimating matching games with transfers. Quantitative Economics, 9(1), 1–38. https://doi.org/10.3982/qe823</div>
+<div class="cite" data-cite="bib">@article{fox2018estimating,
+  author  = {Fox, Jeremy T.},
+  title   = {Estimating Matching Games with Transfers},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {1},
+  pages   = {1--38},
+  doi     = {10.3982/qe823}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe823" style="overflow-wrap:anywhere">10.3982/qe823</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people find the right partner on their own?</p><a href="../TA-0916/"><b>An Experimental Study of Decentralized Matching</b></a><p style="font-size:17px;margin-top:4px">An experiment on stable matches. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can choices reveal what an option is worth?</p><a href="../TA-0936/"><b>Duality in dynamic discrete-choice models</b></a><p style="font-size:17px;margin-top:4px">Matching as a tool for reading choices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
