@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average and Quantile Effects in Nonseparable Panel Models | The Analogist</title>
+<meta name="description" content="People differ, and so does what a change does to them. This paper shows what can be learned about the average effect when the same people are observed several times, and what must stay open.">
+<meta property="og:title" content="Average and Quantile Effects in Nonseparable Panel Models | The Analogist">
+<meta property="og:description" content="People differ, and so does what a change does to them. This paper shows what can be learned about the average effect when the same people are observed several times, and what must stay open.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, numerical examples, and data on 2,065 young men and 1,587 married women in the United States</p><h1>Average and Quantile Effects in Nonseparable Panel Models</h1><p>Victor Chernozhukov, Iván Fernández-Val, Jinyong Hahn and Whitney Newey. <i>Econometrica</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta8405" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0435</p></div></section>
+<section class="line1">In one line: people differ, and so does what a change does to them. This paper shows what can be learned about the average effect when the same people are observed several times, and what must stay open.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Window open, window closed</h2>
+<p>Eight nights the guests stayed at the mountain inn. Each morning they wrote in Mrs. Berg’s book how long they had slept and whether the window had been open.</p>
+<p>“So does it help?” asked the new cook.</p>
+<p>“Mr. Dahl always sleeps with it open, and Mrs. Lind always with it closed. From those two I learn nothing.” She turned the page. “Per had it open on four nights. He slept an hour longer on those. Eva had it open only once. Fourteen minutes longer.”</p>
+<p>The cook worked it out on her pad. “I get forty-six minutes on average.”</p>
+<p>“I get thirty-seven.”</p>
+<p>“But I did it the way we learned it at school. Everybody’s own average subtracted, and then everything into one pot.”</p>
+<p>“Then Per counts more than twice as much as Eva, because he changed so often. But I asked about the guests, not about the nights.”</p>
+<p>“And what do I tell people like Mrs. Lind?”</p>
+<p>Mrs. Berg closed the book. “That we don’t know. She’d have to open it once.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Eight nights per guest</td><td>Several periods per person</td></tr>
+<tr><td>Window open or closed</td><td>A cause that can change, such as union membership</td></tr>
+<tr><td>Per and Eva</td><td>People whose status changes</td></tr>
+<tr><td>Mr. Dahl and Mrs. Lind</td><td>People whose status never changes</td></tr>
+<tr><td>Forty-six minutes</td><td>The usual fixed-effects estimate</td></tr>
+<tr><td>Thirty-seven minutes</td><td>The average over persons</td></tr>
+<tr><td>“We don’t know”</td><td>Bounds</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mrs. Berg must trust that all nights were alike apart from the window. The paper needs the same condition, but can allow for some changes over time.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Do unions raise wages? One can compare the same person with and without membership. The usual method then assumes that the effect is equally large for all.</p>
+<h3>What they did</h3><p>But people differ. The authors ask what can be learned if nothing is assumed about these differences. The only condition is that everything else has the same distribution in each period.</p>
+<h3>What they found</h3><p>For people who change status, the average effect can be calculated simply. The usual method does not give it. It lets people count more if they changed about half the time. For people who never change, only bounds can be given. The paper also treats effects on low and high wages separately.</p>
+<h3>Why it matters</h3><p>For young American men, unions seem to raise low wages much more than high ones. Within persons this difference nearly disappears. So it reflects who joins, not what the union does.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each person the average outcome with and without the cause is compared. Then the average is taken over all who had both.</p>
+<p>For quantiles the wage distributions with and without the cause are averaged first and then compared.</p>
+<p>For the others the unknown outcome is replaced by its lowest and highest possible value. This gives bounds.</p>
+<p>If one assumes more about the form of the choice, the bounds become much narrower.</p>
+<p>The key assumption: apart from the cause, no period differs from the others. The authors check this with wages of men whose status never changed.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average effect for those who changed = average over persons of (own mean with the cause − own mean without it)</p>
+<p style="max-width:66ch;margin-bottom:24px">δ̂ = Σ<sub>i</sub> D<sub>i</sub> [ Ȳ<sub>i</sub>(1) − Ȳ<sub>i</sub>(0) ] ⁄ Σ<sub>i</sub> D<sub>i</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>δ̂</td><td>Average effect among those who changed</td><td>Thirty-seven minutes</td></tr>
+<tr><td>D<sub>i</sub></td><td>1 if person i had both states, otherwise 0</td><td>1 for Per and Eva</td></tr>
+<tr><td>Ȳ<sub>i</sub>(1)</td><td>Person i’s mean outcome with the cause</td><td>Sleep with the window open</td></tr>
+<tr><td>Ȳ<sub>i</sub>(0)</td><td>Person i’s mean outcome without it</td><td>Sleep with the window closed</td></tr>
+<tr><td>Σ<sub>i</sub></td><td>Sum over all persons</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the weight of each person. Here everyone counts once. In our story the usual method gives Per the weight 16 (4 × 4 nights) and Eva 7 (1 × 7). This leads to 46 instead of 37 minutes. The example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with a cause that takes only a few values, the average effect is known for people who change. For everyone together only bounds are known.</li>
+<li>The usual fixed-effects method gives a weighted average instead, even with endless data.</li>
+<li>The bounds shrink as more periods are observed. Under some conditions they do so very quickly.</li>
+<li>Of 2,065 young men observed for 8 years, 47% were in a union at some time. Of these, 13% were in one throughout.</li>
+<li>Without allowing for differences between people, the union effect falls sharply at high wages. With them it is almost flat. A constant positive effect cannot be ruled out.</li>
+<li>For young children and mothers’ paid work, the bounds without further assumptions are too wide to tell anything. With 3 periods, 49% of the women show no change in whether they have a young child.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For all workers together nothing can be said about unions, because more than half were never members.</li>
+<li>If past wages influence later membership, the bounds become uninformative.</li>
+<li>Causes that vary continuously are not covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Those who change status may differ from the rest, so their effect need not hold for others.</li>
+<li>Men in the sample were 20 to 29 years old in 1986. Today’s unions may work differently.</li>
+<li>We read the introduction, the model, the average and quantile results and the examples in the March 2013 arXiv version. Some parts on computation were not read, nor the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same people observed several times.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">Differences between people that are not measured.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean change caused by something.</dd>
+<dt style="font-weight:600">Quantile effect</dt><dd style="margin:0 0 18px">The change at one point of the distribution, such as low wages.</dd>
+<dt style="font-weight:600">Fixed-effects estimator</dt><dd style="margin:0 0 18px">Compares each person only with themselves and assumes one common effect.</dd>
+<dt style="font-weight:600">Time homogeneity</dt><dd style="margin:0 0 18px">Apart from the cause, all periods are alike.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">Lowest and highest value that fit the data.</dd>
+<dt style="font-weight:600">Selection</dt><dd style="margin:0 0 18px">People choose their status, and those who choose it differ.</dd>
+<dt style="font-weight:600">State dependence</dt><dd style="margin:0 0 18px">Having been in a state makes it more likely later.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Fernández-Val, I., Hahn, J., & Newey, W. (2013). Average and quantile effects in nonseparable panel models. Econometrica, 81(2), 535–580. https://doi.org/10.3982/ecta8405</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2013average,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n and Hahn, Jinyong and Newey, Whitney},
+  title   = {Average and Quantile Effects in Nonseparable Panel Models},
+  journal = {Econometrica},
+  volume  = {81},
+  number  = {2},
+  pages   = {535--580},
+  year    = {2013},
+  doi     = {10.3982/ecta8405}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta8405" style="overflow-wrap:anywhere">10.3982/ecta8405</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which hidden weights does a common method use?</p><a href="../TA-0219/"><b>Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects</b></a><p style="font-size:17px;margin-top:4px">It finds that some weights can even be negative. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if hidden forces differ from year to year?</p><a href="../TA-0434/"><b>Linear Regression for Panel With Unknown Number of Factors as Interactive Fixed Effects</b></a><p style="font-size:17px;margin-top:4px">It allows for forces that hit each unit differently. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

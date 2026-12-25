@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Regression for Panel With Unknown Number of Factors as Interactive Fixed Effects | The Analogist</title>
+<meta name="description" content="Hidden forces hit every state or firm, but each to a different degree. How many such forces must one allow for? This paper shows that a few too many do little harm, while too few can mislead.">
+<meta property="og:title" content="Linear Regression for Panel With Unknown Number of Factors as Interactive Fixed Effects | The Analogist">
+<meta property="og:description" content="Hidden forces hit every state or firm, but each to a different degree. How many such forces must one allow for? This paper shows that a few too many do little harm, while too few can mislead.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, Mathematical proof, computer simulation, and data on divorce rates in 48 US states over 33 years</p><h1>Linear Regression for Panel With Unknown Number of Factors as Interactive Fixed Effects</h1><p>Hyungsik Roger Moon and Martin Weidner. <i>Econometrica</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta9382" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0434</p></div></section>
+<section class="line1">In one line: hidden forces hit every state or firm, but each to a different degree. How many such forces must one allow for? This paper shows that a few too many do little harm, while too few can mislead.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How many winds are there?</h2>
+<p>The sailing club had fitted four of its ten boats with a new keel. All summer Signe wrote down every boat’s time around the island.</p>
+<p>“The new keel makes you slower,” said Olle, looking at the averages.</p>
+<p>“That’s the west wind. We had a lot of it, and the four boats with the new keel are the heavy ones.” She took a pencil. “Each day has a wind, and each boat feels it differently. I’ll work that out first.”</p>
+<p>After an hour she looked up. “Now it makes no difference at all.”</p>
+<p>“And the current?”</p>
+<p>She worked out a second one, which slowed the long boats more than the short ones. “Three minutes faster.”</p>
+<p>“Maybe there’s a third. Swell, or something no one has thought of.”</p>
+<p>Signe worked out a third. “Three minutes.” Then a fourth, just to be sure. “Still three minutes.”</p>
+<p>“So how many winds are there really?”</p>
+<p>“I don’t know,” she said. “Two at least. With one it was wrong. With four it’s only more work.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Ten boats, many days</td><td>States over many years</td></tr>
+<tr><td>The new keel</td><td>The influence one wants to measure</td></tr>
+<tr><td>Wind and current</td><td>Hidden common forces, called factors</td></tr>
+<tr><td>Each boat feels them differently</td><td>Factor loadings</td></tr>
+<tr><td>Working out one more</td><td>Adding a factor to the calculation</td></tr>
+<tr><td>Three minutes each time</td><td>An estimate that no longer changes</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Signe’s result stays exactly the same. In real data it moves a little, and with few boats or many superfluous winds it becomes less precise.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Data on many states over many years let us compare before and after. But common shocks can disturb the comparison, such as new attitudes or a recession. Each state feels them to a different degree.</p>
+<h3>What they did</h3><p>One can estimate such hidden forces along with the effect of interest. So far theory assumed that their number is known. In practice, methods for finding it often disagree.</p>
+<h3>What they found</h3><p>Moon and Weidner prove that the number need not be known exactly. If one allows for at least as many forces as there are, the estimate has the same precision in large samples as with the right number.</p>
+<h3>Why it matters</h3><p>They look at a reform that made divorce easier in many US states. Different methods suggest anything from 1 to 9 hidden forces. Yet the estimated effect of the reform changes little from about two forces on. Divorces rise at first, clearly in years 3 and 4. Later the effect fades.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The outcome depends on measured causes, on hidden forces with their own strength in each state, and on chance.</p>
+<p>The method chooses effect, forces and strengths together so that the squared errors become as small as possible.</p>
+<p>The calculation is repeated with different numbers of forces. The authors advise showing all results.</p>
+<p>Simulations use 10,000 repetitions, with errors that break the strict assumptions of the proof.</p>
+<p>The key assumption: the chance errors are independent and follow a normal distribution. The authors believe that the result holds more widely.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = effect × cause + sum of (hidden force in that year × sensitivity of that state) + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>it</sub> = β X<sub>it</sub> + Σ<sub>r=1…R</sub> λ<sub>ir</sub> f<sub>tr</sub> + e<sub>it</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>it</sub></td><td>Outcome of state i in year t</td><td>Time of a boat on one day</td></tr>
+<tr><td>X<sub>it</sub></td><td>Measured cause</td><td>New keel or not</td></tr>
+<tr><td>β</td><td>Effect of the cause</td><td>Three minutes</td></tr>
+<tr><td>f<sub>tr</sub></td><td>Hidden force r in year t</td><td>Strength of the wind that day</td></tr>
+<tr><td>λ<sub>ir</sub></td><td>How strongly state i feels it</td><td>How a boat takes the wind</td></tr>
+<tr><td>R</td><td>Number of forces allowed for</td><td>One, two, three or four winds</td></tr>
+<tr><td>e<sub>it</sub></td><td>Chance</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is R. In the simulation there are two true forces. With R = 0 the estimate is 0.23 too high, with R = 1 it is 0.12 too high. From R = 2 to R = 5 the error stays at about −0.005.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px">Average error of the estimate (true effect 1) by number of forces allowed for. Two are real. Simulation with 100 units and 100 periods.</p>
+<div class="dbar"><span style="flex:0 0 9em">0 forces</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.2305</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1 force</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>0.1191</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2 forces (right)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.0053</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 forces</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.0053</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: allowing for too many hidden forces does not change the distribution of the estimate in large samples, as long as their number stays fixed.</li>
+<li>Allowing for too few can lead to wrong results, because the forgotten forces may go together with the cause.</li>
+<li>In the simulation the spread of the estimate hardly grows, from 0.0071 with two forces to 0.0073 with five.</li>
+<li>For the divorce reform the effect in years 3 and 4 is between 0.15 and 0.27 divorces per 1,000 people, for one to nine forces and without last year’s rate in the model.</li>
+<li>From about year 9 on, no effect can be shown.</li>
+<li>Last year’s divorce rate seems important with few forces (0.43 with none). With eight or nine its influence disappears.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof needs strict conditions on the errors. In one example without them, extra forces make the estimate less precise.</li>
+<li>In small samples there is a cost. In a simulation modeled on the divorce data, the spread grew by up to 25% for some effects.</li>
+<li>Causes that never change over time, or that are the same for all, cannot be studied this way.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The sheer number of forces does not say what they are. The method corrects for them but does not explain them.</li>
+<li>We read the main text of the December 2014 version, and not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same units observed over several periods.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A constant feature of each unit, allowed for in the calculation.</dd>
+<dt style="font-weight:600">Factor</dt><dd style="margin:0 0 18px">A hidden force that acts on all units.</dd>
+<dt style="font-weight:600">Factor loading</dt><dd style="margin:0 0 18px">How strongly one unit feels a factor.</dd>
+<dt style="font-weight:600">Interactive fixed effects</dt><dd style="margin:0 0 18px">Factor times loading, estimated along with the rest.</dd>
+<dt style="font-weight:600">Least squares</dt><dd style="margin:0 0 18px">Choosing the values with the smallest squared errors.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An average error in one direction.</dd>
+<dt style="font-weight:600">Lagged variable</dt><dd style="margin:0 0 18px">The value from the period before.</dd>
+<dt style="font-weight:600">Eigenvalue</dt><dd style="margin:0 0 18px">Here a measure of how much one pattern explains.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Moon, H. R., & Weidner, M. (2015). Linear regression for panel with unknown number of factors as interactive fixed effects. Econometrica, 83(4), 1543–1579. https://doi.org/10.3982/ecta9382</div>
+<div class="cite" data-cite="bib">@article{moon2015linear,
+  author  = {Moon, Hyungsik Roger and Weidner, Martin},
+  title   = {Linear Regression for Panel With Unknown Number of Factors as Interactive Fixed Effects},
+  journal = {Econometrica},
+  volume  = {83},
+  number  = {4},
+  pages   = {1543--1579},
+  year    = {2015},
+  doi     = {10.3982/ecta9382}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta9382" style="overflow-wrap:anywhere">10.3982/ecta9382</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can one build a fair comparison?</p><a href="../TA-0223/"><b>Synthetic Difference-in-Differences</b></a><p style="font-size:17px;margin-top:4px">It weights units and years so that they match. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if units fall into hidden groups?</p><a href="../TA-0387/"><b>Discretizing Unobserved Heterogeneity</b></a><p style="font-size:17px;margin-top:4px">It sorts them into groups first. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
