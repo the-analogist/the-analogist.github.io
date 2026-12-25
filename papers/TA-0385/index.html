@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Heckits, LATE, and Numerical Equivalence | The Analogist</title>
+<meta name="description" content="Economists argue about two ways to measure what a program does. One divides two simple differences. The other assumes a whole model of who joins and why. This paper shows that in the basic case both give exactly the same number, as long as both are asked about the same people.">
+<meta property="og:title" content="On Heckits, LATE, and Numerical Equivalence | The Analogist">
+<meta property="og:description" content="Economists argue about two ways to measure what a program does. One divides two simple differences. The other assumes a whole model of who joins and why. This paper shows that in the basic case both give exactly the same number, as long as both are asked about the same people.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Mathematical proof, plus a check on data from the US preschool program Head Start</p><h1>On Heckits, LATE, and Numerical Equivalence</h1><p>Patrick Kline and Christopher R. Walters. <i>Econometrica</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta15444" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0385</p></div></section>
+<section class="line1">In one line: economists argue about two ways to measure what a program does. One divides two simple differences. The other assumes a whole model of who joins and why. This paper shows that in the basic case both give exactly the same number, as long as both are asked about the same people.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Forty minutes in the cathedral</h2>
+<p>The cathedral rents out audio guides. For one month Ilse at the ticket desk tossed a coin for each visitor. Heads, and the visitor got a voucher for a free guide.</p>
+<p>Of those with a voucher, 60 in 100 took a guide. Of those without, 20 in 100 did. At the exit the sacristan wrote down how long each person had stayed.</p>
+<p>Now the chapter wanted to know: how much longer does a visitor stay because of the guide?</p>
+<p>Ilse worked it out on a receipt. Voucher holders stayed 16 minutes longer on average. But the voucher moved only 40 in 100 people to take a guide. So 16 divided by 0.4. Forty minutes.</p>
+<p>Her cousin Bruno found that too simple. He filled two evenings with curves about eager and reluctant visitors. Then he read off the people whom the voucher had moved.</p>
+<p>“Forty,” he said, a little annoyed.</p>
+<p>“So what were the curves for?”</p>
+<p>Bruno turned the sheet around. His line went on, to the people who never take a guide, voucher or not. There it said 20 minutes. With another curve it would have said something else.</p>
+<p>“About those people we know nothing,” said Ilse. “They never took one.”</p>
+<p>“No,” said Bruno. “That part is me.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The coin toss for vouchers</td><td>An instrument: chance that nudges people</td></tr>
+<tr><td>Taking an audio guide</td><td>The treatment, such as joining a program</td></tr>
+<tr><td>Ilse’s division</td><td>Instrumental variables</td></tr>
+<tr><td>Bruno’s curves</td><td>The Heckit, a model of who joins</td></tr>
+<tr><td>Those moved by the voucher</td><td>Compliers</td></tr>
+<tr><td>The line running on to those who never rent</td><td>Extrapolation, which rests on the model</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ilse and Bruno have one coin and one yes-or-no choice. With age groups, several kinds of vouchers or stricter models, the two methods in the paper no longer have to agree.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When people choose for themselves whether to join a program, those who join differ from those who do not. Two schools deal with this. One uses a chance nudge and divides two differences. The other builds a model of the choice, like James Heckman’s two-step method, the “Heckit”. The second is often blamed for leaning on assumptions.</p>
+<h3>What they did</h3><p>Kline and Walters take the basic case: a nudge that is on or off, and a program one joins or not. They work out what each method says about the people whom the nudge moved.</p>
+<h3>What they found</h3><p>The two numbers are identical, down to the last digit, in every such sample. The shape of the curve in the model does not matter. It matters only for people whom the nudge does not move, because there the data are silent.</p>
+<h3>Why it matters</h3><p>So a dispute between the methods is often a dispute about whom one is asking about. Where a stricter model gives another number for the same people, that is a warning sign for the model.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper has no new experiment. It compares two recipes by algebra.</p>
+<p>Both start from the same facts: how many join with and without the nudge, and the average outcome in the four groups formed by nudge and joining.</p>
+<p>The model has two free numbers for joiners and two for the others. That is just enough to match the four averages exactly. Whatever curve is used, it passes through the same facts, so the answer for compliers is the same.</p>
+<p>The basic assumptions: the nudge is as good as random, it works only through joining, and it pushes nobody away from joining. The sample must also contain people of all four kinds.</p>
+<p>Then the authors look for cases where the match breaks: several nudges, background variables, models that allow people to be pushed away, and one-step estimation.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect on those moved by the nudge = difference in average outcomes ÷ difference in the share who join</p>
+<p style="max-width:66ch;margin-bottom:24px">LATE = [Ȳ(Z=1) − Ȳ(Z=0)] / [P̂(1) − P̂(0)] = (α̂<sub>1</sub> − α̂<sub>0</sub>) + (γ̂<sub>1</sub> − γ̂<sub>0</sub>) × Γ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Z</td><td>The nudge, 1 or 0</td><td>Voucher or no voucher</td></tr>
+<tr><td>P̂(1), P̂(0)</td><td>Share who join with and without the nudge</td><td>0.6 and 0.2 in our story</td></tr>
+<tr><td>Ȳ</td><td>Average outcome</td><td>Minutes in the cathedral</td></tr>
+<tr><td>α̂, γ̂</td><td>Numbers fitted by the model</td><td>Level, and how it changes with reluctance</td></tr>
+<tr><td>Γ</td><td>Where the compliers sit on the curve</td><td>Depends on the curve chosen</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The left side is the simple division, the right side the model. In our made-up story: 16 ÷ 0.4 = 40. The number that matters is Γ. It changes with the curve, but α̂ and γ̂ change along with it, so that the sum stays the same.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with one yes-or-no nudge and one yes-or-no program, the model and the simple division give exactly the same effect for compliers.</li>
+<li>The same holds for the average outcomes of compliers, of those who always join and of those who never do, as far as the data show them.</li>
+<li>With several nudges, the match returns if the model has as many curve terms per group as there are steps between the nudges.</li>
+<li>Background variables added in the usual way break the match. Reweighting the sample restores it.</li>
+<li>For yes-or-no outcomes, one-step estimation gives the same result if the simple method’s averages for compliers lie between 0 and 1.</li>
+<li>In the Head Start check, a strict model and the simple estimates agreed up to chance across 20 groups of children (p = 0.26).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Fitting the same averages is not enough by itself. A model that lets the nudge push some people away gives another number.</li>
+<li>Passing such a check does not prove that the model is right about people the nudge never moved.</li>
+<li>Models with fewer free numbers than facts can be more precise if they are right, and misleading if they are wrong.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Equal numbers do not mean right numbers. If the nudge is not random, both methods go wrong together.</li>
+<li>The paper is a note on methods. The Head Start figure comes from an earlier study by the same authors.</li>
+<li>We read the main text of the arXiv version of October 2018, but not the proofs in the appendix. The published text may differ in places.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">A chance nudge that changes who joins, and nothing else.</dd>
+<dt style="font-weight:600">Complier</dt><dd style="margin:0 0 18px">Someone who joins with the nudge and would not without it.</dd>
+<dt style="font-weight:600">Always taker</dt><dd style="margin:0 0 18px">Someone who joins either way.</dd>
+<dt style="font-weight:600">Never taker</dt><dd style="margin:0 0 18px">Someone who joins in neither case.</dd>
+<dt style="font-weight:600">LATE</dt><dd style="margin:0 0 18px">Local average treatment effect: the average effect on compliers.</dd>
+<dt style="font-weight:600">Heckit</dt><dd style="margin:0 0 18px">Heckman’s two-step method: first model the choice, then correct the outcome.</dd>
+<dt style="font-weight:600">Control function</dt><dd style="margin:0 0 18px">An extra term that soaks up the effect of self-selection.</dd>
+<dt style="font-weight:600">Extrapolation</dt><dd style="margin:0 0 18px">Saying something about people for whom there are no data.</dd>
+<dt style="font-weight:600">Functional form</dt><dd style="margin:0 0 18px">The assumed shape of a curve.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kline, P., & Walters, C. R. (2019). On Heckits, LATE, and numerical equivalence. Econometrica, 87(2), 677–696. https://doi.org/10.3982/ecta15444</div>
+<div class="cite" data-cite="bib">@article{kline2019heckits,
+  author  = {Kline, Patrick and Walters, Christopher R.},
+  title   = {On Heckits, {LATE}, and Numerical Equivalence},
+  journal = {Econometrica},
+  volume  = {87},
+  number  = {2},
+  pages   = {677--696},
+  year    = {2019},
+  doi     = {10.3982/ecta15444}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta15444" style="overflow-wrap:anywhere">10.3982/ecta15444</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When can a weak nudge be trusted?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">How large a margin of error honest instruments need. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains from more schooling?</p><a href="../TA-0173/"><b>Estimating Marginal Returns to Education</b></a><p style="font-size:17px;margin-top:4px">A model of who joins, put to work on college. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

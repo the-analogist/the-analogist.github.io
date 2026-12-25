@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Bias Correction for Linear Adjustment of Randomized Controlled Trials | The Analogist</title>
+<meta name="description" content="In experiments, researchers often correct for differences that were there before, such as school grades. That makes results sharper, but a known criticism says it also bends them slightly. This paper works out the bend exactly, so that it can be subtracted.">
+<meta property="og:title" content="Exact Bias Correction for Linear Adjustment of Randomized Controlled Trials | The Analogist">
+<meta property="og:description" content="In experiments, researchers often correct for differences that were there before, such as school grades. That makes results sharper, but a known criticism says it also bends them slightly. This paper works out the bend exactly, so that it can be subtracted.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Mathematical proof, plus computer trials with 24 made-up units and with real data on 157 students</p><h1>Exact Bias Correction for Linear Adjustment of Randomized Controlled Trials</h1><p>Haoge Chang, Joel A. Middleton and P. M. Aronow. <i>Econometrica</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta20289" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0386</p></div></section>
+<section class="line1">In one line: in experiments, researchers often correct for differences that were there before, such as school grades. That makes results sharper, but a known criticism says it also bends them slightly. This paper works out the bend exactly, so that it can be subtracted.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twenty-four wet dogs</h2>
+<p>Beate has a dog salon and a new shampoo. It is said to make coats dry faster. So she drew lots: eight of her 24 regulars got the new one, the rest the old one. Then she timed the drying.</p>
+<p>The trouble was size. By chance, three of the biggest dogs had drawn the new shampoo. A big dog takes longer anyway.</p>
+<p>“Then take the size out,” said her nephew Jonas. From all 24 dogs he worked out how many minutes each extra kilo costs, and corrected the times.</p>
+<p>Beate was pleased. Jonas was not, by evening.</p>
+<p>“The minutes per kilo come from the same dogs,” he said. “If the lots fall differently, I get another gap in size. And another number of minutes per kilo. The two move together.”</p>
+<p>“Does it matter?”</p>
+<p>“With a thousand dogs, no. With 24, a little. Always a little to the same side.”</p>
+<p>He went through how the lots could have fallen, and found something he had not expected. How far the correction misses on average can be worked out from the dogs that were there.</p>
+<p>He subtracted it. The result changed by half a minute.</p>
+<p>“All that for half a minute,” said Beate, and lifted the poodle out of the tub.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Drawing lots among 24 dogs</td><td>A randomized trial with few units</td></tr>
+<tr><td>The new shampoo</td><td>The treatment</td></tr>
+<tr><td>The weight of the dogs</td><td>A covariate, known before the trial</td></tr>
+<tr><td>Minutes per kilo from the same dogs</td><td>The regression slope, estimated from the same sample</td></tr>
+<tr><td>Always a little to the same side</td><td>Bias</td></tr>
+<tr><td>Subtracting half a minute</td><td>The exact bias correction</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jonas’s half minute goes one way. In the paper, the correction itself varies from draw to draw, and in very small trials it can make the result jump more than before.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Drawing lots makes groups alike on average, but not each time. So researchers use regression to correct for what they knew beforehand. The statistician David Freedman criticized this in 2008: in small trials, the corrected estimate is off on average, even with perfect lots.</p>
+<h3>What they did</h3><p>Chang, Middleton and Aronow keep Freedman’s strict setting. The people in the trial are fixed, and only the lots are random. They split the error into parts and show that each part can be estimated without bias from the trial’s own data.</p>
+<h3>What they found</h3><p>Subtracting it gives an estimate that is exactly right on average, at any sample size. In large trials nothing is lost, because the correction shrinks quickly. In computer trials with 24 units, the bias went from as much as −0.237 to zero.</p>
+<h3>Why it matters</h3><p>In small trials the price can be more scatter. The authors therefore also give a way to compute an honest margin of error.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The setting: a fixed group of people, of whom a fixed number is drawn for the treatment. Each has two possible outcomes, one with and one without it. Only one is seen.</p>
+<p>The regression estimate is the plain difference between groups, minus a correction for the gap in background. The gap and the slope are both computed from the same draw, and so they are linked. That is where the bias comes from.</p>
+<p>The authors take the slope apart. Some parts can be computed directly from the data. For the rest there are formulas, using averages within the groups, that are right on average.</p>
+<p>No new assumption is needed beyond the usual ones: complete randomization, no influence of one person on another, and no extreme outliers as the group grows.</p>
+<p>As a check, they ran through every possible draw of 8 out of 24 units in made-up data built so that the bias is large. They also redrew a student experiment ten million times.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">corrected estimate = regression estimate − estimated bias</p>
+<p style="max-width:66ch;margin-bottom:24px">ATE<sub>debiased</sub> = [ (ā<sub>A</sub> − b̄<sub>B</sub>) − (z̄<sub>A</sub> − z̄<sub>B</sub>)′ Q̂ ] − Bias^</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ā<sub>A</sub> − b̄<sub>B</sub></td><td>Plain difference between the two groups</td><td>Drying time, new minus old shampoo</td></tr>
+<tr><td>z̄<sub>A</sub> − z̄<sub>B</sub></td><td>Gap in background</td><td>Heavier dogs in one group</td></tr>
+<tr><td>Q̂</td><td>Slope: how much background counts</td><td>Minutes per kilo</td></tr>
+<tr><td>Bias^</td><td>Estimated average miss</td><td>Computed from the same trial</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the version with one slope for both groups. The full formula for Bias^ is long and is in the paper. The number that matters is the size of the trial: the bias shrinks about as fast as 1/n. With ten times as many people it is about a tenth.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the 95% range hold the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computer trial 2.1 with 24 units, separate slopes for both groups. It should be 95%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Regression, usual range</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75.7%"></i><span>75.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Corrected, old range kept</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>47.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Corrected, new range</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>93.0%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for both common forms of regression adjustment there is an exact formula for a bias correction that is right on average at any sample size.</li>
+<li>In large samples, the corrected estimate is just as precise as the uncorrected one.</li>
+<li>With 24 units, the bias disappeared in every computer trial. Total error sometimes fell, from 0.754 to 0.570 in one case, and sometimes rose, from 0.284 to 0.439 in another.</li>
+<li>Keeping the old margin of error after the correction can go badly wrong. The authors’ recomputed one works much better, though not always perfectly.</li>
+<li>In the student data, adjustment lowered the scatter from 0.159 to 0.147, and the correction cost nothing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For small trials, removing bias can add scatter. Which matters more depends on what the result is for.</li>
+<li>In one of the made-up cases, even the recomputed range held the truth only 85% of the time.</li>
+<li>The student test assumed no effect, so it shows precision, not the removal of bias.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The formulas are for simple lots with a fixed number of people treated. Trials that draw lots by village or within blocks need something else.</li>
+<li>The made-up data were built to have a large bias. In ordinary trials it is often small.</li>
+<li>We read the arXiv version of October 2021. The published paper of 2024 may contain more. We skimmed the proofs and did not check them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Randomized controlled trial</dt><dd style="margin:0 0 18px">A test in which lots decide who gets the treatment.</dd>
+<dt style="font-weight:600">Covariate</dt><dd style="margin:0 0 18px">Something known about people before the trial.</dd>
+<dt style="font-weight:600">Regression adjustment</dt><dd style="margin:0 0 18px">Correcting the group difference for covariates.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">How far an estimate is off on average over all possible draws.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean difference the treatment makes.</dd>
+<dt style="font-weight:600">Root mean squared error</dt><dd style="margin:0 0 18px">One number for bias and scatter together.</dd>
+<dt style="font-weight:600">Interaction</dt><dd style="margin:0 0 18px">Letting the slope differ between the groups.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often a range holds the true value.</dd>
+<dt style="font-weight:600">Leverage</dt><dd style="margin:0 0 18px">How unusual a person’s background is, and so how strongly they pull on the slope.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chang, H., Middleton, J. A., & Aronow, P. M. (2024). Exact bias correction for linear adjustment of randomized controlled trials. Econometrica, 92(5), 1503–1519. https://doi.org/10.3982/ecta20289</div>
+<div class="cite" data-cite="bib">@article{chang2024exact,
+  author  = {Chang, Haoge and Middleton, Joel A. and Aronow, P. M.},
+  title   = {Exact Bias Correction for Linear Adjustment of Randomized Controlled Trials},
+  journal = {Econometrica},
+  volume  = {92},
+  number  = {5},
+  pages   = {1503--1519},
+  year    = {2024},
+  doi     = {10.3982/ecta20289}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta20289" style="overflow-wrap:anywhere">10.3982/ecta20289</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if people are paired before the lots are drawn?</p><a href="../TA-0265/"><b>Optimality of Matched-Pair Designs in Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">Margins of error for experiments with matched pairs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where does chance come from in the first place?</p><a href="../TA-0341/"><b>Sampling-Based versus Design-Based Uncertainty in Regression Analysis</b></a><p style="font-size:17px;margin-top:4px">Drawing people and drawing lots give different margins of error. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
