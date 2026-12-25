@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viability and Arbitrage Under Knightian Uncertainty | The Analogist</title>
+<meta name="description" content="Theories of asset prices usually assume that everyone knows roughly which events are possible and how likely. This paper drops that assumption. It shows that prices still make sense as long as nobody can earn something for nothing.">
+<meta property="og:title" content="Viability and Arbitrage Under Knightian Uncertainty | The Analogist">
+<meta property="og:description" content="Theories of asset prices usually assume that everyone knows roughly which events are possible and how likely. This paper drops that assumption. It shows that prices still make sense as long as nobody can earn something for nothing.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof. No data</p><h1>Viability and Arbitrage Under Knightian Uncertainty</h1><p>Matteo Burzoni, Frank Riedel and H. Mete Soner. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16535" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0412</p></div></section>
+<section class="line1">In one line: theories of asset prices usually assume that everyone knows roughly which events are possible and how likely. This paper drops that assumption. It shows that prices still make sense as long as nobody can earn something for nothing.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rubber duck race</h2>
+<p>Before the duck race on the mill stream there were slips to buy. If the yellow team won, a yellow slip paid a hundred points. If the green team won, a green slip did. There were no other ducks.</p>
+<p>Nobody knew which were faster. The ducks were new and the stream was high.</p>
+<p>“Yellow costs sixty,” called Halvor from his table. “Green thirty.”</p>
+<p>Signe did a sum on her hand. Then she bought one of each and went to the back of the line to do it again.</p>
+<p>“Do you know something about the ducks?” asked Halvor.</p>
+<p>“Nothing at all. I pay ninety and get a hundred. One of the two has to win.”</p>
+<p>Behind her there were suddenly eleven people. Halvor shut the cash box, thought, and wiped out the thirty. Now green cost fifty.</p>
+<p>The line broke up. Some stood looking at the board. One thought that yellow was a little better, another that both were equal. For neither was there anything to gain.</p>
+<p>“So those are the right prices?” asked Halvor.</p>
+<p>“I don’t know about right,” said Signe. “But now one would have to know something about ducks.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Slips</td><td>Assets and other claims</td></tr>
+<tr><td>Nobody knows how fast the ducks are</td><td>Knightian uncertainty</td></tr>
+<tr><td>One of each for ninety</td><td>Arbitrage, a gain without risk</td></tr>
+<tr><td>The line of eleven</td><td>Prices that cannot last</td></tr>
+<tr><td>Different views, nobody trades</td><td>A viable market</td></tr>
+<tr><td>Between fifty and sixty for yellow</td><td>A range of views that fit the prices</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Halvor sets prices alone. In the paper prices belong to a market with many people. And markets there can have endless numbers of outcomes and points in time.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Two ideas are at the base of finance. In a market in balance nobody can earn something without risk. And if nobody can, then there is a way to value all claims with a set of probabilities.</p>
+<h3>What they did</h3><p>Classic proofs assume that all agree on what is possible. With unknown volatility, for example, this is not so. The economist Frank Knight separated such uncertainty from risk that can be calculated.</p>
+<h3>What they found</h3><p>Burzoni, Riedel and Soner assume much less. People agree only on an order: which payments are surely no worse than others.</p>
+<h3>Why it matters</h3><p>Even so, both ideas can be proved. There is one difference. In place of one set of probabilities there can be many, and a claim is valued by the highest expected value among them. The authors also show how different agreements lead to different versions of the idea that markets are efficient.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has a set of possible payments, an order that all agree on, a set of trades that cost nothing at the start, and a set of payments that someone cares about.</p>
+<p>A market is called viable if there are people, perhaps with very different views, who are all content without trading. Every payment that matters must be wanted by at least one of them.</p>
+<p>A free lunch exists if trades come as close as one likes to a payment that matters, without cost.</p>
+<p>The proof defines the smallest cost at which one can surely cover a claim, and shows that this cost has the properties of a valuation.</p>
+<p>The key assumption: everybody prefers more to less in the sense of the common order and likes to diversify.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a claim = highest expected value among all views under which no trade brings a gain</p>
+<p style="max-width:66ch;margin-bottom:24px">E(X) = sup<sub>φ</sub> φ(X), &nbsp; with E(ℓ) ≤ 0 for every trade ℓ and E(R) &gt; 0 for every payment R that matters</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>X</td><td>A claim, that is, a payment depending on what happens</td><td>A slip</td></tr>
+<tr><td>φ</td><td>One view, in the simplest case a probability</td><td>“Yellow wins in 55 of 100 cases”</td></tr>
+<tr><td>sup</td><td>The highest value</td><td>The most optimistic of the fitting views</td></tr>
+<tr><td>ℓ</td><td>A trade that costs nothing at the start</td><td>Buying slips on credit</td></tr>
+<tr><td>R</td><td>A payment that matters to someone</td><td>A hundred points</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In our own example the new prices fit all views in which yellow wins with between 50% and 60%. The yellow slip is then valued at 60 and the green one at 50. Together that is 110, though the two together pay exactly 100. This gap is the number that matters. It is zero if there is only one view.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a market has no free lunch exactly when its prices can come from a market in balance, also if there are no agreed probabilities.</li>
+<li>This in turn is the case exactly when a valuation of the kind above exists.</li>
+<li>One typical person is not always enough to explain prices under uncertainty. Sometimes many people with different views are needed.</li>
+<li>If all agree on expected values, all assets must have the same expected return. This is the strictest version of market efficiency.</li>
+<li>If they agree only on what is possible, returns are equal under adjusted probabilities. If there are several sets of probabilities, a whole range of prices can be justified.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The order is given from outside. How strong it should be is a question for each application.</li>
+<li>Without probabilities there are technical problems with very large payments. The authors treat them in the appendix.</li>
+<li>What information people have is taken as given. Insider knowledge is left out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper does not say how wide the range of prices is in real markets.</li>
+<li>We read the main text of the January 2021 arXiv version. Of the proofs in section 5 and the appendices we read only the beginning.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Knightian uncertainty</dt><dd style="margin:0 0 18px">Uncertainty for which no reliable probabilities are known.</dd>
+<dt style="font-weight:600">Risk</dt><dd style="margin:0 0 18px">Uncertainty with known probabilities.</dd>
+<dt style="font-weight:600">Arbitrage</dt><dd style="margin:0 0 18px">A gain without cost and without risk of loss.</dd>
+<dt style="font-weight:600">Viable</dt><dd style="margin:0 0 18px">Prices could arise in a market in balance.</dd>
+<dt style="font-weight:600">Claim</dt><dd style="margin:0 0 18px">A right to a payment that depends on what happens.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">A set of probabilities somebody holds before events.</dd>
+<dt style="font-weight:600">Martingale measure</dt><dd style="margin:0 0 18px">Probabilities under which no trade brings an expected gain.</dd>
+<dt style="font-weight:600">Sublinear</dt><dd style="margin:0 0 18px">The value of two things together is at most the sum of their values.</dd>
+<dt style="font-weight:600">Efficient Market Hypothesis</dt><dd style="margin:0 0 18px">The idea that prices contain all available information.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly a price moves up and down.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Burzoni, M., Riedel, F., & Soner, H. M. (2021). Viability and arbitrage under Knightian uncertainty. Econometrica, 89(3), 1207–1234. https://doi.org/10.3982/ecta16535</div>
+<div class="cite" data-cite="bib">@article{burzoni2021viability,
+  author  = {Burzoni, Matteo and Riedel, Frank and Soner, H. Mete},
+  title   = {Viability and Arbitrage Under {Knightian} Uncertainty},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {3},
+  pages   = {1207--1234},
+  year    = {2021},
+  doi     = {10.3982/ecta16535}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16535" style="overflow-wrap:anywhere">10.3982/ecta16535</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one bid without probabilities?</p><a href="../TA-0405/"><b>Knightian Analysis of the Vickrey Mechanism</b></a><p style="font-size:17px;margin-top:4px">It looks at auctions in which bidders know their own value only roughly. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can vague promises be useful?</p><a href="../TA-0316/"><b>Ambiguous Contracts</b></a><p style="font-size:17px;margin-top:4px">It studies contracts that are unclear on purpose. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

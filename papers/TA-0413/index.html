@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Projection Framework for Testing Shape Restrictions That Form Convex Cones | The Analogist</title>
+<meta name="description" content="Theory often says that a curve must rise, or must bend in only one direction. Measured curves always wobble a little. This paper gives a simple test of whether the wobble is mere chance or theory is wrong.">
+<meta property="og:title" content="A Projection Framework for Testing Shape Restrictions That Form Convex Cones | The Analogist">
+<meta property="og:description" content="Theory often says that a curve must rise, or must bend in only one direction. Measured curves always wobble a little. This paper gives a simple test of whether the wobble is mere chance or theory is wrong.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A new statistical test with proofs, simulations and prices of stock options</p><h1>A Projection Framework for Testing Shape Restrictions That Form Convex Cones</h1><p>Zheng Fang and Juwon Seo. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17764" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0413</p></div></section>
+<section class="line1">In one line: theory often says that a curve must rise, or must bend in only one direction. Measured curves always wobble a little. This paper gives a simple test of whether the wobble is mere chance or theory is wrong.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Uphill all the way</h2>
+<p>“Uphill all the way,” it said in the brochure.</p>
+<p>“It isn’t,” said Embla. She held up the gauge she had been given for her birthday. She had written down the height at every bench. 210, 240, 236, 270, 265, 300.</p>
+<p>Her aunt sat down on the sixth bench. “Two times down.”</p>
+<p>“So the brochure is wrong.”</p>
+<p>“Or the gauge.” Her aunt took the pencil. Beside Embla’s numbers she wrote others that only went up: 210, 238, 238, 267.5, 267.5, 300. She had moved each as little as possible. “So much one has to push so that it’s right. Not a lot.”</p>
+<p>“Is not a lot too much?”</p>
+<p>They stayed on the bench and read the gauge every minute, without moving. 300, 303, 297, 301, 296.</p>
+<p>“It wobbles by three or four, even when we sit,” said her aunt. “We pushed by two or two and a half.”</p>
+<p>Embla looked at the pairs of numbers for a while.</p>
+<p>“Then I can’t say that it’s wrong,” she said. “But not that it’s right either.”</p>
+<p>“No,” said her aunt. “For that you would need a better gauge. Or fewer sandwiches and a second trip.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“Uphill all the way”</td><td>The shape that theory demands</td></tr>
+<tr><td>Heights at the benches</td><td>The estimated curve</td></tr>
+<tr><td>The numbers that only go up</td><td>Projection, the nearest curve of the right shape</td></tr>
+<tr><td>How far one had to push</td><td>The test statistic</td></tr>
+<tr><td>Reading while sitting still</td><td>The bootstrap, which shows pure chance</td></tr>
+<tr><td>“Not that it’s right either”</td><td>Not rejected is not proved</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Embla compares by eye. The test calculates a limit that chance exceeds in at most 5% of cases, and pays attention to how steep the path is.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economic theory rarely gives an exact curve, but often its shape. The price of an option should only rise or only fall with the agreed price. Tests of such shapes are often complicated or miss a lot.</p>
+<h3>What they did</h3><p>Fang and Seo use a common property. If two curves both rise, their sum rises too, and so does any multiple. Many shapes have this property. Mathematicians call such a collection a convex cone.</p>
+<h3>What they found</h3><p>The test looks for the nearest curve with the right shape and measures the distance. To see how large the distance may be by chance, one repeats the same calculation with artificially shaken curves.</p>
+<h3>Why it matters</h3><p>In simulations the test keeps its error rate in most cases and is as good as or better than two known tests in most settings. It is also fast. With option prices on the S&P 500 index it finds nothing that contradicts theory.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>First one estimates the curve without any condition on its shape.</p>
+<p>Then a computer looks for the nearest curve with the demanded shape. For this there are quick standard programs.</p>
+<p>The distance between the two is the test statistic. If it is large, theory is in doubt.</p>
+<p>The limit comes from a bootstrap: random wobble is added to a reduced version of the nearest curve. A theorem shows that reducing is safe, because of the cone property.</p>
+<p>The key assumption: the wobble of the estimate can be imitated well by a normally distributed curve. The authors show this for several common estimates.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">distance = size of (estimated curve − nearest curve with the right shape)</p>
+<p style="max-width:66ch;margin-bottom:24px">φ(θ̂) = min<sub>λ ∈ Λ</sub> ‖θ̂ − λ‖, &nbsp; reject if r<sub>n</sub> φ(θ̂) &gt; ĉ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̂</td><td>Estimated curve</td><td>Embla’s heights</td></tr>
+<tr><td>Λ</td><td>All curves with the right shape</td><td>All paths that never go down</td></tr>
+<tr><td>λ</td><td>One of these curves</td><td>The aunt’s numbers</td></tr>
+<tr><td>‖ ‖</td><td>Distance between two curves</td><td>How far one had to push</td></tr>
+<tr><td>r<sub>n</sub></td><td>Grows with the amount of data</td><td>A better gauge</td></tr>
+<tr><td>ĉ</td><td>Limit from the bootstrap</td><td>Wobble while sitting still</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the share of false alarms. It should be 5%. With 1,000 observations and a flat curve, the hardest case, it is 5.6% in the simplest design. If the true curve really rises, false alarms become much rarer.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Seconds for one test</h2>
+<p style="max-width:66ch;margin-bottom:18px">Test for a rising function of two variables, 1,000 observations, on an ordinary desktop computer.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.39</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One-step test of Chetverikov</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>29.49</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Test of Lee, Song and Whang, large window</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>219.24</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for large samples the test gives false alarms in at most 5% of cases, for all situations covered. In the hardest cases it is exactly 5%.</li>
+<li>It finds any violation that is large enough in relation to the wobble.</li>
+<li>With one variable it finds violations somewhat more often than one known test and far more often than the other. With two variables it stays competitive.</li>
+<li>If the curve is estimated very flexibly from few data, false alarms rise. In one case with 500 observations they reach 8.3%.</li>
+<li>For option prices on two days, with 93 and 143 observations, it rejects neither the direction nor the bend that theory predicts.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Some shapes lack the cone property, for example a curve with a single peak. For them the test does not work directly.</li>
+<li>One tuning number has to be chosen. In simulations the choice hardly matters.</li>
+<li>With more than two or three variables, large amounts of data or simpler models are needed.</li>
+<li>For option prices the samples are small, and results differ in places between two ways of estimating.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Not rejecting theory does not prove it. With about 100 prices, small violations can remain unseen.</li>
+<li>We read the main text and the section on option prices in the September 2021 arXiv version, not the proofs or all supplements.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shape restriction</dt><dd style="margin:0 0 18px">A demand on the form of a curve, such as “rises everywhere”.</dd>
+<dt style="font-weight:600">Convex cone</dt><dd style="margin:0 0 18px">A collection that contains all sums and positive multiples of its members.</dd>
+<dt style="font-weight:600">Projection</dt><dd style="margin:0 0 18px">The nearest member of a collection.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Imitating chance on the computer in order to measure uncertainty.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Going in only one direction.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test finds a real violation.</dd>
+<dt style="font-weight:600">Option</dt><dd style="margin:0 0 18px">A right to buy or sell something later at an agreed price.</dd>
+<dt style="font-weight:600">Strike price</dt><dd style="margin:0 0 18px">The price agreed in an option.</dd>
+<dt style="font-weight:600">Tuning parameter</dt><dd style="margin:0 0 18px">A setting of a method that the user must choose.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without fixing the formula of the curve in advance.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fang, Z., & Seo, J. (2021). A projection framework for testing shape restrictions that form convex cones. Econometrica, 89(5), 2439–2458. https://doi.org/10.3982/ecta17764</div>
+<div class="cite" data-cite="bib">@article{fang2021projection,
+  author  = {Fang, Zheng and Seo, Juwon},
+  title   = {A Projection Framework for Testing Shape Restrictions That Form Convex Cones},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {5},
+  pages   = {2439--2458},
+  year    = {2021},
+  doi     = {10.3982/ecta17764}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17764" style="overflow-wrap:anywhere">10.3982/ecta17764</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one repair curves that cross?</p><a href="../TA-0373/"><b>Quantile and Probability Curves Without Crossing</b></a><p style="font-size:17px;margin-top:4px">It sorts values so that the order is right. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does the mathematics of rising functions help in economics?</p><a href="../TA-0240/"><b>Monotone Function Intervals: Theory and Applications</b></a><p style="font-size:17px;margin-top:4px">It describes all rising functions between two limits. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
