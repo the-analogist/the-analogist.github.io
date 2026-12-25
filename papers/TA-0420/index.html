@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory of Weak Identification in Semiparametric Models | The Analogist</title>
+<meta name="description" content="Sometimes data hardly contain the answer one is looking for. This paper proves that then no method can be sure to come close to it. But many methods add noise of their own, and that part can be removed.">
+<meta property="og:title" content="Theory of Weak Identification in Semiparametric Models | The Analogist">
+<meta property="og:description" content="Sometimes data hardly contain the answer one is looking for. This paper proves that then no method can be sure to come close to it. But many methods add noise of their own, and that part can be removed.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof and simulations with 1,000 observations each</p><h1>Theory of Weak Identification in Semiparametric Models</h1><p>Tetsuya Kaji. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta16413" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0420</p></div></section>
+<section class="line1">In one line: sometimes data hardly contain the answer one is looking for. This paper proves that then no method can be sure to come close to it. But many methods add noise of their own, and that part can be removed.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Which way does the orchard slope?</h2>
+<p>The orchard was as good as flat. Still, the water had to run off somewhere, and Signe wanted to know in which direction to dig.</p>
+<p>Her brother Aksel had measured with the old hose level and drew an arrow on the plan. East.</p>
+<p>He measured again. South.</p>
+<p>“That can’t be,” said Signe. “The orchard hasn’t moved.”</p>
+<p>“On the hill behind the barn I get the same arrow every time,” said Aksel. “Here a finger’s width more or less at one corner, and it spins right round.”</p>
+<p>So Signe borrowed the good level from the road crew. The heights at the four corners were now as exact as heights can be.</p>
+<p>“And the arrow?”</p>
+<p>“Still not certain. But look what the old hose does on top.” She wrote down how much it usually shook. Then she added such shakes to the good heights, on paper, a hundred times, and drew an arrow each time. They pointed all over the place.</p>
+<p>“That’s only the hose,” said Aksel. “That has nothing to do with the orchard.”</p>
+<p>“So we take the middle of them.”</p>
+<p>She drew one arrow, southeast, in pencil.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nearly flat orchard</td><td>Data that hardly identify the answer</td></tr>
+<tr><td>The direction of the arrow</td><td>The weakly identified number</td></tr>
+<tr><td>The heights at the corners</td><td>Underlying numbers that can be measured well</td></tr>
+<tr><td>The hose level</td><td>An inefficient first step</td></tr>
+<tr><td>A hundred shakes, then the middle</td><td>Averaging out unnecessary noise</td></tr>
+<tr><td>In pencil</td><td>Even the best answer remains uncertain</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Aksel could measure a thousand times and the arrow would settle. In the theory the slope gets flatter as the data grow, so that the uncertainty never goes away.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Often a number of interest is found as a ratio, such as one effect divided by another. If the lower one is almost zero, the ratio jumps wildly. This is called weak identification. A well-known case is an instrument that hardly moves what it is meant to move.</p>
+<h3>What they did</h3><p>Most earlier work looked at single methods. Kaji asks what all such cases have in common.</p>
+<h3>What they found</h3><p>The answer: the number depends only on the direction of small changes, not on their size. From this follows that no method can come close to the truth with certainty. But behind each such number there are others that can be measured well.</p>
+<h3>Why it matters</h3><p>This gives a way to improve. If a method measures those underlying numbers with needless noise, one averages over this noise. In a simulation the squared error falls from 0.84 to 0.20, and for another method from 1.16 to 0.17.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The author describes data by small movements away from a point at which the number cannot be found at all.</p>
+<p>The paper shows that an underlying well-behaved number always exists, and that there is a best choice. It contains all that matters and nothing else.</p>
+<p>Then one estimates it as exactly as possible and works out how much extra noise the usual method had.</p>
+<p>One adds such noise by computer many times, calculates the result each time, and takes the average.</p>
+<p>The key assumption: the underlying numbers can be estimated in the best possible way. For this one must know or estimate how the spread differs between observations.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">improved estimate = average of (usual formula applied to best measurements + artificial noise)</p>
+<p style="max-width:66ch;margin-bottom:24px">β̂ = average over j of S( ψ̂ + e<sub>j</sub> ), &nbsp; e<sub>j</sub> ~ N( 0, Var(ψ̃ | ψ̂) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β</td><td>The number one wants</td><td>Direction of the slope</td></tr>
+<tr><td>ψ̂</td><td>Best estimate of the underlying numbers</td><td>Heights with the good level</td></tr>
+<tr><td>ψ̃</td><td>Usual, noisier estimate of them</td><td>Heights with the hose</td></tr>
+<tr><td>e<sub>j</sub></td><td>Artificial noise</td><td>A shake on paper</td></tr>
+<tr><td>S</td><td>Formula from the underlying numbers to β</td><td>Drawing the arrow from the heights</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the part of the squared error that remains. In the simulation it is 0.196 of 0.841, about 23%. More than three quarters of the error was noise from the method, not from the data.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Less noise from the same data</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average squared error with very weak instruments. 5,000 simulated data sets with 1,000 observations each. Lower is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">Two-stage least squares</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>0.84</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The same, noise averaged out</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>0.20</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Optimal instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.16</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The same, noise averaged out</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>0.17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a weakly identified number cannot be estimated with certainty by any method, however many data there are. This follows from the model, not from the method.</li>
+<li>Behind each such number stand underlying ones that behave normally. A best choice of them always exists.</li>
+<li>A method that measures them with needless noise can be improved by averaging over this noise. The error never gets larger in large samples, for a wide class of ways to count errors.</li>
+<li>Even the method called optimal is not optimal when instruments are weak. In the simulation its average absolute error falls from 0.60 to 0.39.</li>
+<li>The averaging does not remove bias. The improved estimates lie closer together, but around the same center.</li>
+<li>If the instruments are strong, the improved versions are as good as the best known method, and nothing is lost.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The best estimates are not unique. The theory removes noise but does not say which of the remaining methods to choose.</li>
+<li>It must be possible to estimate the underlying numbers in the best way.</li>
+<li>Some methods, such as LIML, have no finite average, so the improvement does not apply to them.</li>
+<li>Cases in which identification fades even faster are not covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The simulation uses one design with an extreme pattern of spread, set at random. The gain in real data may be much smaller.</li>
+<li>There is no example with real data.</li>
+<li>We read the main text of the August 2020 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data can in principle reveal a number.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">The data reveal it only just.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An influence from outside that moves the cause but not the outcome directly.</dd>
+<dt style="font-weight:600">Two-stage least squares</dt><dd style="margin:0 0 18px">The usual method with instruments.</dd>
+<dt style="font-weight:600">Heteroskedasticity</dt><dd style="margin:0 0 18px">The spread differs from observation to observation.</dd>
+<dt style="font-weight:600">Efficient</dt><dd style="margin:0 0 18px">Using the data as well as possible.</dd>
+<dt style="font-weight:600">Consistent</dt><dd style="margin:0 0 18px">Coming ever closer to the truth with more data.</dd>
+<dt style="font-weight:600">Reduced form</dt><dd style="margin:0 0 18px">The directly measurable relations behind a model.</dd>
+<dt style="font-weight:600">Rao-Blackwell</dt><dd style="margin:0 0 18px">A classic rule: averaging out noise that has nothing to do with the question never hurts.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">The average of the squared misses.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kaji, T. (2021). Theory of weak identification in semiparametric models. Econometrica, 89(2), 733–763. https://doi.org/10.3982/ecta16413</div>
+<div class="cite" data-cite="bib">@article{kaji2021theory,
+  author  = {Kaji, Tetsuya},
+  title   = {Theory of Weak Identification in Semiparametric Models},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {2},
+  pages   = {733--763},
+  year    = {2021},
+  doi     = {10.3982/ecta16413}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta16413" style="overflow-wrap:anywhere">10.3982/ecta16413</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one test with weak instruments?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">It corrects the usual limits for one instrument. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one decide when data say little?</p><a href="../TA-0411/"><b>Optimal Decision Rules for Weak GMM</b></a><p style="font-size:17px;margin-top:4px">It looks for good rules in the same difficult case. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
