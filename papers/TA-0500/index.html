@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quasi-Experimental Shift-Share Research Designs | The Analogist</title>
+<meta name="description" content="When many chance events hit places differently, the events can show cause and effect, even if the places differ in other ways.">
+<meta property="og:title" content="Quasi-Experimental Shift-Share Research Designs | The Analogist">
+<meta property="og:description" content="When many chance events hit places differently, the events can show cause and effect, even if the places differ in other ways.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Urban and transport" style="color:var(--mute)">Urban and transport</a>, Mathematical proofs and data on 722 local job markets in the United States</p><h1>Quasi-Experimental Shift-Share Research Designs</h1><p>Kirill Borusyak, Peter Hull and Xavier Jaravel. <i>Review of Economic Studies</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdab030" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0500</p></div></section>
+<section class="line1">In one line: when many chance events hit places differently, the events can show cause and effect, even if the places differ in other ways.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The storm and the fruit cakes</h2>
+<p>Do people bake smaller cakes when the cake gets more expensive? Linnea wanted to know. She had eleven aunts, and all of them baked fruit cake.</p>
+<p>“Just compare them,” said her brother. “Aunt Berit’s is expensive, and it’s tiny.”</p>
+<p>“Aunt Berit loves figs, and she is stingy,” said Linnea. “That’s two things at once.”</p>
+<p>Then the winter storms came. One ship lost its figs, and figs cost double. Another ship came in early, and raisins were almost free. Cherries, almonds, orange peel, nineteen kinds in all: some went up, some went down.</p>
+<p>Linnea wrote down each aunt’s recipe from last year. From it she worked out how hard the prices had hit each cake. Then she went around with a ruler and a very empty stomach.</p>
+<p>The harder the prices had hit a recipe, the more the cake had shrunk.</p>
+<p>“But the aunts are still different,” said her brother. “Berit is still stingy.”</p>
+<p>“She is,” said Linnea. “But the storm didn’t know that. It didn’t sink the figs to annoy Aunt Berit.”</p>
+<p>“And if it had only been the figs?”</p>
+<p>“Then I’d know something about one storm. I needed all nineteen. And I needed all that cake.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The aunts</td><td>Regions</td></tr>
+<tr><td>The recipes from last year</td><td>Shares: how much a region depends on each industry</td></tr>
+<tr><td>The price jumps after the storms</td><td>Shocks to industries</td></tr>
+<tr><td>How hard the prices hit a recipe</td><td>The shift-share variable</td></tr>
+<tr><td>Aunt Berit loves figs and is stingy</td><td>Shares can be linked to other hidden differences</td></tr>
+<tr><td>Nineteen kinds of fruit</td><td>Many separate shocks are needed</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the storms are pure chance. In real data, researchers must argue that the shocks came as if by chance, and test it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often ask what happens to regions when, for example, imports rise. No region is hit at random. A common trick combines two things. One is what each industry goes through in the whole country or the world. The other is how much each region depends on that industry.</p>
+<h3>What they did</h3><p>Borusyak, Hull and Jaravel ask when this trick, called shift-share, shows a true effect. They prove their results and apply them to a well-known study of rising imports from China and factory jobs in the United States.</p>
+<h3>What they found</h3><p>The trick works if the industry shocks come as if by chance and there are many of them. The regions may then differ in hidden ways. The whole calculation can even be done with industries instead of regions, and the answer is the same. In the example, jobs still fall where imports rise. But with the controls that the theory asks for, the effect is about half as large as before.</p>
+<h3>Why it matters</h3><p>The paper gives researchers a checklist and free software for a very common method.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors show with algebra that a comparison across regions equals a weighted comparison across industries. This tells us which conditions matter.</p>
+<p>The key assumption is that shocks are not linked to hidden problems of the regions that depend most on the industries hit.</p>
+<p>For the example they use 722 local job markets, 397 factory industries and two periods, 1990–2000 and 2000–2007.</p>
+<p>To support the assumption, they check whether shocks are linked to older features of industries and regions. Ten of twelve checks found no clear link.</p>
+<p>Computer simulations show that the method works well with moderate numbers of shocks.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">pressure on a region = sum over industries of (share of the industry in the region × shock to the industry)</p>
+<p style="max-width:66ch;margin-bottom:24px">z<sub>ℓ</sub> = Σ<sub>n</sub> s<sub>ℓn</sub> g<sub>n</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>z<sub>ℓ</sub></td><td>Predicted pressure on region ℓ</td><td>How hard the prices hit a recipe</td></tr>
+<tr><td>s<sub>ℓn</sub></td><td>Share of industry n in region ℓ, measured earlier</td><td>How much fig is in last year’s cake</td></tr>
+<tr><td>g<sub>n</sub></td><td>Shock to industry n</td><td>How much the price of figs jumped</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own example: a recipe with 0.7 figs and 0.3 raisins, a price change of +100% for figs and −50% for raisins. Then z = 0.7 × 100 − 0.3 × 50 = 55, a rise of 55%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do factory jobs fall when imports rise?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Fall in the share of working-age people with factory jobs, in percentage points, for each extra $1,000 of imports per worker over ten years.</p>
+<div class="dbar"><span style="flex:0 0 9em">Controls of the earlier study</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.60</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With earlier factory share</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.49</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With factory share for each period</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>0.27</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a shift-share comparison is valid if many industry shocks come as if by chance. The regions’ shares may even be linked to hidden differences.</li>
+<li>The comparison across regions gives the same number as a weighted comparison across industries.</li>
+<li>If the shares of a region do not add up to one, researchers must control for their sum. Leaving this out can bias the result.</li>
+<li>In the import example, the effect falls from 0.60 to 0.27 percentage points (standard error 0.10) with a control for factory shares in each period. Other sets of controls gave 0.29 to 0.43.</li>
+<li>Usual error margins are too small, because regions with similar industries share hidden shocks. Working with industries solves this.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs a good reason to believe that shocks are like chance. Tests can speak against it but never prove it.</li>
+<li>With few shocks, or one very large industry, the approach does not work. Other papers rely on the shares instead.</li>
+<li>The example shows how the tools work. It is not meant as a new verdict on the earlier study.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Two of the twelve checks did show a link: the share of residents born abroad and factory jobs in the 1970s.</li>
+<li>The results show differences between regions. They do not give the effect on the whole country.</li>
+<li>We read the main text of the arXiv version of December 2020 and did not check the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shift-share</dt><dd style="margin:0 0 18px">A measure that combines general shocks with how strongly each place depends on them.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">A sudden change that comes from outside.</dd>
+<dt style="font-weight:600">Exposure</dt><dd style="margin:0 0 18px">How strongly a place feels a shock.</dd>
+<dt style="font-weight:600">Instrumental variable</dt><dd style="margin:0 0 18px">An outside force that moves the cause but does not touch the result directly.</dd>
+<dt style="font-weight:600">Quasi-experiment</dt><dd style="margin:0 0 18px">A real event that works almost like a planned experiment.</dd>
+<dt style="font-weight:600">Balance test</dt><dd style="margin:0 0 18px">A check whether shocks are linked to things they should not be linked to.</dd>
+<dt style="font-weight:600">Commuting zone</dt><dd style="margin:0 0 18px">An area where most people both live and work.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Borusyak, K., Hull, P., & Jaravel, X. (2022). Quasi-experimental shift-share research designs. Review of Economic Studies, 89(1), 181–213. https://doi.org/10.1093/restud/rdab030</div>
+<div class="cite" data-cite="bib">@article{borusyak2022quasi,
+  author  = {Borusyak, Kirill and Hull, Peter and Jaravel, Xavier},
+  title   = {Quasi-Experimental Shift-Share Research Designs},
+  journal = {Review of Economic Studies},
+  volume  = {89},
+  number  = {1},
+  pages   = {181--213},
+  year    = {2022},
+  doi     = {10.1093/restud/rdab030}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdab030" style="overflow-wrap:anywhere">10.1093/restud/rdab030</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can we be about such results?</p><a href="../TA-0274/"><b>Shift-Share Designs: Theory and Inference</b></a><p style="font-size:17px;margin-top:4px">It shows why the usual error margins are too small here. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if chance hits people unequally?</p><a href="../TA-0302/"><b>Nonrandom Exposure to Exogenous Shocks</b></a><p style="font-size:17px;margin-top:4px">Two of the same authors study chance events that reach some people more easily. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
