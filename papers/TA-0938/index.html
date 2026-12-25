@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heterogeneous treatment effects with mismeasured endogenous treatment | The Analogist</title>
+<meta name="description" content="Surveys ask people whether they took a course or saved in a plan. Some answers are wrong. The usual estimate then tends to be too high. This paper shows how to get a lower and an upper limit that hold whatever the errors look like.">
+<meta property="og:title" content="Heterogeneous treatment effects with mismeasured endogenous treatment | The Analogist">
+<meta property="og:description" content="Surveys ask people whether they took a course or saved in a plan. Some answers are wrong. The usual estimate then tends to be too high. This paper shows how to get a lower and an upper limit that hold whatever the errors look like.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What can we still learn if people report wrongly whether they took part?</p><h1>Heterogeneous treatment effects with mismeasured endogenous treatment</h1><p>Takuya Ura. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1511.04162" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0938</p></div></section>
+<section class="line1">In one line: surveys ask people whether they took a course or saved in a plan. Some answers are wrong. The usual estimate then tends to be too high. This paper shows how to get a lower and an upper limit that hold whatever the errors look like.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The voucher for the unicycle course</h2>
+<p>By coin toss, half the children in the village got a voucher for the unicycle course. In August everyone rides across the school yard. The voucher children get 6 meters farther on average.</p>
+<p>“So the course brings 6 meters,” says Irmtraud.</p>
+<p>“Only if every voucher child went because of it,” says Leopold. “Some went swimming instead. Then those who did go must have gained more.”</p>
+<p>“How many went?”</p>
+<p>They ask around. One child says yes and has never been there. Another says no because she’s embarrassed about falling off. The answers are not worth much.</p>
+<p>“Worth something, though,” Irmtraud says. She lays the two groups side by side, answers and meters together. In four out of ten cases they do not overlap. “So the voucher changed something for at least 40 in 100. The answers alone can’t do that by chance.”</p>
+<p>Leopold calculates on his bus ticket. If it was all of them, the course brings 6 meters. If it was 40 in 100, it brings 15.</p>
+<p>“Between 6 and 15, then.”</p>
+<p>“More honest than 6,” says Irmtraud. “And more honest than 15.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The coin toss for vouchers</td><td>The instrument: chance that nudges people to take part</td></tr>
+<tr><td>6 meters between the groups</td><td>The intent-to-treat effect, the lower limit</td></tr>
+<tr><td>Wrong answers about the course</td><td>Measurement error in the treatment</td></tr>
+<tr><td>“At least 40 in 100”</td><td>The total variation distance: how far the groups differ in answers and results together</td></tr>
+<tr><td>15 meters</td><td>The upper limit: 6 divided by 0.4</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The numbers in the story are made up. The paper looks only at people who took part because of the nudge. For others it says nothing. And in real data chance errors make the limits wider.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>What does a course, a diploma or a savings plan do for people? Two things make this hard to find out. Those who join differ from the others. And in surveys, some report wrongly whether they joined.</p>
+<h3>What they did</h3><p>Against the first problem, an outside nudge helps, such as a lottery. One divides the difference in results by the difference in participation. But if the reported participation is wrong, the lower part of the fraction is wrong too.</p>
+<h3>What they found</h3><p>The author does not try to correct the errors. Instead the paper asks what must hold in any case. The effect is at least as large as the plain difference between the groups. And it is at most this difference divided by a measure of how strongly the nudge changed answers and results together. This upper limit can be lower than the usual estimate.</p>
+<h3>Why it matters</h3><p>For American retirement plans, the usual estimate is a gain of 16,290 dollars in savings. The author’s 95 percent interval runs from about 3,600 to 29,100 dollars. So the effect stays positive, even if many report their plan wrongly.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is mathematics. It proves that the limits are the narrowest possible without further assumptions.</p>
+<p>Key assumptions: the nudge works on results and answers only through real participation. It makes nobody less likely to take part. In a further version, the nudge may also affect the answers directly.</p>
+<p>The example uses 9,275 American households from a survey of 1991. The result is net financial wealth. The nudge is whether the employer offers a 401(k) plan. Income, age, family size and marital status are taken into account.</p>
+<p>The interval comes from a bootstrap that handles many conditions at once. For this, wealth is cut into a few classes. One to four classes give nearly the same result.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">plain difference between groups ≤ true effect ≤ plain difference ÷ how much the nudge changed answers and results together</p>
+<p style="max-width:66ch;margin-bottom:24px">ΔE[Y|Z] ≤ θ ≤ ΔE[Y|Z] / TV<sub>(Y,T)</sub> &nbsp; (if the difference is positive)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>Average effect for those who took part because of the nudge</td><td>Extra meters through the course</td></tr>
+<tr><td>Y</td><td>The result</td><td>Meters on the unicycle</td></tr>
+<tr><td>Z</td><td>The nudge</td><td>Voucher or no voucher</td></tr>
+<tr><td>T</td><td>What people report</td><td>“Yes, I was there”</td></tr>
+<tr><td>TV<sub>(Y,T)</sub></td><td>Distance between the two groups in results and answers, from 0 to 1</td><td>40 in 100</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is TV. The closer it is to one, the narrower the range. If it were one, the effect would be known exactly.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How misleading can the usual estimate be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Invented example in which the true effect is 2.00 and 40 percent of the reports are flipped.</p>
+<div class="dbar"><span style="flex:0 0 9em">True effect</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>2.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New upper limit</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30.3%"></i><span>2.64</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual estimate</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8.72</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with a valid nudge, one always gets a lower and an upper limit for the effect. They hold whatever the errors look like.</li>
+<li>The usual estimate is itself an upper limit, but often not the best one. In the invented example it is 8.72, while the new limit is 2.64.</li>
+<li>With 20 percent flipped reports, the usual estimate is 3.01 and the new limit 2.41. Without errors both equal 2.00.</li>
+<li>A second report helps to narrow the range, even if it is wrong in the same way as the first. In the example the limit falls from 2.41 to 2.26.</li>
+<li>Retirement plans: the usual interval is 5,976 to 27,611 dollars. The new one, with two classes, is 3,619 to 29,077. That is only a little wider.</li>
+<li>Without using the reports at all, the upper end rises to 85,330 dollars and more.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The true size of the group that reacts to the nudge stays unknown, so one single number cannot be given.</li>
+<li>How many classes to use for the result is an open question.</li>
+<li>It is not possible to test the assumptions about the nudge with these data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Being offered a plan is not a lottery. The example depends on income, age and family covering the differences between households.</li>
+<li>In the table of basic figures, two rows seem to have swapped names. The share of 39 percent fits households with an offer, not those with an individual retirement account. We think this is a misprint in the version we read.</li>
+<li>We read the version of May 2017 and not the proofs in the appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment</dt><dd style="margin:0 0 18px">The thing whose effect is studied, such as a course.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">A recorded value differs from the true one.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside nudge that changes participation but not the result directly.</dd>
+<dt style="font-weight:600">Complier</dt><dd style="margin:0 0 18px">Someone who takes part only because of the nudge.</dd>
+<dt style="font-weight:600">Local average treatment effect</dt><dd style="margin:0 0 18px">The average effect for compliers.</dd>
+<dt style="font-weight:600">Intent-to-treat effect</dt><dd style="margin:0 0 18px">The plain difference between those with and without the nudge.</dd>
+<dt style="font-weight:600">Wald estimate</dt><dd style="margin:0 0 18px">Difference in results divided by difference in participation.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data give a range instead of one number.</dd>
+<dt style="font-weight:600">Total variation distance</dt><dd style="margin:0 0 18px">How little two distributions overlap, from 0 to 1.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ura, T. (2018). Heterogeneous treatment effects with mismeasured endogenous treatment. Quantitative Economics, 9(3), 1335–1370. https://doi.org/10.3982/qe886</div>
+<div class="cite" data-cite="bib">@article{ura2018heterogeneous,
+  author  = {Ura, Takuya},
+  title   = {Heterogeneous Treatment Effects with Mismeasured Endogenous Treatment},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {3},
+  pages   = {1335--1370},
+  doi     = {10.3982/qe886}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe886" style="overflow-wrap:anywhere">10.3982/qe886</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some people leave a course halfway?</p><a href="../TA-0787/"><b>Instrument-Based Estimation of Full Treatment Effects with Partial Compliers</b></a><p style="font-size:17px;margin-top:4px">Again a lower and an upper limit. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the nudge is only weak?</p><a href="../TA-0930/"><b>Unbiased Instrumental Variables Estimation under Known First-Stage Sign</b></a><p style="font-size:17px;margin-top:4px">Knowing its direction helps. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

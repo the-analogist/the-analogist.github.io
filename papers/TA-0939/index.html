@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improved inference on the rank of a matrix | The Analogist</title>
+<meta name="description" content="Five columns of numbers may hold only two different pieces of information. Common tests that count them can go wrong if there are fewer than expected. This paper offers a test that keeps its promise in every case.">
+<meta property="og:title" content="Improved inference on the rank of a matrix | The Analogist">
+<meta property="og:description" content="Five columns of numbers may hold only two different pieces of information. Common tests that count them can go wrong if there are fewer than expected. This paper offers a test that keeps its promise in every case.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How many of our sources are really independent?</p><h1>Improved inference on the rank of a matrix</h1><p>Qihui Chen and Zheng Fang. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1812.02337" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0939</p></div></section>
+<section class="line1">In one line: five columns of numbers may hold only two different pieces of information. Common tests that count them can go wrong if there are fewer than expected. This paper offers a test that keeps its promise in every case.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three people say the bakery is closing</h2>
+<p>“The bakery is closing,” says Rosalie. “I heard it from three people. Each told it a little differently. So it must be true.”</p>
+<p>Valentin takes a pencil. “Three stories. But how many sources?”</p>
+<p>The mail carrier spoke of autumn, the barber of October, the neighbor of “soon.” Different words. That alone means little, he says. Nobody repeats a story exactly.</p>
+<p>“It could be two sources,” Rosalie suggests. “The barber has it from the mail carrier.”</p>
+<p>“Your question is: three, or exactly two?” says Valentin. “What if it’s only one?”</p>
+<p>She hadn’t thought of that. If all three have it from the same person, small differences look quite different from those with two sources. Someone who only reckons with two can get it badly wrong.</p>
+<p>So they ask step by step. First: could it be one? They compare what matches in all three stories and what looks like retelling. Everything fits a single source.</p>
+<p>It is the baker’s nephew. He had said that the bakery is closing. On Monday. For the holidays.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The three stories</td><td>The columns of a matrix</td></tr>
+<tr><td>The number of real sources</td><td>The rank: how many columns carry their own information</td></tr>
+<tr><td>Each tells it a little differently</td><td>Chance errors, which make every column look new</td></tr>
+<tr><td>“Three, or exactly two?”</td><td>The older tests, which rule out fewer than two</td></tr>
+<tr><td>Asking step by step whether it could be one</td><td>The new test first estimates the rank, then sets its limits</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">People can simply be asked where they heard something. A matrix cannot. The test only judges whether the remaining differences are larger than chance.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How many different pieces of information are in a table of numbers? In mathematics this is called the rank. Economists need it often, for example to check whether their clues are enough to answer a question.</p>
+<h3>What they did</h3><p>Measured numbers always contain chance errors. So one needs a test. The common tests ask: is the rank exactly two, or higher? They leave out that it might be lower. The authors show that this can fail. Then false alarms may be too frequent or the test may overlook almost everything.</p>
+<h3>What they found</h3><p>Their test allows for every lower rank. It adds up the smallest remaining pieces of information. Then it repeats the calculation many times with resampled data to see what chance alone can do. The computer first estimates how low the rank might be.</p>
+<h3>Why it matters</h3><p>In trials with 1,000 observations, false alarms stayed near the planned 5 percent. A cautious version of an older test found small deviations in 54 percent of cases, the new one in up to 88 percent. Data on Dutch couples show that the choice of test can change the result.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper combines mathematics with computer trials and one real example.</p>
+<p>Each matrix can be split into parts that are sorted by strength, called singular values. The rank is the number of parts that are not zero. The test adds the squares of the smallest ones.</p>
+<p>The authors give several versions. In the one they recommend for larger samples, a first step estimates the rank and a second step tests. The allowed error is divided between the two.</p>
+<p>Key assumption: the matrix can be estimated with an error that shrinks as data grow, and resampling copies this error well. The size of the matrix stays fixed.</p>
+<p>The example uses 1,158 Dutch couples from surveys between 1993 and 2002. It asks along how many dimensions partners sort, such as education, weight for height, attitude to risk and character.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = number of observations × sum of the squares of the smallest parts of the table</p>
+<p style="max-width:66ch;margin-bottom:24px">τ<sub>n</sub><sup>2</sup> Σ<sub>j=r+1</sub><sup>k</sup> σ<sub>j</sub><sup>2</sup>(Π̂<sub>n</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Π̂<sub>n</sub></td><td>The estimated matrix</td><td>The three stories as told</td></tr>
+<tr><td>σ<sub>j</sub></td><td>Strength of the j-th part of the information, strongest first</td><td>How much a story adds that is its own</td></tr>
+<tr><td>r</td><td>The rank we want to test</td><td>The number of sources we suspect</td></tr>
+<tr><td>k</td><td>Number of columns</td><td>Three people</td></tr>
+<tr><td>τ<sub>n</sub></td><td>Often the square root of the number of observations</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the sum. If the rank is at most r, all these parts are truly zero and only chance is left. If the sum is larger than chance allows, there is more information in the table.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who notices a small deviation?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of 5,000 trials in which the test correctly sounds the alarm. The true matrix has full rank, but only just; 1,000 observations.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test, two-step version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:65%"></i><span>65%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test, one-step version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81%"></i><span>81%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older test, applied several times</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>54%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new test keeps the planned share of false alarms in large samples, also when the rank is lower than suspected.</li>
+<li>An older test can fail. In an example by the authors, the limit for 5 percent false alarms should be 5.49. The test uses 3.84.</li>
+<li>Repeating the older test for every lower rank avoids this. But then it is too cautious: with 1,000 observations there were almost no false alarms at all.</li>
+<li>The new test finds small deviations more often. With 300 observations the shares are 25 to 27 percent for the two-step version and 9 percent for the older one.</li>
+<li>In small samples the two-step version sounds too many false alarms: up to 17 percent with 50 observations. There the authors advise a one-step version.</li>
+<li>Estimating the rank also gets better. In one case the new method hit the true value 58 percentage points more often.</li>
+<li>Dutch couples: in three of nine comparisons the methods give a different number of dimensions. In all three, the trait extraversion is included.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method does not cover tables that grow with the data.</li>
+<li>There is no general rule for one of the settings. The two-step version is the least sensitive to it.</li>
+<li>Whether the test also holds for every tiny change in the data is an open question.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>For the couples nobody knows the true number. The example shows that the tests differ, not which one is right.</li>
+<li>The traits of the couples were cut into three classes, and only some traits were used at a time. An earlier study of the same couples used ten.</li>
+<li>We read the version of March 2019 and not the long appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matrix</dt><dd style="margin:0 0 18px">A table of numbers with rows and columns.</dd>
+<dt style="font-weight:600">Rank</dt><dd style="margin:0 0 18px">The number of columns that carry their own information.</dd>
+<dt style="font-weight:600">Full rank</dt><dd style="margin:0 0 18px">Every column adds something new.</dd>
+<dt style="font-weight:600">Singular value</dt><dd style="margin:0 0 18px">The strength of one independent part of a matrix.</dd>
+<dt style="font-weight:600">Null hypothesis</dt><dd style="margin:0 0 18px">The claim a test tries to disprove.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance that a test notices a real difference.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing again from one’s own data to see what chance can do.</dd>
+<dt style="font-weight:600">Affinity matrix</dt><dd style="margin:0 0 18px">A table that shows how strongly traits of two partners attract each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, Q., & Fang, Z. (2019). Improved inference on the rank of a matrix. Quantitative Economics, 10(4), 1787–1824. https://doi.org/10.3982/qe1139</div>
+<div class="cite" data-cite="bib">@article{chen2019improved,
+  author  = {Chen, Qihui and Fang, Zheng},
+  title   = {Improved Inference on the Rank of a Matrix},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1787--1824},
+  doi     = {10.3982/qe1139}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1139" style="overflow-wrap:anywhere">10.3982/qe1139</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do Dutch couples find each other?</p><a href="../TA-0460/"><b>Personality Traits and the Marriage Market</b></a><p style="font-size:17px;margin-top:4px">The earlier study with the same data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if only a few signs respond?</p><a href="../TA-0803/"><b>Weak Identification in Low-Dimensional Factor Models with One or Two Factors</b></a><p style="font-size:17px;margin-top:4px">When a hidden trait is read off too little. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
