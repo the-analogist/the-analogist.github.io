@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard errors when a regressor is randomly assigned | The Analogist</title>
+<meta name="description" content="Neighbors, classmates and coworkers share good and bad luck. So researchers often widen their margins of error. This paper shows that in many experiments with drawn lots the simple formula is right after all. The lots break the link. But that holds only if the treatment works the same for everyone.">
+<meta property="og:title" content="Standard errors when a regressor is randomly assigned | The Analogist">
+<meta property="og:description" content="Neighbors, classmates and coworkers share good and bad luck. So researchers often widen their margins of error. This paper shows that in many experiments with drawn lots the simple formula is right after all. The lots break the link. But that holds only if the treatment works the same for everyone.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, If lots are drawn, does it matter that neighbors are alike?</p><h1>Standard errors when a regressor is randomly assigned</h1><p>Denis Chetverikov, Jinyong Hahn, Zhipeng Liao and Andres Santos. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/11/01/Standard-Errors-when-a-Regressor-is-Randomly-Assigned" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0977</p></div></section>
+<section class="line1">In one line: neighbors, classmates and coworkers share good and bad luck. So researchers often widen their margins of error. This paper shows that in many experiments with drawn lots the simple formula is right after all. The lots break the link. But that holds only if the treatment works the same for everyone.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Cushions by lot</h2>
+<p>At the open-air theater, a cold wind blows through row seven. Everyone in row seven is in a bad mood.</p>
+<p>Bruni walks along the rows with a bag of slips. Whoever draws a red one gets a cushion. In the interval she asks each guest: how much did you like it, from one to ten?</p>
+<p>“That won’t work,” says Ruprecht at the ticket desk. “Row seven gives two points, all of them. You don’t have three hundred opinions. You have twenty rows.”</p>
+<p>“Who in row seven has a cushion?”</p>
+<p>Ruprecht leans forward. “Every other person or so.”</p>
+<p>“And in row three, where it’s nice?”</p>
+<p>“Also every other person.”</p>
+<p>“So the wind blows on both kinds,” says Bruni. “It can’t make cushions look good or bad. Three hundred slips, three hundred draws.”</p>
+<p>Ruprecht thinks about it. “And if the seats in row twelve are so hard that a cushion works wonders there?”</p>
+<p>Bruni stops counting.</p>
+<p>“For the whole row?”</p>
+<p>“For the whole row.”</p>
+<p>“Then it does depend on how many such rows we happen to have,” she says slowly. “Then I have to count rows after all.”</p>
+<p>The bell rings. In row seven they are now sitting on two cushions each.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The guests</td><td>People in a study</td></tr>
+<tr><td>Wind in row seven</td><td>Shared luck that makes neighbors alike</td></tr>
+<tr><td>The slips</td><td>Random assignment, person by person</td></tr>
+<tr><td>The cushion</td><td>The treatment</td></tr>
+<tr><td>“Three hundred draws”</td><td>The simple formula is right</td></tr>
+<tr><td>Hard seats in row twelve</td><td>A treatment that works alike within a group but not between groups</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bruni compares only cushion and no cushion. The paper also covers treatments with many levels, and other facts about each person in the calculation.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Every estimate needs a margin of error. The simplest formula assumes that people’s luck is unrelated. In real data it isn’t: a village, a class or a week has good and bad luck in common. So researchers use wider margins and often argue about which groups to take.</p>
+<h3>What they did</h3><p>Denis Chetverikov, Jinyong Hahn, Zhipeng Liao and Andres Santos look at the case where the treatment was drawn by lot for each person. Then the lots have nothing to do with shared luck. If the treatment works the same for everyone, the simple formula is right, whatever the links between people.</p>
+<h3>What they found</h3><p>If the effect differs from person to person, that is no longer true. One must then allow for uneven spread and for links. But only links between the effects count, not links between the outcomes themselves.</p>
+<h3>Why it matters</h3><p>If lots are drawn for whole villages or schools, one groups by village or school. In trials with data from a large donation experiment, the simple formula never went above the promised error rate when effects were equal.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors treat the lots as random, not as given. Textbooks usually do the opposite.</p>
+<p>If a lot is drawn fresh for each person, then lot times luck averages zero, whatever happened to earlier people. That is enough for a bell curve in large samples.</p>
+<p>Key assumptions: each lot is independent and from the same draw, and unrelated to luck and to other facts. Links between people must be weak enough for averages to settle.</p>
+<p>Fixed numbers of winners, or draws within strata, are not covered directly.</p>
+<p>The test: invented samples built from a US experiment with 50,083 past donors. Each case was repeated 100,000 times.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">spread of the estimate = spread of luck ÷ (spread of the lots × square root of the number of people)</p>
+<p style="max-width:66ch;margin-bottom:24px">SE(β̂) = σ<sub>ε</sub> / (σ<sub>d</sub> √n)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β̂</td><td>Estimated effect</td><td>What a cushion adds</td></tr>
+<tr><td>σ<sub>ε</sub></td><td>Spread of luck between people</td><td>Mood, with or without wind</td></tr>
+<tr><td>σ<sub>d</sub></td><td>Spread of the lots</td><td>Red and white slips</td></tr>
+<tr><td>n</td><td>Number of people</td><td>Three hundred guests</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Nothing in this formula says who is linked to whom. If effects differ and are linked, a further term is added. The numbers in the story are ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a true value wrongly rejected?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Samples of 1,000 donors in blocks, equal effects, no further facts used. It should be 5 percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple formula</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>4.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Allowing for time links</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:79%"></i><span>7.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ten groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8.9%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with a lot for each person and equal effects, the simple formula is right in large samples, even if luck is linked in unknown ways.</li>
+<li>This holds for the treatment only. For the other facts in the calculation it need not hold.</li>
+<li>If effects differ, the simple formula fails. If the effects are independent between people, the usual correction for uneven spread is enough.</li>
+<li>If lots are drawn for groups, margins should be grouped at that level. That is enough if effects are equal, or unlinked between groups.</li>
+<li>Test with equal effects and 1,000 donors: the simple formula was wrong in 4.2 to 4.7 percent of cases. With ten groups it was 8.5 to 8.9 percent.</li>
+<li>Test with unequal spread and 5,000 donors: the simple formula ran from 2.0 to 5.7 percent, depending on how people were linked.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results need large samples and a straight-line model. For yes-or-no models such as logit they generally fail.</li>
+<li>They do not cover the case where the people studied are a large part of all people.</li>
+<li>For studies of regional shocks the authors only sketch how their idea could be used.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In practice one rarely knows whether an effect is the same for everyone. Then the simple formula is a gamble.</li>
+<li>The tests all start from one experiment and use one kind of unequal spread.</li>
+<li>We did not check the online appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Standard error</dt><dd style="margin:0 0 18px">How much an estimate would vary by chance.</dd>
+<dt style="font-weight:600">Regressor</dt><dd style="margin:0 0 18px">A cause or fact used in a calculation.</dd>
+<dt style="font-weight:600">Random assignment</dt><dd style="margin:0 0 18px">Who gets the treatment is decided by lot.</dd>
+<dt style="font-weight:600">Homoscedastic</dt><dd style="margin:0 0 18px">The spread of luck is the same with and without treatment.</dd>
+<dt style="font-weight:600">Heteroscedastic</dt><dd style="margin:0 0 18px">The spread of luck differs.</dd>
+<dt style="font-weight:600">Clustering</dt><dd style="margin:0 0 18px">Counting groups instead of people when judging chance.</dd>
+<dt style="font-weight:600">Martingale</dt><dd style="margin:0 0 18px">A sequence whose next step is zero on average, whatever came before.</dd>
+<dt style="font-weight:600">Shift-share design</dt><dd style="margin:0 0 18px">Regions are hit differently because their mix of industries differs.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chetverikov, D., Hahn, J., Liao, Z., & Santos, A. (2026). Standard errors when a regressor is randomly assigned. Quantitative Economics, 17(4), 1007–1032. https://doi.org/10.3982/qe2933</div>
+<div class="cite" data-cite="bib">@article{chetverikov2026standard,
+  author  = {Chetverikov, Denis and Hahn, Jinyong and Liao, Zhipeng and Santos, Andres},
+  title   = {Standard Errors When a Regressor Is Randomly Assigned},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {4},
+  pages   = {1007--1032},
+  doi     = {10.3982/qe2933}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2933" style="overflow-wrap:anywhere">10.3982/qe2933</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if places close together share luck?</p><a href="../TA-0792/"><b>Inference for Dependent Data with Learned Clusters</b></a><p style="font-size:17px;margin-top:4px">A computer can sort them into groups. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one correct for other differences in an experiment?</p><a href="../TA-0948/"><b>Covariate adjustment in stratified experiments</b></a><p style="font-size:17px;margin-top:4px">By respecting the groups in which lots were drawn. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

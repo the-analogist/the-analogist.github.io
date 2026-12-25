@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The general solution to an autoregressive law of motion | The Analogist</title>
+<meta name="description" content="Many models say: today is a share of yesterday plus something new. Textbooks often conclude that today is just the sum of all the new things. That leaves something out. This paper lists every path that fits such a rule, and shows where each part comes from: the far past, the far future, or the starting point.">
+<meta property="og:title" content="The general solution to an autoregressive law of motion | The Analogist">
+<meta property="og:description" content="Many models say: today is a share of yesterday plus something new. Textbooks often conclude that today is just the sum of all the new things. That leaves something out. This paper lists every path that fits such a rule, and shows where each part comes from: the far past, the far future, or the starting point.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, If we know the rule and every shock, do we know the path?</p><h1>The general solution to an autoregressive law of motion</h1><p>Brendan K. Beare, Massimo Franchi and Phil Howlett. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2402.01966" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0975</p></div></section>
+<section class="line1">In one line: many models say: today is a share of yesterday plus something new. Textbooks often conclude that today is just the sum of all the new things. That leaves something out. This paper lists every path that fits such a rule, and shows where each part comes from: the far past, the far future, or the starting point.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The pool with half the water</h2>
+<p>Every night, half the water runs out of the paddling pool. Every afternoon, Hartwig tips in ten liters.</p>
+<p>“Then I know how much is in it,” says Notburga. “Ten from today. Five from yesterday. Two and a half from the day before.”</p>
+<p>“And before that?”</p>
+<p>“Less and less. It comes to twenty.”</p>
+<p>Hartwig holds the bucket under the edge and measures. It takes a while.</p>
+<p>“Twenty-five,” he says.</p>
+<p>They count the buckets again. The list on the fence is complete.</p>
+<p>“Did it rain?”</p>
+<p>“No.”</p>
+<p>“Then someone tipped something in, before the list started.”</p>
+<p>“Five liters?”</p>
+<p>“It’s five today. Yesterday it was ten. The day before, twenty.” Notburga writes it on the fence, line by line. After ten lines she stops. “Five thousand one hundred and twenty.”</p>
+<p>They look at the garden. They look at the pool.</p>
+<p>“That wouldn’t fit in here,” says Hartwig.</p>
+<p>“In arithmetic it does.”</p>
+<p>“And in arithmetic, how much was it a year ago?”</p>
+<p>Notburga puts the pencil away. “There’s only one way it was never a silly amount,” she says. “If it’s twenty today.”</p>
+<p>A frog climbs out of the pool.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Half stays each night</td><td>The rule that links today with yesterday</td></tr>
+<tr><td>The daily ten liters</td><td>The new shocks</td></tr>
+<tr><td>Ten, five, two and a half</td><td>The sum of past shocks</td></tr>
+<tr><td>The extra five liters</td><td>The part that no shock explains</td></tr>
+<tr><td>5,120 liters ten days ago</td><td>That part grows without limit toward the past</td></tr>
+<tr><td>“Never a silly amount”</td><td>The condition that rules the extra part out</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A pool can’t hold water from the future. In economics, today’s price can hang on what is expected later. Then the unexplained part grows forward in time.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A great many models in economics use one simple rule. Today’s values are a fixed mix of yesterday’s values, plus something new. Textbooks tell us how to turn that rule into a formula for the path. Often they say the answer is a sum of past shocks.</p>
+<h3>What they did</h3><p>Brendan Beare, Massimo Franchi and Phil Howlett ask a plain question: which paths fit the rule at all? They give the full answer, for any number of linked values and any mix.</p>
+<h3>What they found</h3><p>Every path is the sum of three parts. One flows forward from the distant past. One flows backward from the distant future. One flows outward from time zero. Each part again splits in two: a share carried by shocks, and a share fixed in advance. The fixed share is what textbooks tend to lose.</p>
+<h3>Why it matters</h3><p>So there are nearly always endlessly many paths for the same shocks. Extra conditions are needed to pick one. This also clears up asset bubbles. A bubble is the part of a price that is fixed in advance and grows. It comes on top of the value of all future dividends.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is pure mathematics. No data are used.</p>
+<p>The mix of values is split into independent directions. In some, values shrink from day to day. In others they grow or stay the same size.</p>
+<p>Each direction is solved in the way that keeps the sums finite: shrinking ones from the past, growing ones from the future, the others from time zero.</p>
+<p>Key assumption: shocks may not grow exponentially, neither into the past nor into the future. They need not be random or have an average.</p>
+<p>The authors show that each path matches exactly one set of starting conditions.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">today’s value = leftover from the distant past + sum of all past shocks, each shrunk by its age</p>
+<p style="max-width:66ch;margin-bottom:24px">x<sub>t</sub> = φ<sup>t</sup>v + Σ<sub>k≥0</sub> φ<sup>k</sup>ε<sub>t−k</sub>, for |φ| &lt; 1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>t</sub></td><td>Value on day t</td><td>Water in the pool</td></tr>
+<tr><td>φ</td><td>Share that stays from one day to the next</td><td>One half</td></tr>
+<tr><td>ε<sub>t−k</sub></td><td>Shock k days ago</td><td>The bucket k days ago</td></tr>
+<tr><td>v</td><td>The part fixed in advance</td><td>The extra five liters, at day zero</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the case with one value that shrinks. If φ is larger than one, the sum runs over future shocks instead. In our example: 5 + 20 = 25 liters. The usual textbook formula sets v to zero without saying so.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: every path is a sum of a forward, a backward and an outward part. Each has a share fixed in advance and a share carried by shocks.</li>
+<li>For given shocks there are endlessly many paths. The only exception is a mix that dies out completely after a few steps.</li>
+<li>If no direction keeps its size exactly, just one of these paths does not grow exponentially.</li>
+<li>Two well-known textbooks state the usual result in an incomplete way. Steady behavior also needs the leftover from the past to be zero.</li>
+<li>A standard formula for values that wander together, the Granger–Johansen representation, also leaves out this leftover.</li>
+<li>In a simple price model, the value of future dividends is the backward part carried by shocks. A bubble is the backward part fixed in advance.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The rule must be linear and stay the same over time.</li>
+<li>The paper shows which paths are possible. It does not say which one a real economy takes.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There is no worked example with real data.</li>
+<li>For many uses the lost part is harmless, because it fades with time. The paper says little about when it matters in practice.</li>
+<li>We read the arXiv version of March 2026 and skipped the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Autoregressive</dt><dd style="margin:0 0 18px">Today’s value depends on yesterday’s.</dd>
+<dt style="font-weight:600">Law of motion</dt><dd style="margin:0 0 18px">The rule that leads from one day to the next.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">Something new that the past does not explain.</dd>
+<dt style="font-weight:600">Eigenvalue</dt><dd style="margin:0 0 18px">How much a direction shrinks or grows in one step.</dd>
+<dt style="font-weight:600">Unit root</dt><dd style="margin:0 0 18px">A direction that keeps its size, so that shocks never fade.</dd>
+<dt style="font-weight:600">Stationary</dt><dd style="margin:0 0 18px">Behaving in the same way at all times.</dd>
+<dt style="font-weight:600">Bubble</dt><dd style="margin:0 0 18px">A price above the value of all future dividends.</dd>
+<dt style="font-weight:600">Predetermined</dt><dd style="margin:0 0 18px">Fixed in advance, not caused by any shock.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Beare, B. K., Franchi, M., & Howlett, P. (2026). The general solution to an autoregressive law of motion. Quantitative Economics, 17(3), 791–826. https://doi.org/10.3982/qe2719</div>
+<div class="cite" data-cite="bib">@article{beare2026general,
+  author  = {Beare, Brendan K. and Franchi, Massimo and Howlett, Phil},
+  title   = {The General Solution to an Autoregressive Law of Motion},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {3},
+  pages   = {791--826},
+  doi     = {10.3982/qe2719}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2719" style="overflow-wrap:anywhere">10.3982/qe2719</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a bubble be the only possible outcome?</p><a href="../TA-0468/"><b>Bubble Necessity Theorem</b></a><p style="font-size:17px;margin-top:4px">In some models, yes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How long does a jump in prices last?</p><a href="../TA-0967/"><b>Inference in a stationary/nonstationary autoregressive time-varying-parameter model</b></a><p style="font-size:17px;margin-top:4px">That changed over the decades. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

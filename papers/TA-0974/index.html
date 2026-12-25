@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of random coefficient latent utility models | The Analogist</title>
+<meta name="description" content="One person hates high prices, another hardly notices them. Often we only see what people choose on average. This paper shows that averages can still reveal how widely tastes are spread. It takes small changes in the options and one simple rule: what the first option takes from the second must mirror what the second takes from the first.">
+<meta property="og:title" content="Identification of random coefficient latent utility models | The Analogist">
+<meta property="og:description" content="One person hates high prices, another hardly notices them. Often we only see what people choose on average. This paper shows that averages can still reveal how widely tastes are spread. It takes small changes in the options and one simple rule: what the first option takes from the second must mirror what the second takes from the first.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can averages show how much people’s tastes differ?</p><h1>Identification of random coefficient latent utility models</h1><p>Roy Allen and John Rehbeck. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/11/01/Identification-of-Random-Coefficient-Latent-Utility-Models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0974</p></div></section>
+<section class="line1">In one line: one person hates high prices, another hardly notices them. Often we only see what people choose on average. This paper shows that averages can still reveal how widely tastes are spread. It takes small changes in the options and one simple rule: what the first option takes from the second must mirror what the second takes from the first.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One more spoon of butter</h2>
+<p>Gundula sells sausages at the pool. Next to her, Eckbert sells sweet corn. Between the two carts stands one crowd that can’t decide.</p>
+<p>“Watch this,” says Gundula. She puts one more spoon of onions on every sausage.</p>
+<p>Ten people drift over from the corn.</p>
+<p>Eckbert puts one more spoon of butter on every cob. Twenty people drift over from the sausages.</p>
+<p>“They’re the same people,” says Gundula. “They stand between us, and the way to you is as long as the way to me.”</p>
+<p>“So?”</p>
+<p>“So it can’t be the way. A spoon of butter simply counts twice as much as a spoon of onions.”</p>
+<p>Eckbert licks the spoon. “For everybody?”</p>
+<p>“On average.”</p>
+<p>“My brother-in-law can’t stand butter.”</p>
+<p>“Then we have to go on. You put on a second spoon. Then I put on one, and then both of us at once. If everybody were alike, we could work out how many come. If they’re not alike, the numbers bend.”</p>
+<p>“And you can tell who can’t stand butter?”</p>
+<p>“Not who. But how many different kinds of people are standing there.”</p>
+<p>Eckbert looks into the pot. There are two spoons of butter left.</p>
+<p>“Small spoons, then,” he says.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Sausages and corn</td><td>The options people choose from</td></tr>
+<tr><td>Onions and butter</td><td>Features of each option</td></tr>
+<tr><td>How many drift over</td><td>The change in average choices</td></tr>
+<tr><td>The way between the carts</td><td>The link between the options, the same in both directions</td></tr>
+<tr><td>“A spoon of butter counts twice”</td><td>The ratio of average tastes</td></tr>
+<tr><td>The numbers bend</td><td>Sign that tastes differ</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The two sellers can add spoons as they like. In real data, features often change in big steps, and some never change at all.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often describe a choice by points. Each option gets points for its features, plus a personal extra for reasons nobody sees. How much a feature counts differs from person to person. Earlier work could recover these differences from average choices, but only after assuming a certain shape for the hidden extra.</p>
+<h3>What they did</h3><p>Roy Allen and John Rehbeck drop that assumption. Their key is a symmetry. How strongly the first option pulls people from the second is tied to how strongly the second pulls from the first. If one compares the two, the unknown part cancels. What remains is a ratio of tastes.</p>
+<h3>What they found</h3><p>By looking at finer and finer changes, one can recover averages, spreads and links between tastes. This works beyond single choices too, for instance for bundles of goods. One needs features that change smoothly around zero, and tastes that are unrelated to the hidden extra.</p>
+<h3>Why it matters</h3><p>As an illustration, they use a survey on forest protection in Malaysia. Its features change only in three steps, far from the ideal. So they add a fixed shape for tastes. People value protection from logging and poaching in every version.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Average choices are looked at near the point where all features are zero. There, different tastes make no difference yet.</p>
+<p>Small changes in features then show how average choices react, and how that reaction itself changes.</p>
+<p>In a model where people choose the best option, the order of two changes does not matter. That gives the symmetry.</p>
+<p>Key assumptions: tastes and the hidden extra are independent, each feature belongs to one option only, and features vary smoothly near zero.</p>
+<p>One value must be fixed as a yardstick. If one taste is independent of another, one yardstick is enough for everything.</p>
+<p>The survey: 1,260 people in Malaysia, four choices each between three forest plans. Price, jobs, and protection were varied by design.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">(effect of corn’s feature on sausage sales) ÷ (effect of sausages’ feature on corn sales) = average taste for corn’s feature ÷ average taste for sausages’ feature</p>
+<p style="max-width:66ch;margin-bottom:24px">∂<sub>x<sub>2</sub></sub>Y̅<sub>1</sub>(0) / ∂<sub>x<sub>1</sub></sub>Y̅<sub>2</sub>(0) = E[β<sub>2</sub>] / E[β<sub>1</sub>]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y̅<sub>1</sub>, Y̅<sub>2</sub></td><td>Average choice of option 1 and 2</td><td>People at each cart</td></tr>
+<tr><td>x<sub>1</sub>, x<sub>2</sub></td><td>Feature of option 1 and 2</td><td>Spoons of onions and butter</td></tr>
+<tr><td>β<sub>1</sub>, β<sub>2</sub></td><td>How much a person cares about each feature</td><td>What a spoon counts for one person</td></tr>
+<tr><td>E</td><td>Average over all people</td><td>The whole crowd</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the simplest case, for averages. With second and higher changes, the same trick gives spreads. The ratio in the story is our own example: 20 ÷ 10 = 2.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: ratios of averages, spreads and links of tastes can be recovered from average choices, without knowing the shape of the hidden extra.</li>
+<li>With one yardstick and one extra independence assumption, the values themselves can be recovered, instead of ratios alone.</li>
+<li>Even perfect data on averages can’t show more than these. Two groups with the same averages, spreads and so on look alike.</li>
+<li>Forest survey: the average value of logging protection is positive in all 13 versions, from 5.22 to 8.00 in units of monthly price.</li>
+<li>Poaching protection is also positive throughout. The value of jobs is less certain: its sign for the second plan changes between versions.</li>
+<li>It matters which point counts as zero. Measuring features from their average gave mostly larger values for protection and a steeper reaction to price.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The survey has only 272 different combinations of features and no price of zero. So the theory alone does not pin down the answer there.</li>
+<li>The theory rules out features with only a few steps, and personal traits such as age that touch several options.</li>
+<li>Tastes must be unrelated to the hidden extra. The authors call this restrictive.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The survey asks what people would choose. They do not really pay.</li>
+<li>The paper gives no margins of error for its survey results.</li>
+<li>Two small slips in print: the lowest logging value is given as 5.27 in the text but is 5.22 in the table. And a ringgit is said to be worth 3.22 dollars; it was most likely the other way around.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether perfect data would pin down one answer.</dd>
+<dt style="font-weight:600">Random coefficient</dt><dd style="margin:0 0 18px">A taste that differs from person to person.</dd>
+<dt style="font-weight:600">Latent utility</dt><dd style="margin:0 0 18px">Hidden points that a person gives to an option.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">A summary number such as an average or a spread.</dd>
+<dt style="font-weight:600">Average structural function</dt><dd style="margin:0 0 18px">What people would choose on average at given features.</dd>
+<dt style="font-weight:600">Logit</dt><dd style="margin:0 0 18px">A common formula for choices, with one fixed shape for hidden reasons.</dd>
+<dt style="font-weight:600">Scale assumption</dt><dd style="margin:0 0 18px">Fixing one value as a yardstick.</dd>
+<dt style="font-weight:600">Stated preference survey</dt><dd style="margin:0 0 18px">A survey that asks what people would choose.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Allen, R., & Rehbeck, J. (2025). Identification of random coefficient latent utility models. Quantitative Economics, 16(4), 1223–1265. https://doi.org/10.3982/qe1809</div>
+<div class="cite" data-cite="bib">@article{allen2025identification,
+  author  = {Allen, Roy and Rehbeck, John},
+  title   = {Identification of Random Coefficient Latent Utility Models},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {4},
+  pages   = {1223--1265},
+  doi     = {10.3982/qe1809}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1809" style="overflow-wrap:anywhere">10.3982/qe1809</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can the worth of each option be found from choices?</p><a href="../TA-0936/"><b>Duality in dynamic discrete-choice models</b></a><p style="font-size:17px;margin-top:4px">By matching people with options. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it taste or lack of attention?</p><a href="../TA-0929/"><b>Random Utility and Limited Consideration</b></a><p style="font-size:17px;margin-top:4px">In one experiment it took both to explain the choices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
