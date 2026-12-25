@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximate Bayesian Inference and Forecasting in Huge-Dimensional Multicountry VARs | The Analogist</title>
+<meta name="description" content="Countries affect each other, but a model with all links has far too many unknowns. This paper studies each country’s own past with care and the foreign links with a quick approximation. The forecasts get better mainly in how they describe risk.">
+<meta property="og:title" content="Approximate Bayesian Inference and Forecasting in Huge-Dimensional Multicountry VARs | The Analogist">
+<meta property="og:description" content="Countries affect each other, but a model with all links has far too many unknowns. This paper studies each country’s own past with care and the foreign links with a quick approximation. The forecasts get better mainly in how they describe risk.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics; Research methods</a>, Builds a fast forecasting method for many countries at once and tests it against three common models</p><h1>Approximate Bayesian Inference and Forecasting in Huge-Dimensional Multicountry VARs</h1><p>Martin Feldkircher, Florian Huber, Gary Koop, and Michael Pfarrhofer. <i>International Economic Review</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2103.04944" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0903</p></div></section>
+<section class="line1">In one line: countries affect each other, but a model with all links has far too many unknowns. This paper studies each country’s own past with care and the foreign links with a quick approximation. The forecasts get better mainly in how they describe risk.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The inn in the long valley</h2>
+<p>Friedlinde ran an inn in a long valley. There were 38 inns in all, and every Friday she had to guess how many guests would come next week.</p>
+<p>Her own guest book told her most. A full week was often followed by another. She read it slowly, page by page, every Friday.</p>
+<p>“But the others matter too,” said Wolfram. “When the inn at the lake is full, people drive up to us.”</p>
+<p>“I can’t read 37 more books in one evening.”</p>
+<p>Wolfram had driven through the valley that day. “You needn’t. I’ve looked at their parking lots.”</p>
+<p>He told her inn by inn. Most of it made no difference to her, and she crossed it out at once. Two lots she underlined.</p>
+<p>For the next day, his list hardly helped. Her own book was enough. But for the month after next, she now knew better how far off she could be.</p>
+<p>“So how many will it be?” asked Wolfram.</p>
+<p>“Around forty, like before,” said Friedlinde. “But I now know that it could also be ten.” And she ordered less bread.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The 38 inns</td><td>38 countries</td></tr>
+<tr><td>Friedlinde’s own guest book</td><td>A country’s own past figures</td></tr>
+<tr><td>Reading page by page</td><td>The slow, exact calculation</td></tr>
+<tr><td>A look at the parking lots</td><td>The quick approximation for foreign figures</td></tr>
+<tr><td>Crossing out most of the list</td><td>Pulling unimportant links toward zero</td></tr>
+<tr><td>How far off she could be</td><td>The whole range of a forecast</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Friedlinde guesses one number. The model forecasts 487 at the same time, and each country is also a neighbor for all others. In the paper, the ranges for interest rates came out too narrow.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A shock in one country soon shows up elsewhere. A good world model would let every figure in every country affect every other. But then there are far too many unknown numbers. So people use shortcuts. They replace the rest of the world with one average or squeeze it into a few common trends.</p>
+<h3>What they did</h3><p>The authors keep all the links. They calculate the effects of a country’s own past exactly, because these matter most. For the foreign effects they use a fast approximation. A built-in rule pulls weak links toward zero and leaves strong ones alone. Their data cover 38 countries and 487 monthly figures from 2001 to 2019.</p>
+<h3>What they found</h3><p>In a contest from 2007 on, the single best guesses are mostly close to those of the rivals. The larger gains lie in the whole range of what may happen. A year ahead, the new model is best for industrial production and inflation. For long-term interest rates it is worse.</p>
+<h3>Why it matters</h3><p>The paper shows that a huge model need not be slow. It took under two hours, while the rivals took about four to eleven.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are monthly figures from the OECD, such as output, prices, interest rates and share prices.</p>
+<p>The model learns from data up to a certain month, forecasts 1 and 12 months ahead, and then gets one more month. This runs from 2007 to 2019.</p>
+<p>The key assumption is that small errors in the foreign links do little harm. The authors check this with invented data. In most cases the errors are 1.0 to 1.3 times those of the exact method. In one hard case it is about twice.</p>
+<p>The order in which the figures enter could matter. The authors try others and find similar results.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">figure today = effects of the country’s own past + effects of all other countries’ past + surprise</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>it</sub> = Γ<sub>i</sub> x<sub>it</sub> + Ξ<sub>i</sub> z<sub>it</sub> + ε<sub>it</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>it</sub></td><td>The figures of country i in month t</td><td>This week’s guests</td></tr>
+<tr><td>Γ<sub>i</sub> x<sub>it</sub></td><td>Effects of the country’s own past</td><td>The own guest book</td></tr>
+<tr><td>Ξ<sub>i</sub> z<sub>it</sub></td><td>Effects of all other countries’ past</td><td>The other parking lots</td></tr>
+<tr><td>ε<sub>it</sub></td><td>What nobody could foresee</td><td>A bus that breaks down outside</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We have shortened the formula. The trick lies in splitting it: Γ is found exactly, Ξ quickly. With 487 figures, the second part holds nearly all unknown numbers. That is why the whole calculation takes 113 minutes.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long the calculation takes</h2>
+<p style="max-width:66ch;margin-bottom:18px">Minutes per model</p>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>113</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Single countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35%"></i><span>235</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">World average</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>566</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common factors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>664</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a model with all links between 38 countries can be calculated fast. A year ahead, it gives the best picture of the range for output and prices.</li>
+<li>For single best guesses, the gains are small. A year ahead, the rivals’ errors for industrial production are 7 to 9 percent larger. For inflation they are 2 to 13.5 percent larger.</li>
+<li>One month ahead, the new model describes the range of stock returns clearly best.</li>
+<li>For long-term interest rates, the single-country model’s errors are 7 to 9 percent smaller. The new model’s ranges are too narrow there.</li>
+<li>Forecasts move together in crises. By the end of the period, about 75 percent of forecast uncertainty comes from links between figures and countries.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method is an approximation, and it gets worse when both the noise and the links are very small.</li>
+<li>It does not do best in every country.</li>
+<li>The size of the surprises is held constant over time.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data end in 2019. We do not know how the model would have done in the pandemic.</li>
+<li>The links help with forecasts. They do not prove that one country’s change causes another’s.</li>
+<li>We read the free version from February 2022, not the journal’s own copy.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Vector autoregression (VAR)</dt><dd style="margin:0 0 18px">A model in which several figures depend on their own and each other’s past.</dd>
+<dt style="font-weight:600">Panel VAR</dt><dd style="margin:0 0 18px">The same for many countries at once.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">A way of calculating that combines a first guess with data.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">The first guess before seeing the data.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling weak effects toward zero so that chance does not rule the forecast.</dd>
+<dt style="font-weight:600">Density forecast</dt><dd style="margin:0 0 18px">A forecast that gives the chance of every outcome, and not a single number.</dd>
+<dt style="font-weight:600">MCMC</dt><dd style="margin:0 0 18px">A slow, accurate way to calculate with many random draws.</dd>
+<dt style="font-weight:600">Global VAR (GVAR)</dt><dd style="margin:0 0 18px">A model that puts the rest of the world into weighted averages.</dd>
+<dt style="font-weight:600">Spillover</dt><dd style="margin:0 0 18px">An effect that passes from one country to another.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Feldkircher, M., Huber, F., Koop, G., & Pfarrhofer, M. (2022). Approximate Bayesian inference and forecasting in huge-dimensional multicountry VARs. International Economic Review, 63(4), 1625–1658. https://doi.org/10.1111/iere.12577</div>
+<div class="cite" data-cite="bib">@article{feldkircher2022approximate,
+  author  = {Feldkircher, Martin and Huber, Florian and Koop, Gary and Pfarrhofer, Michael},
+  title   = {Approximate {B}ayesian Inference and Forecasting in Huge-Dimensional Multicountry {VAR}s},
+  journal = {International Economic Review},
+  year    = {2022},
+  volume  = {63},
+  number  = {4},
+  pages   = {1625--1658},
+  doi     = {10.1111/iere.12577}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12577" style="overflow-wrap:anywhere">10.1111/iere.12577</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do price shocks last?</p><a href="../TA-0801/"><b>The Dynamic Persistence of Economic Shocks</b></a><p style="font-size:17px;margin-top:4px">It splits shocks by how long they last to forecast better. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do worries spread among banks?</p><a href="../TA-0745/"><b>Asymmetric Network Connectedness of Fears</b></a><p style="font-size:17px;margin-top:4px">Another map of links that change over time. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

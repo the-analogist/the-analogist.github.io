@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian Dynamic Variable Selection in High Dimensions | The Analogist</title>
+<meta name="description" content="Which clues help to forecast inflation changes over time. This method decides quarter by quarter which of 443 clues to use and how strongly. It does best one and two years ahead. For the next quarter, simpler methods can win.">
+<meta property="og:title" content="Bayesian Dynamic Variable Selection in High Dimensions | The Analogist">
+<meta property="og:description" content="Which clues help to forecast inflation changes over time. This method decides quarter by quarter which of 443 clues to use and how strongly. It does best one and two years ahead. For the next quarter, simpler methods can win.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics; Research methods</a>, Builds a fast method that picks useful clues anew each quarter, and tests it on US inflation</p><h1>Bayesian Dynamic Variable Selection in High Dimensions</h1><p>Gary Koop and Dimitris Korobilis. <i>International Economic Review</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1809.03031" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0904</p></div></section>
+<section class="line1">In one line: which clues help to forecast inflation changes over time. This method decides quarter by quarter which of 443 clues to use and how strongly. It does best one and two years ahead. For the next quarter, simpler methods can win.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The angler’s notebook</h2>
+<p>Ruprecht fished at the same lake for thirty years. In his notebook he had a column for every sign that might tell how the fish would bite: moon, wind, swallows, cows, water temperature. There were forty columns.</p>
+<p>“Do you use all of them?” asked Gundula.</p>
+<p>“I did at first. Then every silly chance looked like a rule.”</p>
+<p>So she wanted to know the right three.</p>
+<p>“There’s no right three. In spring I look at the water temperature. In summer it doesn’t help at all, but the wind does. Last fall nothing helped.”</p>
+<p>“And how do you notice?”</p>
+<p>“I start by thinking it’s fifty-fifty that a sign is any good. Then I look at what happened. Some I cross out. Next season they may come back.”</p>
+<p>Gundula leafed through it. Most pages were nearly empty.</p>
+<p>“For tomorrow you could just look at today’s catch,” she said.</p>
+<p>“For tomorrow, yes,” said Ruprecht. “But I’m planning for next year.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>How the fish bite</td><td>Inflation</td></tr>
+<tr><td>The forty columns</td><td>443 possible clues</td></tr>
+<tr><td>Every chance looks like a rule</td><td>A model with too many clues learns noise</td></tr>
+<tr><td>Crossing out and bringing back</td><td>Clues switched off and on over time</td></tr>
+<tr><td>Fifty-fifty at the start</td><td>The starting chance for each clue</td></tr>
+<tr><td>Today’s catch</td><td>Forecasting from past inflation alone</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ruprecht needs years of practice. The method does its sums in seconds. In the paper, much of the gain for next year comes from letting the weights change. The clues themselves add less.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Hundreds of figures might help to forecast inflation. Using all of them at once tends to go wrong, because the model takes chance for a rule. And a clue that works today may be useless in five years.</p>
+<h3>What they did</h3><p>The authors build a method for both problems. In every quarter, each clue has its own chance of being used, and its strength may change. The exact calculation would take very long, so they use a fast approximation. They test it with invented data and then with 444 US series from 1960 to 2018, for four measures of inflation.</p>
+<h3>What they found</h3><p>In the invented data, the method finds the few useful clues far better than its rivals. For real inflation two years ahead, its squared error is 38 to 57 percent smaller than that of a simple model. One quarter ahead, it is only 1 to 7 percent smaller, and some simpler methods do better.</p>
+<h3>Why it matters</h3><p>For forecasters the message has two sides. It pays to let a model change over time. But many clues are no gain by themselves: with fixed weights, all 443 together often did worse than the simple model.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The 444 series cover the US economy by quarter. One is the price measure to be forecast, the others are possible clues.</p>
+<p>Thirteen models get the same task. All learn from the first half of the period and then forecast 1, 2, 4 and 8 quarters ahead, from 1989 on.</p>
+<p>The key assumption is that only a few clues matter at any one time. If most mattered a little, crossing out would do harm.</p>
+<p>In the invented data, only 4 of up to 200 clues ever matter, and three of them only part of the time. So one can check whether the method finds them.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">inflation = sum of (clue × its weight this quarter) + surprise, with most weights close to zero</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t</sub> = x<sub>t</sub>β<sub>t</sub> + ε<sub>t</sub>,  β<sub>t</sub> = β<sub>t−1</sub> + η<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub></td><td>Inflation in quarter t</td><td>How the fish bite</td></tr>
+<tr><td>x<sub>t</sub></td><td>All possible clues</td><td>The forty columns</td></tr>
+<tr><td>β<sub>t</sub></td><td>The weights in this quarter</td><td>How much each sign counts now</td></tr>
+<tr><td>ε<sub>t</sub></td><td>What the clues do not explain</td><td>Luck</td></tr>
+<tr><td>η<sub>t</sub></td><td>How the weights shift</td><td>A sign gets better or worse</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We have left out the switch. For each clue and quarter, it says whether the weight is free or held near zero. The starting chance is one half. With 200 clues and 200 periods, the method needs 38.6 seconds. An exact method without a switch needs 841.4.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Error two years ahead, compared with a simple model</h2>
+<p style="max-width:66ch;margin-bottom:18px">Squared error for US prices (GDP deflator); simple model = 1.00</p>
+<div class="dbar"><span style="flex:0 0 9em">All clues, fixed weights</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.39</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No clues, changing weights</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>0.83</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>0.62</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with clues that switch on and off, the squared error two years ahead falls by 38 to 57 percent against a simple model.</li>
+<li>One year ahead, it falls by 29 to 40 percent.</li>
+<li>One quarter ahead, the gain is only 1 to 7 percent. Some simpler methods do clearly better there.</li>
+<li>A model without clues but with changing weights gets close for three of four price measures. Only for the GDP deflator do the clues add a lot.</li>
+<li>With fixed weights, all clues together can hurt. For the GDP deflator two years ahead, the error is 39 percent larger than that of the simple model.</li>
+<li>In invented data with 200 clues and 200 periods, the error is 0.165. The closest rival method has 1.780.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method is an approximation. It treats some links between unknown numbers as if they were not there.</li>
+<li>The user must set some starting values, and with many clues these matter.</li>
+<li>No method wins for every horizon and price measure.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The real test covers one country and one kind of figure.</li>
+<li>That a clue helps with a forecast does not mean it causes inflation.</li>
+<li>We read the free version from May 2020. Numbers in the journal version may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Variable selection</dt><dd style="margin:0 0 18px">Deciding which clues enter a model.</dd>
+<dt style="font-weight:600">Time-varying parameter</dt><dd style="margin:0 0 18px">A weight that may change over time.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Taking chance in old data for a rule.</dd>
+<dt style="font-weight:600">Spike-and-slab prior</dt><dd style="margin:0 0 18px">A first guess that puts each weight either near zero or lets it move freely.</dd>
+<dt style="font-weight:600">Variational Bayes</dt><dd style="margin:0 0 18px">A fast way to find an approximate answer.</dd>
+<dt style="font-weight:600">MCMC</dt><dd style="margin:0 0 18px">A slow way to calculate with many random draws.</dd>
+<dt style="font-weight:600">Elastic net</dt><dd style="margin:0 0 18px">A method with fixed weights that pushes weak ones to zero.</dd>
+<dt style="font-weight:600">GDP deflator</dt><dd style="margin:0 0 18px">A measure of prices for everything a country produces.</dd>
+<dt style="font-weight:600">Forecast horizon</dt><dd style="margin:0 0 18px">How far ahead one forecasts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Koop, G., & Korobilis, D. (2023). Bayesian dynamic variable selection in high dimensions. International Economic Review, 64(3), 1047–1074. https://doi.org/10.1111/iere.12623</div>
+<div class="cite" data-cite="bib">@article{koop2023bayesian,
+  author  = {Koop, Gary and Korobilis, Dimitris},
+  title   = {{B}ayesian Dynamic Variable Selection in High Dimensions},
+  journal = {International Economic Review},
+  year    = {2023},
+  volume  = {64},
+  number  = {3},
+  pages   = {1047--1074},
+  doi     = {10.1111/iere.12623}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12623" style="overflow-wrap:anywhere">10.1111/iere.12623</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What drives inflation?</p><a href="../TA-0744/"><b>A Model of the Fed’s View on Inflation</b></a><p style="font-size:17px;margin-top:4px">It splits US inflation into a trend, the economy and energy. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if nobody knows which figures matter?</p><a href="../TA-0800/"><b>Random Subspace Local Projections</b></a><p style="font-size:17px;margin-top:4px">It draws them at random many times and averages. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
