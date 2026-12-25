@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymmetric Network Connectedness of Fears | The Analogist</title>
+<meta name="description" content="Investors worry about how much bank shares will move, up or down. These worries jump from bank to bank. This paper measures how closely ten large US banks are tied together by them. The stronger the ties, the more they say about the economy in the months ahead.">
+<meta property="og:title" content="Asymmetric Network Connectedness of Fears | The Analogist">
+<meta property="og:description" content="Investors worry about how much bank shares will move, up or down. These worries jump from bank to bank. This paper measures how closely ten large US banks are tied together by them. The stronger the ties, the more they say about the economy in the months ahead.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Daily option prices of ten large US banks, 2000 to 2017</p><h1>Asymmetric Network Connectedness of Fears</h1><p>Jozef Baruník, Mattia Bevilacqua and Radu Tunaru. <i>Review of Economics and Statistics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1810.12022" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0745</p></div></section>
+<section class="line1">In one line: investors worry about how much bank shares will move, up or down. These worries jump from bank to bank. This paper measures how closely ten large US banks are tied together by them. The stronger the ties, the more they say about the economy in the months ahead.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ten market stalls</h2>
+<p>Wanda has been in charge of the Saturday market for a month. Ten stalls, always in the same row.</p>
+<p>“You don’t need a weather report,” says Piet, who had the job before her. “Just watch their hands.”</p>
+<p>At nine, the egg seller ties down her tarp. A moment later the fishmonger does, then the flower stall. By ten past nine, half the row is pulling on ropes.</p>
+<p>“Did they all see the cloud?” asks Wanda.</p>
+<p>“They saw the egg seller.”</p>
+<p>She starts a table. Who begins? Who follows? She uses two colors. Red for tying down, because someone expects a storm. Blue for putting out a second table, because someone expects a crowd.</p>
+<p>After a few weeks, she notices that the blue lines are thicker than the red ones. A second table catches on faster than a rope.</p>
+<p>“And the honey stall?” asks Piet.</p>
+<p>“Never starts anything. Only follows.”</p>
+<p>One morning, the red lines are suddenly as thick as the blue ones. The sky is clear.</p>
+<p>Wanda gets out the sandbags anyway.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ten stalls</td><td>Ten large US banks</td></tr>
+<tr><td>Tying down the tarp</td><td>Fear of falling prices, seen in put options</td></tr>
+<tr><td>A second table</td><td>Uncertainty about rising prices, seen in call options</td></tr>
+<tr><td>Who begins and who follows</td><td>Banks that pass fear on, and banks that receive it</td></tr>
+<tr><td>Thickness of the lines</td><td>Connectedness, how strongly the banks are tied together</td></tr>
+<tr><td>Getting the sandbags out</td><td>Using the measure as an early warning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The sellers can see each other. The banks’ values come from option prices set by many investors. And a statistical link doesn’t prove that one bank’s fear causes another’s.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When one large bank gets into trouble, others may follow. Supervisors would like to know in advance how tightly banks are tied together. Most measures look back at what has already happened.</p>
+<h3>What they did</h3><p>Jozef Baruník, Mattia Bevilacqua and Radu Tunaru use option prices, which contain expectations for the next 30 days. Call options pay when a share rises, put options when it falls. So the authors can separate “good” from “bad” fear for ten US banks.</p>
+<h3>What they found</h3><p>On average, 57.61% of the surprises in a bank’s fear come from the other nine. Goldman Sachs passes on the most. Good fear spreads more strongly than bad fear, except in 2005, 2006 and 2011.</p>
+<h3>Why it matters</h3><p>Forecasts of several measures of economic activity and uncertainty get better when these ties are added. Splitting good and bad fear helps most with activity and recessions.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each bank and day, the authors compute from option prices how large a move investors expect, once for rising and once for falling prices.</p>
+<p>Then a statistical model explains each bank’s value today with the values of all ten on earlier days. From it they read what share of the unexpected changes at one bank comes from each of the others. The sum over all pairs gives one number for the whole network.</p>
+<p>The key assumption is that this simple model describes the ties well enough, at least for a while. It is re-estimated over windows of 200 days. Other settings change little.</p>
+<p>For the forecasts, the authors learn from 2000 to 2007 and test on the later years. The comparison model uses only the past of the measure itself.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">connectedness = 100 × average share of a bank’s forecast error that comes from other banks</p>
+<p style="max-width:66ch;margin-bottom:24px">C<sup>H</sup> = 100 · (1/N) · Σ<sub>j≠k</sub> θ̃<sup>H</sup><sub>j,k</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>C<sup>H</sup></td><td>Connectedness of the whole network, in percent</td><td>Thickness of all lines together</td></tr>
+<tr><td>N</td><td>Number of banks, here ten</td><td>Ten stalls</td></tr>
+<tr><td>θ̃<sup>H</sup><sub>j,k</sub></td><td>Share of the surprise at bank j that comes from bank k</td><td>How often j follows k</td></tr>
+<tr><td>H</td><td>How many days ahead, here 12</td><td>How long Wanda watches</td></tr>
+<tr><td>j ≠ k</td><td>Only pairs of different banks</td><td>No stall follows itself</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The equation follows the paper. The number that matters is 57.61%. For good fear alone it is 33.19%, for bad fear alone 26.22%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strongly are the ten banks tied together?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of surprises that come from other banks, 2000 to 2017.</p>
+<div class="dbar"><span style="flex:0 0 9em">All fear</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>57.61%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Good fear, from call options</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>33.19%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bad fear, from put options</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>26.22%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: fears about large US banks form a dense network, and its strength helps to forecast the economy.</li>
+<li>Goldman Sachs and Morgan Stanley are tied most closely. About 20% of the surprises at Morgan Stanley come from Goldman Sachs, and 18% the other way around.</li>
+<li>Connectedness rose from 45% to 75% within a year up to the end of 2001. In mid-2007 it jumped to near 80%.</li>
+<li>It helps to forecast four measures of uncertainty at every horizon from one to twelve months. For a fifth, it doesn’t help.</li>
+<li>It also helps with an index of national activity. For industrial production, only the split into good and bad fear does.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For two of the measures of economic conditions, the forecasts don’t improve outside the sample.</li>
+<li>The measure is only as good as the options market it comes from.</li>
+<li>It uses market prices, not the actual loans and contracts between banks.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Ten banks are a small circle, and Lehman Brothers, for example, is not among them.</li>
+<li>With ten measures and many horizons, a few hits could be chance.</li>
+<li>The table shows whether forecasts improve, not by how much. So we can’t say how useful the warning would be.</li>
+<li>We read the arXiv version from October 2020 without the online appendix. Its abstract matches the published one.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Option</dt><dd style="margin:0 0 18px">A contract that gives the right to buy or sell a share at a fixed price.</dd>
+<dt style="font-weight:600">Call and put</dt><dd style="margin:0 0 18px">A call pays when the share rises, a put when it falls.</dd>
+<dt style="font-weight:600">Implied volatility</dt><dd style="margin:0 0 18px">The size of future price moves that option prices suggest.</dd>
+<dt style="font-weight:600">Vector autoregression</dt><dd style="margin:0 0 18px">A model in which several series explain each other through their past.</dd>
+<dt style="font-weight:600">Variance decomposition</dt><dd style="margin:0 0 18px">Dividing a forecast error by where the surprise came from.</dd>
+<dt style="font-weight:600">Systemic risk</dt><dd style="margin:0 0 18px">The danger that trouble at one bank spreads to the whole system.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Baruník, J., Bevilacqua, M., &amp; Tunaru, R. (2022). Asymmetric network connectedness of fears. Review of Economics and Statistics, 104(6), 1304–1316. https://doi.org/10.1162/rest_a_01003</div>
+<div class="cite" data-cite="bib">@article{barunik2022asymmetric,
+  author  = {Barun{\'i}k, Jozef and Bevilacqua, Mattia and Tunaru, Radu},
+  title   = {Asymmetric Network Connectedness of Fears},
+  journal = {Review of Economics and Statistics},
+  year    = {2022},
+  volume  = {104},
+  number  = {6},
+  pages   = {1304--1316},
+  doi     = {10.1162/rest_a_01003}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_01003" style="overflow-wrap:anywhere">10.1162/rest_a_01003</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do banks fail in the first place?</p><a href="../TA-0297/"><b>Failing Banks</b></a><p style="font-size:17px;margin-top:4px">It uses the public accounts of banks over a long time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can small troubles stop a whole economy?</p><a href="../TA-0235/"><b>Supply Network Formation and Fragility</b></a><p style="font-size:17px;margin-top:4px">It shows this for suppliers instead of banks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

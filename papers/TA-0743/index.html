@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimized Regression Discontinuity Designs | The Analogist</title>
+<meta name="description" content="To measure the effect of a rule, many studies compare people just above and just below a cutoff. How much should each person count? Usually a rule of thumb decides. This paper lets a computer find the weights that keep the largest possible error as small as it can be.">
+<meta property="og:title" content="Optimized Regression Discontinuity Designs | The Analogist">
+<meta property="og:description" content="To measure the effect of a rule, many studies compare people just above and just below a cutoff. How much should each person count? Usually a rule of thumb decides. This paper lets a computer find the weights that keep the largest possible error as small as it can be.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Methods</a>, Method, computed on three earlier studies</p><h1>Optimized Regression Discontinuity Designs</h1><p>Guido Imbens and Stefan Wager. <i>Review of Economics and Statistics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1705.01677" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0743</p></div></section>
+<section class="line1">In one line: to measure the effect of a rule, many studies compare people just above and just below a cutoff. How much should each person count? Usually a rule of thumb decides. This paper lets a computer find the weights that keep the largest possible error as small as it can be.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The step under the counter</h2>
+<p>The village inn has two rooms, and somewhere under the counter the floor drops. The counter is made of stone. Nobody is going to move it.</p>
+<p>“How high is the step?” asks Alma. She wants to order a ramp.</p>
+<p>Torben, the carpenter, measures the height of the floor on both sides, plank by plank.</p>
+<p>“Just take the nearest plank on each side,” says Alma.</p>
+<p>“One plank can have a knot. And if I take planks from all over the room, I’m also measuring how the floor sags.”</p>
+<p>“So how many?”</p>
+<p>Torben kneels down and lays his level on the wood. “First, how much can such a floor bend? This much per meter. Not more.” He writes it down.</p>
+<p>Then he works out a number for every plank. The close ones count a lot, the far ones hardly at all. On the left, a few planks are missing, so he shifts the numbers until the sagging cancels out.</p>
+<p>“Four centimeters,” he says. “Give or take one.”</p>
+<p>“And if the floor bends more than you wrote down?”</p>
+<p>“Then it’s more than one.” He hands her the pencil. “That line there. You can check it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The counter</td><td>The cutoff, where nobody can be observed on both sides</td></tr>
+<tr><td>The step</td><td>The effect of the rule at the cutoff</td></tr>
+<tr><td>The planks</td><td>The people or groups in the data</td></tr>
+<tr><td>How much the floor can bend</td><td>B, the limit on how curved the relationship can be</td></tr>
+<tr><td>The number for every plank</td><td>The weight γ</td></tr>
+<tr><td>Give or take one</td><td>The uncertainty range, with possible bias included</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A carpenter knows from experience how much wood bends. In a study, nobody knows B for certain. And a step in a floor can be found by taking the counter apart, but the true effect can’t be looked up.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A school-leaving age, a pass mark, a border: rules often begin at a sharp line. Researchers compare the two sides. This is called a regression discontinuity design. Usually they draw a straight line on each side within a chosen distance. That distance and the weights are partly a matter of habit.</p>
+<h3>What they did</h3><p>Guido Imbens and Stefan Wager turn the question around. The user states how curved the true relationship can be at most. The computer then finds the weights with the smallest worst-case error.</p>
+<h3>What they found</h3><p>No other weighted average of the outcomes does better in this sense, and that includes the usual straight lines. The method also works when the running variable has few values, such as whole years, or when the line is a border on a map.</p>
+<h3>Why it matters</h3><p>In a British study of the school-leaving age, the usual range with equal weights is about a tenth longer than the new one. With good weights for the straight lines, the gain is small.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>An error has two parts. One is chance. The other arises because the relationship isn’t straight, so people far from the cutoff mislead. The method adds the square of both and makes the sum as small as possible.</p>
+<p>The key assumption is the limit B. It says how fast the slope can change. The data can’t prove it. The authors suggest fitting a simple curve, multiplying its strongest bend by 2 or 4, and showing the result for several values.</p>
+<p>They try it on three known data sets. One is about the school-leaving age in the UK, one about summer school for 30,741 fifth graders. The third is about TV ads on the two sides of a media border in New Jersey.</p>
+<p>A free program, optrdd, does the computing.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">best weights = those with the smallest sum of variance and worst possible squared bias</p>
+<p style="max-width:66ch;margin-bottom:24px">γ̂ = argmin<sub>γ</sub> { Σ<sub>i</sub> γ<sub>i</sub><sup>2</sup>σ<sub>i</sub><sup>2</sup> + I<sub>B</sub><sup>2</sup>(γ) }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>γ<sub>i</sub></td><td>Weight of observation i</td><td>The number for one plank</td></tr>
+<tr><td>σ<sub>i</sub><sup>2</sup></td><td>How much chance is in observation i</td><td>Knots in the wood</td></tr>
+<tr><td>I<sub>B</sub>(γ)</td><td>Largest bias if the curve bends by B at most</td><td>Error from sagging</td></tr>
+<tr><td>B</td><td>Limit on the second derivative</td><td>How much the floor can bend</td></tr>
+<tr><td>argmin</td><td>The weights that make the sum smallest</td><td>Torben’s final numbers</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The estimate is then the sum of all outcomes, each times its weight. The number that matters is B. When it rises from 0.003 to 0.03 in the school example, the range grows from ±0.0716 to ±0.1329.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide is the range for the effect of the school-leaving age?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Half of the 95% range for log earnings, with B = 0.03. Shorter is more precise.</p>
+<div class="dbar"><span style="flex:0 0 9em">Straight lines, equal weights</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.1460</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Straight lines, falling weights</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>0.1367</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>0.1329</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for a given limit on the bend, the method has the smallest worst-case squared error of all estimates that are weighted sums of the outcomes.</li>
+<li>The ranges stay valid in large samples, whether the running variable is continuous or comes in steps.</li>
+<li>In the school example, all ranges include zero, whichever method is used.</li>
+<li>Being sent to summer school raised math scores a year later by 0.076, plus or minus 0.037, and reading scores by 0.044, plus or minus 0.037. This uses pupils along the whole pass line.</li>
+<li>If only the point where both tests are just passed counts, the math range is much wider: 0.037, plus or minus 0.093.</li>
+<li>TV ads had no measurable effect on voter turnout, as in the original study.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Someone has to choose B. It isn’t always possible to learn it from the data without assumptions.</li>
+<li>In the map example, a simple curve was not enough to find B, and a more complex step was needed.</li>
+<li>Cases where the rule only changes the chance of treatment are sketched, not worked out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gain over well-chosen straight lines is small in the school example. The larger gain comes with odd borders and coarse data.</li>
+<li>“Best” means best in the worst case. In a mild case, another method can be more precise.</li>
+<li>We read the arXiv version from June 2018, without checking the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity design</dt><dd style="margin:0 0 18px">A comparison of people just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Running variable</dt><dd style="margin:0 0 18px">The number that decides on which side someone is, such as a test score.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that stays even with a lot of data.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how much an estimate changes by chance.</dd>
+<dt style="font-weight:600">Second derivative</dt><dd style="margin:0 0 18px">How fast a slope changes, so how strongly a curve bends.</dd>
+<dt style="font-weight:600">Minimax</dt><dd style="margin:0 0 18px">Choosing what is best in the worst case.</dd>
+<dt style="font-weight:600">Local linear regression</dt><dd style="margin:0 0 18px">Straight lines fitted only close to the cutoff.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Imbens, G., &amp; Wager, S. (2019). Optimized regression discontinuity designs. Review of Economics and Statistics, 101(2), 264–278. https://doi.org/10.1162/rest_a_00793</div>
+<div class="cite" data-cite="bib">@article{imbens2019optimized,
+  author  = {Imbens, Guido and Wager, Stefan},
+  title   = {Optimized Regression Discontinuity Designs},
+  journal = {Review of Economics and Statistics},
+  year    = {2019},
+  volume  = {101},
+  number  = {2},
+  pages   = {264--278},
+  doi     = {10.1162/rest_a_00793}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_00793" style="overflow-wrap:anywhere">10.1162/rest_a_00793</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if only some people follow the rule?</p><a href="../TA-0314/"><b>Bias-Aware Inference in Fuzzy Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">It uses the same limit on the bend for that case. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What goes wrong when ages come in whole years?</p><a href="../TA-0245/"><b>Inference in Regression Discontinuity Designs with a Discrete Running Variable</b></a><p style="font-size:17px;margin-top:4px">It shows why a popular rule makes ranges too short. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

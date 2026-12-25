@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridging Level-K to Nash Equilibrium | The Analogist</title>
+<meta name="description" content="In a game, how clever do you think the other person is? One theory says: exactly as clever as you. Another says: always one step behind. This paper joins the two. Players think the other may be either. That often fits what people really do better.">
+<meta property="og:title" content="Bridging Level-K to Nash Equilibrium | The Analogist">
+<meta property="og:description" content="In a game, how clever do you think the other person is? One theory says: exactly as clever as you. Another says: always one step behind. This paper joins the two. Players think the other may be either. That often fits what people really do better.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral economics</a>, Theory, compared with data from five published studies</p><h1>Bridging Level-K to Nash Equilibrium</h1><p>Dan Levin and Luyao Zhang. <i>Review of Economics and Statistics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2202.12292" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0747</p></div></section>
+<section class="line1">In one line: in a game, how clever do you think the other person is? One theory says: exactly as clever as you. Another says: always one step behind. This paper joins the two. Players think the other may be either. That often fits what people really do better.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Hide and seek at the sawmill</h2>
+<p>It’s Smilla’s turn to hide. There are six good places at the old sawmill, and the best one is behind the boiler.</p>
+<p>“Easy,” whispers her cousin Mathis. “Lasse just looks anywhere. Take the boiler.”</p>
+<p>Smilla hesitates. “And if he’s thinking about what I’m thinking?”</p>
+<p>“Lasse?”</p>
+<p>“He’s eight. I was eight last year.”</p>
+<p>If Lasse just runs off, the boiler is perfect. If he thinks the way she does, that’s the first place he’ll look. And then she’d have to hide under the ramp. And then he’d know that too.</p>
+<p>She looks over at Lasse, who is counting with his face to the wall. He skips the seventeen.</p>
+<p>“Two out of three that he just runs off,” she murmurs.</p>
+<p>She crouches behind the boiler.</p>
+<p>In the next round, she’s up against her big sister, who plays chess. Smilla looks at the boiler for a long time. Then she takes the ramp, and even there she isn’t sure.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“He just looks anywhere”</td><td>A naive player who chooses at random</td></tr>
+<tr><td>Someone who thinks as she does</td><td>A player on the same level</td></tr>
+<tr><td>Two out of three</td><td>λ, how likely she thinks a naive opponent is</td></tr>
+<tr><td>Mathis</td><td>Level-K, the other is always one step behind</td></tr>
+<tr><td>The big sister</td><td>Experienced players, where λ is smaller</td></tr>
+<tr><td>Behind the boiler</td><td>The best answer to one’s own belief</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Smilla guesses her two out of three from what she sees. The researchers can’t see beliefs. They look for the λ that best fits the choices. And in the paper’s games, players choose amounts of money or bids.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Game theory often uses the Nash equilibrium: everyone plays well and knows that the others do too. In experiments, people often behave differently. The Level-K theory explains this with steps of thinking. Each player believes that the others are one step below.</p>
+<h3>What they did</h3><p>Dan Levin and Luyao Zhang point out that nobody in that theory puts themselves in the shoes of an equal. In their model, NLK, a player thinks the opponent is naive with probability λ, and otherwise just like themselves. With λ = 0 it becomes the Nash equilibrium, with λ = 1 a simple Level-K.</p>
+<h3>What they found</h3><p>They compare the three theories with data from games with money. With one number to choose, NLK often fits better than Nash or a single level.</p>
+<h3>Why it matters</h3><p>The best λ also makes sense. It is largest among students, smaller when chess players take part, and zero when only chess players meet in the lab.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors define the new equilibrium for three kinds of games: those played once, those with hidden information, and those played in turns. In every finite game, at least one such equilibrium exists.</p>
+<p>In games with turns, players learn. If the other does something that only a naive player would do, the belief that they are naive grows.</p>
+<p>The key assumption is what a naive player does. Here, they pick every option with equal chance. The model also assumes that all others have the same λ.</p>
+<p>Then the authors compute which λ comes closest to the data. For fairness, they also give Level-K mixtures of several types, which have more numbers to choose.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">expected gain = λ × gain against a naive player + (1 − λ) × gain against someone like me</p>
+<p style="max-width:66ch;margin-bottom:24px">λu<sub>i</sub>(σ<sub>i</sub>*, σ<sup>0</sup><sub>−i</sub>) + (1 − λ)u<sub>i</sub>(σ<sub>i</sub>*, σ*<sub>−i</sub>) ≥ λu<sub>i</sub>(s<sub>i</sub>′, σ<sup>0</sup><sub>−i</sub>) + (1 − λ)u<sub>i</sub>(s<sub>i</sub>′, σ*<sub>−i</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>λ</td><td>Belief that the opponent is naive, from 0 to 1</td><td>Two out of three</td></tr>
+<tr><td>u<sub>i</sub></td><td>Gain of player i</td><td>Not being found</td></tr>
+<tr><td>σ<sub>i</sub>*</td><td>Strategy in equilibrium</td><td>Behind the boiler</td></tr>
+<tr><td>σ<sup>0</sup><sub>−i</sub></td><td>What naive opponents do</td><td>Looking anywhere</td></tr>
+<tr><td>σ*<sub>−i</sub></td><td>What equal opponents do</td><td>Thinking as Smilla does</td></tr>
+<tr><td>s<sub>i</sub>′</td><td>Any other choice</td><td>Under the ramp</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The condition says that no other choice brings more, given the belief. The number that matters is λ. In a game in which people ask for 11 to 20 dollars, 0.6585 fits best.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How likely do players think a naive opponent is?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Best-fitting λ in a game in which players take turns and can stop at any time.</p>
+<div class="dbar"><span style="flex:0 0 9em">Students against students</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.35</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Students against chess players</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:29%"></i><span>0.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Chess players against each other</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a model with one number for the belief in a naive opponent often fits better than Nash or any single level of Level-K.</li>
+<li>In the money game, the squared error is 28.39. It is 137.2 for Nash and 35.93 for the best mix of three levels.</li>
+<li>In the game with turns, NLK beats every single level in four of five data sets. In the fifth, with chess players only, all fit equally well.</li>
+<li>In an auction, beginners fit λ = 1, so NLK and Level-K agree. For experienced bidders, 0.75 fits best.</li>
+<li>With more numbers to choose, Level-K wins in some cases, such as the money game with random errors and two data sets with turns.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If one choice is always best, whatever the others do, NLK can’t explain why people still choose otherwise.</li>
+<li>In a game in which players guess a share of the average guess, no theory did well. People guessed about 43, far above the predictions.</li>
+<li>The mixed solution for that game was too hard to compute.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Chess players don’t always have a small λ. In a separate set of data from games with chess players outside the lab, 0.5 fits best.</li>
+<li>λ is chosen afterwards to fit the data. That it falls with experience is plausible, but it rests on a few groups.</li>
+<li>We know what people chose, not what they believed.</li>
+<li>The paper mentions one outside study that tested predictions on new data. The authors’ own comparisons use the same data for choosing and testing.</li>
+<li>We read the arXiv version from February 2022 without its appendix. We found no journal abstract to compare it with.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody gains by changing only their own choice.</dd>
+<dt style="font-weight:600">Level-K</dt><dd style="margin:0 0 18px">A theory with steps: each player answers someone one step below.</dd>
+<dt style="font-weight:600">Naive player</dt><dd style="margin:0 0 18px">Someone who chooses without thinking about the others. Here, at random.</dd>
+<dt style="font-weight:600">Best response</dt><dd style="margin:0 0 18px">The choice that brings the most, given what one believes about the others.</dd>
+<dt style="font-weight:600">Bounded rationality</dt><dd style="margin:0 0 18px">People think, but not without limits.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">The average squared gap between prediction and data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Levin, D., &amp; Zhang, L. (2022). Bridging level-K to Nash equilibrium. Review of Economics and Statistics, 104(6), 1329–1340. https://doi.org/10.1162/rest_a_00990</div>
+<div class="cite" data-cite="bib">@article{levin2022bridging,
+  author  = {Levin, Dan and Zhang, Luyao},
+  title   = {Bridging Level-K to Nash Equilibrium},
+  journal = {Review of Economics and Statistics},
+  year    = {2022},
+  volume  = {104},
+  number  = {6},
+  pages   = {1329--1340},
+  doi     = {10.1162/rest_a_00990}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1162/rest_a_00990" style="overflow-wrap:anywhere">10.1162/rest_a_00990</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a wrong belief be good for you?</p><a href="../TA-0681/"><b>Biased-Belief Equilibrium</b></a><p style="font-size:17px;margin-top:4px">It explains why some mistakes never go away. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people choose when there are many options?</p><a href="../TA-0716/"><b>Age Effects and Heuristics in Decision Making</b></a><p style="font-size:17px;margin-top:4px">It finds a rule of thumb that many use. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
