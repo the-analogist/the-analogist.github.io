@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constrained Conditional Moment Restriction Models | The Analogist</title>
+<meta name="description" content="Sometimes we know that an effect can only go one way, or can only grow. The paper shows how to use such knowledge honestly, and gets narrower answers from the same data.">
+<meta property="og:title" content="Constrained Conditional Moment Restriction Models | The Analogist">
+<meta property="og:description" content="Sometimes we know that an effect can only go one way, or can only grow. The paper shows how to use such knowledge honestly, and gets narrower answers from the same data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, computer simulation, and US census data on mothers</p><h1>Constrained Conditional Moment Restriction Models</h1><p>Victor Chernozhukov, Whitney K. Newey and Andres Santos. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta13830" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0442</p></div></section>
+<section class="line1">In one line: sometimes we know that an effect can only go one way, or can only grow. The paper shows how to use such knowledge honestly, and gets narrower answers from the same data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The smudged pencil mark</h2>
+<p>On the door frame in the hall were the pencil marks for Pelle, one for each birthday. Only the one for seven was smudged. It could be anywhere between the light switch and the coat hook.</p>
+<p>“How tall was I at seven?” asked Pelle.</p>
+<p>“Somewhere in this gray patch,” said Aunt Signe. “I can’t tell more from it.”</p>
+<p>Pelle put a finger on the mark for six and another on the mark for eight. “But I was at least this tall. And no taller than that.”</p>
+<p>“How do you know?”</p>
+<p>“Nobody shrinks.”</p>
+<p>Signe bent down. Between his fingers was less than half of the patch. “True. But are you sure of the six? The pencil was blunt.”</p>
+<p>He looked closely. The mark for six was as thick as a thumb. “Not to the millimeter.”</p>
+<p>“Then leave a bit of space at the edge.”</p>
+<p>He moved both fingers a little further apart. “Still better than the whole patch,” he said.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The gray patch</td><td>The range that the data alone allow</td></tr>
+<tr><td>Nobody shrinks</td><td>A shape restriction: the values can only rise</td></tr>
+<tr><td>Marks for six and eight</td><td>Estimates for neighboring groups</td></tr>
+<tr><td>The narrower stretch</td><td>The range with the restriction</td></tr>
+<tr><td>The thick mark for six</td><td>The neighbors are estimates too</td></tr>
+<tr><td>A bit of space at the edge</td><td>The slack in the bootstrap</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Children really do not shrink. For effects in economics the rule is a belief. One can test it, but a test that finds nothing wrong does not prove it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Theory or common sense often says something about the shape of an effect. Demand falls when prices rise. An effect gets weaker with more education. Using this can make results more precise.</p>
+<h3>What they did</h3><p>But the usual formulas for uncertainty fail near the edge of such a rule. Ranges can then come out too narrow.</p>
+<h3>What they found</h3><p>The authors compare how well the data fit with the rule and without it. A simulation from the data shows how large the gap may be by chance. It treats rules that are nearly touched as if they might bind. The method also works when the data cannot pin down a single answer.</p>
+<h3>Why it matters</h3><p>As an example they ask how having more than two children affects whether US mothers work. For the average effect across all mothers, the range shrinks by about half when two plausible rules are added. The cost: the answer then rests on these rules too.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model says that certain averages must be zero if the parameters are right. The test measures how far the data are from this.</p>
+<p>It takes the smallest distance with the rules and without them. If the gap is large, the data speak against the rules.</p>
+<p>A bootstrap gives the threshold: the averages are shaken by random weights again and again. Rules that are nearly touched count as touched.</p>
+<p>To get a range for one number, each possible value is tested. The range holds all values that are not rejected.</p>
+<p>In the example, chance decides who tends to have a third child: parents whose first two children have the same sex have one more often.</p>
+<p>The key assumption: the data hold enough information about whatever can be learned at all.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = misfit with the rules − misfit without the rules</p>
+<p style="max-width:66ch;margin-bottom:24px">I<sub>n</sub>(R) − I<sub>n</sub>(Θ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>R</td><td>All parameter values that obey the rules</td><td>Between six and eight</td></tr>
+<tr><td>Θ</td><td>All parameter values</td><td>The whole door frame</td></tr>
+<tr><td>I<sub>n</sub>(R)</td><td>Smallest misfit under the rules</td><td></td></tr>
+<tr><td>I<sub>n</sub>(Θ)</td><td>Smallest misfit without rules</td><td></td></tr>
+<tr><td>r<sub>n</sub></td><td>Slack: how close counts as touched</td><td>The bit of space at the edge</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the slack r<sub>n</sub>. With zero slack the ranges can be too narrow. With very large slack they are safe but may be wider than needed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px">Width of the 95% range for the average effect of having more than two children on the share of mothers with a job. Our calculation from the limits in the paper’s Table 1. The bars begin at zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">No rule</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Effect rises with schooling</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>0.82</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Also never positive</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.48</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the test keeps its promised error rate in large samples, also near the edge of the rules and when the data allow several answers.</li>
+<li>The data do not contradict the idea that the effect on work gets less negative with more schooling. The p-value is 0.21. If the effect must also never be positive, it is 0.39.</li>
+<li>For all mothers the average effect lies between −0.547 and 0.398 without rules. With both rules it lies between −0.478 and −0.003.</li>
+<li>The ranges without rules are so wide because only about 5% of the mothers had a further child because of the sex of the first two.</li>
+<li>In simulations with one true answer, false alarms stay below 5% with the recommended slack. With slack zero they are mostly between 4% and 5.4%.</li>
+<li>With rules the test finds wrong values more often than without. The gain is greatest in small samples.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not prove which slack is best. They suggest one that follows from the uncertainty in the data.</li>
+<li>The method is not suited to bands around a whole curve, because the computing would take too long.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>That the last range contains no positive value is no evidence of a negative effect. It was put in as a rule.</li>
+<li>The mothers were 21 to 35 years old in 1980. Work and family have changed a great deal since then.</li>
+<li>We read the introduction, the example and most of the simulations in the April 2022 arXiv version. We did not read the general theory in full, nor the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shape restriction</dt><dd style="margin:0 0 18px">Prior knowledge about the form of an effect, for example that it only rises.</dd>
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">An average that must be zero if the model is right.</dd>
+<dt style="font-weight:600">Instrumental variable</dt><dd style="margin:0 0 18px">Something like chance that changes the cause and nothing else.</dd>
+<dt style="font-weight:600">LATE</dt><dd style="margin:0 0 18px">The average effect for those whose behavior the instrument changes.</dd>
+<dt style="font-weight:600">ATE</dt><dd style="margin:0 0 18px">The average effect for everyone.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Even unlimited data allow only a range.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Reusing the data many times to measure chance.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that contains the truth in 95% of samples.</dd>
+<dt style="font-weight:600">Uniformly valid</dt><dd style="margin:0 0 18px">The promise holds for every possible truth, including the awkward ones.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Newey, W. K., & Santos, A. (2023). Constrained conditional moment restriction models. Econometrica, 91(2), 709–736. https://doi.org/10.3982/ecta13830</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2023constrained,
+  author  = {Chernozhukov, Victor and Newey, Whitney K. and Santos, Andres},
+  title   = {Constrained Conditional Moment Restriction Models},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {2},
+  pages   = {709--736},
+  year    = {2023},
+  doi     = {10.3982/ecta13830}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta13830" style="overflow-wrap:anywhere">10.3982/ecta13830</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does knowing the direction bring for gasoline demand?</p><a href="../TA-0426/"><b>Nonparametric Instrumental Variable Estimation Under Monotonicity</b></a><p style="font-size:17px;margin-top:4px">It uses the same kind of rule for prices. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How to test a rule about a whole curve?</p><a href="../TA-0415/"><b>Adaptive, Rate-Optimal Hypothesis Testing in Nonparametric IV Models</b></a><p style="font-size:17px;margin-top:4px">It chooses the right fineness by itself. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

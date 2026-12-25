@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Percolation With Equilibrium Search Dynamics | The Analogist</title>
+<meta name="description" content="People learn by meeting others who know something. But they look for others only if others do the same. The model shows why this can come to a stop, and why a public notice may make it worse.">
+<meta property="og:title" content="Information Percolation With Equilibrium Search Dynamics | The Analogist">
+<meta property="og:description" content="People learn by meeting others who know something. But they look for others only if others do the same. The model shows why this can come to a stop, and why a public notice may make it worse.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical model</p><h1>Information Percolation With Equilibrium Search Dynamics</h1><p>Darrell Duffie, Semyon Malamud and Gustavo Manso. <i>Econometrica</i>, 2009.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta8160" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0443</p></div></section>
+<section class="line1">In one line: people learn by meeting others who know something. But they look for others only if others do the same. The model shows why this can come to a stop, and why a public notice may make it worse.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>News from the laundry room</h2>
+<p>On the campsite below the pass, everyone in a camper van met in the laundry room. Two washing machines ran, and people talked.</p>
+<p>“The tunnel is closed at night.”</p>
+<p>“And there’s gravel on the third bend.”</p>
+<p>Whoever had heard enough took their towels and drove off. Whoever had just arrived stayed until the last spin.</p>
+<p>Then the campsite owner, Mrs. Oda, put up a board at the entrance. It showed the weather for the pass, fresh every morning.</p>
+<p>A week later Ruben stood alone between the machines. “Where’s everybody?”</p>
+<p>“They read the board,” said Mrs. Oda. “Then they stay in the van.”</p>
+<p>“Does the board say anything about the gravel?”</p>
+<p>“No. Someone would have to tell me.”</p>
+<p>“I’d come here for that. But if nobody’s here, it isn’t worth coming.”</p>
+<p>Mrs. Oda watched the empty drum go round. “From tomorrow the coffee in here is free.”</p>
+<p>“And who pays for it?”</p>
+<p>“Everybody. Thirty cents more per night.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The laundry room</td><td>Places where people meet by chance</td></tr>
+<tr><td>Tunnel, gravel</td><td>Pieces of private information</td></tr>
+<tr><td>Staying or driving off</td><td>High or low search effort</td></tr>
+<tr><td>Had heard enough</td><td>The threshold at which people stop searching</td></tr>
+<tr><td>The board</td><td>Public information</td></tr>
+<tr><td>“If nobody’s here”</td><td>Search pays only if others search</td></tr>
+<tr><td>Free coffee for thirty cents</td><td>A subsidy paid by a tax on everyone</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the laundry room one can lie, or forget half. In the model everyone shares all they know, correctly, at every meeting.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many markets no single place shows all prices. People learn from those they happen to meet. Each meeting passes on what both have heard before.</p>
+<h3>What they did</h3><p>Duffie, Malamud and Manso let people choose how hard they look for others. Looking costs something. A piece of news helps less if one already knows a lot.</p>
+<h3>What they found</h3><p>If the cost is proportional to the effort, there is a simple outcome. Everyone looks as hard as possible until they know enough, and then as little as possible. There can be several such outcomes. In some of them hardly anyone looks, because hardly anyone else does. Outcomes with more looking are better for everyone.</p>
+<h3>Why it matters</h3><p>A tax that pays for part of the search can therefore make all better off. Free public information does the opposite of what one might hope: people look less, and in some cases everyone ends up worse off.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are very many people. Each arrives with a few signals about something unknown that matters to all, leaves at a random time, and is better off the more precisely they know it.</p>
+<p>How often two people meet depends on the effort of both. When they meet, they tell each other everything.</p>
+<p>The authors work out how knowledge is spread in the population in the long run, for a given behavior.</p>
+<p>Then they look for behavior that is best for each person if all others follow it too.</p>
+<p>The key assumptions: nobody hides or distorts anything, and two people never have the same source.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effort = maximum while you hold fewer than N signals, then minimum</p>
+<p style="max-width:66ch;margin-bottom:24px">C<sub>n</sub> = c<sub>H</sub> if n < N, and C<sub>n</sub> = c<sub>L</sub> if n ≥ N</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n</td><td>Number of signals a person holds</td><td>News heard so far</td></tr>
+<tr><td>N</td><td>Threshold at which searching stops</td><td>“Heard enough”</td></tr>
+<tr><td>c<sub>H</sub></td><td>Highest effort</td><td>Stay until the last spin</td></tr>
+<tr><td>c<sub>L</sub></td><td>Lowest effort</td><td>Stay in the van</td></tr>
+<tr><td>C<sub>n</sub></td><td>Effort with n signals</td><td></td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is N. A higher N means that people pass on more before they stop. A subsidy for searching raises it, public information lowers it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the cost of searching is proportional to effort, there is always an outcome in which people search at full effort up to a threshold and then hardly at all.</li>
+<li>With several outcomes of this kind, the one with the higher threshold is better for everyone. People never search too much.</li>
+<li>If one can choose not to search at all, then an outcome where nobody searches always exists. Better outcomes may exist beside it.</li>
+<li>More effort does not always spread more knowledge. If people with little knowledge search harder, they may sooner reach the level where they stop, and well-informed people become harder to meet.</li>
+<li>A tax on entry that pays for part of the search cost supports more searching. In an example all are better off.</li>
+<li>Public information for all newcomers lowers searching. In an example all are worse off.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not model why people should share at all. They note that nothing speaks against it in the model.</li>
+<li>The existence of an outcome with a threshold is proved for proportional costs only.</li>
+<li>Which of several outcomes comes about remains open.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The two examples about tax and public information are built to show what is possible. They do not say how common it is.</li>
+<li>There are no data. We read the main text of the November 2008 version on arXiv, not the proofs. The published article may differ.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Information percolation</dt><dd style="margin:0 0 18px">Knowledge that spreads from meeting to meeting.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A noisy hint about something unknown.</dd>
+<dt style="font-weight:600">Precision</dt><dd style="margin:0 0 18px">How exactly someone knows something.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which no one gains by changing their own behavior.</dd>
+<dt style="font-weight:600">Trigger strategy</dt><dd style="margin:0 0 18px">Do one thing up to a threshold, then another.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">An effect on others that one does not take into account.</dd>
+<dt style="font-weight:600">Pareto-ranked</dt><dd style="margin:0 0 18px">One outcome is better for everyone than another.</dd>
+<dt style="font-weight:600">Subsidy</dt><dd style="margin:0 0 18px">Public money that makes something cheaper.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Duffie, D., Malamud, S., & Manso, G. (2009). Information percolation with equilibrium search dynamics. Econometrica, 77(5), 1513–1574. https://doi.org/10.3982/ecta8160</div>
+<div class="cite" data-cite="bib">@article{duffie2009information,
+  author  = {Duffie, Darrell and Malamud, Semyon and Manso, Gustavo},
+  title   = {Information Percolation With Equilibrium Search Dynamics},
+  journal = {Econometrica},
+  volume  = {77},
+  number  = {5},
+  pages   = {1513--1574},
+  year    = {2009},
+  doi     = {10.3982/ecta8160}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta8160" style="overflow-wrap:anywhere">10.3982/ecta8160</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do groups that talk a lot still get things wrong?</p><a href="../TA-0295/"><b>Rational Groupthink</b></a><p style="font-size:17px;margin-top:4px">It shows how quickly shared opinion drowns private knowledge. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which networks learn best?</p><a href="../TA-0361/"><b>Strategic Learning and the Topology of Social Networks</b></a><p style="font-size:17px;margin-top:4px">It asks which links help people find the truth. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
