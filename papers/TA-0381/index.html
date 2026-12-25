@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Control as Online Linear Regression | The Analogist</title>
+<meta name="description" content="What would have happened in a region without its new law? A popular method blends similar regions into a double. Critics ask why the blend should be right. This paper shows: whatever the world does, the double is over time almost as good as the best blend one could have picked afterwards.">
+<meta property="og:title" content="Synthetic Control as Online Linear Regression | The Analogist">
+<meta property="og:description" content="What would have happened in a region without its new law? A popular method blends similar regions into a double. Critics ask why the blend should be right. This paper shows: whatever the world does, the double is over time almost as good as the best blend one could have picked afterwards.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public</a>, Mathematical proof</p><h1>Synthetic Control as Online Linear Regression</h1><p>Jiafeng Chen. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta20720" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0381</p></div></section>
+<section class="line1">In one line: what would have happened in a region without its new law? A popular method blends similar regions into a double. Critics ask why the blend should be right. This paper shows: whatever the world does, the double is over time almost as good as the best blend one could have picked afterwards.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four slips a day</h2>
+<p>It rained the whole week, and there was nothing in the cabin but paper and Grandfather.</p>
+<p>He made up a game. On four slips he wrote four numbers between one and ten. Three he turned over. Ida had to guess the fourth. She could mix the three as she liked: half of the red slip, half of the blue, nothing of the green.</p>
+<p>“Is there a trick?” asked Ida.</p>
+<p>“I will try to make you lose,” said Grandfather. “That is the trick.”</p>
+<p>She lost the first five rounds badly. Then she kept a list. Before each guess she checked which mix would have done best in all the rounds so far, and took that one.</p>
+<p>Grandfather saw what she was doing. When she leaned on red, he spoiled red. So she moved a little toward blue, and he spoiled blue.</p>
+<p>On Friday evening they added up. Ida’s misses came to a fair amount. “I got you,” he said, pleased.</p>
+<p>But Ida was still calculating. She looked for the one mix that would have been best for the whole week, now that all the slips were on the table. It was hardly better than she had been.</p>
+<p>“You spoiled it for me,” she said. “But you spoiled it for every mix.”</p>
+<p>He took off his glasses and cleaned them for a long time.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The hidden fourth slip</td><td>The region with the new law, as it would be without it</td></tr>
+<tr><td>The three open slips</td><td>Regions without the law</td></tr>
+<tr><td>Half red, half blue</td><td>A weighted average of these regions</td></tr>
+<tr><td>The mix that was best so far</td><td>Synthetic control</td></tr>
+<tr><td>Grandfather, who wants her to lose</td><td>The worst possible world</td></tr>
+<tr><td>The best mix for the whole week</td><td>The best fixed blend, known only afterwards</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ida plays many rounds. A real law comes only once. So the promise holds on average over all the dates on which the law could have come, and not for the one date on which it did.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a state passes a law, nobody sees the same state without it. Researchers build a double: a blend of other states that moved the same way before. The usual proofs that this works assume a certain model of how states develop. Many find such models hard to believe.</p>
+<h3>What they did</h3><p>The author does without a model. The method is seen instead as a game against an opponent who picks the worst numbers.</p>
+<h3>What they found</h3><p>In computer science, this game has long been solved. Building the double is the same as a known strategy, “follow the leader.” It follows that over many possible dates the double misses only a little more than the best fixed blend.</p>
+<h3>Why it matters</h3><p>The same can be shown for a second popular method, difference in differences. If one first subtracts each region’s past average, the double is almost as good as the best version of it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There is one region with a new policy and several without. For each date, the method picks the weights that would have fitted best on all earlier dates. The weights are not negative and add up to one.</p>
+<p>The paper compares it with someone who may look at all the data first and then choose one blend for good. The difference in misses is called regret.</p>
+<p>The regret grows only slowly with the number of dates. Divided by the number of dates, it goes to zero. This follows from a theorem of 2007 on learning step by step.</p>
+<p>Only one thing is assumed about the numbers: they stay within fixed limits. To speak of an expected error, one must also assume that every date was equally likely for the policy.</p>
+<p>If some dates were more likely than others, a weaker promise remains. It gets worse the more unequal the chances are.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">extra error of the double, added up over all dates, is at most 16 × number of regions × (logarithm of (square root of the regions × dates) + 1)</p>
+<p style="max-width:66ch;margin-bottom:24px">Regret<sub>T</sub> ≤ 16 · N · ( log(√N · T) + 1 )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>N</td><td>Number of comparison regions</td><td>3 slips</td></tr>
+<tr><td>T</td><td>Number of dates</td><td>1,000 rounds</td></tr>
+<tr><td>Regret<sub>T</sub></td><td>Squared misses of the double minus those of the best fixed blend</td><td>at most 406 in total</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The outcomes are scaled to lie between −1 and 1. We calculated the example. Per date, 406 ÷ 1,000 gives 0.41. What matters is that T is inside a logarithm: ten times as many dates add only little to the total, so the share per date shrinks.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much worse can the double be, per date?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our calculation from the formula, with 3 comparison regions. The biggest possible squared miss is 4.</p>
+<div class="dbar"><span style="flex:0 0 9em">100 dates</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2.95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1,000 dates</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13.7%"></i><span>0.41</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10,000 dates</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1.7%"></i><span>0.05</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: averaged over the possible dates, synthetic control is almost as good as the best fixed blend. This holds for any data within fixed limits.</li>
+<li>If some blend tracks the region well, then the method also does well. If none does, at least it loses little against the best.</li>
+<li>With one change, subtracting past averages, the method can also compete with any weighted form of difference in differences.</li>
+<li>Simple difference in differences with equal weights has no such guarantee, because it does not learn from the data.</li>
+<li>Versions with an extra penalty for extreme weights have guarantees too. They hold for other ways of measuring error as well.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The promise compares methods. It does not say that the error itself is small.</li>
+<li>To read it as an expected error, one needs dates that are random or nearly so. The author calls this restrictive.</li>
+<li>The version that competes with difference in differences has a worse constant.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With the numbers of dates that are usual in practice, the formula is very loose. At 100 dates and 3 regions it allows almost the biggest possible miss.</li>
+<li>The guarantee is about the first period after the policy, not about effects many years later.</li>
+<li>The paper has no data example. We read the main text of the arXiv version of November 2022, not the appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Synthetic control</dt><dd style="margin:0 0 18px">A blend of untreated units that imitates the treated one.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would have happened otherwise.</dd>
+<dt style="font-weight:600">Difference in differences</dt><dd style="margin:0 0 18px">Comparing changes over time in two groups.</dd>
+<dt style="font-weight:600">Weighted average</dt><dd style="margin:0 0 18px">An average in which some values count more.</dd>
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">How much more one loses than the best fixed choice.</dd>
+<dt style="font-weight:600">Follow the leader</dt><dd style="margin:0 0 18px">Always choosing what would have been best so far.</dd>
+<dt style="font-weight:600">Adversary</dt><dd style="margin:0 0 18px">An imagined opponent who picks the worst case.</dd>
+<dt style="font-weight:600">Logarithm</dt><dd style="margin:0 0 18px">A function that grows more and more slowly.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, J. (2023). Synthetic control as online linear regression. Econometrica, 91(2), 465–491. https://doi.org/10.3982/ecta20720</div>
+<div class="cite" data-cite="bib">@article{chen2023synthetic,
+  author  = {Chen, Jiafeng},
+  title   = {Synthetic Control as Online Linear Regression},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {2},
+  pages   = {465--491},
+  year    = {2023},
+  doi     = {10.3982/ecta20720}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta20720" style="overflow-wrap:anywhere">10.3982/ecta20720</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one combine both methods?</p><a href="../TA-0223/"><b>Synthetic Difference-in-Differences</b></a><p style="font-size:17px;margin-top:4px">A blend of regions and of dates. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the whole spread matters?</p><a href="../TA-0370/"><b>Distributional Synthetic Controls</b></a><p style="font-size:17px;margin-top:4px">A double for all incomes, not only for the average. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
