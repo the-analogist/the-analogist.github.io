@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation of Dynamic Discrete Choice Models by Maximum Likelihood and the Simulated Method of Moments | The Analogist</title>
+<meta name="description" content="A model can fit the data very well and still be wrong about what matters. To find out, one can test a method on invented data with a known answer. Here two common methods both pass the usual checks, but only one finds the truth.">
+<meta property="og:title" content="Estimation of Dynamic Discrete Choice Models by Maximum Likelihood and the Simulated Method of Moments | The Analogist">
+<meta property="og:description" content="A model can fit the data very well and still be wrong about what matters. To find out, one can test a method on invented data with a known answer. Here two common methods both pass the usual checks, but only one finds the truth.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Research methods; Education</a>, Compares two ways to estimate a model of school choices, using invented data for which the right answer is known</p><h1>Estimation of Dynamic Discrete Choice Models by Maximum Likelihood and the Simulated Method of Moments</h1><p>Philipp Eisenhauer, James J. Heckman, and Stefano Mosso. <i>International Economic Review</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4610014/" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0902</p></div></section>
+<section class="line1">In one line: a model can fit the data very well and still be wrong about what matters. To find out, one can test a method on invented data with a known answer. Here two common methods both pass the usual checks, but only one finds the truth.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Guess the recipe</h2>
+<p>Adelheid put two bakers to the test. She had made an apple cake and written down the recipe. Then she gave each of them a slice.</p>
+<p>“Tell me what’s in it,” she said.</p>
+<p>Leopold and Valentin tasted, went home and came back the next day with a cake each. The whole kitchen tried them. Both cakes tasted almost exactly like Adelheid’s.</p>
+<p>“Then you’ve both solved it,” said Rosalie.</p>
+<p>“I’m asking for the recipe,” said Adelheid.</p>
+<p>Leopold’s was right to the gram. Valentin had written down twice as much butter as there was in the cake, and other things that made up for it.</p>
+<p>“But it tastes the same,” he said.</p>
+<p>“Today it does. And if I bake it tomorrow with half the butter?”</p>
+<p>He calculated and named a taste. It was wrong.</p>
+<p>Rosalie frowned. “With somebody else’s cake we’d never have noticed.”</p>
+<p>“That’s why you practice on your own,” said Adelheid. “There you know what’s in it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Adelheid’s cake</td><td>Data made by a known model</td></tr>
+<tr><td>The written recipe</td><td>The true numbers behind the data</td></tr>
+<tr><td>The taste of the new cakes</td><td>How well a model fits the data</td></tr>
+<tr><td>Leopold</td><td>Maximum likelihood</td></tr>
+<tr><td>Valentin</td><td>The simulated method of moments, as used here</td></tr>
+<tr><td>Half the butter tomorrow</td><td>A forecast for a new policy</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Valentin could learn to taste better. The authors tried many settings for the second method, and it stayed off. They also say that this need not be so for other models.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Should one finish school, start college, finish it? Such steps build on each other. Models of them have many unknown numbers. The exact way to find these numbers is often too hard to calculate. So many researchers use a detour: they let the computer play through invented lives until the averages look like the real ones.</p>
+<h3>What they did</h3><p>The authors choose a school model simple enough for both ways. They fit it to 1,418 white American men and then let it create 5,000 invented lives. For these the truth is known. Now both methods must find it.</p>
+<h3>What they found</h3><p>Both copy average earnings and school paths very well. But only the exact method also finds the net gain from schooling. The detour puts the gain from finishing high school at 138 percent, while the truth is 66. It also expects too many late starters to finish college if tuition is halved.</p>
+<h3>Why it matters</h3><p>The lesson is that a good fit is not enough. The authors propose a simple test: create data from your own result and see whether your method finds it again.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has young people who look ahead, know their own abilities and compare later earnings with costs. Costs include effort and dislike as well as money.</p>
+<p>The detour matches 440 averages and other summary numbers to find 138 unknown values.</p>
+<p>The key assumption for the contest is that both methods use the correct model. This is true here by design, because the model itself made the data.</p>
+<p>The authors try more and other summary numbers, more simulations, other weights and a better search program. The errors remain.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">misfit = sum over all summary numbers of ((seen − simulated) ÷ usual chance variation)²</p>
+<p style="max-width:66ch;margin-bottom:24px">Λ(ψ) = Σ<sub>i</sub> ((f<sub>i</sub> − f̂<sub>i</sub>(ψ)) / σ̂<sub>i</sub>)²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ψ</td><td>The unknown numbers in the model</td><td>The recipe</td></tr>
+<tr><td>f<sub>i</sub></td><td>A summary number from the data</td><td>One note in the taste of the cake</td></tr>
+<tr><td>f̂<sub>i</sub>(ψ)</td><td>The same number from simulated lives</td><td>The same note in the new cake</td></tr>
+<tr><td>σ̂<sub>i</sub></td><td>How much it varies by chance</td><td>How finely one can taste it</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The detour looks for the ψ with the smallest misfit. Here is the surprise: at the true numbers the misfit is 434. At the wrong ones the method finds, it is 383. By this measure the wrong recipe tastes even slightly better than the right one.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Net gain from finishing high school</h2>
+<p style="max-width:66ch;margin-bottom:18px">Median gain in percent, in invented data with a known answer</p>
+<div class="dbar"><span style="flex:0 0 9em">Truth</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>66%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Exact method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>62%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simulation method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>138%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: both methods fit the data well, but only maximum likelihood finds the true net gains from schooling.</li>
+<li>The simulation method is off by a factor of about two or more. For finishing high school it says 138 percent instead of 66.</li>
+<li>If costs are left out, both methods come close to the truth. So the trouble lies in the costs that people face.</li>
+<li>If tuition is halved, about a quarter of those who then start college late would finish. The simulation method expects about half.</li>
+<li>More summary numbers hardly help. Leaving out those on how choices follow each other makes things worse.</li>
+<li>In the real data, finishing college after an early start brings a median net gain of 50 percent. After a late start it is 10 percent.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results depend strongly on this model. The authors do not want to discredit the simulation method.</li>
+<li>Their proposed test cannot prove that a method works on real data. It can only give a warning.</li>
+<li>They call it unsatisfactory that costs one cannot see explain so much in such models.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The contest uses one invented data set and not hundreds. Part of the error could be chance.</li>
+<li>The model covers only white men in the United States born around 1960. Its gains from schooling should not be carried over to others.</li>
+<li>We read the free author manuscript, without the web appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Structural model</dt><dd style="margin:0 0 18px">A model that writes down how people decide, so that one can try out new policies in it.</dd>
+<dt style="font-weight:600">Dynamic discrete choice</dt><dd style="margin:0 0 18px">Choosing step by step between a few options while looking ahead.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the numbers that make the seen data most likely.</dd>
+<dt style="font-weight:600">Simulated method of moments</dt><dd style="margin:0 0 18px">Choosing the numbers with which simulated averages match the real ones.</dd>
+<dt style="font-weight:600">Net return</dt><dd style="margin:0 0 18px">The gain after all costs, including effort.</dd>
+<dt style="font-weight:600">Psychic cost</dt><dd style="margin:0 0 18px">What learning costs in effort or dislike, put in money.</dd>
+<dt style="font-weight:600">Option value</dt><dd style="margin:0 0 18px">What a step is worth because it opens the door to the next one.</dd>
+<dt style="font-weight:600">Synthetic data</dt><dd style="margin:0 0 18px">Data made by a computer from a known model.</dd>
+<dt style="font-weight:600">Model fit</dt><dd style="margin:0 0 18px">How closely a model copies the data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Eisenhauer, P., Heckman, J. J., & Mosso, S. (2015). Estimation of dynamic discrete choice models by maximum likelihood and the simulated method of moments. International Economic Review, 56(2), 331–357. https://doi.org/10.1111/iere.12107</div>
+<div class="cite" data-cite="bib">@article{eisenhauer2015estimation,
+  author  = {Eisenhauer, Philipp and Heckman, James J. and Mosso, Stefano},
+  title   = {Estimation of Dynamic Discrete Choice Models by Maximum Likelihood and the Simulated Method of Moments},
+  journal = {International Economic Review},
+  year    = {2015},
+  volume  = {56},
+  number  = {2},
+  pages   = {331--357},
+  doi     = {10.1111/iere.12107}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12107" style="overflow-wrap:anywhere">10.1111/iere.12107</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains from going to college?</p><a href="../TA-0173/"><b>Estimating Marginal Returns to Education</b></a><p style="font-size:17px;margin-top:4px">It measures how much the gain differs between people. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much hangs on numbers set by hand?</p><a href="../TA-0791/"><b>Sensitivity to Calibrated Parameters</b></a><p style="font-size:17px;margin-top:4px">Another check for large models. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

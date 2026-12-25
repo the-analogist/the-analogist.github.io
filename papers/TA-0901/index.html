@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Interactions in Large Networks | The Analogist</title>
+<meta name="description" content="Friends influence us, their friends influence them, and so on. Must one then know a whole network to understand one person? This paper says no. Influence fades with every step, so a small circle around each person is enough.">
+<meta property="og:title" content="Social Interactions in Large Networks | The Analogist">
+<meta property="og:description" content="Friends influence us, their friends influence them, and so on. Must one then know a whole network to understand one person? This paper says no. Influence fades with every step, so a small circle around each person is enough.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Networks; Econometrics</a>, A model and a way to measure how friends influence each other in one large network, with data on US high schools</p><h1>Social Interactions in Large Networks: A Game Theoretic Approach</h1><p>Haiqing Xu. <i>International Economic Review</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1610.08903" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0901</p></div></section>
+<section class="line1">In one line: friends influence us, their friends influence them, and so on. Must one then know a whole network to understand one person? This paper says no. Influence fades with every step, so a small circle around each person is enough.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who is coming to the barn dance?</h2>
+<p>Dietlinde had to order the chairs for the barn dance, and nobody had said clearly whether they were coming.</p>
+<p>“I will if the others do,” everyone told her.</p>
+<p>“Then I have to ask the whole valley at once,” she sighed. “Thea depends on Gernot, Gernot on Edda, and Edda on somebody else again.”</p>
+<p>Eckbert took the pencil from her hand. “Start with Thea. What’s she like?”</p>
+<p>“She loves dancing.”</p>
+<p>“That’s most of it already. Now her friends. Do they like dancing?”</p>
+<p>“Gernot does. Edda doesn’t.”</p>
+<p>“Good. And their friends?”</p>
+<p>Dietlinde thought about it and changed her guess for Thea a tiny bit. When she wanted to go on to the friends of those friends, the number did not move any more.</p>
+<p>“And the baker at the other end of the valley?” she asked.</p>
+<p>“He may matter to Thea in theory,” said Eckbert. “But not enough for one chair.”</p>
+<p>So they went from name to name, each time with only a small circle. By evening they had a number.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The valley</td><td>A large network of friends</td></tr>
+<tr><td>“I will if the others do”</td><td>Influence between friends</td></tr>
+<tr><td>Thea loves dancing</td><td>A person’s own traits</td></tr>
+<tr><td>Friends, then friends of friends</td><td>Steps in the network</td></tr>
+<tr><td>The number did not move any more</td><td>Influence fades with distance</td></tr>
+<tr><td>A small circle for each name</td><td>The paper’s way to calculate</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Dietlinde guesses the future. The author looks back at choices already made and works out how strong the influence was. For that, influence must not be too strong, or the circle would never be large enough.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Whether a young person goes to college also depends on friends. Those friends have friends too, so in the end everyone in a school hangs together. This makes it hard to calculate how strong the influence is. A school with hundreds of students is like one huge game.</p>
+<h3>What they did</h3><p>The author builds a model in which each person is swayed only by direct friends and does not know exactly what they will do. If the influence is not too strong, the game has one outcome. And the effect of others fades quickly with distance in the network. So for each student one can solve a small game with the nearest people only.</p>
+<h3>What they found</h3><p>The method is tried on 831 students from three US high schools in 1994–95. Friends do matter. If all friends’ chances of going to college rise from 0 to 50 percent, a typical student’s own chance rises by about 12 points. Good grades matter much more clearly.</p>
+<h3>Why it matters</h3><p>So one large network can be enough to measure influence between friends. Researchers do not need many separate small groups.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Students choose at the same time. Each knows everybody’s traits and friendships but not their private wishes.</p>
+<p>For each student the author cuts out a small circle, solves the game there and uses the result to estimate all effects at once.</p>
+<p>The key assumption is that influence between friends stays below a limit. In support, the estimated strength is 0.64, well under the limit of 2, and other studies find similar values.</p>
+<p>In invented networks of 500 to 2,000 people the method finds the true strength. In the school data nothing more changes after two steps.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error from looking only h steps far ≤ 2 × (strength of influence)<sup>h + 1</sup></p>
+<p style="max-width:66ch;margin-bottom:24px">ξ<sub>h</sub> = 2 λ<sup>h+1</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>h</td><td>How many steps around a person are counted</td><td>Friends, friends of friends, and so on</td></tr>
+<tr><td>λ</td><td>Upper limit for the influence of friends, below 1</td><td>How much “the others” count for Thea</td></tr>
+<tr><td>ξ<sub>h</sub></td><td>Largest possible error</td><td>How wrong Dietlinde’s guess can still be</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is λ. Because it is below 1, every further step shrinks the error by the same factor. With λ = 0.5, for example, three steps leave at most 2 × 0.5<sup>4</sup> = 0.125. This example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do friends change a student’s chance of college?</h2>
+<p style="max-width:66ch;margin-bottom:18px">A typical student’s chance of going to college, by the chance of all their friends</p>
+<div class="dbar"><span style="flex:0 0 9em">Friends at 0%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>37.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Friends at 10%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:79%"></i><span>39.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Friends at 50%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>49.8%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a small circle around each person is enough to measure influence in a large network, because influence fades with distance.</li>
+<li>In the three schools, friends’ plans for college have a clear positive effect. Chance alone would rarely produce it.</li>
+<li>If all friends’ chances rise from 0 to 10 percent, a typical student’s chance rises by about 1.5 points.</li>
+<li>If they rise from 0 to 50 percent, it rises by about 12 points.</li>
+<li>Grades and family income also go along with more college.</li>
+<li>A calculation that leaves out friends gives somewhat different results for the other traits.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Friends are often similar in ways the data do not show. The method cannot separate this from influence.</li>
+<li>The number of friends per person must stay limited. In a world where everyone is a few steps from everyone, the method would need changes.</li>
+<li>Much information on parents’ education is missing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>So the 12 points may contain some likeness between friends as well as influence.</li>
+<li>The data come from three schools in the 1990s. Students could name only their best friends.</li>
+<li>We read the arXiv version of October 2016 but did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Peer effect</dt><dd style="margin:0 0 18px">The influence of friends or classmates on what a person does.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">People and the links between them.</dd>
+<dt style="font-weight:600">Bayesian Nash equilibrium</dt><dd style="margin:0 0 18px">Everyone does what is best given their guess about the others.</dd>
+<dt style="font-weight:600">Private information</dt><dd style="margin:0 0 18px">Something only the person knows.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the values that make the seen data most likely.</dd>
+<dt style="font-weight:600">Decaying dependence</dt><dd style="margin:0 0 18px">Two people’s choices have less to do with each other the farther apart they are.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">The habit of making friends with people like oneself.</dd>
+<dt style="font-weight:600">Percentage point</dt><dd style="margin:0 0 18px">The plain difference between two percentages.</dd>
+<dt style="font-weight:600">Monte Carlo experiment</dt><dd style="margin:0 0 18px">A trial of a method on many invented data sets.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Xu, H. (2018). Social interactions in large networks: A game theoretic approach. International Economic Review, 59(1), 257–284. https://doi.org/10.1111/iere.12269</div>
+<div class="cite" data-cite="bib">@article{xu2018social,
+  author  = {Xu, Haiqing},
+  title   = {Social Interactions in Large Networks: A Game Theoretic Approach},
+  journal = {International Economic Review},
+  year    = {2018},
+  volume  = {59},
+  number  = {1},
+  pages   = {257--284},
+  doi     = {10.1111/iere.12269}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12269" style="overflow-wrap:anywhere">10.1111/iere.12269</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Influence, or just similar friends?</p><a href="../TA-0796/"><b>Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach</b></a><p style="font-size:17px;margin-top:4px">It tackles the likeness that this paper leaves open. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do classmates make students work less?</p><a href="../TA-0058/"><b>How Does Peer Pressure Affect Educational Investments?</b></a><p style="font-size:17px;margin-top:4px">An experiment on pressure from others in school. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boosting | The Analogist</title>
+<meta name="description" content="To see a recession, one must first know the trend. The usual tool for this often leaves part of the trend behind in the ups and downs. The authors’ remedy is simple: run the leftovers through the tool again, and stop when there is no trend left in them.">
+<meta property="og:title" content="Boosting | The Analogist">
+<meta property="og:description" content="To see a recession, one must first know the trend. The usual tool for this often leaves part of the trend behind in the ups and downs. The authors’ remedy is simple: run the leftovers through the tool again, and stop when there is no trend left in them.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Improves a common tool for splitting economic data into a trend and its ups and downs, with proofs, tests on invented data and three real examples</p><h1>Boosting: Why You Can Use the HP Filter</h1><p>Peter C. B. Phillips and Zhentao Shi. <i>International Economic Review</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1905.00175" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0897</p></div></section>
+<section class="line1">In one line: to see a recession, one must first know the trend. The usual tool for this often leaves part of the trend behind in the ups and downs. The authors’ remedy is simple: run the leftovers through the tool again, and stop when there is no trend left in them.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Skimming the broth</h2>
+<p>On Sunday Kunigunde cooked beef broth for the village fair. When it was done, she took the ladle and skimmed off the fat. One round, just as it said in her grandmother’s recipe.</p>
+<p>“Finished,” she said.</p>
+<p>Gernot held a strip of paper on the broth. It came up shiny. “There’s still fat in there.”</p>
+<p>“Grandma always went round once.”</p>
+<p>“Grandma had a small pot,” said Gernot. “Yours holds forty liters.”</p>
+<p>“Then I need another ladle?”</p>
+<p>“No, the ladle’s fine. Just go round again.”</p>
+<p>She went round a second time. The paper still shone a little. After the fourth time it came up dull. Kunigunde wanted to go on, but Gernot held her arm.</p>
+<p>“Stop. From now on you’re only fishing out good broth.”</p>
+<p>She tasted. For the first time one could tell the salt from the fat. “And how will I know next year how often?”</p>
+<p>Gernot gave her the rest of the paper strips. “Ask the pot,” he said. “Don’t ask the recipe.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The pot of broth</td><td>A series of economic data, such as output</td></tr>
+<tr><td>The fat</td><td>The long-run trend</td></tr>
+<tr><td>The clear broth</td><td>The ups and downs around the trend</td></tr>
+<tr><td>One round, as in the recipe</td><td>The usual tool with its fixed setting</td></tr>
+<tr><td>Another round with the same ladle</td><td>Running the leftovers through the tool again</td></tr>
+<tr><td>The paper strip</td><td>A test for remains of the trend</td></tr>
+<tr><td>Fishing out good broth</td><td>Taking too much for trend</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With broth one can see and taste what is fat. In economic data nobody ever sees the true trend. That is why the authors also use invented data, where they know it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Output, prices and jobs grow over the long run and swing in the short run. To study the swings, one must take out the growth. Many central banks and researchers use the so-called HP filter for this. It has a dial for smoothness, and almost everyone sets it to the same number. Critics say that the result can be misleading.</p>
+<h3>What they did</h3><p>The authors keep the filter and its dial but use it several times. After each round they check the leftovers. If a trend is still in there, the leftovers go through again. In machine learning this trick is called boosting. Two rules say when to stop.</p>
+<h3>What they found</h3><p>With enough data, the repeated filter finds many kinds of trend: straight ones, curved ones, wandering ones and even ones with sudden breaks. In all six main tests on invented data it came closest to the truth with one of the two rules. On real data it mostly confirms earlier findings. For Ireland it does not: there the usual filter had left a long upswing in the short-run data.</p>
+<h3>Why it matters</h3><p>So a tool that many wanted to throw away can be saved with little effort.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors prove what happens as the data get longer and the number of rounds grows slowly with them.</p>
+<p>One stopping rule uses a test for a wandering trend. The other weighs how well the trend fits against how flexible it has become.</p>
+<p>The key assumption is that the data consist of a trend of the kinds studied plus swings that fade. In support, these kinds cover most trends in use today, and the authors test mixtures of them.</p>
+<p>They check that the result hardly changes if the dial is set to a quarter or four times the usual number.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">trend after m rounds = data − what is left after filtering the leftovers m times</p>
+<p style="max-width:66ch;margin-bottom:24px">f<sup>(m)</sup> = x − (I − S)<sup>m</sup> x</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>The data</td><td>The full pot</td></tr>
+<tr><td>S</td><td>The filter: it takes out a smooth trend</td><td>One round with the ladle</td></tr>
+<tr><td>I − S</td><td>What is left after one round</td><td>The broth after skimming once</td></tr>
+<tr><td>m</td><td>Number of rounds</td><td>How often Kunigunde goes round</td></tr>
+<tr><td>f<sup>(m)</sup></td><td>The trend after m rounds</td><td>All the fat in the bowl</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is m. With m = 1 this is the usual filter. With every round a little more trend moves out of the leftovers. If m gets too large, short swings end up in the trend too.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is each method?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average squared error on invented data with a wandering, wavy trend. Smaller is better</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual filter</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2.62</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Repeated filter</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>0.99</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Rival method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>1.15</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: running the usual filter several times recovers trends that a single run misses, without touching the usual setting.</li>
+<li>The rule that weighs fit against flexibility works best. In the tests it stops after 3 to 10 rounds on average.</li>
+<li>The rule based on a test often stops too early, but it still does better than a single run.</li>
+<li>In data for 20 rich countries, more output goes with less unemployment. The repeated filter confirms this for most of them.</li>
+<li>For Ireland the link looks strong with the usual filter. With the repeated one it explains 43 instead of 71 percent of the ups and downs in unemployment.</li>
+<li>For US industry since 1919 the repeated filter takes seven rounds. It shows the slump of 2008 partly as a lasting loss.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The filter looks at data before and after each point. So it is not made for forecasting.</li>
+<li>Right at a sudden break the trend is not exact. It finds the place of the break but smooths the step itself.</li>
+<li>Very small breaks that shrink as the data grow are left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper replies to a well-known critic of the filter. That dispute goes on, and we report only this side of it.</li>
+<li>What counts as trend and what as swing remains a choice. Another stopping rule gives another answer.</li>
+<li>We read the arXiv version from late 2020 but did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Trend</dt><dd style="margin:0 0 18px">The slow movement of a series over many years.</dd>
+<dt style="font-weight:600">Business cycle</dt><dd style="margin:0 0 18px">The ups and downs of the economy around the trend.</dd>
+<dt style="font-weight:600">HP filter</dt><dd style="margin:0 0 18px">A tool by Hodrick and Prescott that draws a smooth trend through data.</dd>
+<dt style="font-weight:600">Tuning parameter</dt><dd style="margin:0 0 18px">A dial that must be set before a method runs.</dd>
+<dt style="font-weight:600">Boosting</dt><dd style="margin:0 0 18px">Using a weak method again and again on what it has left over.</dd>
+<dt style="font-weight:600">Random walk</dt><dd style="margin:0 0 18px">A series that wanders: each step starts where the last one ended.</dd>
+<dt style="font-weight:600">Structural break</dt><dd style="margin:0 0 18px">A sudden lasting change in a trend.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Taking chance swings for a pattern.</dd>
+<dt style="font-weight:600">Okun’s law</dt><dd style="margin:0 0 18px">The observation that unemployment falls when output is above its trend.</dd>
+<dt style="font-weight:600">Consistent</dt><dd style="margin:0 0 18px">With ever more data, the method gets as close to the truth as one likes.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Phillips, P. C. B., & Shi, Z. (2021). Boosting: Why you can use the HP filter. International Economic Review, 62(2), 521–570. https://doi.org/10.1111/iere.12495</div>
+<div class="cite" data-cite="bib">@article{phillips2021boosting,
+  author  = {Phillips, Peter C. B. and Shi, Zhentao},
+  title   = {Boosting: Why You Can Use the {HP} Filter},
+  journal = {International Economic Review},
+  year    = {2021},
+  volume  = {62},
+  number  = {2},
+  pages   = {521--570},
+  doi     = {10.1111/iere.12495}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12495" style="overflow-wrap:anywhere">10.1111/iere.12495</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does a central bank explain inflation?</p><a href="../TA-0744/"><b>A Model of the Fed’s View on Inflation</b></a><p style="font-size:17px;margin-top:4px">It also splits data into a trend and swings. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when many series wander together?</p><a href="../TA-0802/"><b>Asymptotics of Cointegration Tests for High-Dimensional VAR(k)</b></a><p style="font-size:17px;margin-top:4px">Another tool for data that never settle down. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

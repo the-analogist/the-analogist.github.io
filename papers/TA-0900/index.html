@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural Interventions in Networks | The Analogist</title>
+<meta name="description" content="In a network everyone carries everyone else along. If you want to calm it, taking out the two most important people may be the wrong choice. What counts is how much the two overlap. The paper gives a simple formula for such questions.">
+<meta property="og:title" content="Structural Interventions in Networks | The Analogist">
+<meta property="og:description" content="In a network everyone carries everyone else along. If you want to calm it, taking out the two most important people may be the wrong choice. What counts is how much the two overlap. The paper gives a simple formula for such questions.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Networks; Game theory</a>, A model of people who spur each other on, with formulas for what happens when links or people are added or removed</p><h1>Structural Interventions in Networks</h1><p>Yang Sun, Wei Zhao, and Junjie Zhou. <i>International Economic Review</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2101.12420" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0900</p></div></section>
+<section class="line1">In one line: in a network everyone carries everyone else along. If you want to calm it, taking out the two most important people may be the wrong choice. What counts is how much the two overlap. The paper gives a simple formula for such questions.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Quiet about the wedding</h2>
+<p>The wedding was meant to be a surprise, but the telephone chain in the valley was already humming. Kunigunde drew all the names on a sheet of paper, with a line for every pair that called each other.</p>
+<p>“We can ask two people to keep quiet,” she said. “No more, or it’ll look odd.”</p>
+<p>“Then Gundula and Siegbert,” said Hartwig. “If I could have only one, I’d take either of those.”</p>
+<p>Kunigunde ran her finger along the lines. “Everything that goes through Siegbert has mostly been past Gundula already. If she keeps quiet, he has little left to tell.”</p>
+<p>“So who else?”</p>
+<p>“One from up here and one from down there. Neither is as important as Gundula. But together they cover more.”</p>
+<p>“You’d have to draw the whole sheet again to be sure.”</p>
+<p>“No need. I leave the lines as they are and pretend the two have lost all wish to talk. It comes to the same thing.”</p>
+<p>Hartwig counted, and then he counted again. The chain with the unlikely pair was quieter.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The names and lines</td><td>A network of people</td></tr>
+<tr><td>How much each one talks</td><td>Each person’s effort</td></tr>
+<tr><td>Talk that sets off more talk</td><td>People spur each other on</td></tr>
+<tr><td>Asking two people to keep quiet</td><td>Removing a group from the network</td></tr>
+<tr><td>Everything has been past Gundula</td><td>Overlap between two important people</td></tr>
+<tr><td>Pretending they have lost the wish to talk</td><td>The paper’s trick: change the person, not the lines</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the valley only news travels. In the model people choose how much to do, because it pays more when their friends do a lot. The authors’ own example is crime: whom should the police look for first?</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People influence each other: students, workers, firms, also young offenders. Those in charge can change the people, for example with rewards. Or they can change the network itself by making links, cutting them or taking someone out. The second is hard to calculate, because every change ripples through the whole network.</p>
+<h3>What they did</h3><p>The authors find a shortcut. Every change to the network has the same effect as a certain change to the few people directly involved, with all links left as they are. That second kind of change is easy to work out.</p>
+<h3>What they found</h3><p>They use it for two questions. Which group must go to calm the network most? Take people who are important but have little to do with each other. And which two people should link two separate groups? It need not be the most active ones.</p>
+<h3>Why it matters</h3><p>This helps when there is money or staff for a few steps only. A ranking of single people can mislead, because the best pair may contain none of the best single people.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a well-known model. Each person’s effort equals a measure of how central they are in the network.</p>
+<p>The authors prove their shortcut and derive formulas for removing groups and adding links.</p>
+<p>The key assumption is that influence is not too strong, so that ripples die out. This is the standard condition in such models and gives one clear outcome.</p>
+<p>Small worked examples show the results. The authors also explain how the shortcut carries over to related models.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">calming effect of removing one person = (how central the person is)² ÷ (how much returns to the person)</p>
+<p style="max-width:66ch;margin-bottom:24px">d<sub>i</sub> = b<sub>i</sub><sup>2</sup> / m<sub>ii</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>d<sub>i</sub></td><td>How much all efforts together fall if i leaves</td><td>How much quieter the valley gets</td></tr>
+<tr><td>b<sub>i</sub></td><td>How central person i is, counting all paths</td><td>How much talk passes through Gundula</td></tr>
+<tr><td>m<sub>ii</sub></td><td>Paths that start at i and come back to i</td><td>Talk that comes back to its source</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the version for one person. In the paper’s first example b is 2.5 for everybody. Person 1 has m = 1.169, so d = 6.25 / 1.169 = 5.35. For groups the formula also contains the paths between the members. The more there are, the smaller the effect.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which pair calms the network most?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Fall in total effort when two of ten people leave. Total before: 25</p>
+<div class="dbar"><span style="flex:0 0 9em">Two direct neighbors (3, 4)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>7.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The two best single people (1, 6)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>8.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The best pair (2, 7)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>10.3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: any change to a network acts like a change to the people directly involved, with the network left alone.</li>
+<li>The two people who matter most one by one need not be the best pair. In the example they lower total effort by 8.8 of 25, the best pair by 10.3.</li>
+<li>Groups whose members have many paths to each other have less effect, if all else is equal.</li>
+<li>A new link raises total effort. If a link is moved, total effort surely rises when the new pair is more central than the old one.</li>
+<li>The best person to build a bridge to another group need not be the most active one. The choice also depends on the partner on the other side.</li>
+<li>With one new link it can be best to stay inside a group, and with two it can be best to join the groups. Going step by step then leads to the wrong plan.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper does not include what it costs to make or cut links.</li>
+<li>In real life people may look for new friends when links change. The model leaves this out.</li>
+<li>It looks at total effort and not at who gains and who loses.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There are no real data. The networks in the examples have a dozen people or fewer.</li>
+<li>To use the formula, one must know who influences whom, and how strongly. That is hard to find out.</li>
+<li>We read the arXiv version of February 2021. The journal version may differ in details.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">People and the links between them.</dd>
+<dt style="font-weight:600">Centrality</dt><dd style="margin:0 0 18px">A number for how important someone is in a network.</dd>
+<dt style="font-weight:600">Structural intervention</dt><dd style="margin:0 0 18px">A change to the links or members of a network.</dd>
+<dt style="font-weight:600">Characteristic intervention</dt><dd style="margin:0 0 18px">A change to what drives single people, such as a reward.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">If others do more, it pays for me to do more too.</dd>
+<dt style="font-weight:600">Key player</dt><dd style="margin:0 0 18px">The person whose removal calms the network most.</dd>
+<dt style="font-weight:600">Key group</dt><dd style="margin:0 0 18px">The set of people whose joint removal has the most effect.</dd>
+<dt style="font-weight:600">Bridge</dt><dd style="margin:0 0 18px">A link between two groups that had none.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody wants to change what they do.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Sun, Y., Zhao, W., & Zhou, J. (2023). Structural interventions in networks. International Economic Review, 64(4), 1533–1563. https://doi.org/10.1111/iere.12639</div>
+<div class="cite" data-cite="bib">@article{sun2023structural,
+  author  = {Sun, Yang and Zhao, Wei and Zhou, Junjie},
+  title   = {Structural Interventions in Networks},
+  journal = {International Economic Review},
+  year    = {2023},
+  volume  = {64},
+  number  = {4},
+  pages   = {1533--1563},
+  doi     = {10.1111/iere.12639}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1111/iere.12639" style="overflow-wrap:anywhere">10.1111/iere.12639</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should you encourage in a network?</p><a href="../TA-0304/"><b>Targeting Interventions in Networks</b></a><p style="font-size:17px;margin-top:4px">The same kind of model, but with rewards for people. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How open should firms be with ideas?</p><a href="../TA-0545/"><b>Innovation and Strategic Network Formation</b></a><p style="font-size:17px;margin-top:4px">Here the network grows by itself. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
