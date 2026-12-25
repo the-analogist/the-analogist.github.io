@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for Extremal Conditional Quantile Models, with an Application to Market and Birthweight Risks | The Analogist</title>
+<meta name="description" content="When we study the most extreme few percent of cases, the usual margins of error are often far too narrow, and there is a practical way to get honest ones.">
+<meta property="og:title" content="Inference for Extremal Conditional Quantile Models, with an Application to Market and Birthweight Risks | The Analogist">
+<meta property="og:description" content="When we study the most extreme few percent of cases, the usual margins of error are often far too narrow, and there is a practical way to get honest ones.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, New method for rare events, tried on a stock and on very low birthweights</p><h1>Inference for Extremal Conditional Quantile Models, with an Application to Market and Birthweight Risks</h1><p>Victor Chernozhukov and Iván Fernández-Val. <i>Review of Economic Studies</i>, 2011.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdq020" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0514</p></div></section>
+<section class="line1">In one line: when we study the most extreme few percent of cases, the usual margins of error are often far too narrow, and there is a practical way to get honest ones.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The slowest rides to the airport</h2>
+<p>Marta drove people to the airport and wrote down every ride. After two hundred rides she made a card for the dashboard: “Usual time: forty minutes.”</p>
+<p>“I don’t care about usual,” said Mr. Osei, who had once missed a plane. “How long do I need so that I’m late only one time in fifty?”</p>
+<p>She looked it up. Four rides out of two hundred had been slower than seventy minutes. “Seventy,” she said. “Give or take two.”</p>
+<p>“Give or take two? How do you know?”</p>
+<p>“That’s how it is for the forty. I’ve got two hundred rides.”</p>
+<p>“For the forty you have two hundred,” said Mr. Osei. “For the seventy you have four.”</p>
+<p>Marta was quiet until the next traffic light. The four rides were seventy-one, seventy-four, ninety and a hundred and thirty.</p>
+<p>“They’re not spread evenly,” she said. “It can’t be much less than seventy. But it could be a great deal more.”</p>
+<p>“And on rainy days?”</p>
+<p>She had one slow ride in the rain. One. She took out her pencil and changed the card. It no longer said two.</p>
+<p>They left twenty minutes earlier than planned.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The usual forty minutes</td><td>A central value, with much data around it</td></tr>
+<tr><td>Late one time in fifty</td><td>An extreme quantile, here the slowest 2%</td></tr>
+<tr><td>Four rides out of two hundred</td><td>The few cases that carry information about the extreme</td></tr>
+<tr><td>“Give or take two”</td><td>A margin of error from the usual bell curve</td></tr>
+<tr><td>Rainy days</td><td>Conditions that split the few extreme cases even further</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Marta sees her four rides. The real method also learns the shape of the tail by repeating the estimate in many smaller samples. The numbers in the story are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Banks want to know how much a stock could fall on its worst days. Doctors worry about babies born much too small. Both care about the extreme end of a distribution. Quantile regression can study it, but the usual margins of error rest on the bell curve, which needs plenty of data near the point of interest.</p>
+<h3>What they did</h3><p>Victor Chernozhukov and Iván Fernández-Val use the theory of extreme values. They divide the estimate by a scale taken from the data themselves. Then they find the likely size of the error from many small subsamples.</p>
+<h3>What they found</h3><p>They prove that this gives correct margins in large samples. In simulations, the new intervals covered the truth close to the promised 90% of the time, while the usual ones often failed. For a stock’s worst and best 15% of days, the usual intervals were much too narrow.</p>
+<h3>Why it matters</h3><p>A rule of thumb tells readers when to worry. Count the cases beyond the point of interest and divide by the number of factors.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method applies to linear quantile regression with an outcome whose tail falls like a power, a very common shape in economic data.</p>
+<p>A scale that cannot be estimated is replaced by the distance between two extreme quantiles. This is called self-normalizing.</p>
+<p>The estimate is repeated in many subsamples. Each one keeps the same number of extreme cases as the full sample, so the subsample is extreme in the same way.</p>
+<p>The key assumption: very extreme events do not come in clusters, for example one market crash straight after another.</p>
+<p>The first example has 1,000 days of returns of Occidental Petroleum, 1996 to 1998. The second uses United States birth records for June 1997 and studies babies of Black mothers. The authors chose this group because very low birthweights were more common there.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">useful number of extreme cases = share in the tail × sample size ÷ number of factors</p>
+<p style="max-width:66ch;margin-bottom:24px">adjusted order = τ·T/d</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>Share of cases in the tail, for example 0.02</td><td>One time in fifty</td></tr>
+<tr><td>T</td><td>Sample size</td><td>200 rides</td></tr>
+<tr><td>τ·T</td><td>Cases in the tail</td><td>4 slow rides</td></tr>
+<tr><td>d</td><td>Number of factors in the regression</td><td>Rain, hour, day of the week</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If the result is below about 15 to 20, the authors advise the extreme value method. When factors split the sample into groups, about 30 is a safer limit. In our story, 0.02 × 200 = 4.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with self-normalizing and the right subsamples, margins of error for extreme quantiles are correct in large samples. Ordinary bootstrap and subsampling methods fail here.</li>
+<li>The errors at the extremes are lopsided. The method also corrects the middle of the estimate for this.</li>
+<li>For the stock, past market falls seemed to raise the risk of a very bad day. They had no clear effect on a normal day.</li>
+<li>For the smallest babies, no prenatal care went with weights between 0 and 800 grams lower. The usual interval was only half as wide.</li>
+<li>Smoking had a strong negative link with typical birthweights. No clear link appeared at the very lowest weights.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The birthweight results show links, not proven causes. The authors suggest that mothers who smoked or came late for a first visit may have been those who expected a good outcome.</li>
+<li>The simpler alternative, which estimates the scale directly, needs much stronger assumptions.</li>
+<li>Nobody knows the exact point where the usual method becomes safe. The authors suggest using both and comparing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The missing link with smoking at the lowest weights does not mean that smoking in pregnancy is safe. The paper itself finds harm at typical weights.</li>
+<li>The stock example covers one company in three calm to moderate years.</li>
+<li>The paper gives most results as graphs, so we report few exact numbers.</li>
+<li>We worked from the arXiv version of December 2009.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">The value below which a given share of cases lies.</dd>
+<dt style="font-weight:600">Quantile regression</dt><dd style="margin:0 0 18px">A method that shows how factors shift a chosen quantile.</dd>
+<dt style="font-weight:600">Tail</dt><dd style="margin:0 0 18px">The far end of a distribution, where cases are rare.</dd>
+<dt style="font-weight:600">Extreme value theory</dt><dd style="margin:0 0 18px">The mathematics of the largest and smallest values in a sample.</dd>
+<dt style="font-weight:600">Value at risk</dt><dd style="margin:0 0 18px">A loss that is passed only on a small share of days.</dd>
+<dt style="font-weight:600">Subsampling</dt><dd style="margin:0 0 18px">Repeating an estimate in many smaller parts of the data.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range built to contain the truth a given share of the time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., & Fernández-Val, I. (2011). Inference for extremal conditional quantile models, with an application to market and birthweight risks. Review of Economic Studies, 78(2), 559–589. https://doi.org/10.1093/restud/rdq020</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2011inference,
+  author  = {Chernozhukov, Victor and Fern{\'a}ndez-Val, Iv{\'a}n},
+  title   = {Inference for Extremal Conditional Quantile Models, with an Application to Market and Birthweight Risks},
+  journal = {Review of Economic Studies},
+  volume  = {78},
+  number  = {2},
+  pages   = {559--589},
+  year    = {2011},
+  doi     = {10.1093/restud/rdq020}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdq020" style="overflow-wrap:anywhere">10.1093/restud/rdq020</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we keep quantile lines from crossing?</p><a href="../TA-0373/"><b>Quantile and Probability Curves Without Crossing</b></a><p style="font-size:17px;margin-top:4px">It repairs a common problem of the same kind of regression. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we measure a power-shaped tail?</p><a href="../TA-0328/"><b>Determination of Pareto Exponents in Economic Models Driven by Markov Multiplicative Processes</b></a><p style="font-size:17px;margin-top:4px">It studies the number that describes how heavy a tail is. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

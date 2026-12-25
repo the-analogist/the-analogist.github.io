@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference on Directionally Differentiable Functions | The Analogist</title>
+<meta name="description" content="The standard bootstrap, a common way to measure uncertainty, fails when the quantity we study has a kink at the true value, and there is a simple repair.">
+<meta property="og:title" content="Inference on Directionally Differentiable Functions | The Analogist">
+<meta property="og:description" content="The standard bootstrap, a common way to measure uncertainty, fails when the quantity we study has a kink at the true value, and there is a simple repair.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proofs about when a popular statistical tool fails, and how to repair it</p><h1>Inference on Directionally Differentiable Functions</h1><p>Zheng Fang and Andres Santos. <i>Review of Economic Studies</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdy049" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0513</p></div></section>
+<section class="line1">In one line: the standard bootstrap, a common way to measure uncertainty, fails when the quantity we study has a kink at the true value, and there is a simple repair.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The boundary stone</h2>
+<p>Two farms argued about a stone. Did it stand exactly on the line between them, or not?</p>
+<p>Nina, the surveyor, measured once. “Four centimeters off,” she said.</p>
+<p>“There, it’s off,” said one farmer.</p>
+<p>“My tape isn’t perfect,” said Nina. “Let me see how much it wobbles.” She pretended the stone stood four centimeters off, and imagined measuring it again and again. Two centimeters. Six. Five. Three. “Sometimes more, sometimes less. So the four is quite trustworthy.”</p>
+<p>Her old teacher was sitting on the fence. “And if the stone is on the line?” he asked. “Try it.”</p>
+<p>She imagined that. The tape wobbled left: three centimeters off. It wobbled right: three centimeters off. Whatever the tape did, the stone came out off the line.</p>
+<p>“It can’t ever come out less than zero,” said Nina.</p>
+<p>“No. Away from the line, a wobble can help you or hurt you. On the line, it only hurts.”</p>
+<p>“So which do I use?”</p>
+<p>“First ask how far you are from the line, compared with your wobble,” he said. “If you’re close, count both sides as off.”</p>
+<p>She measured her wobble, and then she took back the word “trustworthy”.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Distance from the line</td><td>A quantity with a kink, such as an absolute value</td></tr>
+<tr><td>The imperfect tape</td><td>Sampling error</td></tr>
+<tr><td>Pretending the stone stands at four</td><td>The standard bootstrap, centered on the estimate</td></tr>
+<tr><td>On the line, a wobble only adds</td><td>At the kink, the usual approximation breaks</td></tr>
+<tr><td>First ask how far you are</td><td>The repair: estimate the slope in each direction</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nina’s line has one kink. The paper covers much richer objects, such as whole curves. It also gives an exact rule for when the usual method works, which a story can only hint at.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often draw new samples from their own data to see how uncertain a result is. This is the bootstrap. It works for averages and for smooth functions of them. But many questions involve a maximum, an absolute value or a distance to a set. Those functions have kinks.</p>
+<h3>What they did</h3><p>Zheng Fang and Andres Santos study when the bootstrap can be trusted there. They work with functions that have a slope in every direction, although the slope may differ between directions.</p>
+<h3>What they found</h3><p>They prove a sharp rule for the usual case where estimation errors are bell-shaped. The standard bootstrap works if and only if the function has no kink at the true value. When it fails, a repair exists: estimate the slopes in each direction separately, and apply them to bootstrap draws.</p>
+<h3>Why it matters</h3><p>One check of the function replaces many hard proofs. Several known tests turn out to be examples of the same repair.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is mainly theory. It extends the delta method, a rule that turns the error of an estimate into the error of a function of it.</p>
+<p>The repair needs an estimate of the directional slope. For a maximum of two averages, one first checks whether the two are nearly equal.</p>
+<p>The authors also ask if the repaired test stays reliable when the truth is close to a kink. The answer is yes if a condition on the slopes holds and the first estimate is stable.</p>
+<p>The key assumption: the bootstrap already works for the simple estimate that goes into the function.</p>
+<p>They apply the theory to a new test: does an unknown curve or vector belong to a known convex set? One use is testing whether an effect rises steadily from low to high outcomes. A simulation checks this test.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error of the function ≈ slope in the direction of the error, applied to the error of the estimate</p>
+<p style="max-width:66ch;margin-bottom:24px">√n·(φ(θ̂) − φ(θ)) ≈ φ′<sub>θ</sub>(√n·(θ̂ − θ))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>True value</td><td>Where the stone stands</td></tr>
+<tr><td>θ̂</td><td>Estimate</td><td>What the tape says</td></tr>
+<tr><td>φ</td><td>Function we care about, maybe with a kink</td><td>Distance from the line</td></tr>
+<tr><td>φ′<sub>θ</sub></td><td>Slope of φ at θ, one for each direction</td><td>A wobble helps, hurts, or only hurts</td></tr>
+<tr><td>n</td><td>Sample size</td><td>Number of measurements</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For the distance φ(θ) = |θ|, the slope rule gives plus the error if θ is above zero, minus the error if it is below, and the size of the error if θ = 0. Only the last case has a kink. The estimate θ̂ is almost never exactly zero, so the standard bootstrap misses it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the new test notice a falling curve?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation with 500 observations, test at the 5% level. The claim tested is that the curve rises. Steepness is in the paper’s units.</p>
+<div class="dbar"><span style="flex:0 0 9em">Flat curve (claim true)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>4.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Falling, steepness 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>20.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Falling, steepness 4</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>58.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Falling, steepness 6</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>92.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with bell-shaped errors, the standard bootstrap is right exactly when the function is smooth at the true value.</li>
+<li>A quick warning sign follows. If the result of interest does not have a bell-shaped error in large samples, the standard bootstrap fails.</li>
+<li>The repaired bootstrap works at kinks too, given a good estimate of the slopes.</li>
+<li>Known tests for moment inequalities and for comparing whole distributions are special cases of this repair.</li>
+<li>In the simulation, false alarms at the 5% level never passed 4.9%. With 200 observations, the test was somewhat too careful.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors call their simulation limited in scope.</li>
+<li>One setting of the test is chosen by hand. A larger value makes the test more careful.</li>
+<li>The general slope estimate for convex sets needs heavy computing. Simpler ones are better where they exist.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper uses no real data.</li>
+<li>The sharp rule needs bell-shaped errors in the first estimate. The authors discuss how far this can be relaxed.</li>
+<li>We worked from the December 2015 draft on arXiv. The published version may contain changes. We read the main text, not every proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from the data to see how a result varies.</dd>
+<dt style="font-weight:600">Kink</dt><dd style="margin:0 0 18px">A point where a line changes direction suddenly.</dd>
+<dt style="font-weight:600">Directional derivative</dt><dd style="margin:0 0 18px">The slope of a function when moving in one given direction.</dd>
+<dt style="font-weight:600">Delta method</dt><dd style="margin:0 0 18px">A rule for the error of a function of an estimate.</dd>
+<dt style="font-weight:600">Consistent</dt><dd style="margin:0 0 18px">Getting closer to the truth as the sample grows.</dd>
+<dt style="font-weight:600">Convex set</dt><dd style="margin:0 0 18px">A set with no dents: the straight line between two members stays inside.</dd>
+<dt style="font-weight:600">Local power</dt><dd style="margin:0 0 18px">How well a test finds small departures from a claim.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fang, Z., & Santos, A. (2019). Inference on directionally differentiable functions. Review of Economic Studies, 86(1), 377–412. https://doi.org/10.1093/restud/rdy049</div>
+<div class="cite" data-cite="bib">@article{fang2019inference,
+  author  = {Fang, Zheng and Santos, Andres},
+  title   = {Inference on Directionally Differentiable Functions},
+  journal = {Review of Economic Studies},
+  volume  = {86},
+  number  = {1},
+  pages   = {377--412},
+  year    = {2019},
+  doi     = {10.1093/restud/rdy049}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdy049" style="overflow-wrap:anywhere">10.1093/restud/rdy049</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What should we do with a maximum or a minimum of many estimates?</p><a href="../TA-0378/"><b>Intersection Bounds: Estimation and Inference</b></a><p style="font-size:17px;margin-top:4px">It treats one important kind of kink. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the bootstrap be repaired in other hard cases?</p><a href="../TA-0416/"><b>Bootstrap-Based Inference for Cube Root Asymptotics</b></a><p style="font-size:17px;margin-top:4px">It repairs the bootstrap for slow estimators. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
