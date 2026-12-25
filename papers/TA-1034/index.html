@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving discrete time heterogeneous agent models with aggregate risk and many idiosyncratic states by perturbation | The Analogist</title>
+<meta name="description" content="Models with rich and poor households can have over 100,000 moving parts. This paper works out the calm state in full detail first and then follows only the parts that change most. It borrows the trick from video files. A model that was too big before now runs on a laptop in minutes.">
+<meta property="og:title" content="Solving discrete time heterogeneous agent models with aggregate risk and many idiosyncratic states by perturbation | The Analogist">
+<meta property="og:description" content="Models with rich and poor households can have over 100,000 moving parts. This paper works out the calm state in full detail first and then follows only the parts that change most. It borrows the trick from video files. A model that was too big before now runs on a laptop in minutes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can a laptop follow thousands of kinds of households?</p><h1>Solving discrete time heterogeneous agent models with aggregate risk and many idiosyncratic states by perturbation</h1><p>Christian Bayer; Ralph Luetticke. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/11/01/Solving-discrete-time-heterogeneous-agent-models-with-aggregate-risk-and-many-idiosyncratic-states-by-perturbation" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1034</p></div></section>
+<section class="line1">In one line: models with rich and poor households can have over 100,000 moving parts. This paper works out the calm state in full detail first and then follows only the parts that change most. It borrows the trick from video files. A model that was too big before now runs on a laptop in minutes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The harbor flip book</h2>
+<p>Merle is making a flip book. A small harbor, a storm, two hundred pages.</p>
+<p>She has been at it since breakfast. On every page she draws the houses, the crane, the ropes, each window. By noon she has four pages.</p>
+<p>“You’ll be done at Easter,” says Tammo.</p>
+<p>“It has to look right.”</p>
+<p>“Does the crane move?”</p>
+<p>“No.”</p>
+<p>“The houses?”</p>
+<p>She puts the pencil down.</p>
+<p>Tammo finds a sheet of clear film. “Draw the calm harbor once. Properly, every rope. Then lay film on top and draw only what the storm moves.”</p>
+<p>So Merle draws one perfect harbor. On the films she draws waves, a flag, the boats a finger higher.</p>
+<p>“And the boats?” she asks. “There are forty. Do I draw each one anew?”</p>
+<p>“The water lifts them all. The tallest mast stays the tallest. You know the order already.”</p>
+<p>By evening the book is done. She flips it. The storm rolls in.</p>
+<p>Then she makes ten pages the old way and compares. She has to hold them against the lamp to find a difference.</p>
+<p>“And if the storm sinks a boat?” she asks.</p>
+<p>“Then you’ll need more film,” says Tammo.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The calm harbor, drawn once</td><td>The model at rest, solved in full detail</td></tr>
+<tr><td>A storm</td><td>A shock to the whole economy</td></tr>
+<tr><td>Only what moves, on film</td><td>The few numbers that are allowed to change</td></tr>
+<tr><td>The tallest mast stays the tallest</td><td>The ranking of households by wealth and income stays fixed</td></tr>
+<tr><td>Ten pages the old way</td><td>The check against older methods</td></tr>
+<tr><td>More film</td><td>Letting more numbers change</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle can see what moves. The computer has to guess it from what is large in the calm state, and the authors call this a rule of thumb. The flip book is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists want models in which households differ in savings, income and more. Each extra difference multiplies the number of cases. Soon no computer can keep up.</p>
+<h3>What they did</h3><p>Christian Bayer and Ralph Luetticke first solve the model without shocks to the whole economy, in full detail. Then they shrink it. Of the numbers that describe people’s choices, only the large ones may change after a shock. The ranking of households across assets and income stays as it was.</p>
+<h3>What they found</h3><p>In a classic test model this takes 0.4 seconds, against 92 seconds with the original method. The path of capital differs by 0.03% on average. A bigger model with two kinds of savings falls from 120,000 numbers for the households to 236. It is solved in about 5 minutes, plus 22 for the calm state.</p>
+<h3>Why it matters</h3><p>So economists can study booms and slumps with households that own cash, homes and debts at once. The answer can depend on this detail.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Solve the model at rest, with risk for each household but none for the whole economy.</p>
+<p>Write people’s choices as a sum of simple waves, as in image files. Keep the large waves free and freeze the small ones.</p>
+<p>Split the table of households into single distributions and a ranking that ties them together. Freeze the ranking.</p>
+<p>Treat what is left as small movements around the calm state and solve it with standard tools.</p>
+<p>The key assumption is that what matters at rest also matters after a shock. This isn’t guaranteed.</p>
+<p>The authors test it in two models by comparing with exact prices in each of 1,000 periods. They also free the ranking and keep more waves.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choices today = waves of (values at rest + changes in the few large ones)</p>
+<p style="max-width:66ch;margin-bottom:24px">v<sub>t</sub> = inverse DCT(Θ + θ<sub>t</sub>), θ<sub>t</sub> = 0 for all small terms</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v<sub>t</sub></td><td>What people value or choose in each situation, at time t</td><td>The harbor on page t</td></tr>
+<tr><td>Θ</td><td>The full set of wave sizes at rest</td><td>The one perfect drawing</td></tr>
+<tr><td>θ<sub>t</sub></td><td>Changes in the large waves only</td><td>The lines on the film</td></tr>
+<tr><td>inverse DCT</td><td>The rule that turns wave sizes back into values</td><td>Laying film on paper</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is how many terms may change. In the two-asset model it falls from 240,000 to 1,427.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Seconds to solve the classic model</h2>
+<p style="max-width:66ch;margin-bottom:18px">After the calm state is known; that takes another 7 seconds</p>
+<div class="dbar"><span style="flex:0 0 9em">Original method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>91.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No shrinking</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>1.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">This paper</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: shrinking after the calm state is solved keeps the model exact at rest and makes it small enough for a laptop.</li>
+<li>In the classic model the new method is more than 240 times faster than the original one. With the calm state included, it is 13 times faster.</li>
+<li>The original method is still a little more exact: its average error is 0.005%, against 0.01%.</li>
+<li>With only 10 of 200 waves, the calm state itself would look rough. The reaction to a shock still comes out almost the same.</li>
+<li>If income risk itself jumps, a fixed ranking causes a visible error. Freeing 41 of 2,100 terms nearly removes it.</li>
+<li>In the two-asset model, a jump in income risk lowers spending, investment and output. In the classic model output rises.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Which terms to keep is a rule of thumb. Users should check that their results hold with more terms.</li>
+<li>Large shocks make the result less exact, because the method works with small movements.</li>
+<li>The version that also catches curved reactions is meant as a first proof that it works.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>For the two-asset model the text gives a mean error of 0.05% and a maximum of 0.12%. Table 6 shows 0.033% and 0.092% for capital. The sizes are similar.</li>
+<li>Times are for one laptop of about 2017 and two programming languages.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Heterogeneous agent model</dt><dd style="margin:0 0 18px">A model in which households differ, for example in wealth and income.</dd>
+<dt style="font-weight:600">Stationary equilibrium</dt><dd style="margin:0 0 18px">The state in which the economy as a whole no longer changes.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">Studying small movements around a known state.</dd>
+<dt style="font-weight:600">Aggregate risk</dt><dd style="margin:0 0 18px">Risk that hits the whole economy.</dd>
+<dt style="font-weight:600">Idiosyncratic risk</dt><dd style="margin:0 0 18px">Risk that hits one household, such as losing a job.</dd>
+<dt style="font-weight:600">Copula</dt><dd style="margin:0 0 18px">A description of how rankings go together, for example in wealth and income.</dd>
+<dt style="font-weight:600">Discrete cosine transform</dt><dd style="margin:0 0 18px">A way to write a pattern as a sum of waves, used in image files.</dd>
+<dt style="font-weight:600">Liquid asset</dt><dd style="margin:0 0 18px">Savings that can be spent right away.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bayer, C., &amp; Luetticke, R. (2020). Solving discrete time heterogeneous agent models with aggregate risk and many idiosyncratic states by perturbation. Quantitative Economics, 11(4), 1253–1288. https://doi.org/10.3982/qe1243</div>
+<div class="cite" data-cite="bib">@article{bayer2020solving,
+  author  = {Bayer, Christian and Luetticke, Ralph},
+  title   = {Solving Discrete Time Heterogeneous Agent Models with Aggregate Risk and Many Idiosyncratic States by Perturbation},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {4},
+  pages   = {1253--1288},
+  doi     = {10.3982/qe1243}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1243" style="overflow-wrap:anywhere">10.3982/qe1243</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer learn which facts about wealth matter?</p><a href="../TA-0933/"><b>DeepHAM: A Global Solution Method for Heterogeneous Agent Models with Aggregate Shocks</b></a><p style="font-size:17px;margin-top:4px">Another way to handle many different households. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can such models be compared with real data?</p><a href="../TA-0945/"><b>Full-information estimation of heterogeneous agent models using macro and micro data</b></a><p style="font-size:17px;margin-top:4px">Uses national totals and household surveys together. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

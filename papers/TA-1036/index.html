@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control functions in nonseparable simultaneous equations models | The Analogist</title>
+<meta name="description" content="Hours and income, price and sales: many things push each other. A popular method takes the unexplained part of one and uses it to clean up the other. This paper shows exactly when that is allowed. The condition is strict, and outside simple straight-line models it should be checked.">
+<meta property="og:title" content="Control functions in nonseparable simultaneous equations models | The Analogist">
+<meta property="og:description" content="Hours and income, price and sales: many things push each other. A popular method takes the unexplained part of one and uses it to clean up the other. This paper shows exactly when that is allowed. The condition is strict, and outside simple straight-line models it should be checked.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, When two things push each other, can we still measure one push?</p><h1>Control functions in nonseparable simultaneous equations models</h1><p>Richard Blundell; Rosa L. Matzkin. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/07/01/Control-Functions-in-Nonseparable-Simultaneous-Equations-Models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1036</p></div></section>
+<section class="line1">In one line: hours and income, price and sales: many things push each other. A popular method takes the unexplained part of one and uses it to clean up the other. This paper shows exactly when that is allowed. The condition is strict, and outside simple straight-line models it should be checked.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The fire on the beach</h2>
+<p>On summer evenings the village lights a campfire on the beach. Levke wants to know whether a bigger fire brings more people.</p>
+<p>“Easy,” says Onno. “Big fires, many people. I’ve seen it.”</p>
+<p>“But people bring driftwood. So many people make a big fire too.”</p>
+<p>Onno scratches his neck.</p>
+<p>“The forester helps us,” says Levke. “Some days he drops off logs. He doesn’t care who comes.”</p>
+<p>She works out how big a fire the logs alone would make. Then she writes down how much each fire was bigger or smaller than that. She calls it the extra.</p>
+<p>“Now I take evenings with the same extra. If their fires differ, only the logs can be the reason. Then I count heads.”</p>
+<p>“Neat. And what is the extra?”</p>
+<p>“How sociable people feel, and how much wood the sea brought.”</p>
+<p>“Always mixed in the same way?”</p>
+<p>Levke opens her mouth and closes it again.</p>
+<p>“Say there are lots of logs,” Onno goes on. “Then nobody bothers to carry wood, however sociable they are. On those days your extra is only the sea.”</p>
+<p>“Then the same extra wouldn’t mean the same mood.”</p>
+<p>“No.”</p>
+<p>She looks at her list. “So first I’ve got to find out how they carry wood.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Number of people</td><td>The outcome we want to explain</td></tr>
+<tr><td>Size of the fire</td><td>The cause, which also reacts to the outcome</td></tr>
+<tr><td>The forester’s logs</td><td>An outside push that touches only the cause</td></tr>
+<tr><td>The extra</td><td>The control, the unexplained part of the cause</td></tr>
+<tr><td>Same extra, same mood</td><td>The condition the paper finds</td></tr>
+<tr><td>Logs that stop people carrying wood</td><td>A case where the method fails</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Levke could ask people how they feel. Researchers can’t see such hidden tastes, which is why they need the condition. The beach fire is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If hours of work depend on a partner’s income, and that income depends on hours, simple comparisons mislead. One popular remedy is the control function. It predicts the second thing from an outside push and keeps the unexplained rest. That rest is then held fixed when the first thing is studied.</p>
+<h3>What they did</h3><p>Richard Blundell and Rosa Matzkin ask when this gives the right answer if effects may bend and differ between people. They work with proofs, not data.</p>
+<h3>What they found</h3><p>They find one condition that is both enough and necessary. The first outcome may feed back on the second only through the hidden factor of the first equation. The outside push must not change how the hidden factors mix. Models with straight lines and added errors always pass. Many others don’t.</p>
+<h3>Why it matters</h3><p>Researchers who use the method outside straight-line models now know what to check. If the condition fails, the result can be badly wrong, even with endless data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are two outcomes, two hidden factors and one outside push that enters only the second equation.</p>
+<p>The outside push must be unrelated to both hidden factors.</p>
+<p>Each outcome must rise with its own hidden factor, and the feedback must not explode.</p>
+<p>The authors compare this circle with a one-way model that has no feedback.</p>
+<p>They prove that both give the same data if and only if their condition holds.</p>
+<p>Two examples of a shopper’s choice follow, one that passes and one that fails.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">hidden factor 2 = mix of (what the second outcome and the push show, hidden factor 1)</p>
+<p style="max-width:66ch;margin-bottom:24px">r²(y<sub>1</sub>, y<sub>2</sub>, x) = v( q(y<sub>2</sub>, x), r¹(y<sub>1</sub>, y<sub>2</sub>) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>1</sub>, y<sub>2</sub></td><td>The two outcomes that push each other</td><td>People and fire</td></tr>
+<tr><td>x</td><td>The outside push</td><td>The logs</td></tr>
+<tr><td>r¹, r²</td><td>Rules that recover the hidden factors from what we see</td><td>Working out moods and driftwood</td></tr>
+<tr><td>q</td><td>The control: the unexplained part of y<sub>2</sub></td><td>The extra</td></tr>
+<tr><td>v</td><td>How the two parts mix; x may not appear here on its own</td><td>Always the same mix</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">No single number matters here. The point is where x stands: inside q only. The equation is as in the paper.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the control function method works if and only if the second equation has the property the authors call control function separability.</li>
+<li>In other words, two people with the same unexplained part and the same first hidden factor must also share the second hidden factor.</li>
+<li>Models with straight lines and added errors always have the property.</li>
+<li>It can be checked in three equal ways: from the equations, from their slopes, or from how the outcomes react to the push.</li>
+<li>A small change in the tastes of a shopper is enough to break it.</li>
+<li>The result carries over to yes-or-no outcomes, such as whether someone works, if the hidden wish behind them follows the same rules.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The condition is strong. If it fails, the method can be severely wrong.</li>
+<li>The proofs cover two equations with one hidden factor each.</li>
+<li>Cases in which a yes-or-no event itself changes the other equation are not covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There is no data example and no trial that shows how large the error gets when the condition fails.</li>
+<li>A model’s equations come from the researcher. Data alone may not reveal whether the condition holds.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Simultaneous equations</dt><dd style="margin:0 0 18px">Equations for things that influence each other at the same time.</dd>
+<dt style="font-weight:600">Control function</dt><dd style="margin:0 0 18px">The unexplained part of a cause, used as an extra variable to remove hidden links.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside push that moves the cause but has no direct path to the outcome.</dd>
+<dt style="font-weight:600">Nonseparable model</dt><dd style="margin:0 0 18px">A model in which the hidden factor can change the size of an effect.</dd>
+<dt style="font-weight:600">Triangular model</dt><dd style="margin:0 0 18px">A one-way model: the second thing affects the first, not the other way around.</dd>
+<dt style="font-weight:600">Observationally equivalent</dt><dd style="margin:0 0 18px">Two models that give exactly the same data.</dd>
+<dt style="font-weight:600">Reduced form</dt><dd style="margin:0 0 18px">Outcomes written only in terms of outside and hidden factors.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether perfect data could reveal the answer.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Blundell, R., &amp; Matzkin, R. L. (2014). Control functions in nonseparable simultaneous equations models. Quantitative Economics, 5(2), 271–295. https://doi.org/10.3982/qe281</div>
+<div class="cite" data-cite="bib">@article{blundell2014control,
+  author  = {Blundell, Richard and Matzkin, Rosa L.},
+  title   = {Control Functions in Nonseparable Simultaneous Equations Models},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {2},
+  pages   = {271--295},
+  doi     = {10.3982/qe281}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe281" style="overflow-wrap:anywhere">10.3982/qe281</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can friends’ influence be told apart from likeness?</p><a href="../TA-0796/"><b>Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach</b></a><p style="font-size:17px;margin-top:4px">Uses a control function for people in a network. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the outside pushes are many but weak?</p><a href="../TA-0993/"><b>Instrumental variable estimation with heteroskedasticity and many instruments</b></a><p style="font-size:17px;margin-top:4px">Repairs a common method with uneven noise. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
