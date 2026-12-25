@@ -25,7 +25,7 @@ function home(P,path){
   $("path").innerHTML=path.start.map(s=>[P.find(p=>p.id===s.id),s.note]).filter(s=>s[0]).slice(0,3).map(([p,note],i)=>`<a class="step" href="${href(p)}"><small>Step ${i+1} · ${e(p.level)} · ${p.minutes} minutes</small><b>${e(short(p))}</b><span class="mute">${e(note)}</span></a>`).join("");
 }
 
-const PER_PAGE=50;
+const PER_PAGE=20;
 const journal=p=>p.published_in.replace(/^The /,"");
 const unpublished=p=>/preprint|working paper/i.test(p.published_in);
 const SORTS={

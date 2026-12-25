@@ -10,7 +10,7 @@ Research papers explained in plain language. Static files served by GitHub Pages
 
 A new field or method also needs a line in `data/topics.json`.
 
-The Papers page shows 50 papers at a time, highest TA number first, and builds its filters from each record:
+The Papers page shows 20 papers at a time, highest TA number first, and builds its filters from each record:
 
 - `jel`: a list of JEL codes, such as `["I12", "J13"]`. Leave it out for a paper from a discipline that has no JEL codes.
 - `jel_source`: `"paper"` when the paper, its abstract or its manuscript prints the codes, or `"suggested"` when we chose them. Suggested codes have two characters, such as `"I1"`, and the page marks them as our suggestion.
