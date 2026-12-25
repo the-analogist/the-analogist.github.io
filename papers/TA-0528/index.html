@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning from Neighbours about a Changing State | The Analogist</title>
+<meta name="description" content="When the world keeps changing, asking many people is not enough. If they all know things in the same way, they repeat the same old news. People with different sources let you separate the new from the old.">
+<meta property="og:title" content="Learning from Neighbours about a Changing State | The Analogist">
+<meta property="og:description" content="When the world keeps changing, asking many people is not enough. If they all know things in the same way, they repeat the same old news. People with different sources let you separate the new from the old.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, A mathematical model of people who learn from each other in a network, with computer calculations</p><h1>Learning from Neighbours about a Changing State</h1><p>Krishna Dasaratha, Benjamin Golub and Nir Hak. <i>Review of Economic Studies</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.1093/restud/rdac077" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0528</p></div></section>
+<section class="line1">In one line: when the world keeps changing, asking many people is not enough. If they all know things in the same way, they repeat the same old news. People with different sources let you separate the new from the old.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Jellyfish in the bay</h2>
+<p>Runa had asked twelve people at the jetty how many jellyfish there were, and she wasn’t happy.</p>
+<p>“The swimmers say about five,” she told Elias. “The ones with coffee say about seven.”</p>
+<p>“So six,” said Elias. “Put your towel down.”</p>
+<p>“But they all read the notice this morning. The one from yesterday.”</p>
+<p>“What did it say?”</p>
+<p>“It’s gone. The wind took it.”</p>
+<p>Elias thought about this. “So everybody is telling us a bit about today, and a bit about the notice.”</p>
+<p>“And the coffee people mostly the notice. They’ve hardly looked.”</p>
+<p>“But the swimmers have looked.”</p>
+<p>“Yes, and they say less.” Runa drew two marks in the sand, then a third one, further along the same line. “If more looking takes you from seven down to five, where do you end if you only look?”</p>
+<p>“Lower than five.”</p>
+<p>“A lot lower. The swimmers still have the notice in their heads.”</p>
+<p>Elias looked at the twelve people, and then at the water. “Not one of them said that.”</p>
+<p>“No,” said Runa. “But they told us.” She was already on the ladder.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Jellyfish today</td><td>The changing state of the world</td></tr>
+<tr><td>Yesterday’s notice</td><td>Old news that is mixed into everyone’s answer</td></tr>
+<tr><td>Swimmers and coffee drinkers</td><td>Two groups with private information of different quality</td></tr>
+<tr><td>The third mark, below five</td><td>Giving the less informed group a negative weight</td></tr>
+<tr><td>Taking the average, six</td><td>Naive learning, which keeps the old news</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Runa asks once. In the paper, people learn from each other again and again, and each new answer becomes part of the next person’s old news. It also finds the best weights exactly, and Runa only draws a line.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Students ask older students about the job market. New lawyers ask their seniors about clients. But the market and the clients change all the time. So what they hear is always partly out of date.</p>
+<h3>What they did</h3><p>The paper models this. A hidden state changes a little each period. People get a private signal about it, see their neighbors’ latest estimates, and form their own best estimate.</p>
+<h3>What they found</h3><p>In a large network, learning works very well if each person has many neighbors with signals of at least two different qualities. The two groups mix new and old news in different shares. A careful person can compare them and work out the new part. If all signals have the same quality, this fails, and the loss can be very large.</p>
+<h3>Why it matters</h3><p>People who just average what they hear do badly in both cases. And good private information gives a person much more influence than its quality alone suggests.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Time goes on forever, and people come and go. Each one makes one estimate, and the next people can see it. All random errors follow the normal curve.</p>
+<p>The authors first show that a stable pattern of learning exists. In it, each person uses fixed weights for the neighbors’ estimates and for the private signal.</p>
+<p>Then they let the network grow. The links are random, but they depend on what groups people belong to.</p>
+<p>The key assumption is that people know how good their neighbors’ information is and how the network works. The authors compare this with naive people who do not think about shared old news.</p>
+<p>They also compute the outcome on real networks from Indian villages. Only the links are real data there. The information is assumed.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">estimate = weight × private signal + (1 − weight) × what others seem to know</p>
+<p style="max-width:66ch;margin-bottom:24px">a<sub>i,t</sub> = w<sub>i</sub> s<sub>i,t</sub> + (1 − w<sub>i</sub>) r<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>a</td><td>A person’s estimate</td><td>“About five”</td></tr>
+<tr><td>s</td><td>Private signal about today</td><td>What the person saw in the water</td></tr>
+<tr><td>r</td><td>Estimate of the last state from older answers</td><td>Yesterday’s notice</td></tr>
+<tr><td>w</td><td>Weight on the private signal</td><td>Large for swimmers, small for coffee drinkers</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example with our own numbers. Swimmers put a weight of 0.5 on what they see, coffee drinkers 0.25. If they say 5 and 7, only one pair fits: the notice said 9 and the truth is 1. The equation is shortened to the case in which everyone sees everyone.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Better information brings extra influence</h2>
+<p style="max-width:66ch;margin-bottom:18px">Influence of the better informed group, compared with what its information quality alone would give (1 = in proportion). The error variance of the better group is 1. Model calculation with 40 people.</p>
+<div class="dbar"><span style="flex:0 0 9em">Other group’s variance 1.5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>1.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Other group’s variance 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>3.15</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Other group’s variance 2.5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.62</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if everyone can see many people with at least two qualities of information, there is an outcome in which all learn about as fast as is physically possible.</li>
+<li>If all have the same quality of information, learning is worse. In very regular networks the error does not go away, however many people one asks. It can be larger than any limit.</li>
+<li>A better network does not replace different sources. On the village networks, the change from some variety in information was 6.5 times as large as the usual difference between villages.</li>
+<li>Good learning needs negative weights: one must subtract some neighbors’ views. People who only imitate cannot learn well.</li>
+<li>So making one person’s information worse can help everyone, including that person.</li>
+<li>Influence grows more than in proportion to information quality. With the number of neighbors it grows about in proportion: ratios were between 0.91 and 1.11.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors do not know if the stable pattern is always the only one. In their calculations they never found a second one.</li>
+<li>The strong results are for very large networks. In small ones, a lot of variety is needed before learning gets better.</li>
+<li>People are assumed to know the quality of their neighbors’ information. The authors would like to see models without this.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Subtracting other people’s views in the right way is hard. The paper does not test if people do it.</li>
+<li>The state is one number and all errors follow the normal curve. Real news is less tidy.</li>
+<li>We worked from the November 2022 version on arXiv and read the main text, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">The fact that people want to know, such as today’s wage level.</dd>
+<dt style="font-weight:600">Private signal</dt><dd style="margin:0 0 18px">Information that only one person has.</dd>
+<dt style="font-weight:600">Signal diversity</dt><dd style="margin:0 0 18px">When people’s private information differs in quality.</dd>
+<dt style="font-weight:600">Social learning</dt><dd style="margin:0 0 18px">Learning from what other people do or say.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">The pattern of who can see whom.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">Using all information in the best way that probability allows.</dd>
+<dt style="font-weight:600">Anti-imitation</dt><dd style="margin:0 0 18px">Moving away from someone’s view because it carries old news.</dd>
+<dt style="font-weight:600">Social influence</dt><dd style="margin:0 0 18px">How much one person’s information changes the views of others.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dasaratha, K., Golub, B., & Hak, N. (2023). Learning from neighbours about a changing state. Review of Economic Studies, 90(5), 2326–2369. https://doi.org/10.1093/restud/rdac077</div>
+<div class="cite" data-cite="bib">@article{dasaratha2023learning,
+  author  = {Dasaratha, Krishna and Golub, Benjamin and Hak, Nir},
+  title   = {Learning from Neighbours about a Changing State},
+  journal = {Review of Economic Studies},
+  volume  = {90},
+  number  = {5},
+  pages   = {2326--2369},
+  year    = {2023},
+  doi     = {10.1093/restud/rdac077}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.1093/restud/rdac077" style="overflow-wrap:anywhere">10.1093/restud/rdac077</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do smart groups learn so slowly?</p><a href="../TA-0295/"><b>Rational Groupthink</b></a><p style="font-size:17px;margin-top:4px">It shows how copying hides information when the truth does not change. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should hear the news first in a village?</p><a href="../TA-0505/"><b>Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials</b></a><p style="font-size:17px;margin-top:4px">It uses real villages to find people who spread information. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
