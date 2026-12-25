@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discretizing Unobserved Heterogeneity | The Analogist</title>
+<meta name="description" content="People differ in ways that no data set records, such as talent or taste for work. This paper asks what happens if one sorts them into a few types, although nobody is truly a type. The answer: it works well, if the sorting uses telling information and there are enough types.">
+<meta property="og:title" content="Discretizing Unobserved Heterogeneity | The Analogist">
+<meta property="og:description" content="People differ in ways that no data set records, such as talent or taste for work. This paper asks what happens if one sorts them into a few types, although nobody is truly a type. The answer: it works well, if the sorting uses telling information and there are enough types.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Mathematical proof, plus computer trials with 1,000 made-up people followed for 5 to 50 periods</p><h1>Discretizing Unobserved Heterogeneity</h1><p>Stéphane Bonhomme, Thibaut Lamadon and Elena Manresa. <i>Econometrica</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta15238" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0387</p></div></section>
+<section class="line1">In one line: people differ in ways that no data set records, such as talent or taste for work. This paper asks what happens if one sorts them into a few types, although nobody is truly a type. The answer: it works well, if the sorting uses telling information and there are enough types.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nine sizes of wetsuit</h2>
+<p>Marek runs a diving school and has 200 regulars. For years he wrote down one thing about each of them, the chest, taken in a hurry on the jetty. Then he had a suit cut for each.</p>
+<p>They fitted badly. Some people had been holding their breath.</p>
+<p>His partner Dunja wanted to do without. “Nine sizes,” she said.</p>
+<p>“Nobody is a size,” said Marek. “People do not come in nine.”</p>
+<p>“I know that.”</p>
+<p>She spent a week on the jetty. She took height, arms and chest, and each of them several times. Then she sorted the cards into heaps, so that the cards in a heap were as alike as possible. For each heap she had one suit made, after the average of the heap.</p>
+<p>It pulled a little here and there. But one bad measurement no longer spoiled a suit, because twenty others lay in the same heap.</p>
+<p>“And why nine?” asked Marek.</p>
+<p>“With five, they pinched. With thirty, I am back to people holding their breath.”</p>
+<p>He tried on the seventh size, breathed out, and found that it closed.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The regulars</td><td>People in a data set</td></tr>
+<tr><td>The body, which comes in no fixed sizes</td><td>Hidden differences that vary smoothly</td></tr>
+<tr><td>One hurried chest measurement</td><td>A noisy estimate for each single person</td></tr>
+<tr><td>Height, arms and chest, taken several times</td><td>Telling averages from the data</td></tr>
+<tr><td>The heaps of cards</td><td>Groups found by the computer</td></tr>
+<tr><td>Nine sizes, not five and not thirty</td><td>Choosing the number of groups</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Dunja can see whether a suit closes. A researcher cannot see hidden traits at all, and must rely on averages from the data telling people apart.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Workers, firms and households differ in ways that data do not show. One common remedy is a separate number for each person. With short records, these numbers are noisy, and the noise spoils the rest. Another is to assume a few types. But that seemed right only if people really come in types.</p>
+<h3>What they did</h3><p>Bonhomme, Lamadon and Manresa study a simple two-step method. First the computer sorts people into groups by a few averages, such as wage and share of time worked. Then the model is estimated with one number per group.</p>
+<h3>What they found</h3><p>They prove that it works in large samples even if people differ smoothly, as long as the number of groups grows with the data. In a trial with ten periods, the usual method missed the true value of 1 by 0.42 on average, the grouping by 0.21.</p>
+<h3>Why it matters</h3><p>Types are here a tool for calculating, and no claim about people.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The setting is a panel: the same people, seen several times. Each has a hidden trait that stays the same, though its effect may change over time.</p>
+<p>Step one uses k-means, a standard sorting method. It forms groups so that the averages within a group lie as close together as possible. Step two estimates the model, with one value for each group.</p>
+<p>Two assumptions carry the method. The hidden traits must come down to one or a few numbers. And two people with the same averages in the long run must have the same trait.</p>
+<p>How many groups? The authors add groups until the spread inside them is no larger than the noise in the averages.</p>
+<p>The computer trials cover a model of wages and work, and a yes-or-no model in which hidden traits act differently each year.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error of the estimate = chance + error from short records + error from having few groups</p>
+<p style="max-width:66ch;margin-bottom:24px">θ̂ − θ<sub>0</sub> ≈ (1/N) Σ H<sup>−1</sup>s<sub>i</sub> + O(1/T) + O(K<sup>−2/d</sup>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̂ − θ<sub>0</sub></td><td>Estimate minus truth</td><td>−0.21 with ten periods</td></tr>
+<tr><td>N</td><td>Number of people</td><td>1,000 in the trials</td></tr>
+<tr><td>T</td><td>How often each person is seen</td><td>5 to 50</td></tr>
+<tr><td>K</td><td>Number of groups</td><td>Set by the noise in the averages</td></tr>
+<tr><td>d</td><td>How many numbers make up the hidden trait</td><td>1 in the main trials</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The formula is for traits that act the same over time. The number that matters is d. With d = 1, doubling the groups cuts the last part to about a quarter. With d = 2, it is only halved. That is why the method needs simple hidden traits. O(…) means “of about this size”.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the estimate?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average miss when the true value is 1. Wage and work model, 1,000 people, risk aversion 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">5 periods, one number each</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.835</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 periods, groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68.3%"></i><span>0.570</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 periods, one number each</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50.1%"></i><span>0.418</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 periods, groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:24.8%"></i><span>0.207</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">20 periods, one number each</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>0.209</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">20 periods, groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10.5%"></i><span>0.088</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: sorting people into groups first gives the right answer in large samples, even if nobody belongs to a true type.</li>
+<li>Because the sorting makes mistakes, an error from short records remains. It shrinks as people are seen more often, as with the usual method.</li>
+<li>In the wage and work trials, the grouping missed by less at every length from 5 to 50 periods.</li>
+<li>In the yes-or-no model with effects that change over time, it was closer to the truth than two common rivals. In one setting with ten periods, it missed by 0.014, the rivals by 0.198 and 0.100.</li>
+<li>If other traits also blur the averages, the grouping gets worse. Averages taken separately for people in like circumstances repair much of this.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With few periods, the estimate still misses, and margins of error need a further correction.</li>
+<li>For effects that change over time, how to compute reliable margins of error is left to later work.</li>
+<li>The method depends on averages that tell people apart. Which ones to use is the researcher’s decision.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The numbers come from made-up data with 1,000 people. The paper has no application to real workers.</li>
+<li>Finding the best grouping is hard for a computer. The proofs assume that it is found.</li>
+<li>We read the main text and the section on simulations in the arXiv version of 2021, and skipped most of the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences between people that the data do not show.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same people, seen several times.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">A separate number for each person.</dd>
+<dt style="font-weight:600">Grouped fixed effects</dt><dd style="margin:0 0 18px">One number for each group of people.</dd>
+<dt style="font-weight:600">k-means</dt><dd style="margin:0 0 18px">A method that sorts items into K heaps of similar ones.</dd>
+<dt style="font-weight:600">Latent type</dt><dd style="margin:0 0 18px">The hidden trait behind what we see.</dd>
+<dt style="font-weight:600">Incidental parameter bias</dt><dd style="margin:0 0 18px">The error that arises when many small noisy numbers are estimated along the way.</dd>
+<dt style="font-weight:600">Approximation error</dt><dd style="margin:0 0 18px">What is lost by treating smooth differences as steps.</dd>
+<dt style="font-weight:600">Moments</dt><dd style="margin:0 0 18px">Averages computed from the data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bonhomme, S., Lamadon, T., & Manresa, E. (2022). Discretizing unobserved heterogeneity. Econometrica, 90(2), 625–643. https://doi.org/10.3982/ecta15238</div>
+<div class="cite" data-cite="bib">@article{bonhomme2022discretizing,
+  author  = {Bonhomme, St{\'e}phane and Lamadon, Thibaut and Manresa, Elena},
+  title   = {Discretizing Unobserved Heterogeneity},
+  journal = {Econometrica},
+  volume  = {90},
+  number  = {2},
+  pages   = {625--643},
+  year    = {2022},
+  doi     = {10.3982/ecta15238}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta15238" style="overflow-wrap:anywhere">10.3982/ecta15238</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much of pay is due to the firm?</p><a href="../TA-0347/"><b>Leave-Out Estimation of Variance Components</b></a><p style="font-size:17px;margin-top:4px">Another cure for the noise in many small numbers. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can hidden causes behind many series be found?</p><a href="../TA-0376/"><b>Quantile Factor Models</b></a><p style="font-size:17px;margin-top:4px">A few common forces that move everything. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
