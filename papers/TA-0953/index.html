@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust inference in deconvolution | The Analogist</title>
+<meta name="description" content="Skill or lasting income can’t be seen directly. With two flawed measurements per person one can still recover how the true values are spread. But how sure can one be? For twenty years there was no proven way to tell. This paper offers one.">
+<meta property="og:title" content="Robust inference in deconvolution | The Analogist">
+<meta property="og:description" content="Skill or lasting income can’t be seen directly. With two flawed measurements per person one can still recover how the true values are spread. But how sure can one be? For twenty years there was no proven way to tell. This paper offers one.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, If something was measured twice and both times wrongly, what can we still say about it?</p><h1>Robust inference in deconvolution</h1><p>Kengo Kato, Yuya Sasaki, and Takuya Ura. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1808.09375" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0953</p></div></section>
+<section class="line1">In one line: skill or lasting income can’t be seen directly. With two flawed measurements per person one can still recover how the true values are spread. But how sure can one be? For twenty years there was no proven way to tell. This paper offers one.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Counting crabs in the tide pools</h2>
+<p>Rosalie and Kaspar count crabs in the tide pools. Both look into every pool. Neither counts well. The crabs run under the stones, and some get counted twice.</p>
+<p>For the first pool Rosalie has seven, Kaspar nine. For the second she has four, he has three.</p>
+<p>“We’ll never know how many are really in there,” says Kaspar.</p>
+<p>“Not for one pool,” says Rosalie. “But for all of them together. What we both see is crabs. What only one of us sees is a mistake. If our numbers go up and down together from pool to pool, the pools differ. If they don’t, we’re just bad at counting.”</p>
+<p>In the evening she draws a curve in the sand. Few pools with hardly any crabs, many with five or six, a few that are crowded.</p>
+<p>“That’s the truth?” asks Kaspar.</p>
+<p>“About.” She thinks, takes the stick and draws a second line above and a third below. “It’s somewhere in between. The whole curve, everywhere at once.”</p>
+<p>“That’s a wide strip.”</p>
+<p>“We counted badly.”</p>
+<p>Then the tide comes in and solves the problem.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The true number of crabs</td><td>A hidden trait, such as skill or lasting income</td></tr>
+<tr><td>Two counts per pool</td><td>Two measurements with error</td></tr>
+<tr><td>The curve in the sand</td><td>The distribution of the hidden trait</td></tr>
+<tr><td>The strip around it</td><td>The confidence band</td></tr>
+<tr><td>“The whole curve, everywhere at once”</td><td>The band holds the whole curve at once</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The children simply draw the strip wide enough by feel. The paper computes it. It asks of each possible curve whether it would fit the two counts, and keeps those that do. In addition, the curve must be smooth enough.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists often care about things no one can observe. Examples are a worker’s ability or what a bidder really thinks a thing is worth. Often there are two rough measurements. A mathematical result from the 1960s shows that two are enough to find out how the hidden trait is spread over people.</p>
+<h3>What they did</h3><p>Economists have used this since 1998. But an estimated curve is of little use without a margin of error. Nobody had shown how to get one without strong assumptions. Some studies used a common resampling method and hoped for the best.</p>
+<h3>What they found</h3><p>The authors turn the old result into many simple conditions. A candidate curve that breaks one of them clearly is thrown out. The remaining curves form a band. They add a little for the fact that curves are only approximated.</p>
+<h3>Why it matters</h3><p>They prove that the band holds the true curve as often as promised, if there are enough data. In tests with invented data it does. The common resampling method can fail badly.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A flexible family of curves built from wavy pieces (Hermite functions) stands in for all smooth curves. This choice makes the sums much easier.</p>
+<p>The authors allow for the largest possible error of this approximation. That widens the band a little on purpose.</p>
+<p>Key assumption: each measurement is the true value plus an error. The errors have nothing to do with the true value or with each other. One of them is zero on average.</p>
+<p>The tests use invented data with 250 to 1,000 cases. The true curve is a bell, a lopsided bell, or one with more extreme values. There is no example with real data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">first count = truth + error; second count = truth + another error</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>1</sub> = X + U<sub>1</sub>, &nbsp; Y<sub>2</sub> = X + U<sub>2</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>X</td><td>The hidden true value</td><td>Crabs really in the pool</td></tr>
+<tr><td>Y<sub>1</sub>, Y<sub>2</sub></td><td>The two measurements</td><td>Rosalie’s and Kaspar’s counts</td></tr>
+<tr><td>U<sub>1</sub>, U<sub>2</sub></td><td>The two errors</td><td>Crabs missed or counted twice</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the width of the band around the curve of X. It shrinks with more cases, and it grows when the measurements are poor.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the common method hold the truth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of 100 invented data sets, true curve with more extreme values, at its center. It should be about 95.</p>
+<div class="dbar"><span style="flex:0 0 9em">Promised</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1,000 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42%"></i><span>40</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2,000 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>29</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4,000 cases</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: there is now a band that holds the whole hidden curve with the promised certainty, without knowing how the errors behave.</li>
+<li>In the tests the band holds the true curve at least as often as promised. It rules out wrong curves more and more often, the further off they are.</li>
+<li>The band gets narrower with more data. In one setting its average width falls from 0.263 with 250 cases to 0.144 with 1,000.</li>
+<li>The common resampling method is too sure of itself, above all in the middle of the curve. With one kind of data it held the truth in only 17 percent of cases.</li>
+<li>More data make this worse, since its range narrows around the wrong place.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The band is cautious, so it is somewhat wider than needed.</li>
+<li>The user has to say how smooth the true curve is. The authors offer a rule for this, but it remains a choice.</li>
+<li>A standard condition in this field is not needed. If it fails, the band may simply be wide.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Two measurements often share an error, for instance when the same person answers twice. Then the method does not apply.</li>
+<li>We read the arXiv version of September 2019 and not the proofs. No JEL codes are printed there, so the codes are our suggestion.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Latent variable</dt><dd style="margin:0 0 18px">Something real that is not observed.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">A recorded value differs from the true one.</dd>
+<dt style="font-weight:600">Deconvolution</dt><dd style="margin:0 0 18px">Separating the true values from the errors.</dd>
+<dt style="font-weight:600">Density</dt><dd style="margin:0 0 18px">A curve that shows how common each value is.</dd>
+<dt style="font-weight:600">Kotlarski’s identity</dt><dd style="margin:0 0 18px">The result that two noisy measurements reveal the hidden curve.</dd>
+<dt style="font-weight:600">Confidence band</dt><dd style="margin:0 0 18px">A strip meant to hold the whole curve.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Measuring chance by redrawing the data many times.</dd>
+<dt style="font-weight:600">Hermite functions</dt><dd style="margin:0 0 18px">Wavy curves used as building blocks.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kato, K., Sasaki, Y., & Ura, T. (2021). Robust inference in deconvolution. Quantitative Economics, 12(1), 109–142. https://doi.org/10.3982/qe1643</div>
+<div class="cite" data-cite="bib">@article{kato2021robust,
+  author  = {Kato, Kengo and Sasaki, Yuya and Ura, Takuya},
+  title   = {Robust Inference in Deconvolution},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {1},
+  pages   = {109--142},
+  doi     = {10.3982/qe1643}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1643" style="overflow-wrap:anywhere">10.3982/qe1643</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a rough price record do harm?</p><a href="../TA-0785/"><b>Estimation of a Heterogeneous Demand Function with Berkson Errors</b></a><p style="font-size:17px;margin-top:4px">Measurement error and the demand for fuel. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many things do our columns really measure?</p><a href="../TA-0939/"><b>Improved inference on the rank of a matrix</b></a><p style="font-size:17px;margin-top:4px">A test that keeps its promise. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

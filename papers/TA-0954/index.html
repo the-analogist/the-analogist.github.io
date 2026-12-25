@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidence set for group membership | The Analogist</title>
+<meta name="description" content="Computers can sort states or people into groups that react alike. Some will land in the wrong group. This paper gives each of them a list of groups it might belong to. A short list means the sorting can be trusted, and a long one means it can’t.">
+<meta property="og:title" content="Confidence set for group membership | The Analogist">
+<meta property="og:description" content="Computers can sort states or people into groups that react alike. Some will land in the wrong group. This paper gives each of them a list of groups it might belong to. A short list means the sorting can be trusted, and a long one means it can’t.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, When a computer sorts places into groups, how sure can we be about each one?</p><h1>Confidence set for group membership</h1><p>Andreas Dzemski and Ryo Okui. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1801.00332" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0954</p></div></section>
+<section class="line1">In one line: computers can sort states or people into groups that react alike. Some will land in the wrong group. This paper gives each of them a list of groups it might belong to. A short list means the sorting can be trusted, and a long one means it can’t.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Guessing at the masked ball</h2>
+<p>At the masked ball nobody shows their face. But there are four villages in the valley, and each has its own way of waltzing. Bruni and Leopold sit by the wall and guess.</p>
+<p>“The fox is from the mill village,” says Bruni. “They always take that little hop.”</p>
+<p>Leopold writes it down. Fox, mill. Owl, church. Bear, lake. After an hour he has a neat list.</p>
+<p>“And how sure are you about the bear?”</p>
+<p>“He treads on everyone’s feet. It could be the lake. Or the mill. Or he just can’t dance.”</p>
+<p>“Then write that.”</p>
+<p>So he makes a second list. Next to each mask are now all the villages that one can’t rule out. For the fox only one. For the owl two. For the bear all four.</p>
+<p>“This one looks much worse,” says Leopold.</p>
+<p>“It’s the better one. I want to be able to bet that every line is right, all of them at once.”</p>
+<p>“Then we’d better be careful with every single one.”</p>
+<p>“Exactly. The more masks, the more careful.”</p>
+<p>At midnight the masks come off. The bear is the dance teacher.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The four villages</td><td>Four hidden groups that react differently</td></tr>
+<tr><td>The way of waltzing</td><td>How a state’s jobs move with the minimum wage</td></tr>
+<tr><td>Leopold’s first list</td><td>The computer’s sorting (clustering)</td></tr>
+<tr><td>The second list</td><td>The confidence set for group membership</td></tr>
+<tr><td>All lines right at once</td><td>Joint coverage for all states</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The dance teacher belongs to no village. The method can’t notice this. It assumes that each state belongs to exactly one of the groups. If a state is a case of its own, the list may still name a group for it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Effects often differ between places. A popular approach lets the computer find a few groups of places that react alike. Many papers then draw a map in several colors. But the sorting rests on noisy data, and some places end up in the wrong group. The map does not show this.</p>
+<h3>What they did</h3><p>The authors build a set of possible groups for each place. For every group they test whether another one would fit the place clearly better. If so, the group is crossed out. The test is strict enough that all sets are right at the same time, for example in 95 percent of cases.</p>
+<h3>What they found</h3><p>They prove that this works with many places and long records, even when the data have memory over time.</p>
+<h3>Why it matters</h3><p>As an example they take an earlier study of minimum wages and jobs in US restaurants, 1990 to 2006. It found four groups of states. In two, jobs rose with the minimum wage, and in two they fell. Now 29 of 51 states can be placed firmly. For three, any group is possible.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each state and each pair of groups, the method compares how well the two groups’ rules predict the data. The comparison allows for shocks that last several quarters.</p>
+<p>Since there are many states, each single test is made stricter. That guards against a mistake anywhere in the list.</p>
+<p>Key assumption: each place belongs to one group for the whole period. The number of groups is known, and the groups’ rules can be estimated well.</p>
+<p>The data are quarterly and cover 1,380 counties. The model takes account of population, total jobs, lasting differences between counties and nationwide changes. Invented data serve as a check.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">a group stays on the list if no other group predicts this place’s data clearly better</p>
+<p style="max-width:66ch;margin-bottom:24px">CS<sub>i</sub> = { g : T<sub>i</sub>(g) ≤ c<sub>i</sub>(g) }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>i</td><td>The place</td><td>The bear</td></tr>
+<tr><td>g</td><td>A group</td><td>One of the four villages</td></tr>
+<tr><td>T<sub>i</sub>(g)</td><td>How much better the best other group fits</td><td>How badly the hop fits the bear</td></tr>
+<tr><td>c<sub>i</sub>(g)</td><td>The limit, higher if there are more places</td><td>How careful Bruni wants to be</td></tr>
+<tr><td>CS<sub>i</sub></td><td>The list for this place</td><td>The villages next to the bear</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the length of the list. If it is one, the place is sorted firmly. We leave out that the computer’s own guess is always kept on the list.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many groups are possible for each state?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of US states by length of their list, at 95 percent certainty for all states together.</p>
+<div class="dbar"><span style="flex:0 0 9em">One group</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>29</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>12</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:24%"></i><span>7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All four groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one can state for each place which groups are possible, and be right about all of them at once with a chosen certainty.</li>
+<li>For 29 of 51 states only one group remains. For the other 22 at least two are possible.</li>
+<li>The four groups differ in how restaurant jobs move when the minimum wage rises by 10 percent. The estimates are about 5.5 percent more, 0.6 percent more, 0.3 percent fewer and 2.5 percent fewer.</li>
+<li>Only the first and the last of these are clearly different from zero.</li>
+<li>In the invented data, taking the computer’s sorting at face value is risky. It was fully right in between 0 and 83 percent of cases.</li>
+<li>The new sets reach the promised 95 percent in most cases. With short records and long-lasting shocks they can fall well short, but then the lists are long.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs groups that can be estimated well even though some places are sorted wrongly.</li>
+<li>It covers fixed groups. A place that changes groups over time is not allowed for.</li>
+<li>It does not say how wrong sorting affects the groups’ average effects.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The example shows how to use the tool. It does not settle what minimum wages do. The groups and most of the model come from the earlier study.</li>
+<li>One state’s list depends slightly on a technical setting, as the authors show.</li>
+<li>We read the arXiv version of November 2023 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Clustering</dt><dd style="margin:0 0 18px">Letting a computer sort cases into groups that are alike.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same units observed several times.</dd>
+<dt style="font-weight:600">Group membership</dt><dd style="margin:0 0 18px">Which group a unit really belongs to.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All answers the data can’t rule out.</dd>
+<dt style="font-weight:600">Joint coverage</dt><dd style="margin:0 0 18px">The chance that all sets are right at the same time.</dd>
+<dt style="font-weight:600">Bonferroni correction</dt><dd style="margin:0 0 18px">Making each test stricter when there are many.</dd>
+<dt style="font-weight:600">Serial correlation</dt><dd style="margin:0 0 18px">A shock today is still felt later.</dd>
+<dt style="font-weight:600">Minimum wage</dt><dd style="margin:0 0 18px">The lowest hourly pay the law allows.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dzemski, A., & Okui, R. (2024). Confidence set for group membership. Quantitative Economics, 15(2), 245–277. https://doi.org/10.3982/qe1975</div>
+<div class="cite" data-cite="bib">@article{dzemski2024confidence,
+  author  = {Dzemski, Andreas and Okui, Ryo},
+  title   = {Confidence Set for Group Membership},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {2},
+  pages   = {245--277},
+  doi     = {10.3982/qe1975}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1975" style="overflow-wrap:anywhere">10.3982/qe1975</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can sorting by the past make a fairer comparison?</p><a href="../TA-0795/"><b>Finitely Heterogeneous Treatment Effect in Event-study</b></a><p style="font-size:17px;margin-top:4px">Hidden types when judging a new rule. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you group neighbors?</p><a href="../TA-0792/"><b>Inference for Dependent Data with Learned Clusters</b></a><p style="font-size:17px;margin-top:4px">So that margins of error stay honest. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

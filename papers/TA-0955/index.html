@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for matched tuples and fully blocked factorial designs | The Analogist</title>
+<meta name="description" content="To compare several programs, one can form small groups of similar people and give each person in a group a different program. That makes the comparison sharp. But some common ways to state its margin of error are wrong. This paper gives one that is right.">
+<meta property="og:title" content="Inference for matched tuples and fully blocked factorial designs | The Analogist">
+<meta property="og:description" content="To compare several programs, one can form small groups of similar people and give each person in a group a different program. That makes the comparison sharp. But some common ways to state its margin of error are wrong. This paper gives one that is right.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do you test three or more ideas at once in a fair and exact way?</p><h1>Inference for matched tuples and fully blocked factorial designs</h1><p>Yuehao Bai, Jizhou Liu, and Max Tabord-Meehan. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/2206.04157" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0955</p></div></section>
+<section class="line1">In one line: to compare several programs, one can form small groups of similar people and give each person in a group a different program. That makes the comparison sharp. But some common ways to state its margin of error are wrong. This paper gives one that is right.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The honesty boxes by the road</h2>
+<p>Fifteen farms sell eggs by the road. Next to the eggs stands an honesty box, and not everyone is honest.</p>
+<p>Irmtraud wants to try two signs. One says “Thank you.” The other shows a pair of eyes. Some farms get no sign at all.</p>
+<p>“Draw lots,” says Balthasar.</p>
+<p>“Then all the busy farms may end up with the eyes.” She puts the farms in order by how many cars drive past. Then she takes them in threes. The three quietest, the next three, and so on. In every three, lots decide who gets which sign.</p>
+<p>After a month the farms with the eyes are ahead.</p>
+<p>“By how much could luck be playing tricks?” asks Balthasar. “You would need two farms with the same sign and the same traffic. Then you’d see how far apart they are by chance.”</p>
+<p>“In my threes there’s only one of each.”</p>
+<p>They look at the map. Then Balthasar puts a finger on the next three. “These have nearly the same traffic. And there’s a farm with eyes there too.”</p>
+<p>“So I borrow from the neighbors.”</p>
+<p>At the last farm somebody has put a button in the box. And taken a dozen eggs.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two signs and no sign</td><td>Several treatments</td></tr>
+<tr><td>Threes with similar traffic</td><td>Matched tuples</td></tr>
+<tr><td>Lots within each three</td><td>Random assignment inside each block</td></tr>
+<tr><td>Only one of each sign</td><td>No repeat of a treatment within a block</td></tr>
+<tr><td>Borrowing from the next three</td><td>The new variance estimator uses neighboring blocks</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Traffic is one number, so the farms can be put in a row. In many experiments people are matched on several traits at once. Then neighbors are less alike, and the paper finds that the margins can become too wide.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many experiments compare more than two options, such as cash, goods or nothing. A good design forms blocks of similar units. Each block has as many units as there are options, and each option is used once per block. This is called a matched tuples design.</p>
+<h3>What they did</h3><p>It is popular, but nobody had shown how to state its margin of error correctly. The authors do so. They also check two common habits. One adds a separate level for every block and can give margins that are too small. The other groups the errors by block and is safe but too cautious.</p>
+<h3>What they found</h3><p>They then turn to experiments that switch several features on and off in all combinations. Blocking on all combinations beats sorting people into a few large groups.</p>
+<h3>Why it matters</h3><p>They return to an experiment with 480 small firms in Ghana. Some received cash, some received goods and some received nothing. The new margins are a little narrower than the usual ones. The conclusion stays the same: in this survey round no effect is clearly different from zero.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The effect is the plain difference between averages. New is the way its chance error is computed.</p>
+<p>Two units with the same option and similar traits are needed for this. The method finds them in neighboring blocks.</p>
+<p>Key assumption: units in a block, and in neighboring blocks, are much alike. Similar units would also have similar outcomes.</p>
+<p>Invented data compare seven designs. A further test copies school data from New York, with up to six features and nine traits.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true margin = noise within similar units + how much the effect varies between unlike units; differences that all options share drop out</p>
+<p style="max-width:66ch;margin-bottom:24px">V = E[ Var(Y(1)|X) ] + E[ Var(Y(2)|X) ] + (1/|D|) · Var( Γ<sub>2</sub>(X) − Γ<sub>1</sub>(X) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y(1), Y(2)</td><td>Outcomes under option 1 and option 2</td><td>Money in the box without a sign and with one</td></tr>
+<tr><td>X</td><td>Traits used to form blocks</td><td>Cars per day</td></tr>
+<tr><td>Γ<sub>1</sub>(X), Γ<sub>2</sub>(X)</td><td>Average outcome for units like these, under each option</td><td>What such a farm usually takes in</td></tr>
+<tr><td>|D|</td><td>Number of options</td><td>Three</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the first two parts. Good blocks make them small, because units in a block differ little.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large is the error of each design?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average squared error for one effect in an invented example with two features. The new design = 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">Blocks of four</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Four large groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>1.14</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two large groups</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:69%"></i><span>1.34</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plain lots</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.95</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with small blocks and several options, there is now a test with the right margin of error.</li>
+<li>Adding a separate level for each block, a common habit, can lead to false alarms when there are more than two options.</li>
+<li>Grouping errors by block is safe. But it gets more cautious the more options there are.</li>
+<li>In an invented example, plain lots have almost twice the squared error of small blocks.</li>
+<li>With many options or many traits, the new margins become too wide. It helps to use each option twice per block. Then the test is about right again.</li>
+<li>Ghana: cash raised profits by 19.64 with a standard error of 14.24, against 15.42 the usual way. For goods it was 20.26 with 15.24. Neither is clearly above zero.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors advise at least about 80 blocks.</li>
+<li>The best way to form blocks from many traits is still open.</li>
+<li>For small samples that stand only for themselves, the authors do not recommend the method yet.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The results for Ghana use only the sixth of several survey rounds. The original study pooled the rounds, so its conclusions may differ.</li>
+<li>The paper does not state the unit of profits in this table, so we give the plain numbers.</li>
+<li>We read the arXiv version of November 2023. We did not check the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment</dt><dd style="margin:0 0 18px">One of the options being tested.</dd>
+<dt style="font-weight:600">Matched tuple</dt><dd style="margin:0 0 18px">A block of similar units with one unit for each option.</dd>
+<dt style="font-weight:600">Factorial design</dt><dd style="margin:0 0 18px">An experiment that tries all combinations of several features.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how much an estimate scatters.</dd>
+<dt style="font-weight:600">Block fixed effect</dt><dd style="margin:0 0 18px">A separate base level for each block.</dd>
+<dt style="font-weight:600">Clustered standard error</dt><dd style="margin:0 0 18px">A margin that treats each block as one piece of evidence.</dd>
+<dt style="font-weight:600">Conservative test</dt><dd style="margin:0 0 18px">A test that is too careful and misses real effects.</dd>
+<dt style="font-weight:600">In-kind grant</dt><dd style="margin:0 0 18px">Help given as goods, not cash.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bai, Y., Liu, J., & Tabord-Meehan, M. (2024). Inference for matched tuples and fully blocked factorial designs. Quantitative Economics, 15(2), 279–330. https://doi.org/10.3982/qe2354</div>
+<div class="cite" data-cite="bib">@article{bai2024inference,
+  author  = {Bai, Yuehao and Liu, Jizhou and Tabord-Meehan, Max},
+  title   = {Inference for Matched Tuples and Fully Blocked Factorial Designs},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {2},
+  pages   = {279--330},
+  doi     = {10.3982/qe2354}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2354" style="overflow-wrap:anywhere">10.3982/qe2354</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one correct for other traits?</p><a href="../TA-0948/"><b>Covariate adjustment in stratified experiments</b></a><p style="font-size:17px;margin-top:4px">With blocks, the usual correction can do harm. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a village bank help small businesses?</p><a href="../TA-0168/"><b>The Impact of Credit on Village Economies</b></a><p style="font-size:17px;margin-top:4px">What happened in Thailand. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

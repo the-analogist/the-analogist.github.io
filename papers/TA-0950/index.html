@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantile treatment effects and bootstrap inference under covariate-adaptive randomization | The Analogist</title>
+<meta name="description" content="Many experiments keep the groups balanced on purpose, for instance within each school grade. That makes the result more exact. But common ways of measuring chance ignore the balance, so real effects are missed. This paper repairs that, also for effects at the bottom and the top.">
+<meta property="og:title" content="Quantile treatment effects and bootstrap inference under covariate-adaptive randomization | The Analogist">
+<meta property="og:description" content="Many experiments keep the groups balanced on purpose, for instance within each school grade. That makes the result more exact. But common ways of measuring chance ignore the balance, so real effects are missed. This paper repairs that, also for effects at the bottom and the top.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Does a program help the weakest or the strongest, and how sure can we be?</p><h1>Quantile treatment effects and bootstrap inference under covariate-adaptive randomization</h1><p>Yichong Zhang and Xin Zheng. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1812.10644" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0950</p></div></section>
+<section class="line1">In one line: many experiments keep the groups balanced on purpose, for instance within each school grade. That makes the result more exact. But common ways of measuring chance ignore the balance, so real effects are missed. This paper repairs that, also for effects at the bottom and the top.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The shoelace rhyme</h2>
+<p>Gundula has a rhyme that is supposed to help children tie their shoelaces. In every kindergarten group she draws lots. Half of the group learns the rhyme and the other half does not. A week later she stops the time.</p>
+<p>“On average it helps,” she says. “But whom? The slow ones or the quick ones?”</p>
+<p>Lorenz lines up the times from slow to fast, once with the rhyme and once without. In the slow quarter the rhyme children are clearly ahead. In the quick quarter one can hardly tell.</p>
+<p>“Could be luck,” says Gundula.</p>
+<p>“Let’s draw the lots again. On paper, a thousand times. Then we’ll see how much luck can do.” He throws all the names into one hat.</p>
+<p>“Not like that. I drew within each group. In your hat all the big ones could end up on one side. With my lots that could never happen.”</p>
+<p>Lorenz stops. “So my hat makes luck look bigger than it was.”</p>
+<p>“And then you’d tell me that my rhyme is no good.”</p>
+<p>He takes one hat for each group and begins again. The slow quarter is still ahead.</p>
+<p>Under the table someone has tied Lorenz’s shoes together. It was a very neat bow.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Drawing lots within each group</td><td>Covariate-adaptive (stratified) randomization</td></tr>
+<tr><td>The slow and the quick quarter</td><td>Low and high steps (quantiles) of the outcome</td></tr>
+<tr><td>One hat for all</td><td>The usual bootstrap, which ignores the balance</td></tr>
+<tr><td>One hat for each group</td><td>The covariate-adaptive bootstrap</td></tr>
+<tr><td>“My rhyme is no good”</td><td>A real effect that goes unnoticed</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there is only one good way to repeat the lots. The paper has a second one. It keeps the single hat but first gives each child a weight, so that the groups count correctly. This also works if nobody wrote down how the lots were drawn.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An average effect hides who gains. One can also compare the lower, middle and upper steps of two groups. This is called a quantile treatment effect. To judge chance, researchers often reshuffle their data on a computer many times.</p>
+<h3>What they did</h3><p>Many experiments do not simply flip coins. They sort people into groups first and balance the lots within each. Then people’s chances are linked to each other. A plain reshuffle ignores this and makes chance look larger than it was.</p>
+<h3>What they found</h3><p>The authors study two ways to estimate the effect and two ways to reshuffle. The plain comparison needs a reshuffle that copies the original lots. A weighted comparison works with either. If the balance within groups was loose, the weighted one is also more exact.</p>
+<h3>Why it matters</h3><p>They return to an experiment in a secondary school in Peru. Some students saw a video in which a doctor recommends iron pills. Their grades rose, mostly among weaker students. Among anemic students the gain was large. Among the others there was no clear gain.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The weights count each person by how likely someone in their group was to be treated. The authors prove how both estimates behave in large samples, for all steps at once.</p>
+<p>Invented data with 200 and 400 people and four ways of drawing lots show how often each test finds a real effect.</p>
+<p>Key assumption: given the group, the lots do not depend on anything else about the person. The treated share comes close to its target in every group.</p>
+<p>The school data cover 215 students in 2009, in three equal parts. The authors use those who saw the doctor’s video and those who saw no such video. Lots were drawn within each of five grades.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect at a step = the outcome at this step with the program − the outcome at the same step without it</p>
+<p style="max-width:66ch;margin-bottom:24px">q(τ) = q<sub>1</sub>(τ) − q<sub>0</sub>(τ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>The step; 0.25 means one quarter does worse</td><td>The slow quarter</td></tr>
+<tr><td>q<sub>1</sub>(τ)</td><td>The outcome at this step among the treated</td><td>The slow quarter’s time with the rhyme</td></tr>
+<tr><td>q<sub>0</sub>(τ)</td><td>The same without treatment</td><td>The slow quarter’s time without it</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is q(τ) next to its margin of error. The formula is simple. The hard part is the margin.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a real effect noticed?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Invented example with 200 people, a program that works and lots drawn within groups. Share of 100 trials in which the test finds the effect.</p>
+<div class="dbar"><span style="flex:0 0 9em">Plain comparison, usual reshuffle</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plain comparison, new reshuffle</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>46</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Weighted comparison, usual reshuffle</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>46</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with balanced lots, the usual reshuffle is too cautious for the plain comparison. Copying the lots or adding weights repairs it.</li>
+<li>The gain can be large. In one invented case the share of effects found rises from 10 to 46 in 100. In another it hardly changes.</li>
+<li>If there is no effect, the repaired tests raise a false alarm in about 5 of 100 cases, as they should.</li>
+<li>School in Peru: the video raised grades by 0.35 points on average (standard error 0.17). One quarter from the bottom it was 0.43 (0.15). At the middle and upper steps the evidence is unclear.</li>
+<li>Among anemic students the middle step rose by 1.05 points (0.27). Among the others it changed by −0.14 (0.27).</li>
+<li>For the whole school the old and new margins are nearly the same. So the balance by grade mattered little there.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For subgroups formed afterward, the way lots were drawn is unknown. Only the weighted comparison can be used then.</li>
+<li>At the very lowest and highest steps the margins may not be reliable.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The two groups at one step need not be the same kind of people. A higher bottom quarter does not prove that each weak student gained.</li>
+<li>The example is one school with about 140 students in the comparison. The anemic group is smaller still.</li>
+<li>We read the arXiv version of February 2020 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A step of the ranking, such as the value that a quarter stay below.</dd>
+<dt style="font-weight:600">Quantile treatment effect</dt><dd style="margin:0 0 18px">The gap between two groups at the same step.</dd>
+<dt style="font-weight:600">Stratified randomization</dt><dd style="margin:0 0 18px">Drawing lots within groups of similar people.</dd>
+<dt style="font-weight:600">Strong balance</dt><dd style="margin:0 0 18px">In each group the treated share is almost exactly as planned.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Measuring chance by redrawing the data many times.</dd>
+<dt style="font-weight:600">Inverse propensity weighting</dt><dd style="margin:0 0 18px">Counting people by how likely their treatment was.</dd>
+<dt style="font-weight:600">Conservative test</dt><dd style="margin:0 0 18px">A test that is too careful and misses real effects.</dd>
+<dt style="font-weight:600">Anemia</dt><dd style="margin:0 0 18px">Too little healthy blood, often from a lack of iron.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Zhang, Y., & Zheng, X. (2020). Quantile treatment effects and bootstrap inference under covariate-adaptive randomization. Quantitative Economics, 11(3), 957–982. https://doi.org/10.3982/qe1323</div>
+<div class="cite" data-cite="bib">@article{zhang2020quantile,
+  author  = {Zhang, Yichong and Zheng, Xin},
+  title   = {Quantile Treatment Effects and Bootstrap Inference under Covariate-Adaptive Randomization},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {3},
+  pages   = {957--982},
+  doi     = {10.3982/qe1323}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1323" style="overflow-wrap:anywhere">10.3982/qe1323</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a margin also be too small?</p><a href="../TA-0927/"><b>Inference under Covariate-Adaptive Randomization with Multiple Treatments</b></a><p style="font-size:17px;margin-top:4px">Another trap when lots are drawn within groups. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What else causes anemia in children?</p><a href="../TA-0828/"><b>Sanitation, Disease Externalities and Anaemia: Evidence From Nepal</b></a><p style="font-size:17px;margin-top:4px">A study from Nepal looks at toilets. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
