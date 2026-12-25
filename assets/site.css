@@ -73,6 +73,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lf{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
 .lf label{display:block;font-size:17px}
 .lf input,.lf select{display:block;width:100%;margin-top:4px;font:inherit;font-size:19px;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:3px;padding:0 14px;height:52px}
+.more{margin-top:18px}
+.more summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.more summary>span{text-decoration:underline;text-underline-offset:4px}
+.more summary::before{content:"+";width:1em;display:inline-block}.more[open] summary::before{content:"\2212"}
+.more summary::-webkit-details-marker{display:none}
+.more summary:focus-visible{outline:3px solid #7FA0D6;outline-offset:3px}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:6px}
+.mf select{text-overflow:ellipsis}
+.fn{font-size:16px;color:var(--mute);margin-top:12px}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+.pager:empty{display:none}
+.pager a,.pager span{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 12px;border-radius:3px;text-decoration:none}
+.pager a{border:1.5px solid var(--line)}.pager a:hover{border-color:var(--navy)}
+.pager a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
+#cnt:focus{outline:none}
 .lmain{display:flex;flex-wrap:wrap;gap:36px 72px;align-items:flex-start;padding-top:40px;padding-bottom:80px}
 .side{flex:1 1 240px;display:flex;flex-wrap:wrap;gap:28px 32px}
 .side>div{flex:1 1 220px}

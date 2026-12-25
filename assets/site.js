@@ -11,8 +11,11 @@ const short=p=>p.title.split(":")[0];
 const wave=(w=56,h=40)=>`<svg width="${w}" height="${h}" viewBox="0 0 56 40" fill="none" stroke-linecap="round" stroke-width="6" aria-hidden="true" style="flex:none"><path d="M6 14c8-9 15-9 22-2s14 7 22-2" stroke="#14284B"/><path d="M6 30c8-9 15-9 22-2s14 7 22-2" stroke="#B8792B"/></svg>`;
 const papers=()=>get("papers").then(a=>a.filter(p=>p.status==="live"));
 
+/* TA numbers are given out in the order papers are explained. */
+const latest=(a,b)=>b.id.localeCompare(a.id,"en",{numeric:true});
+
 function home(P,path){
-  const newest=[...P].sort((a,b)=>b.added.localeCompare(a.added)||b.id.localeCompare(a.id)).slice(0,3);
+  const newest=[...P].sort(latest).slice(0,3);
   $("newest").innerHTML=newest.map(p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`).join("");
   $("total").textContent=P.length;
   const count={};
@@ -22,32 +25,125 @@ function home(P,path){
   $("path").innerHTML=path.start.map(s=>[P.find(p=>p.id===s.id),s.note]).filter(s=>s[0]).slice(0,3).map(([p,note],i)=>`<a class="step" href="${href(p)}"><small>Step ${i+1} · ${e(p.level)} · ${p.minutes} minutes</small><b>${e(short(p))}</b><span class="mute">${e(note)}</span></a>`).join("");
 }
 
+const PER_PAGE=50;
+const journal=p=>p.published_in.replace(/^The /,"");
+const unpublished=p=>/preprint|working paper/i.test(p.published_in);
+const SORTS={
+  "":latest,
+  "oldest":(a,b)=>latest(b,a),
+  "year-new":(a,b)=>b.year-a.year||latest(a,b),
+  "year-old":(a,b)=>a.year-b.year||latest(a,b),
+  "title":(a,b)=>a.title.replace(/^\W+/,"").localeCompare(b.title.replace(/^\W+/,""),"en"),
+  "short":(a,b)=>a.minutes-b.minutes||latest(a,b)
+};
+/* Each filter returns the values that a paper matches. */
+const FILTERS={
+  field:p=>p.fields,
+  method:p=>p.methods,
+  journal:p=>unpublished(p)?[]:[journal(p)],
+  jel:p=>[...new Set((p.jel||[]).flatMap(c=>[c[0],c.slice(0,2),c]))],
+  year:p=>[String(p.year)],
+  type:p=>[unpublished(p)?"preprint":"published"],
+  level:p=>[p.level]
+};
+
 function library(P,T){
-  const u=new URLSearchParams(location.search);
-  const S={q:u.get("q")||"",level:u.get("level")||"",field:u.get("field")||"",method:u.get("method")||""};
-  const hay=p=>[p.id,p.title,p.authors.join(" "),p.authors_short,p.doi,p.discipline,p.field,p.hook,p.keywords,p.published_in,...p.fields,...p.methods].join(" ").toLowerCase();
+  const keys=Object.keys(FILTERS),S={};
+  const rows=P.map(p=>({p,
+    v:Object.fromEntries(keys.map(k=>[k,FILTERS[k](p)])),
+    hay:[p.id,p.title,p.authors.join(" "),p.authors_short,p.doi,p.discipline,p.field,p.hook,p.keywords,p.published_in,...p.fields,...p.methods,...(p.jel||[])].join(" ").toLowerCase()}));
+  const selects=[...document.querySelectorAll("#more select")];
+  const jelName=c=>T.jel[c]?`${c} ${T.jel[c]}`:c;
+  const all=k=>[...new Set(rows.flatMap(r=>r.v[k]))];
+  /* Options of each list: [value, label], or {label, options} for a group. */
+  const OPTIONS={
+    journal:["Any journal",all("journal").sort().map(j=>[j,j])],
+    jel:["Any JEL code",all("jel").filter(c=>c.length===1).sort().map(l=>({label:jelName(l),options:[[l,`All of ${l}`],...all("jel").filter(c=>c.length===2&&c[0]===l).sort().map(c=>[c,jelName(c)])]}))],
+    year:["Any year",all("year").sort().reverse().map(y=>[y,y])],
+    type:["Both",[["published","Published in a journal"],["preprint","Preprint or working paper"]]],
+    level:["Any level",["Beginner","Intermediate","Advanced"].map(l=>[l,l])]
+  };
+  function read(){
+    const u=new URLSearchParams(location.search);
+    S.q=u.get("q")||"";S.sort=u.get("sort") in SORTS?u.get("sort"):"";
+    keys.forEach(k=>S[k]=u.get(k)||"");
+    S.page=parseInt(u.get("page"),10)||1;
+    $("q").value=S.q;$("so").value=S.sort;
+  }
+  const address=page=>{
+    const n=new URLSearchParams();
+    ["q",...keys,"sort"].forEach(k=>{if(S[k])n.set(k,S[k])});
+    if(page>1)n.set("page",page);
+    return location.pathname+(String(n)?"?"+n:"");
+  };
+  const matches=(r,skip)=>keys.every(k=>k===skip||!S[k]||r.v[k].includes(S[k]));
+  function card({p}){
+    const jel=(p.jel||[]).length?`<p class="m" style="margin:-10px 0 16px">JEL ${e(p.jel.join(", "))}${p.jel_source==="suggested"?" (our suggestion)":""}</p>`:"";
+    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
+  }
+  function pager(pages){
+    if(pages<2)return "";
+    const near=[...new Set([1,S.page-1,S.page,S.page+1,pages])].filter(n=>n>=1&&n<=pages);
+    const link=(n,text,extra="")=>`<a href="${e(address(n))}" data-page="${n}"${extra}>${text}</a>`;
+    let html=S.page>1?link(S.page-1,"Previous",' rel="prev"'):"",last=0;
+    near.forEach(n=>{
+      if(n-last===2)html+=link(n-1,n-1,` aria-label="Page ${n-1}"`);
+      else if(n-last>2)html+="<span>…</span>";
+      html+=link(n,n,` aria-label="Page ${n}"${n===S.page?' aria-current="page"':""}`);
+      last=n;
+    });
+    return html+(S.page<pages?link(S.page+1,"Next",' rel="next"'):"");
+  }
   function draw(){
     const w=S.q.toLowerCase().replace(/https?:\/\/(dx\.)?doi\.org\//g,"").split(/\s+/).filter(Boolean);
-    const base=P.filter(p=>{const h=hay(p);return(!S.level||p.level===S.level)&&w.every(x=>h.includes(x))});
-    const res=base.filter(p=>(!S.field||p.fields.includes(S.field))&&(!S.method||p.methods.includes(S.method)));
-    const chips=(names,k,prop,ok,oprop)=>names.map(({name:n})=>`<button type="button" class="chip" data-k="${k}" data-v="${e(n)}" aria-pressed="${S[k]===n}"><span>${e(n)}</span><span>${base.filter(p=>p[prop].includes(n)&&(!S[ok]||p[oprop].includes(S[ok]))).length}</span></button>`).join("");
+    const base=rows.filter(r=>w.every(x=>r.hay.includes(x)));
+    const res=base.filter(r=>matches(r)).sort((a,b)=>SORTS[S.sort](a.p,b.p));
+    /* The number beside a choice is what the reader would get by picking it. */
+    const counts=k=>{const c={};base.forEach(r=>{if(matches(r,k))r.v[k].forEach(v=>c[v]=(c[v]||0)+1)});return c};
+    const chips=(names,k)=>{const c=counts(k);return names.map(({name:n})=>`<button type="button" class="chip" data-k="${k}" data-v="${e(n)}" aria-pressed="${S[k]===n}"><span>${e(n)}</span><span>${c[n]||0}</span></button>`).join("")};
     const on=document.activeElement,keep=on&&on.classList.contains("chip")?on.dataset:null;
-    $("cf").innerHTML=chips(T.fields,"field","fields","method","methods");
-    $("cm").innerHTML=chips(T.methods,"method","methods","field","fields");
+    $("cf").innerHTML=chips(T.fields,"field");
+    $("cm").innerHTML=chips(T.methods,"method");
     if(keep)document.querySelectorAll(".chip").forEach(b=>{if(b.dataset.k===keep.k&&b.dataset.v===keep.v)b.focus({preventScroll:true})});
-    $("cnt").textContent=res.length===1?"1 paper":res.length+" papers";
-    $("clr").style.display=S.q||S.level||S.field||S.method?"":"none";
-    $("results").innerHTML=res.length?res.map(p=>`<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p><div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`).join("")
+    selects.forEach(el=>{
+      const k=el.dataset.k,c=counts(k),[any,list]=OPTIONS[k];
+      const opt=([v,label])=>c[v]||S[k]===v?`<option value="${e(v)}">${e(label)} (${c[v]||0})</option>`:"";
+      let html=list.map(o=>{if(Array.isArray(o))return opt(o);const inner=o.options.map(opt).join("");return inner&&`<optgroup label="${e(o.label)}">${inner}</optgroup>`}).join("");
+      const known=list.some(o=>Array.isArray(o)?o[0]===S[k]:o.options.some(x=>x[0]===S[k]));
+      if(S[k]&&!known)html+=opt([S[k],S[k]]);
+      el.innerHTML=`<option value="">${any}</option>`+html;
+      el.value=S[k];
+    });
+    const picked=selects.filter(el=>S[el.dataset.k]).length;
+    $("mn").textContent=picked?` (${picked} in use)`:"";
+    const pages=Math.max(1,Math.ceil(res.length/PER_PAGE));
+    S.page=Math.min(Math.max(S.page,1),pages);
+    const from=(S.page-1)*PER_PAGE,shown=res.slice(from,from+PER_PAGE);
+    $("cnt").textContent=pages>1?`Papers ${from+1} to ${from+shown.length} of ${res.length}`:res.length===1?"1 paper":res.length+" papers";
+    $("clr").style.display=S.q||keys.some(k=>S[k])?"":"none";
+    $("results").innerHTML=res.length?shown.map(card).join("")
       :`<div class="card"><h2 style="font-weight:400;font-size:30px;margin-bottom:8px">No explainer here yet</h2><p style="max-width:56ch">Know a paper that belongs here? <a href="${root}contact/">Ask us to explain it</a>, with its title or DOI.</p></div>`;
-    const n=new URLSearchParams(Object.entries(S).filter(x=>x[1])).toString();
-    history.replaceState(null,"",location.pathname+(n?"?"+n:""));
+    $("pager").innerHTML=pager(pages);
   }
-  $("q").value=S.q;$("lv").value=S.level;S.level=$("lv").value;
-  $("q").addEventListener("input",x=>{S.q=x.target.value;draw()});
-  $("lv").addEventListener("change",x=>{S.level=x.target.value;draw()});
-  document.querySelector(".side").addEventListener("click",x=>{const b=x.target.closest(".chip");if(!b)return;const d=b.dataset;S[d.k]=S[d.k]===d.v?"":d.v;draw()});
-  $("clr").addEventListener("click",()=>{S.q=S.level=S.field=S.method="";$("q").value="";$("lv").value="";draw();$("q").focus()});
+  /* Any new search, filter or order starts again at page 1. */
+  const change=()=>{S.page=1;draw();history.replaceState(null,"",address(1))};
+  $("q").addEventListener("input",x=>{S.q=x.target.value;change()});
+  $("so").addEventListener("change",x=>{S.sort=x.target.value;change()});
+  selects.forEach(el=>el.addEventListener("change",()=>{S[el.dataset.k]=el.value;change()}));
+  document.querySelector(".side").addEventListener("click",x=>{const b=x.target.closest(".chip");if(!b)return;const d=b.dataset;S[d.k]=S[d.k]===d.v?"":d.v;change()});
+  $("clr").addEventListener("click",()=>{S.q="";keys.forEach(k=>S[k]="");$("q").value="";change();$("q").focus()});
+  $("pager").addEventListener("click",x=>{
+    const a=x.target.closest("a");
+    if(!a||x.ctrlKey||x.metaKey||x.shiftKey||x.altKey)return;
+    x.preventDefault();
+    S.page=+a.dataset.page;draw();history.pushState(null,"",address(S.page));
+    $("cnt").focus({preventScroll:true});$("cnt").scrollIntoView();
+  });
+  addEventListener("popstate",()=>{read();draw()});
+  read();
+  $("more").open=matchMedia("(min-width:761px)").matches||selects.some(el=>S[el.dataset.k]);
   draw();
+  history.replaceState(null,"",address(S.page));
 }
 
 function paths(P,path){
