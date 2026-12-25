@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating overidentified, nonrecursive, time-varying coefficients structural vector autoregressions | The Analogist</title>
+<meta name="description" content="A surprise rise in interest rates slowed the US economy strongly in 1981. By 2005 the same kind of surprise did no such thing. This paper builds a method that lets such links change over time and move together.">
+<meta property="og:title" content="Estimating overidentified, nonrecursive, time-varying coefficients structural vector autoregressions | The Analogist">
+<meta property="og:description" content="A surprise rise in interest rates slowed the US economy strongly in 1981. By 2005 the same kind of surprise did no such thing. This paper builds a method that lets such links change over time and move together.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Does the same push still do the same thing?</p><h1>Estimating overidentified, nonrecursive, time-varying coefficients structural vector autoregressions</h1><p>Fabio Canova and Fernando J. Pérez Forero. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/07/01/Estimating-overidentified-nonrecursive-timevarying-coefficients-structural-vector-autoregressions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1013</p></div></section>
+<section class="line1">In one line: a surprise rise in interest rates slowed the US economy strongly in 1981. By 2005 the same kind of surprise did no such thing. This paper builds a method that lets such links change over time and move together.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The dog whistle</h2>
+<p>Birte has a dog called Krümel and a small silver whistle. She also has a notebook. After each walk she writes down what happens when she blows.</p>
+<p>She’s done this for twelve years. Now her nephew Kaspar will take the dog for a week. He wants to know what the whistle does.</p>
+<p>Birte adds up all the entries. “On average he comes after twenty seconds.”</p>
+<p>Kaspar tries it. Krümel looks at him, turns round and trots off behind the barn.</p>
+<p>“Your average is wrong,” Kaspar says on the phone.</p>
+<p>“It can’t be. I’ve got six hundred walks in here.”</p>
+<p>“Then read me some.”</p>
+<p>Birte turns the pages. The first year: comes, but slowly. The third year: comes like a rocket. The seventh: comes when he feels like it. Last fall: goes behind the barn.</p>
+<p>“Oh,” she says. “That’s since the bath. I whistled, and then I washed him.”</p>
+<p>“So what does the whistle do?”</p>
+<p>“It depends on the year,” says Birte. “And it isn’t only the whistle. Since then he won’t go near the tub or the towel either. That all changed together.”</p>
+<p>Kaspar puts the whistle away and gets the sausage.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The whistle</td><td>A surprise change in the interest rate</td></tr>
+<tr><td>What Krümel does</td><td>How output, prices and unemployment respond</td></tr>
+<tr><td>The average over twelve years</td><td>A model with fixed links</td></tr>
+<tr><td>Reading year by year</td><td>A model whose links may drift</td></tr>
+<tr><td>Whistle, tub and towel changing together</td><td>Links in different equations that move together</td></tr>
+<tr><td>Last fall: behind the barn</td><td>The odd response in 2005</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte sees at once what follows the whistle. In an economy, everything moves at the same time, so one first has to work out which changes were surprises. That needs rules, and other rules may give other answers.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To see what interest rates do, economists often use small models in which several series affect each other. The links are usually fixed. If the economy changes, a fixed link describes an average that may never have been true. Models with moving links existed, but only for simple orderings of who reacts to whom.</p>
+<h3>What they did</h3><p>Fabio Canova and Fernando Pérez Forero write a computer method that removes this limit. It draws all links at once, so they can move together. It also handles more rules than the model strictly needs.</p>
+<h3>What they found</h3><p>They use six US series from 1959 to 2005. A surprise rise in interest rates slowed the economy most in 1981. The effect was weaker in 1975 and 1990. In 2005 output growth and inflation rose instead. At all dates such surprises explain only a small part of the ups and downs.</p>
+<h3>Why it matters</h3><p>Central banks can’t assume that an old estimate still holds. But how much seems to change also depends on how the model treats the size of the shocks.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A new computer method for models with drifting links, then an application.</p>
+<p>Data: US output, prices, unemployment, interest rate, money and commodity prices, by quarter from 1959 to the end of 2005.</p>
+<p>The method guesses values, tests them against the data and keeps or rejects them. The authors use 150,000 rounds and drop the first 100,000.</p>
+<p>Key assumption: output, prices and unemployment react to interest rates only with a delay, and the central bank looks at money growth.</p>
+<p>Checks: fixed links, another rule for how shock sizes change, and an added rule that such surprises have no lasting effect on output.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">today’s values = moving links × past values + moving same-quarter links × shocks of moving size</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t</sub> = X<sub>t</sub>′B<sub>t</sub> + A(α<sub>t</sub>)<sup>−1</sup> Σ<sub>t</sub> ε<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub></td><td>The six series in quarter t</td><td>What Krümel does today</td></tr>
+<tr><td>B<sub>t</sub></td><td>Links to past quarters</td><td>What he remembers</td></tr>
+<tr><td>A(α<sub>t</sub>)</td><td>Links within the same quarter</td><td>How he reacts at once</td></tr>
+<tr><td>Σ<sub>t</sub></td><td>Size of typical shocks</td><td>How loud the whistle is</td></tr>
+<tr><td>ε<sub>t</sub></td><td>The surprises themselves</td><td>A whistle he didn’t expect</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The model has three more restrictions than it needs. Older methods for drifting links could not handle that well.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a surprise rise in interest rates hit output and unemployment hardest in 1981. By 2005 the responses had the “wrong” sign.</li>
+<li>Surprises explain about 10% of the unexpected moves in inflation at all dates. For output growth and unemployment it’s about 15 to 20%, with a peak near 25% in the early 1980s.</li>
+<li>The size of these surprises swung widely around 1980.</li>
+<li>The interest rate reacted to money growth weakly until the mid-1980s and much more strongly from 1986 to 2005.</li>
+<li>With another rule for shock sizes, the peak in the early 1980s is 50% higher, and the responses differ much less between dates.</li>
+<li>Drawing all dates at once took about 12 hours. Drawing them one by one took about 96, with no gain in precision.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How much the effects change over time depends on side assumptions, such as the rule for shock sizes.</li>
+<li>More flexible methods exist, but they need much more computing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A central bank that raises rates may know something about the coming quarters. That could explain part of the odd 2005 result.</li>
+<li>The data stop before the financial crisis of 2008.</li>
+<li>The paper shows most responses as graphs, so we give few exact sizes.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Vector autoregression (VAR)</dt><dd style="margin:0 0 18px">A model in which several series depend on their own past and on each other’s.</dd>
+<dt style="font-weight:600">Structural</dt><dd style="margin:0 0 18px">With rules that let one read shocks as causes.</dd>
+<dt style="font-weight:600">Time-varying coefficients</dt><dd style="margin:0 0 18px">Links that may drift from quarter to quarter.</dd>
+<dt style="font-weight:600">Overidentified</dt><dd style="margin:0 0 18px">Having more restrictions than strictly needed, so they can be tested.</dd>
+<dt style="font-weight:600">Nonrecursive</dt><dd style="margin:0 0 18px">Without a simple order of who reacts to whom.</dd>
+<dt style="font-weight:600">Monetary policy shock</dt><dd style="margin:0 0 18px">A change in the interest rate that nobody expected from the state of the economy.</dd>
+<dt style="font-weight:600">Metropolis step</dt><dd style="margin:0 0 18px">Guess, compare, then keep or reject.</dd>
+<dt style="font-weight:600">Stochastic volatility</dt><dd style="margin:0 0 18px">Shock sizes that change at random over time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Canova, F., & Pérez Forero, F. J. (2015). Estimating overidentified, nonrecursive, time-varying coefficients structural vector autoregressions. Quantitative Economics, 6(2), 359–384. https://doi.org/10.3982/qe305</div>
+<div class="cite" data-cite="bib">@article{canova2015estimating,
+  author  = {Canova, Fabio and P{\'e}rez Forero, Fernando J.},
+  title   = {Estimating Overidentified, Nonrecursive, Time-Varying Coefficients Structural Vector Autoregressions},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {2},
+  pages   = {359--384},
+  doi     = {10.3982/qe305}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe305" style="overflow-wrap:anywhere">10.3982/qe305</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Was it the central bank, or the shocks?</p><a href="../TA-0990/"><b>Sources of macroeconomic fluctuations: A regime-switching DSGE approach</b></a><p style="font-size:17px;margin-top:4px">Many models of the calmer US economy, compared. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is twice the surprise twice the effect?</p><a href="../TA-0814/"><b>Impulse Response Analysis of Structural Nonlinear Time Series Models</b></a><p style="font-size:17px;margin-top:4px">Letting the data draw the curve. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

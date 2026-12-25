@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new approach to measuring economic policy shocks, with an application to conventional and unconventional monetary policy | The Analogist</title>
+<meta name="description" content="When a central bank surprises the markets, researchers usually note how much today’s interest rate moves. This paper looks at the rates for all periods at once, from three months to ten years. Two surprises that look the same today can then have very different effects.">
+<meta property="og:title" content="A new approach to measuring economic policy shocks, with an application to conventional and unconventional monetary policy | The Analogist">
+<meta property="og:description" content="When a central bank surprises the markets, researchers usually note how much today’s interest rate moves. This paper looks at the rates for all periods at once, from three months to ten years. Two surprises that look the same today can then have very different effects.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Can one number describe a surprise?</p><h1>A new approach to measuring economic policy shocks, with an application to conventional and unconventional monetary policy</h1><p>Atsushi Inoue and Barbara Rossi. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/11/01/A-new-approach-to-measuring-economic-policy-shocks-with-an-application-to-conventional-and-unconventional-monetary-policy" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1015</p></div></section>
+<section class="line1">In one line: when a central bank surprises the markets, researchers usually note how much today’s interest rate moves. This paper looks at the rates for all periods at once, from three months to ten years. Two surprises that look the same today can then have very different effects.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The price list at the thermal bath</h2>
+<p>At the entrance to the thermal bath hangs a board with four prices: today, next month, in summer, next year.</p>
+<p>Gesine sits at the till. After each new price list she writes one number in her book, today’s price. She wants to know how prices fill the bath.</p>
+<p>In March today’s price drops by one euro. The bath is full that week, and it stays well filled until fall.</p>
+<p>The next spring it drops by one euro again. The bath is full that week. Then it empties. By summer Gesine can hear the tap drip.</p>
+<p>“The same price cut,” she says to Reimar. “And something quite different happens.”</p>
+<p>Reimar comes in with a ladder. He keeps the old boards in the shed. He leans both against the wall.</p>
+<p>On the first board all four prices had dropped by a euro. On the second, only today’s had. The summer price and next year’s had gone up by two.</p>
+<p>“People read the whole board,” says Reimar. “They came quickly and then stayed away.”</p>
+<p>Gesine turns back a few pages. “Here’s a list where I wrote zero. Nothing changed.”</p>
+<p>Reimar pulls out the third board. Today’s price is the same. All the others are higher.</p>
+<p>Gesine draws three more columns in her book.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The board with four prices</td><td>Interest rates for all periods: the yield curve</td></tr>
+<tr><td>Today’s price</td><td>The short-term interest rate</td></tr>
+<tr><td>Gesine’s single number</td><td>The usual measure of a policy surprise</td></tr>
+<tr><td>The whole change on the board</td><td>A functional shock</td></tr>
+<tr><td>Full at first, then empty</td><td>More output soon, less output later</td></tr>
+<tr><td>The list where she wrote zero</td><td>January 28, 2004: the short rate stayed, longer ones rose</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The bath sets all its prices itself. A central bank sets only the shortest rate. The longer ones come from what markets expect. A surprise is therefore what moves on the day of the announcement. The prices are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To see what central banks do to the economy, researchers look for surprises. They mostly measure one number: the jump in the short-term rate. From late 2008 that rate was stuck near zero in the US. The central bank then worked through longer rates, and the single number showed almost nothing.</p>
+<h3>What they did</h3><p>Atsushi Inoue and Barbara Rossi treat the shift of the whole yield curve on announcement days as the surprise. They describe it by its level, slope and curvature. Then they follow US industrial output and inflation for the months after, from 1995 to mid-2016.</p>
+<h3>What they found</h3><p>If all rates fall, output and inflation rise. If all rise, both fall. If short rates fall but long ones rise, output first grows and later shrinks. Large bond purchases mostly raised output after about half a year.</p>
+<h3>Why it matters</h3><p>Each announcement gets its own answer. That is closer to real life than one standard effect scaled up or down. The margins of error are wide.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A new method, then an application to US announcements.</p>
+<p>Data: daily US government bond rates for 3 months to 10 years, and monthly output and inflation.</p>
+<p>The surprise is the change in the whole curve on a day with an announcement.</p>
+<p>Output and inflation in later months are then compared with these surprises, separately before and after November 2008.</p>
+<p>Key assumption: on such days, nothing else moves the curve much. Output and inflation don’t react within the same month.</p>
+<p>Check: bond futures from 10 minutes before to 20 minutes after the news help to filter out other causes. The pattern stays.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">rate for a loan of length τ = level + slope part, which fades with length + curvature part, which matters most for medium lengths</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t</sub>(τ) = β<sub>1t</sub> + β<sub>2t</sub> (1 − e<sup>−λτ</sup>)/(λτ) + β<sub>3t</sub> [(1 − e<sup>−λτ</sup>)/(λτ) − e<sup>−λτ</sup>]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub>(τ)</td><td>Interest rate at time t for a loan of τ months</td><td>A price on the board</td></tr>
+<tr><td>β<sub>1t</sub></td><td>Level: moves all rates alike</td><td>All four prices drop</td></tr>
+<tr><td>β<sub>2t</sub></td><td>Slope: moves mostly the short ones</td><td>Today’s price drops</td></tr>
+<tr><td>β<sub>3t</sub></td><td>Curvature: moves mostly the middle</td><td>Next month and summer</td></tr>
+<tr><td>λ</td><td>Sets where the middle is</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With λ = 0.0609 the curvature counts most at 30 months. The surprise is the change in all three β on one day.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Peak response of industrial output after three announcements</h2>
+<p style="max-width:66ch;margin-bottom:18px">In percent, read from the paper’s graphs, so approximate</p>
+<div class="dbar"><span style="flex:0 0 9em">November 2008</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">December 2008</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>1.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">August 2010</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>0.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: when all rates fall, output and inflation rise, before and after 2008. When short and long rates move apart, output first follows the short end and later the long end.</li>
+<li>On January 28, 2004 the Fed left its rate at 1% but changed its wording. Longer rates jumped. The usual measure shows a surprise of zero.</li>
+<li>After November 2008, surprises move the long end and leave the short end where it is.</li>
+<li>Bond purchases raised output after about six months. The effect peaked after 12 to 18 months and began to fade after two years.</li>
+<li>Inflation peaked after 6 to 10 months and stayed higher for more than 20.</li>
+<li>After January 2009 and September 2012, output fell. In both cases level and slope had moved the other way.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Anything else that moves long rates on the same day counts as part of the surprise.</li>
+<li>The method can’t separate promises about future rates from bond purchases or from changes in risk.</li>
+<li>Margins of error are large.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The error bands in the graphs cover 68%, not the usual 95%. Many of them include zero in some months.</li>
+<li>In one passage the paper describes the surprises of May 2000 and November 2001 in the wrong order. We follow its table and later text.</li>
+<li>The paper prints some subject codes that fit poorly. We list them as printed.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Yield curve</dt><dd style="margin:0 0 18px">Interest rates for all loan lengths at one moment.</dd>
+<dt style="font-weight:600">Monetary policy shock</dt><dd style="margin:0 0 18px">A move by the central bank that markets did not expect.</dd>
+<dt style="font-weight:600">Functional shock</dt><dd style="margin:0 0 18px">A surprise that is a whole curve, not one number.</dd>
+<dt style="font-weight:600">Forward guidance</dt><dd style="margin:0 0 18px">Telling people what the central bank is likely to do later.</dd>
+<dt style="font-weight:600">Quantitative easing</dt><dd style="margin:0 0 18px">Buying large amounts of bonds to push down longer rates.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The point near zero below which the short rate could hardly go.</dd>
+<dt style="font-weight:600">Local projection</dt><dd style="margin:0 0 18px">Comparing later outcomes directly with today’s surprise, month by month.</dd>
+<dt style="font-weight:600">Futures</dt><dd style="margin:0 0 18px">Contracts on a later price, used here to read what markets expected.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Inoue, A., & Rossi, B. (2021). A new approach to measuring economic policy shocks, with an application to conventional and unconventional monetary policy. Quantitative Economics, 12(4), 1085–1138. https://doi.org/10.3982/qe1225</div>
+<div class="cite" data-cite="bib">@article{inoue2021new,
+  author  = {Inoue, Atsushi and Rossi, Barbara},
+  title   = {A New Approach to Measuring Economic Policy Shocks, with an Application to Conventional and Unconventional Monetary Policy},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {4},
+  pages   = {1085--1138},
+  doi     = {10.3982/qe1225}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1225" style="overflow-wrap:anywhere">10.3982/qe1225</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do the minutes around the news show?</p><a href="../TA-0957/"><b>Permutation-based tests for discontinuities in event studies</b></a><p style="font-size:17px;margin-top:4px">A simple test for jumps after an announcement. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What helps when the rate is stuck?</p><a href="../TA-0332/"><b>Identification at the Zero Lower Bound</b></a><p style="font-size:17px;margin-top:4px">Using the zero years to measure what rates do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

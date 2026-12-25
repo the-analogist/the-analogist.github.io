@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounds on treatment effects in regression discontinuity designs with a manipulated running variable | The Analogist</title>
+<meta name="description" content="Comparing people just above and just below a cutoff fails if some were pushed over it. This paper counts how many were pushed and works out the best and worst case. In Brazil, unemployment benefits still delay a new formal job by at least 36 days.">
+<meta property="og:title" content="Bounds on treatment effects in regression discontinuity designs with a manipulated running variable | The Analogist">
+<meta property="og:description" content="Comparing people just above and just below a cutoff fails if some were pushed over it. This paper counts how many were pushed and works out the best and worst case. In Brazil, unemployment benefits still delay a new formal job by at least 36 days.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Research methods</a>, What if some people were helped over the line?</p><h1>Bounds on treatment effects in regression discontinuity designs with a manipulated running variable</h1><p>François Gerard, Miikka Rokkanen and Christoph Rothe. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/07/01/Bounds-on-treatment-effects-in-regression-discontinuity-designs-with-a-manipulated-running-variable" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1011</p></div></section>
+<section class="line1">In one line: comparing people just above and just below a cutoff fails if some were pushed over it. This paper counts how many were pushed and works out the best and worst case. In Brazil, unemployment benefits still delay a new formal job by at least 36 days.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The twentieth book</h2>
+<p>Whoever reads twenty books over the summer gets a reading lamp from the library. Imke wants to know whether the lamp makes children read more in the fall.</p>
+<p>She compares neighbors. Ten children stopped at nineteen books. They read three books each in the fall. The children with exactly twenty read five on average. So the lamp brings two books.</p>
+<p>Then she counts again. Ten children with nineteen. Twelve with twenty.</p>
+<p>“That’s odd,” she says. “It should be about the same.”</p>
+<p>Hauke at the front desk turns red. “Two of them were one short. I let them count a comic.”</p>
+<p>“Which two?”</p>
+<p>“I don’t remember.”</p>
+<p>Imke looks at the list. Were they the keenest readers, who begged him? Or two who never open a book?</p>
+<p>She doesn’t know. So she does it twice. First she crosses out the two best readers. Then the other ten read four books on average. She puts them back and crosses out the two worst. Now it’s six.</p>
+<p>“Four to six, instead of three,” she says. “The lamp brings between one and three books.”</p>
+<p>“That’s not very exact,” says Hauke.</p>
+<p>“No,” says Imke. “But it’s true whichever two you helped.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Twenty books</td><td>The cutoff</td></tr>
+<tr><td>The lamp</td><td>The treatment, here unemployment benefits</td></tr>
+<tr><td>Two too many children at twenty</td><td>The jump in the count at the cutoff</td></tr>
+<tr><td>The two who got a comic counted</td><td>Always-assigned people: they land above the line in any case</td></tr>
+<tr><td>Crossing out the best, then the worst</td><td>The two extreme cases</td></tr>
+<tr><td>Between one and three books</td><td>Bounds on the effect</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Imke hears from Hauke that there was help. Researchers only see the jump in numbers. In Brazil not everyone above the line takes the benefits, which makes the calculation harder. The numbers in the story are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many rules have a cutoff. People just above and just below it should be alike, so comparing them shows what the rule does. But if some can get themselves over the line, the two groups differ. Researchers then often give up on the cutoff.</p>
+<h3>What they did</h3><p>François Gerard, Miikka Rokkanen and Christoph Rothe suggest a middle way. The extra people just above the line show how many were moved. Then one assumes the most extreme cases for who they are. That gives a range for the effect on everyone else.</p>
+<h3>What they found</h3><p>They try it on Brazil. Laid-off workers get benefits only if 16 months have passed since the last layoff that led to benefits. About 6.4% of those just above the line seem to be there on purpose. Taking benefits still lengthens the time without a formal job, counted over six months, by 36 to 51 days.</p>
+<h3>Why it matters</h3><p>The range is honest about what can’t be known. The authors advise using it even if a test finds no cheating, because small tests miss a lot.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Theory with proofs, then an application.</p>
+<p>Data: records of all formal jobs and all benefit payments in Brazil. The sample has 169,575 workers laid off from 2004 to 2008. The main results use the 102,791 within 30 days of the cutoff.</p>
+<p>Key assumption: people are moved in one direction only, here to the side with benefits. Few workers would want to miss out on a benefit they can simply refuse.</p>
+<p>Second assumption: without the moved people, the count would run smoothly across the cutoff.</p>
+<p>Checks: windows of 10 or 50 days give similar results, and the share of moved people can be set by hand to see when a finding breaks down.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share of moved people just above the cutoff = 1 − (count just below ÷ count just above)</p>
+<p style="max-width:66ch;margin-bottom:24px">τ = 1 − f<sub>X</sub>(c<sup>−</sup>) / f<sub>X</sub>(c<sup>+</sup>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>Share of people just above the line who are there in any case</td><td>Two out of twelve</td></tr>
+<tr><td>f<sub>X</sub>(c<sup>−</sup>)</td><td>Density of people just below the cutoff</td><td>Ten children with nineteen</td></tr>
+<tr><td>f<sub>X</sub>(c<sup>+</sup>)</td><td>Density just above it</td><td>Twelve with twenty</td></tr>
+<tr><td>c</td><td>The cutoff</td><td>Twenty books</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In Brazil τ is 0.064, with a 95% margin from 0.038 to 0.089. The method then trims that share from the top or from the bottom.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Extra days without a formal job from taking benefits</h2>
+<p style="max-width:66ch;margin-bottom:18px">First six months after the layoff</p>
+<div class="dbar"><span style="flex:0 0 9em">Lowest possible</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:62%"></i><span>35.7 days</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ignoring the problem</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>41.6 days</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Highest possible</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89%"></i><span>51.3 days</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with benefits, workers were without a formal job for 36 to 51 days longer in the first six months. The 95% margin runs from 33 to 55.</li>
+<li>Ignoring the moved people gives 41.6 days.</li>
+<li>About 6.4% of workers just above the line are there in any case.</li>
+<li>Over two years the range is wider: 47 to 108 days.</li>
+<li>For the typical (median) worker it’s 70 to 119 days over two years. For the simpler effect of being eligible, the median range is much tighter: 75 to 98 days.</li>
+<li>Per extra month of possible benefits, the covered time grows by at least 0.238 months. An earlier study found 0.126 at another Brazilian cutoff.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method says nothing about the effect on the people who were moved.</li>
+<li>It doesn’t work if people are moved in both directions.</li>
+<li>There is no theory yet for the best window width.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Without a formal job” isn’t the same as without work. Many people in Brazil work informally.</li>
+<li>The workers in the sample change jobs often and find new ones fast. Others may react differently.</li>
+<li>The introduction gives 35.4 days as the lower end, the table and later text 35.7. We use the table.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing people just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Running variable</dt><dd style="margin:0 0 18px">The number that decides who is above the cutoff.</dd>
+<dt style="font-weight:600">Manipulation</dt><dd style="margin:0 0 18px">When people end up above the line for reasons tied to the outcome. It need not be cheating.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">The lowest and highest values that fit the data.</dd>
+<dt style="font-weight:600">Fuzzy design</dt><dd style="margin:0 0 18px">The cutoff changes the chance of treatment, but not everyone follows.</dd>
+<dt style="font-weight:600">Complier</dt><dd style="margin:0 0 18px">Someone who takes the treatment only when above the line.</dd>
+<dt style="font-weight:600">Formal job</dt><dd style="margin:0 0 18px">A registered job with social insurance.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gerard, F., Rokkanen, M., & Rothe, C. (2020). Bounds on treatment effects in regression discontinuity designs with a manipulated running variable. Quantitative Economics, 11(3), 839–870. https://doi.org/10.3982/qe1079</div>
+<div class="cite" data-cite="bib">@article{gerard2020bounds,
+  author  = {Gerard, Fran{\c{c}}ois and Rokkanen, Miikka and Rothe, Christoph},
+  title   = {Bounds on Treatment Effects in Regression Discontinuity Designs with a Manipulated Running Variable},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {3},
+  pages   = {839--870},
+  doi     = {10.3982/qe1079}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1079" style="overflow-wrap:anywhere">10.3982/qe1079</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much should each neighbor count?</p><a href="../TA-0743/"><b>Optimized Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">Better weights for the same kind of comparison. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can you see the jump?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">How a graph can fool you at a cutoff. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

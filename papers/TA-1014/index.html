@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solution methods for models with rare disasters | The Analogist</title>
+<meta name="description" content="A rare disaster changes how people save even in good years. That makes models with disasters hard to solve. This paper races three methods. A new one is as good as the careful one and takes 3 seconds instead of a minute or two hours.">
+<meta property="og:title" content="Solution methods for models with rare disasters | The Analogist">
+<meta property="og:description" content="A rare disaster changes how people save even in good years. That makes models with disasters hard to solve. This paper races three methods. A new one is as good as the careful one and takes 3 seconds instead of a minute or two hours.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, How do you plan for something that almost never happens?</p><h1>Solution methods for models with rare disasters</h1><p>Jesús Fernández-Villaverde and Oren Levintal. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/Solution-methods-for-models-with-rare-disasters" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1014</p></div></section>
+<section class="line1">In one line: a rare disaster changes how people save even in good years. That makes models with disasters hard to solve. This paper races three methods. A new one is as good as the careful one and takes 3 seconds instead of a minute or two hours.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Soup for the pass</h2>
+<p>The inn stands high up on a mountain pass. Once in fifty winters an avalanche buries the road. Then nothing comes up for weeks.</p>
+<p>How many cans of bean soup should be in the cellar? Jorinde, Folkert and Eilert each do the sums.</p>
+<p>Jorinde is quick. She works out a winter in which the road is always open. Then she adds a little for bad luck. “Forty cans.”</p>
+<p>Eilert is thorough. He goes through every week he can think of. Full house, empty house, broken freezer, avalanche in fog. He covers the whole table with paper. After two days he says, “A hundred and ninety.”</p>
+<p>Folkert looks out of the window. It’s a normal Tuesday. The road is open. He stays with this one Tuesday. But he puts the avalanche into his sums as it is: once in fifty winters, and then for weeks.</p>
+<p>After half an hour he says, “A hundred and eighty-five.”</p>
+<p>“Forty,” says Jorinde. “It never happens anyway.”</p>
+<p>“That’s why you’re wrong,” says Folkert. “You planned for a world without it and then felt a bit sorry. I planned for our world. I just stood in one place while I did it.”</p>
+<p>Eilert is still at the table. He has found another week.</p>
+<p>Jorinde goes to order soup.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The avalanche</td><td>A rare disaster</td></tr>
+<tr><td>Cans in the cellar</td><td>Saving out of caution</td></tr>
+<tr><td>Jorinde’s plan</td><td>Perturbation: start without risk, then correct</td></tr>
+<tr><td>Eilert’s table full of weeks</td><td>Smolyak collocation: check many points</td></tr>
+<tr><td>Folkert’s one Tuesday, with the real avalanche</td><td>Taylor projection: one point, but the true risk</td></tr>
+<tr><td>Two days or half an hour</td><td>Computing time</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">One number of cans isn’t much of a plan. The models need a full rule for every situation, for a whole economy. Standing in one place also has a price: far from that place, Folkert can be off. The numbers in the story are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some economists think that fear of rare disasters, such as wars or crashes, explains why shares pay so much more than safe savings. Models with such disasters have sharp bends. The usual quick methods assume gentle ones.</p>
+<h3>What they did</h3><p>Jesús Fernández-Villaverde and Oren Levintal build eight versions of a model, from simple to large. In each, a disaster cuts output by about 40% and comes with a chance of 0.43% per quarter. They solve them with three methods at several levels of detail.</p>
+<h3>What they found</h3><p>The common quick method was often wrong by $6 to $8 per $1,000 in the largest model. The new method, Taylor projection, was off by about 25 cents at its second level. It took 3.4 seconds. An equally good older method took 56 seconds, and a finer version over two hours.</p>
+<h3>Why it matters</h3><p>To fit a model to data, one has to solve it hundreds of times. With a fast and accurate method, that becomes possible for models with disasters too.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A computing contest. No new data.</p>
+<p>Eight versions of a model of a whole economy, with 4 to 12 things to keep track of.</p>
+<p>Two settings: with disasters and without them.</p>
+<p>Three methods at several levels. That makes 176 planned solutions, of which a few could not be found.</p>
+<p>Error is measured by how much the decision rules miss the model’s own conditions, over 10,000 simulated quarters.</p>
+<p>Checks: longer runs, more fear of risk, disasters twice as likely, and another standing point.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choose the rule so that the leftover error, and all its slopes up to level k, are zero at one chosen point</p>
+<p style="max-width:66ch;margin-bottom:24px">R(x<sub>0</sub>, Θ) = 0, &nbsp; ∂R(x<sub>0</sub>, Θ)/∂x = 0, …, &nbsp; ∂<sup>k</sup>R(x<sub>0</sub>, Θ)/∂x<sup>k</sup> = 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>R</td><td>How far the rule misses the model’s conditions</td><td>How wrong the plan would be</td></tr>
+<tr><td>x<sub>0</sub></td><td>The chosen point</td><td>The normal Tuesday</td></tr>
+<tr><td>Θ</td><td>The numbers that make up the rule</td><td>The plan</td></tr>
+<tr><td>k</td><td>Level of detail</td><td>How closely Folkert thinks it through</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The risk of disaster inside R is the real one. The usual quick method sets it to zero first.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to solve the largest model</h2>
+<p style="max-width:66ch;margin-bottom:18px">Seconds</p>
+<div class="dbar"><span style="flex:0 0 9em">Taylor projection, 2nd level</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>3.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Perturbation, 5th level</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>30.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Smolyak, 2nd level</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>55.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Taylor projection, 3rd level</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>148.1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: second-level Taylor projection gives the best mix of speed and accuracy. Its average error in the largest model is about $1 in $4,000.</li>
+<li>Third-level perturbation, often used in practice, is off by about $8 in $1,000. The fifth level is still off by about $6.</li>
+<li>Errors in prices matter. The accurate methods give a safe interest rate of about 1.5% a year. Third-level perturbation gives 2.7%.</li>
+<li>Third-level Smolyak took 7,742 seconds, more than two hours.</li>
+<li>Without disasters, all methods are reasonably accurate.</li>
+<li>At its worst point, even second-level Taylor projection is off by about 4%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The disasters have no partial recovery, so their effect may be overstated. The authors say this makes the test harder.</li>
+<li>The results are a progress report for one family of models.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>One of the authors invented the winning method. The code is public, so others can check.</li>
+<li>The paper gives errors as powers of ten. We turned them into dollars and rounded.</li>
+<li>Fast and accurate solving says nothing about whether disasters really explain share returns.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Rare disaster</dt><dd style="margin:0 0 18px">A very unlikely event with a very large loss.</dd>
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A computer model of a whole economy over time, with random shocks.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">Starting from a world without risk and adding corrections.</dd>
+<dt style="font-weight:600">Projection</dt><dd style="margin:0 0 18px">Choosing a rule that keeps the leftover error small.</dd>
+<dt style="font-weight:600">Taylor projection</dt><dd style="margin:0 0 18px">A projection that looks at one point and its slopes.</dd>
+<dt style="font-weight:600">Smolyak collocation</dt><dd style="margin:0 0 18px">A projection that checks a thin, clever grid of points.</dd>
+<dt style="font-weight:600">Euler error</dt><dd style="margin:0 0 18px">A measure of how far a rule is from the best choice.</dd>
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">Something the model must remember from the past.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fernández-Villaverde, J., & Levintal, O. (2018). Solution methods for models with rare disasters. Quantitative Economics, 9(2), 903–944. https://doi.org/10.3982/qe744</div>
+<div class="cite" data-cite="bib">@article{fernandezvillaverde2018solution,
+  author  = {Fern{\'a}ndez-Villaverde, Jes{\'u}s and Levintal, Oren},
+  title   = {Solution Methods for Models with Rare Disasters},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {903--944},
+  doi     = {10.3982/qe744}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe744" style="overflow-wrap:anywhere">10.3982/qe744</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How few points are enough?</p><a href="../TA-1004/"><b>Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model</b></a><p style="font-size:17px;margin-top:4px">Another way to solve large models quickly. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do shares pay so much?</p><a href="../TA-1006/"><b>Ambiguity and the historical equity premium</b></a><p style="font-size:17px;margin-top:4px">A different answer: not knowing the odds. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
