@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust Inference on Infinite and Growing Dimensional Time-Series Regression | The Analogist</title>
+<meta name="description" content="Did an event change how the economy works? The usual test asks many questions at once and then raises too many false alarms, because calm and wild times come in bunches. This paper gives a test that allows for this.">
+<meta property="og:title" content="Robust Inference on Infinite and Growing Dimensional Time-Series Regression | The Analogist">
+<meta property="og:description" content="Did an event change how the economy works? The usual test asks many questions at once and then raises too many false alarms, because calm and wild times come in bunches. This paper gives a test that allows for this.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Mathematical proof, simulations and United States data on oil prices and output, 1949 to 2019</p><h1>Robust Inference on Infinite and Growing Dimensional Time-Series Regression</h1><p>Abhimanyu Gupta and Myung Hwan Seo. <i>Econometrica</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17918" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0418</p></div></section>
+<section class="line1">In one line: did an event change how the economy works? The usual test asks many questions at once and then raises too many false alarms, because calm and wild times come in bunches. This paper gives a test that allows for this.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eighteen shelves</h2>
+<p>Since the new road had opened, Veera was sure that the shop had changed. Her husband Onni had the books, eighteen shelves, week by week.</p>
+<p>“Flour up. Nails down. Candles up,” she read. “Eighteen shelves, and nearly all of them moved. That can’t be chance.”</p>
+<p>Onni took his time. “When did they move?”</p>
+<p>She looked. The big jumps lay in the same few weeks: the wedding at the mill, the hay, the storm.</p>
+<p>“You think you have eighteen witnesses,” he said. “But they all sat in the same loud room.”</p>
+<p>“So the road did nothing?”</p>
+<p>“I don’t know. Let’s see what the books do when no road is built.”</p>
+<p>He took the weeks as they were and tossed a coin for each. Heads, the week’s surprise stayed as it was. Tails, he turned it around, more into less. Then he added up how far the shelves seemed to have moved. He did it many times.</p>
+<p>Even with the coin they moved a good deal.</p>
+<p>Veera compared. The real sum was larger than most of his, but not by much.</p>
+<p>“Perhaps the road,” she said at last.</p>
+<p>“Perhaps the wedding,” said Onni.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The new road</td><td>An event at a known date</td></tr>
+<tr><td>Eighteen shelves</td><td>Many numbers tested at once</td></tr>
+<tr><td>The same few loud weeks</td><td>Volatility that comes in bunches</td></tr>
+<tr><td>Tossing a coin for each week</td><td>The wild bootstrap, which removes a bias</td></tr>
+<tr><td>“Not by much”</td><td>A result that no longer counts as clear</td></tr>
+<tr><td>Eighteen witnesses in one room</td><td>Why the usual test is too sure</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Onni’s coin repairs only one of the two faults. For the bunched weeks the paper needs a second step, which divides by a measure of the swings.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To see whether an event changed the economy, researchers compare a relation before and after it. This is called the Chow test. Today many numbers are often compared at once, such as the effects of oil prices over many past months.</p>
+<h3>What they did</h3><p>The usual limits of the test assume that few numbers are compared. Gupta and Seo show that with many numbers over time something else appears. When swings come in bunches, the test statistic itself varies more than expected.</p>
+<h3>What they found</h3><p>They correct this in two steps. A resampling step removes a bias. Then the statistic is divided by a measure of its own swings.</p>
+<h3>Why it matters</h3><p>In simulations the usual test raises too many false alarms and the new one is close to the promised 5%. With data on oil and industrial production, several breaks that looked certain are no longer clear.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors let the number of compared values grow with the length of the data and ask how the test statistic behaves then.</p>
+<p>They find an extra factor. It reflects how surprises hang together across time, even if they cannot be predicted.</p>
+<p>Estimating this factor directly works badly. So they divide by a rough measure and compute new limits that allow for its roughness.</p>
+<p>To remove the bias they create new data in which nothing changed, by flipping the signs of the surprises at random.</p>
+<p>The key assumption: the surprises cannot be predicted from the past, and the number of values stays small compared with the length of the data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = (standardized Chow statistic − its average when nothing changed) ÷ measure of its swings</p>
+<p style="max-width:66ch;margin-bottom:24px">T<sub>n</sub><sup>b</sup> = ( Q<sub>n</sub> − Q̄*<sub>n</sub> ) / √V̂, &nbsp; Q<sub>n</sub> = ( W<sub>n</sub> − p ) / √(2p)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>W<sub>n</sub></td><td>Usual Chow statistic</td><td>How far all shelves moved together</td></tr>
+<tr><td>p</td><td>Number of compared values</td><td>Eighteen shelves</td></tr>
+<tr><td>Q<sub>n</sub></td><td>The same, put on a common scale</td><td>Movement compared with what one expects</td></tr>
+<tr><td>Q̄*<sub>n</sub></td><td>Average with the resampled data</td><td>Average of Onni’s coin sums</td></tr>
+<tr><td>V̂</td><td>Measure of the hidden extra swings</td><td>Loud weeks come together</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is V. With independent data it is 1, and the usual scale is right. If V were 2, chance alone would push the statistic about 1.4 times as far as the usual test believes. This example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How surprising is the change?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Did the course of United States industrial production change at these dates? Probability of such a result by chance, in percent, 12 past months. Below 5 usually counts as a clear change.</p>
+<div class="dbar"><span style="flex:0 0 9em">Nov 1973, usual test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>8.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nov 1973, new test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>20.9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nov 1978, usual test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>1.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nov 1978, new test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:53%"></i><span>11.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Aug 1990, usual test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Aug 1990, new test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>5.8</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: when many values are tested with data over time, an extra factor appears that usual tests ignore. The new test allows for it and is right in long series.</li>
+<li>In all simulated settings the usual test raises too many false alarms. Only putting it on a common scale usually makes this worse.</li>
+<li>The new test stays close to 5% and still finds real breaks well.</li>
+<li>For the growth of the whole economy, the new test gives larger probabilities of chance than the usual one in 26 of 36 cases.</li>
+<li>For monthly industrial production it does so in every case. Some clear breaks around 1973, 1978 and 1990 become unclear.</li>
+<li>Whether oil prices matter at all in this relation is also no longer clear: with production, the usual test gives a chance of at most 1.7%, the new one 27% or more.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of tested values must grow much more slowly than the length of the data.</li>
+<li>The new test finds real changes slightly less often than the usual one.</li>
+<li>The benefit of the resampling step is shown by simulation. The proof only shows that it does no harm.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The date of the possible break must be known in advance.</li>
+<li>“No longer clear” does not mean that oil shocks did nothing. The data may simply not be enough to decide.</li>
+<li>We read the main text of the April 2023 arXiv version, not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Structural break</dt><dd style="margin:0 0 18px">A lasting change in how variables are related.</dd>
+<dt style="font-weight:600">Chow test</dt><dd style="margin:0 0 18px">A test that compares a relation before and after a date.</dd>
+<dt style="font-weight:600">Restriction</dt><dd style="margin:0 0 18px">A claim about a number, such as “it did not change”.</dd>
+<dt style="font-weight:600">Volatility clustering</dt><dd style="margin:0 0 18px">Wild times follow wild times, calm ones follow calm ones.</dd>
+<dt style="font-weight:600">Long-run variance</dt><dd style="margin:0 0 18px">Variation that includes links across time.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">Probability of a result at least this extreme if nothing changed.</dd>
+<dt style="font-weight:600">Wild bootstrap</dt><dd style="margin:0 0 18px">Making new data by randomly flipping the surprises.</dd>
+<dt style="font-weight:600">Lag</dt><dd style="margin:0 0 18px">An earlier value of a variable.</dd>
+<dt style="font-weight:600">Autoregression</dt><dd style="margin:0 0 18px">Predicting a variable from its own past.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gupta, A., & Seo, M. H. (2023). Robust inference on infinite and growing dimensional time-series regression. Econometrica, 91(4), 1333–1361. https://doi.org/10.3982/ecta17918</div>
+<div class="cite" data-cite="bib">@article{gupta2023robust,
+  author  = {Gupta, Abhimanyu and Seo, Myung Hwan},
+  title   = {Robust Inference on Infinite and Growing Dimensional Time-Series Regression},
+  journal = {Econometrica},
+  volume  = {91},
+  number  = {4},
+  pages   = {1333--1361},
+  year    = {2023},
+  doi     = {10.3982/ecta17918}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17918" style="overflow-wrap:anywhere">10.3982/ecta17918</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the economy switches back and forth?</p><a href="../TA-0414/"><b>Maximum Likelihood Estimation in Markov Regime-Switching Models With Covariate-Dependent Transition Probabilities</b></a><p style="font-size:17px;margin-top:4px">It deals with hidden phases in place of one break. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if places hang together, as weeks do here?</p><a href="../TA-0408/"><b>Spatial Correlation Robust Inference</b></a><p style="font-size:17px;margin-top:4px">It corrects margins of error for neighbors that move together. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

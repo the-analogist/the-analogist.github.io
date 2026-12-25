@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Spatial Panel Models | The Analogist</title>
+<meta name="description" content="Friends behave alike. Do they influence each other, or did they become friends because they are alike? This paper shows how to separate the two with data over time, without having to explain how friendships arise.">
+<meta property="og:title" content="Dynamic Spatial Panel Models | The Analogist">
+<meta property="og:description" content="Friends behave alike. Do they influence each other, or did they become friends because they are alike? This paper shows how to separate the two with data over time, without having to explain how friendships arise.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof and simulations with 100 and 1,000 people</p><h1>Dynamic Spatial Panel Models: Networks, Common Shocks, and Sequential Exogeneity</h1><p>Guido M. Kuersteiner and Ingmar R. Prucha. <i>Econometrica</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta13660" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0419</p></div></section>
+<section class="line1">In one line: friends behave alike. Do they influence each other, or did they become friends because they are alike? This paper shows how to separate the two with data over time, without having to explain how friendships arise.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Harmonica minutes</h2>
+<p>Every pupil of Mr. Baptista wrote down how many minutes a week he or she had practiced the harmonica. He had the lists on the piano when his sister came by.</p>
+<p>“Look at this. Friends practice the same amount. It’s catching.”</p>
+<p>“Or the keen ones like each other,” said Rosa.</p>
+<p>He hadn’t thought of that. He laid this month’s list on last month’s and wrote only the changes beside the names. “A keen one is keen in both months. That’s gone now.”</p>
+<p>“February was cold. Everyone sat at home.”</p>
+<p>He took that out as well, for all of them. What was left was small: plus ten, minus five.</p>
+<p>“Now the new instruments,” said Rosa. “Who got one?”</p>
+<p>He crossed out what a new harmonica usually brings. Now only odd changes remained, which nothing on his desk explained.</p>
+<p>“And now?”</p>
+<p>“Now put friends side by side.”</p>
+<p>He drew lines between the names. When Lea had an odd week, it was odd for Tomé too, in the same direction. Where there was no line, there was nothing to see.</p>
+<p>“So it is catching,” he said.</p>
+<p>“A bit,” said Rosa. “Less than you thought.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The keen ones like each other</td><td>A network that depends on hidden traits</td></tr>
+<tr><td>Laying two months together</td><td>Removing what is fixed in each person</td></tr>
+<tr><td>The cold February</td><td>A shock common to all</td></tr>
+<tr><td>The new instruments</td><td>Observed reasons</td></tr>
+<tr><td>Odd changes, side by side</td><td>Quadratic conditions: products of surprises</td></tr>
+<tr><td>“A bit”</td><td>The size of the peer effect</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mr. Baptista takes February out as one number for all. In the paper a common shock may hit each person with a different strength.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Pupils, firms and regions act like those they are connected to. Whether this is influence matters: only then does help for one person spread to others.</p>
+<h3>What they did</h3><p>It is hard to measure. Connections are not random, and people in one network share the same weather and news. Earlier methods often had to assume how the network arose.</p>
+<h3>What they found</h3><p>Kuersteiner and Prucha use data on the same people over a few periods. They give a transformation that removes personal traits, even when a common shock hits people with different strength. Then they use two kinds of clues: observed traits of friends, and whether unexplained changes of friends go together.</p>
+<h3>Why it matters</h3><p>They prove that the estimates approach the truth and that usual tests hold. In simulations simple comparisons overstate the influence and a well-known remedy is often very unstable. The new method is almost exactly right on average.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The outcome of a person depends on the average outcome of the connected people, on observed traits, on a hidden personal trait and on a surprise.</p>
+<p>Each value is compared with a weighted average of later values of the same person. The weights are chosen so that the hidden trait drops out.</p>
+<p>Linear clues: traits of friends, and of friends of friends, must not be related to the surprises.</p>
+<p>Quadratic clues: products of the surprises of two different people must be zero on average, once influence is rightly accounted for.</p>
+<p>The key assumption: the network is observed, and the surprises cannot be predicted from the past. How the network arose may stay open.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = λ × average outcome of friends + β × observed traits + hidden trait × common shock + surprise</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t</sub> = λ M<sub>t</sub> y<sub>t</sub> + Z<sub>t</sub> β + μ f<sub>t</sub> + u<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub></td><td>Outcomes of all people at time t</td><td>Minutes of practice</td></tr>
+<tr><td>M<sub>t</sub></td><td>Table of who is connected to whom</td><td>Lines between the names</td></tr>
+<tr><td>λ</td><td>Strength of influence</td><td>How catching it is</td></tr>
+<tr><td>Z<sub>t</sub></td><td>Observed traits</td><td>New instruments</td></tr>
+<tr><td>μ</td><td>Hidden personal trait</td><td>Being keen</td></tr>
+<tr><td>f<sub>t</sub></td><td>Common shock</td><td>The cold February</td></tr>
+<tr><td>u<sub>t</sub></td><td>Surprise</td><td>An odd week</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The equation is shortened: the paper allows several networks at once and surprises that spread too. The number that matters is λ. If λ is 0.5 and everyone gets a push of 1, everyone ends up 2 higher, because the push returns through the friends. This example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wrong is the measured influence?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulations with 1,000 people, true influence 0.5, observed traits of friends tell little. Median error.</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple comparison</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>+0.31</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Traits of friends only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>+0.29</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>−0.001</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: influence in a network can be estimated with only a few periods, even if the network depends on hidden traits and common shocks occur.</li>
+<li>When the traits of friends give no clue at all, products of surprises can still reveal the influence.</li>
+<li>With 100 people and a true influence of 0.5, the simple comparison is about 0.28 to 0.30 too high. The new method is off by at most 0.005.</li>
+<li>The method that uses only traits of friends has an average error above 3 when these clues are weak, for an influence that lies between 0 and 1.</li>
+<li>Because of common shocks the errors do not follow one bell curve but a mix of several. The usual tests hold all the same.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The network must be observed. Missing friendships are not covered.</li>
+<li>Which clues are best depends on the case. The authors leave this to later work.</li>
+<li>If surprises themselves lead to new friendships, one must build the clues from outside traits only.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The main text contains no example with real data.</li>
+<li>In the simulations the network follows one particular rule. Others could be harder.</li>
+<li>We read the main text of the February 2018 arXiv version, not the proofs. The printed article may differ from it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Peer effect</dt><dd style="margin:0 0 18px">The influence of others’ behavior on one’s own.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data on the same people at several times.</dd>
+<dt style="font-weight:600">Spatial lag</dt><dd style="margin:0 0 18px">The average outcome of neighbors or friends.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A hidden trait of a person that does not change.</dd>
+<dt style="font-weight:600">Common shock</dt><dd style="margin:0 0 18px">An event that hits everyone, perhaps with different strength.</dd>
+<dt style="font-weight:600">Endogenous network</dt><dd style="margin:0 0 18px">Connections that depend on the same hidden things as the outcome.</dd>
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">A statement about averages that must hold at the true values.</dd>
+<dt style="font-weight:600">Quadratic</dt><dd style="margin:0 0 18px">Containing products of two values.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">A clue from outside that is not related to the surprises.</dd>
+<dt style="font-weight:600">Sequential exogeneity</dt><dd style="margin:0 0 18px">Today’s surprise cannot be predicted from the past, but may affect the future.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kuersteiner, G. M., & Prucha, I. R. (2020). Dynamic spatial panel models: Networks, common shocks, and sequential exogeneity. Econometrica, 88(5), 2109–2146. https://doi.org/10.3982/ecta13660</div>
+<div class="cite" data-cite="bib">@article{kuersteiner2020dynamic,
+  author  = {Kuersteiner, Guido M. and Prucha, Ingmar R.},
+  title   = {Dynamic Spatial Panel Models: Networks, Common Shocks, and Sequential Exogeneity},
+  journal = {Econometrica},
+  volume  = {88},
+  number  = {5},
+  pages   = {2109--2146},
+  year    = {2020},
+  doi     = {10.3982/ecta13660}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta13660" style="overflow-wrap:anywhere">10.3982/ecta13660</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one test for peer effects by drawing lots?</p><a href="../TA-0312/"><b>Randomization Tests for Peer Effects in Group Formation Experiments</b></a><p style="font-size:17px;margin-top:4px">It uses random groups in place of long data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do friends make each other smoke?</p><a href="../TA-0400/"><b>Nash Equilibria on (Un)Stable Networks</b></a><p style="font-size:17px;margin-top:4px">It models friendship and smoking together. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
