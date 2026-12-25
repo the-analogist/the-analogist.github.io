@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference under Covariate-Adaptive Randomization with Multiple Treatments | The Analogist</title>
+<meta name="description" content="Many trials first sort people into groups and then draw lots within each group. This paper shows that a common way to compute the margin of error can be far too small there. It adds one missing piece and gives the right margin.">
+<meta property="og:title" content="Inference under Covariate-Adaptive Randomization with Multiple Treatments | The Analogist">
+<meta property="og:description" content="Many trials first sort people into groups and then draw lots within each group. This paper shows that a common way to compute the margin of error can be far too small there. It adds one missing piece and gives the right margin.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, The right margin of error for trials that draw lots within groups</p><h1>Inference under Covariate-Adaptive Randomization with Multiple Treatments</h1><p>Federico A. Bugni, Ivan A. Canay and Azeem M. Shaikh. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1806.04206" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0927</p></div></section>
+<section class="line1">In one line: many trials first sort people into groups and then draw lots within each group. This paper shows that a common way to compute the margin of error can be far too small there. It adds one missing piece and gives the right margin.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two tins of boot polish</h2>
+<p>The hiking club wanted to know which boot polish keeps water out longer, the green tin or the blue one.</p>
+<p>Traudl sorted the boots first. Mountain boots left, town shoes right. In each row she drew lots: a third got green, a third got blue, a third got none. Then everything went into the trough.</p>
+<p>“Green keeps them dry two hours longer,” Eckbert announced that evening. “Give or take ten minutes.”</p>
+<p>“For which ones?”</p>
+<p>“On average. For the mountain boots three hours, for the town shoes half an hour.”</p>
+<p>Traudl counted along the wall. “And how come we had so many mountain boots?”</p>
+<p>“That’s just who came today.”</p>
+<p>“And next Saturday?”</p>
+<p>Eckbert looked at the row on the right. If five people with town shoes had come instead, his two hours would be gone, with exactly the same polish.</p>
+<p>“So the ten minutes are too few,” he said.</p>
+<p>“They only cover the boots,” said Traudl. “They don’t cover who came through the door.”</p>
+<p>He crossed it out and did the sum again. It came to twenty.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Mountain boots and town shoes</td><td>The groups, called strata</td></tr>
+<tr><td>Drawing lots in each row</td><td>Random assignment within each group</td></tr>
+<tr><td>Green tin, blue tin, none</td><td>Two treatments and a control group</td></tr>
+<tr><td>Three hours here, half an hour there</td><td>The effect differs between groups</td></tr>
+<tr><td>Who came through the door</td><td>The chance make-up of the sample, the missing piece</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the missing piece is large. In a real trial it can be tiny, as in the paper’s own example. The numbers in the story are made up.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Trials often sort people by age, school grade or place before drawing lots. This keeps the groups balanced. Afterwards researchers need a margin of error. Most take the standard one from their software.</p>
+<h3>What they did</h3><p>The authors study two common calculations. One estimates the effect in each group and averages. The other fits one common effect with a separate starting level per group. They allow several treatments at once, and for the first method also different shares per group.</p>
+<h3>What they found</h3><p>With the first method the standard margin can be too small, so false alarms are too common. With the second it can be too large, so real effects are missed. For both, the authors give a corrected margin that is right in large samples.</p>
+<h3>Why it matters</h3><p>The reason is simple. The size of each group in the sample is also partly chance. If the effect differs between groups, this chance moves the average too. The standard margin of the first method leaves it out.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proofs assume that people are drawn at random from a large population and that lots are drawn only within groups. The share treated in each group must settle at its target as the sample grows. Simple lots and block lots both meet this.</p>
+<p>The second method also needs the same target shares in every group. Otherwise it may not even estimate the average effect.</p>
+<p>Computer trials check the results with 500 people, usually ten groups, and 10,000 repetitions. There is one treatment, two ways to draw lots, and four kinds of made-up data.</p>
+<p>The example is an earlier trial in a rural secondary school in Peru. It had 215 students in five grades. Some saw a video in which a soccer player praised iron supplements, some saw a doctor do so, and some saw a video on dental care.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">correct variance = usual robust variance + variance of the effects between groups</p>
+<p style="max-width:66ch;margin-bottom:24px">V̂<sub>sat</sub> = V̂<sub>hc</sub> + V̂<sub>H</sub>, &nbsp; V̂<sub>H</sub> = Σ<sub>s</sub> (n(s)/n) · (β̂(s) − θ̂)²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>V̂<sub>hc</sub></td><td>The usual robust variance from the software</td><td>Ten minutes</td></tr>
+<tr><td>V̂<sub>H</sub></td><td>The missing piece</td><td>Who came through the door</td></tr>
+<tr><td>n(s)/n</td><td>Share of group s in the sample</td><td>Share of mountain boots</td></tr>
+<tr><td>β̂(s)</td><td>Estimated effect in group s</td><td>Three hours, or half an hour</td></tr>
+<tr><td>θ̂</td><td>Average effect over all groups</td><td>Two hours</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is V̂<sub>H</sub>. It is zero if the effect is the same in every group. Then the usual margin is fine. The formula is shown for one treatment; with several it becomes a matrix.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the test raise a false alarm?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computer trials with no true effect, lots drawn in blocks, data type 4 of Table 4. The target is 5 percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Group by group, usual robust margin</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>30.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Group by group, new margin</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>6.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common effect, usual robust margin</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>1.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Common effect, new margin</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>5.8%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: averaging the effects group by group needs an extra piece in the margin of error. With it, the test is right in large samples.</li>
+<li>Without it, false alarms reached about 31 percent in the computer trials, instead of 5.</li>
+<li>The common-effect method errs the other way. With the usual robust margin, it raised a false alarm in only about 2 percent of cases with data type 4 and block lots.</li>
+<li>If the shares treated differ between groups, the common-effect method fails completely. False alarms went up to 67 percent.</li>
+<li>In one special case the usual margin is right for the first method: one treatment, with half of each group treated.</li>
+<li>Peru: the doctor’s video raised average grades by 0.409 points. The p-value moved from 0.046 to 0.049. The soccer player’s video showed no clear effect, −0.051 with a standard error of 0.206.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results hold for large samples and a fixed number of groups.</li>
+<li>The paper takes the way of drawing lots as given. It does not say which way is best.</li>
+<li>For the common-effect method, the new margin is given only for lots that balance the groups very closely.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In the Peru example the correction changes almost nothing, because the effect was nearly the same in every grade. The large errors come from made-up data.</li>
+<li>Table 7 prints a range from −0.002 to 0.816 for the doctor’s video, although its p-value is below 0.05. We think the minus sign is a misprint in the version we read.</li>
+<li>We read the version of January 2019 and not the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Strata</dt><dd style="margin:0 0 18px">Groups formed before the lots are drawn, such as school grades.</dd>
+<dt style="font-weight:600">Block randomization</dt><dd style="margin:0 0 18px">Drawing lots so that each group gets its exact share of each treatment.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean difference a treatment makes over all people.</dd>
+<dt style="font-weight:600">Fully saturated regression</dt><dd style="margin:0 0 18px">A calculation with a separate effect for every group.</dd>
+<dt style="font-weight:600">Strata fixed effects</dt><dd style="margin:0 0 18px">A separate starting level for each group, but one common effect.</dd>
+<dt style="font-weight:600">Robust variance</dt><dd style="margin:0 0 18px">A standard way to compute chance error when some people vary more than others.</dd>
+<dt style="font-weight:600">False alarm</dt><dd style="margin:0 0 18px">A test reports an effect although there is none.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bugni, F. A., Canay, I. A., & Shaikh, A. M. (2019). Inference under covariate-adaptive randomization with multiple treatments. Quantitative Economics, 10(4), 1747–1785. https://doi.org/10.3982/qe1150</div>
+<div class="cite" data-cite="bib">@article{bugni2019inference,
+  author  = {Bugni, Federico A. and Canay, Ivan A. and Shaikh, Azeem M.},
+  title   = {Inference under Covariate-Adaptive Randomization with Multiple Treatments},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1747--1785},
+  doi     = {10.3982/qe1150}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1150" style="overflow-wrap:anywhere">10.3982/qe1150</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">And if every group has only two people?</p><a href="../TA-0783/"><b>Bootstrap Inference for Quantile Treatment Effects in Randomized Experiments with Matched Pairs</b></a><p style="font-size:17px;margin-top:4px">With matched pairs, the usual margin goes wrong in its own way. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some leave the program halfway?</p><a href="../TA-0787/"><b>Instrument-Based Estimation of Full Treatment Effects with Partial Compliers</b></a><p style="font-size:17px;margin-top:4px">A lottery still helps, but the usual sum mixes people. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

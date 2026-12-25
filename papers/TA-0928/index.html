@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for VARs Identified with Sign Restrictions | The Analogist</title>
+<meta name="description" content="Economists often know only the direction in which an event pushes prices or interest rates. That gives a range of answers, not one. This paper shows how to put an honest margin of error around such a range.">
+<meta property="og:title" content="Inference for VARs Identified with Sign Restrictions | The Analogist">
+<meta property="og:description" content="Economists often know only the direction in which an event pushes prices or interest rates. That gives a range of answers, not one. This paper shows how to put an honest margin of error around such a range.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How sure can we be if the clues only narrow the answer down to a range?</p><h1>Inference for VARs Identified with Sign Restrictions</h1><p>Eleonora Granziera, Hyungsik Roger Moon and Frank Schorfheide. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1709.10196" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0928</p></div></section>
+<section class="line1">In one line: economists often know only the direction in which an event pushes prices or interest rates. That gives a range of answers, not one. This paper shows how to put an honest margin of error around such a range.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The red mitten on the sled run</h2>
+<p>Florentin lost a red mitten on the sled run. He was sure of two things. At the chapel he still had it, and at the bridge his hand was cold.</p>
+<p>“So it’s somewhere between the chapel and the bridge,” said Hedwig.</p>
+<p>“Then we’ll look halfway. That’s the most likely spot.”</p>
+<p>“Who says so?”</p>
+<p>Florentin thought about it. Nobody said so. The chapel said “not before me” and the bridge said “not after me.” About the stretch in between, neither had an opinion.</p>
+<p>So they searched the whole stretch, step by step. No mitten.</p>
+<p>“Now, where exactly was the chapel when you still had it?” Hedwig asked. “Right at the door?”</p>
+<p>“Roughly. I was going pretty fast.”</p>
+<p>“And the bridge?”</p>
+<p>“Roughly the bridge.”</p>
+<p>Hedwig walked twenty steps uphill past the chapel. Then she went twenty steps down past the bridge. The mitten hung there on the railing. Someone had picked it up and put it over a post.</p>
+<p>“So it was the clues that were blurry too,” said Florentin.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“Still had it” and “hand was cold”</td><td>Sign restrictions: clues about direction only</td></tr>
+<tr><td>The stretch between chapel and bridge</td><td>The identified set: all answers that fit the clues</td></tr>
+<tr><td>“Halfway is most likely”</td><td>An extra belief that the data do not support</td></tr>
+<tr><td>“Roughly the bridge”</td><td>Chance error in the estimated numbers</td></tr>
+<tr><td>Twenty more steps at each end</td><td>The wider confidence band</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story they find the mitten. The paper finds only a band that contains the truth in at least 90 percent of samples. Where inside the band the truth lies stays open.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>What happens to output and prices when a central bank raises its interest rate? A common model describes how several series move together. But it cannot by itself tell which surprise came from the bank. Extra knowledge is needed.</p>
+<h3>What they did</h3><p>Many researchers use only directions, for example that prices do not rise after a rate increase. The result is then a range of possible answers. The authors build a margin of error for this case. It works in two steps: first for the hidden weights that fit the clues, then for the answer given each weight.</p>
+<h3>What they found</h3><p>The method is valid in large samples, and the authors prove it. In computer trials the bands contain the truth more often than promised. They are rather too wide than too narrow.</p>
+<h3>Why it matters</h3><p>For the United States, the new bands are much wider than the usual Bayesian ones. With direction clues alone, it stays open whether output falls after a rate increase.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is a vector autoregression. Each series today depends on all series of the last few periods.</p>
+<p>The hidden weights form an arrow of length one. The computer draws many arrows and keeps those that fit the clues within the chance error. For each it computes an ordinary range. The final band covers all these ranges together.</p>
+<p>Key assumptions: the series do not drift without limit, and the clues do not contradict each other. If no arrow fits, this is a sign that the clues are wrong.</p>
+<p>The example uses quarterly American data from 1965 to 2006 on output, inflation, the policy interest rate and the money supply. The clues are checked for the first two quarters, later for nine.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">band for the answer = all ordinary ranges taken together, one for each hidden weight that fits the clues</p>
+<p style="max-width:66ch;margin-bottom:24px">CS<sup>θ</sup> = ⋃<sub>q ∈ CS<sup>q</sup></sub> CS<sub>q</sub><sup>θ</sup>, &nbsp; chance of missing the truth ≤ α<sub>1</sub> + α<sub>2</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The answer, such as the change in inflation</td><td>Where the mitten lies</td></tr>
+<tr><td>q</td><td>The hidden weights that mark the bank’s surprise</td><td>No match in the story</td></tr>
+<tr><td>CS<sup>q</sup></td><td>All weights that fit the clues within the error</td><td>The stretch and a bit more</td></tr>
+<tr><td>α<sub>1</sub></td><td>Chance of missing the right weights</td><td>Blurry chapel and bridge</td></tr>
+<tr><td>α<sub>2</sub></td><td>Chance of missing the answer for given weights</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is α<sub>1</sub> + α<sub>2</sub>. The authors use 0.05 + 0.05 = 0.10, so the band should hold in at least 90 percent of cases.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How wide are the bands?</h2>
+<p style="max-width:66ch;margin-bottom:18px">First computer trial: width for the effect of a demand surprise on inflation. The first bar is the range that remains even with endless data.</p>
+<div class="dbar"><span style="flex:0 0 9em">True range from the clues</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:86%"></i><span>0.579</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Band, 500 periods of data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>0.622</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Band, 100 periods of data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.671</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the authors give a simple recipe for bands that hold in large samples, also when the clues only give a range.</li>
+<li>In the small computer trials the 90 percent bands held in 93 to 99 percent of cases. They are cautious.</li>
+<li>More data help only up to a point. The part of the width that comes from the clues does not go away.</li>
+<li>More clues can help a lot or not at all. In one design the true range shrank from 0.265 to 0.006. In another it stayed almost the same.</li>
+<li>United States, direction clues only: the bands are much wider than the Bayesian ones, and output may rise or fall.</li>
+<li>If one also assumes that output and prices do not react in the same quarter, output clearly falls in the first two years. For inflation in this time, both directions remain possible.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The bands are cautious by design. Setting the two error chances differently makes them only slightly narrower.</li>
+<li>Series that drift without limit are not covered.</li>
+<li>With several surprises at once, the search takes much more computing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The added assumption brings most of the clarity in the American example. Readers should ask whether they believe it.</li>
+<li>The Bayesian bands are not wrong. They answer another question and include a belief about where in the range the truth lies.</li>
+<li>The paper shows the American results only as charts, so we describe them in words.</li>
+<li>We read the version of February 2018 and not the online appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Vector autoregression</dt><dd style="margin:0 0 18px">A model in which each series depends on the past of all series.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">A surprise that the past does not explain.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">How a series reacts over time after a surprise.</dd>
+<dt style="font-weight:600">Sign restriction</dt><dd style="margin:0 0 18px">A clue that says only up or down, not how much.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All answers that fit the data and the clues, even with endless data.</dd>
+<dt style="font-weight:600">Confidence band</dt><dd style="margin:0 0 18px">A range around a curve that contains the truth in a set share of samples.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">A way of reasoning that starts from beliefs and updates them with data.</dd>
+<dt style="font-weight:600">Bonferroni</dt><dd style="margin:0 0 18px">A cautious rule: the chances of several errors are simply added up.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Granziera, E., Moon, H. R., & Schorfheide, F. (2018). Inference for VARs identified with sign restrictions. Quantitative Economics, 9(3), 1087–1121. https://doi.org/10.3982/qe978</div>
+<div class="cite" data-cite="bib">@article{granziera2018inference,
+  author  = {Granziera, Eleonora and Moon, Hyungsik Roger and Schorfheide, Frank},
+  title   = {Inference for {VARs} Identified with Sign Restrictions},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {3},
+  pages   = {1087--1121},
+  doi     = {10.3982/qe978}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe978" style="overflow-wrap:anywhere">10.3982/qe978</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How else can one follow a surprise over time?</p><a href="../TA-0344/"><b>Local Projection Inference Is Simpler and More Robust Than You Think</b></a><p style="font-size:17px;margin-top:4px">One regression for each step ahead. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the interest rate cannot fall any further?</p><a href="../TA-0332/"><b>Identification at the Zero Lower Bound</b></a><p style="font-size:17px;margin-top:4px">The lower limit itself becomes a clue. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

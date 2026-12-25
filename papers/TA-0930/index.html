@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbiased Instrumental Variables Estimation under Known First-Stage Sign | The Analogist</title>
+<meta name="description" content="Researchers often divide one uncertain number by another. If the lower one is small, the result can be wildly wrong. This paper shows that knowing its sign is enough to repair the estimate so that it is right on average.">
+<meta property="og:title" content="Unbiased Instrumental Variables Estimation under Known First-Stage Sign | The Analogist">
+<meta property="og:description" content="Researchers often divide one uncertain number by another. If the lower one is small, the result can be wildly wrong. This paper shows that knowing its sign is enough to repair the estimate so that it is right on average.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, A fairer estimate when a lever moves things only a little</p><h1>Unbiased Instrumental Variables Estimation under Known First-Stage Sign</h1><p>Isaiah Andrews and Timothy B. Armstrong. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://arxiv.org/abs/1501.06630" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0930</p></div></section>
+<section class="line1">In one line: researchers often divide one uncertain number by another. If the lower one is small, the result can be wildly wrong. This paper shows that knowing its sign is enough to repair the estimate so that it is right on average.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The tap on the rain barrel</h2>
+<p>How many inches does a kohlrabi grow from one extra gallon of water? Agathe had a plan. In half of the beds the tap on the rain barrel stays open, in the other half it stays shut.</p>
+<p>In August Gebhard brought the notebook. “Open beds: one inch more kohlrabi. And by my meter a tenth of a gallon more water.”</p>
+<p>“So ten inches per gallon.”</p>
+<p>“Last year it was half an inch,” said Gebhard. “And the year before, the meter showed less water with the tap open. A tenth less. By that sum, water shrinks kohlrabi.”</p>
+<p>Agathe pulled up a chair. “Your meter shakes.”</p>
+<p>“By a tenth, sure. If I expect ten gallons, that’s nothing. But not if hardly any comes out.”</p>
+<p>“Does the tap suck water out of the bed?”</p>
+<p>“Of course not. It can only add some.”</p>
+<p>“Well, that’s something we know.” She took the pencil. “Then a tiny number on your meter doesn’t mean almost nothing came out. It means we can’t tell. So I won’t divide by it as if it were certain.”</p>
+<p>“Will it be right then?”</p>
+<p>“Not every summer,” said Agathe. “But the summers with too much and the summers with too little cancel out.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The tap</td><td>The instrument: a lever from outside</td></tr>
+<tr><td>Water that reaches the bed</td><td>The cause one wants to study</td></tr>
+<tr><td>Growth of the kohlrabi</td><td>The outcome</td></tr>
+<tr><td>The shaking meter</td><td>Chance error in the first stage</td></tr>
+<tr><td>“It can only add some”</td><td>The known sign of the first stage</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Agathe talks about many summers. The proof is about many imagined samples of the same kind. It also needs errors with a bell-curve shape and a known spread. The numbers in the story are made up.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An instrument is a lever from outside. It moves a cause, and the cause moves the outcome. The usual estimate divides the lever’s effect on the outcome by its effect on the cause. If the lever is weak, one divides by something close to zero.</p>
+<h3>What they did</h3><p>Earlier work proved that no method can then be right on average, if nothing else is known. The authors add one piece of knowledge: the direction in which the lever pushes. Often it is clear. A longer school duty does not shorten schooling.</p>
+<h3>What they found</h3><p>With one lever, there is exactly one estimate of this kind that is right on average. It replaces the plain division by a careful one. In computer trials it scatters less than the usual estimate. With a strong lever, both agree.</p>
+<h3>Why it matters</h3><p>With several levers there are many such estimates. The authors propose a group that is as exact as the usual method when the levers are strong. A variant tolerates small mistakes about the direction.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proofs assume errors with a normal, bell-shaped distribution and known spread. In large samples similar results hold without this, even with weak levers.</p>
+<p>The sign must come from knowledge of the subject. The authors warn that this is not always possible. If cases are assigned to different judges, one would have to know beforehand which judge is stricter.</p>
+<p>Computer trials compare three estimates: the new one, the usual one, and the older Fuller estimate, which accepts some bias. With one lever they use 10 million draws.</p>
+<p>Two known studies are recomputed. One looks at Huguenot refugees in Prussia and the output of textile makers. The other looks at schooling and wages for men born between 1930 and 1939, with 329,509 observations.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new estimate = careful version of (1 ÷ first stage) × cleaned effect on the outcome + a correction</p>
+<p style="max-width:66ch;margin-bottom:24px">β̂<sub>U</sub> = τ̂ · (ξ<sub>1</sub> − (σ<sub>12</sub>/σ<sub>2</sub>²)ξ<sub>2</sub>) + σ<sub>12</sub>/σ<sub>2</sub>², &nbsp; τ̂ = (1/σ<sub>2</sub>) · (1 − Φ(ξ<sub>2</sub>/σ<sub>2</sub>)) / φ(ξ<sub>2</sub>/σ<sub>2</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ξ<sub>1</sub></td><td>Effect of the lever on the outcome</td><td>One inch more kohlrabi</td></tr>
+<tr><td>ξ<sub>2</sub></td><td>Effect of the lever on the cause</td><td>A tenth of a gallon</td></tr>
+<tr><td>σ<sub>2</sub></td><td>Chance error of ξ<sub>2</sub></td><td>How much the meter shakes</td></tr>
+<tr><td>σ<sub>12</sub></td><td>How the two errors move together</td><td>No match in the story</td></tr>
+<tr><td>τ̂</td><td>Careful version of 1/ξ<sub>2</sub></td><td>Not dividing as if it were certain</td></tr>
+<tr><td>Φ, φ</td><td>The bell curve: area and height</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is τ̂. It is always positive. Our own sums, with σ<sub>2</sub> = 1: for ξ<sub>2</sub> = 3 it is 0.30 instead of 0.33. For ξ<sub>2</sub> = 1 it is 0.66 instead of 1. For ξ<sub>2</sub> = −1 it is 3.48 instead of −1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the sign of the first stage is known, one can build an estimate that is right on average. With one lever it is the only one.</li>
+<li>With one lever the usual estimate has no average at all, because extreme values are too common. The new one has an average, and it is the right one. But its variance is infinite too.</li>
+<li>In the trials with one lever, the typical miss was smaller than with the usual estimate for every setting tried.</li>
+<li>The Fuller estimate is biased when the lever is weak, but it often misses by less. The authors call it a possible choice for people who accept some bias.</li>
+<li>Huguenots: with a weak lever, one estimate falls from 3.48 to 3.24. All changes are less than half a standard error.</li>
+<li>Schooling and wages: with fairly strong levers, the estimates agree, for example 0.098 and 0.099. With 28 very weak ones, the new estimate is 0.135 and the usual one 0.060. The range of plausible values there runs from −0.588 to 0.668.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The sign must really be known. For groups without a natural order, such as judges, it usually is not.</li>
+<li>With several levers, the method assumes the effect is the same for everyone.</li>
+<li>The paper is about the best single number. For ranges and tests, the authors point to other methods.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Right on average does not mean right this time. With very weak levers a single estimate can still be far off.</li>
+<li>A weak lever stays weak. The wide ranges in both examples show that no formula replaces better data.</li>
+<li>We read the version of December 2016 and not the separate appendix with the proofs.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something from outside that moves the cause but touches the outcome in no other way.</dd>
+<dt style="font-weight:600">First stage</dt><dd style="margin:0 0 18px">The effect of the instrument on the cause.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">An instrument that moves the cause only a little.</dd>
+<dt style="font-weight:600">Unbiased</dt><dd style="margin:0 0 18px">Right on average over many samples.</dd>
+<dt style="font-weight:600">Two-stage least squares</dt><dd style="margin:0 0 18px">The usual estimate with instruments; with one instrument it is a plain division.</dd>
+<dt style="font-weight:600">Fuller estimate</dt><dd style="margin:0 0 18px">An older variant that avoids extreme values and accepts some bias.</dd>
+<dt style="font-weight:600">F-statistic</dt><dd style="margin:0 0 18px">A measure of the strength of the first stage; values below 10 are often called weak.</dd>
+<dt style="font-weight:600">Normal distribution</dt><dd style="margin:0 0 18px">The bell curve.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andrews, I., & Armstrong, T. B. (2017). Unbiased instrumental variables estimation under known first-stage sign. Quantitative Economics, 8(2), 479–503. https://doi.org/10.3982/qe700</div>
+<div class="cite" data-cite="bib">@article{andrews2017unbiased,
+  author  = {Andrews, Isaiah and Armstrong, Timothy B.},
+  title   = {Unbiased Instrumental Variables Estimation under Known First-Stage Sign},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {2},
+  pages   = {479--503},
+  doi     = {10.3982/qe700}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe700" style="overflow-wrap:anywhere">10.3982/qe700</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What else does a known direction help with?</p><a href="../TA-0426/"><b>Nonparametric Instrumental Variable Estimation Under Monotonicity</b></a><p style="font-size:17px;margin-top:4px">Curves wobble less if they can only rise. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do instruments often give other numbers?</p><a href="../TA-0767/"><b>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects</b></a><p style="font-size:17px;margin-top:4px">Schooling and wages again, taken apart step by step. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
