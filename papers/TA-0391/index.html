@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Blackwell Dominance in Large Samples to Rényi Divergences and Back Again | The Analogist</title>
+<meta name="description" content="Which of two sources of information is better? Often neither: it depends on what one wants to decide. But if one may ask each source many times, the picture can clear up. This paper shows exactly when one source beats the other for every purpose.">
+<meta property="og:title" content="From Blackwell Dominance in Large Samples to Rényi Divergences and Back Again | The Analogist">
+<meta property="og:description" content="Which of two sources of information is better? Often neither: it depends on what one wants to decide. But if one may ask each source many times, the picture can clear up. This paper shows exactly when one source beats the other for every purpose.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../topics/">Topics</a><a href="../../about/">How we check</a><a href="../../contact/">Contact</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Mathematical proof; no data</p><h1>From Blackwell Dominance in Large Samples to Rényi Divergences and Back Again</h1><p>Xiaosheng Mu, Luciano Pomatto, Philipp Strack and Omer Tamuz. <i>Econometrica</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://doi.org/10.3982/ecta17548" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-0391</p></div></section>
+<section class="line1">In one line: which of two sources of information is better? Often neither: it depends on what one wants to decide. But if one may ask each source many times, the picture can clear up. This paper shows exactly when one source beats the other for every purpose.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two truffle pigs</h2>
+<p>There were two pigs for hire. Under an oak, Hortense lay down every second time and went to sleep. But when she did get up, she was right: she dug or she walked on, and it was always so.</p>
+<p>Ludo never slept. He gave an answer under every oak. One time in ten it was the wrong one.</p>
+<p>“Take Ludo,” said the landlady of the inn. “From a sleeping pig you learn nothing.”</p>
+<p>The guest had one oak and one morning. She took Ludo.</p>
+<p>A year later she came back with a paper in her bag. The forest was for sale, and everything turned on one big oak. She could lead a pig there each morning for two weeks.</p>
+<p>She did the sum at breakfast. For Hortense to fail, she would have to sleep on all fourteen mornings. For Ludo to fool her, he would have to be wrong on half of them or more. That was rarer than it sounds, but it was still three times as likely.</p>
+<p>“Hortense,” she said.</p>
+<p>“And your neighbor?” asked the landlady. “He wants to buy too, but he thinks quite differently about risk.”</p>
+<p>“Hortense as well,” said the guest. “With enough mornings, how he thinks no longer matters.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The oak with or without truffles</td><td>The true state, one of two</td></tr>
+<tr><td>A pig’s answer</td><td>A signal from an experiment</td></tr>
+<tr><td>Hortense, asleep or right</td><td>Experiment P: rare but clear news</td></tr>
+<tr><td>Ludo, always an answer, sometimes wrong</td><td>Experiment Q: steady but noisy news</td></tr>
+<tr><td>One morning</td><td>One observation: neither pig is better for all</td></tr>
+<tr><td>Fourteen mornings</td><td>A large sample</td></tr>
+<tr><td>The neighbor with other ideas about risk</td><td>Any other decision to be made</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The pigs do not tire, and each morning is independent of the last. If Ludo were wrong for the same reason every day, asking again would not help.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>David Blackwell gave a strict meaning to “better information” around 1950. A source is better if everyone, whatever they must decide, does at least as well with it. Most pairs of sources cannot be ranked this way.</p>
+<h3>What they did</h3><p>Mu, Pomatto, Strack and Tamuz ask what happens when each source is used many times. Blackwell had raised the question himself. The paper answers it for two possible states of the world.</p>
+<h3>What they found</h3><p>Apart from borderline cases, one source wins in large samples exactly if it has higher Rényi divergences. These are numbers that say how far apart the two states look through that source. They have to be higher for every setting of a dial, and for both states.</p>
+<h3>Why it matters</h3><p>From this follows a second result. Any sensible measure of the difference between two distributions that simply adds up over independent data is built from Rényi divergences. That is useful for those who want to put a price on information.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>An experiment here means any source of signals whose chances depend on the true state. Repeating it gives independent signals.</p>
+<p>One direction is the easy one. Rényi divergences add up: ten observations have ten times the divergence of one. They also respect Blackwell’s ranking. So whoever wins in large samples must have the higher values.</p>
+<p>The other direction is hard. The authors use the theory of large deviations, which deals with very rare events, such as a mostly right pig being wrong most mornings.</p>
+<p>As a tool, they find a new way to check Blackwell’s ranking. One adjusts the strength of evidence by a certain random amount and then compares two curves.</p>
+<p>The assumptions: two states, no signal of the losing source that proves a state beyond doubt, and no exact tie between the strongest signals of the two sources.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Rényi divergence = how strongly the evidence speaks for the true state, averaged in a way set by the dial t</p>
+<p style="max-width:66ch;margin-bottom:24px">R<sub>t</sub>(μ‖ν) = 1/(t − 1) · log ∫ (dμ/dν)<sup>t−1</sup> dμ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>μ, ν</td><td>Chances of the signals in the two states</td><td>Pig’s answers with and without truffles</td></tr>
+<tr><td>dμ/dν</td><td>How much likelier a signal is in one state</td><td>9 for an answer from Ludo</td></tr>
+<tr><td>t</td><td>The dial: weight on rare, strong evidence</td><td>Any number above 0</td></tr>
+<tr><td>R<sub>t</sub></td><td>The divergence</td><td>At t = 1/2: 1.39 for Hortense, 1.02 for Ludo</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The values are our calculation. The number that matters is the smallest lead over all t: if one source is ahead at every setting, it wins in the long run. At t = 1 the formula turns into the better-known Kullback-Leibler divergence.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often would one decide wrongly?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our calculation for the two pigs, if truffles are as likely as not. Steady news wins at first, clear news in the long run.</p>
+<div class="dbar"><span style="flex:0 0 9em">1 morning, Hortense</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>25%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1 morning, Ludo</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>10%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 mornings, Hortense</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6.3%"></i><span>1.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 mornings, Ludo</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3.4%"></i><span>0.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 mornings, Hortense</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1.5%"></i><span>0.05%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 mornings, Ludo</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1.5%"></i><span>0.09%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with many observations, one source is better for every decision exactly if its Rényi divergences are all higher, apart from borderline cases.</li>
+<li>So two sources that cannot be ranked after one look can become rankable after many. For almost any source with three or more kinds of signal, there is a partner with which this happens.</li>
+<li>The paper settles a conjecture from 2014 about a family of examples. The two pigs are one of them.</li>
+<li>One can say how much better: the smallest ratio of the divergences tells how many observations from one source an observation from the other is worth at least.</li>
+<li>Extra information from a third source can also make two sources rankable, and exactly under the same condition.</li>
+<li>Every measure of difference that adds up and never grows when information is thrown away is a mix of Rényi divergences.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The full result holds for two states of the world. For more, the authors know necessary conditions and conjecture that they are enough.</li>
+<li>In borderline cases, where the strongest signals tie exactly, the rule can fail.</li>
+<li>Being better in large samples does not mean leaving less uncertainty for every starting belief.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>How many observations are enough differs from case to case. The paper gives an upper limit, but we do not explain it here.</li>
+<li>Real observations are often not independent. Then the result does not apply directly.</li>
+<li>We read the main text of the arXiv version of September 2020, but not the appendix with most of the proofs. The example with the pigs uses numbers from the paper, the error rates are ours.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Experiment</dt><dd style="margin:0 0 18px">Here: a source of signals about something unknown.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">What is true, but not known.</dd>
+<dt style="font-weight:600">Blackwell order</dt><dd style="margin:0 0 18px">A is better than B if it helps in every decision at least as much.</dd>
+<dt style="font-weight:600">Rényi divergence</dt><dd style="margin:0 0 18px">A family of numbers for how different two distributions are.</dd>
+<dt style="font-weight:600">Likelihood ratio</dt><dd style="margin:0 0 18px">How much likelier a signal is in one state than in the other.</dd>
+<dt style="font-weight:600">Independent samples</dt><dd style="margin:0 0 18px">Observations that do not influence each other.</dd>
+<dt style="font-weight:600">Additive</dt><dd style="margin:0 0 18px">Over independent data, the values simply add up.</dd>
+<dt style="font-weight:600">Data processing inequality</dt><dd style="margin:0 0 18px">Throwing information away never makes two things easier to tell apart.</dd>
+<dt style="font-weight:600">Large deviations</dt><dd style="margin:0 0 18px">The theory of very rare averages.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mu, X., Pomatto, L., Strack, P., & Tamuz, O. (2021). From Blackwell dominance in large samples to Rényi divergences and back again. Econometrica, 89(1), 475–506. https://doi.org/10.3982/ecta17548</div>
+<div class="cite" data-cite="bib">@article{mu2021blackwell,
+  author  = {Mu, Xiaosheng and Pomatto, Luciano and Strack, Philipp and Tamuz, Omer},
+  title   = {From {Blackwell} Dominance in Large Samples to {R{\'e}nyi} Divergences and Back Again},
+  journal = {Econometrica},
+  volume  = {89},
+  number  = {1},
+  pages   = {475--506},
+  year    = {2021},
+  doi     = {10.3982/ecta17548}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/ecta17548" style="overflow-wrap:anywhere">10.3982/ecta17548</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does it cost to learn something?</p><a href="../TA-0241/"><b>The Cost of Information: The Case of Constant Marginal Costs</b></a><p style="font-size:17px;margin-top:4px">A price for information that adds up. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do we listen to one source, when to another?</p><a href="../TA-0266/"><b>Optimal Dynamic Allocation of Attention</b></a><p style="font-size:17px;margin-top:4px">Dividing attention over time. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../about/" style="padding:9px 0">How we check</a><a href="../../contact/" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
