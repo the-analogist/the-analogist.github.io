@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discretionary monetary policy in the Calvo model | The Analogist</title>
+<meta name="description" content="A central bank may promise steady prices and still be tempted to print a bit more money later. Firms know this and raise prices early. In this model, prices then rise by about 5% a year, and nobody gains from it.">
+<meta property="og:title" content="Discretionary monetary policy in the Calvo model | The Analogist">
+<meta property="og:description" content="A central bank may promise steady prices and still be tempted to print a bit more money later. Firms know this and raise prices early. In this model, prices then rise by about 5% a year, and nobody gains from it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, What does it cost when a central bank can’t tie its own hands?</p><h1>Discretionary monetary policy in the Calvo model</h1><p>Willem Van Zandweghe; Alexander L. Wolman. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/01/01/Discretionary-monetary-policy-in-the-Calvo-model" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1208</p></div></section>
+<section class="line1">In one line: a central bank may promise steady prices and still be tempted to print a bit more money later. Firms know this and raise prices early. In this model, prices then rise by about 5% a year, and nobody gains from it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Music at the village hall</h2>
+<p>Waltraud plays the music at the village hall. If it’s a little louder than the talk, people get up and dance. She likes that.</p>
+<p>“I’ll keep it at the same level tonight,” she promises.</p>
+<p>But whenever the talk has settled, she nudges the volume up. It works the first few times. Then the guests catch on. Whoever sits down and starts a new chat now speaks a bit louder from the start, since the music will soon get louder anyway.</p>
+<p>So the hall gets louder and louder, and no more people dance than before.</p>
+<p>There’s a second problem. Not everyone adjusts at the same time. Some still talk as softly as an hour ago, others are nearly shouting. At a table with both, one hardly follows a word.</p>
+<p>“Can’t you just stop?” asks Reimar.</p>
+<p>“If I stop now, while everyone’s shouting, nobody will dance at all,” says Waltraud.</p>
+<p>At the next party, the caretaker has the key to the music cabinet. The volume is set at the start and stays there.</p>
+<p>The guests wait a while. Then they talk at a normal level.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Waltraud</td><td>A central bank that decides anew each time</td></tr>
+<tr><td>The volume</td><td>The amount of money</td></tr>
+<tr><td>How loud people talk</td><td>The prices firms set</td></tr>
+<tr><td>More dancing</td><td>More work and production</td></tr>
+<tr><td>Soft and loud voices at one table</td><td>Old and new prices side by side</td></tr>
+<tr><td>The key with the caretaker</td><td>A binding promise</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the hall, a few evenings are enough to learn. In the model, firms know everything from the first day. And voices reach a limit, while prices can rise forever.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many models of the economy, firms change prices only now and then. A central bank can then raise production for a while by surprising them. If firms see that coming, only higher prices remain. In a related model, such a bank even led to several possible outcomes.</p>
+<h3>What they did</h3><p>Willem Van Zandweghe and Alexander L. Wolman study this for the most widely used model, in which each firm may change its price by chance. They solve it with a computer, without the usual shortcut that holds only near stable prices.</p>
+<h3>What they found</h3><p>They always find just one outcome. In the standard case, prices rise by 5.4% a year. With a binding promise, the rise would be zero in the long run. Lacking that promise costs as much as 0.22% of spending in every quarter.</p>
+<h3>Why it matters</h3><p>High inflation isn’t a good measure of the damage. If prices change more rarely, the harm can be larger even though inflation is lower.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Households work and buy goods. Each firm sells its own product, at a price about 11% above cost if it’s free to choose.</p>
+<p>Each quarter a firm can change its price with a fixed chance. In the standard case that’s one half, so a price lasts two quarters on average.</p>
+<p>The bank moves first, then the firms that may change their price. The bank takes as given how later banks will act.</p>
+<p>What is passed on from one quarter to the next is a single number: how far prices differ from each other.</p>
+<p>The key assumption: everyone knows how everyone else will act, and nothing unexpected happens.</p>
+<p>To look for several outcomes, the authors compute what one firm would do for each price the others might set. The two lines crossed only once at the bank’s best choice.</p>
+<p>A second way of solving it, from the bank’s own trade-off, gives the same 5.4%.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">rise in prices = a mix of old prices that stay and new prices that are set higher</p>
+<p style="max-width:66ch;margin-bottom:24px">π = [α + (1 − α) · p<sub>0</sub><sup>1−ε</sup>]<sup>1/(1−ε)</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π</td><td>Price level compared with last quarter</td><td>How much louder the hall gets</td></tr>
+<tr><td>α</td><td>Chance that a price stays as it is</td><td>Guests who go on talking as before</td></tr>
+<tr><td>p<sub>0</sub></td><td>A newly set price compared with last quarter’s average</td><td>The voice of someone who starts a new chat</td></tr>
+<tr><td>ε</td><td>How easily buyers switch to another product</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>p</i><sub>0</sub>. In the standard case it is 1.028: a new price is 2.8% above last quarter’s average. Since half of the prices stay, all prices together rise by about 1.3% a quarter, or 5.4% a year.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Inflation and harm don’t go together</h2>
+<p style="max-width:66ch;margin-bottom:18px">Yearly rise in prices without a binding promise, in percent, if prices last longer.</p>
+<div class="dbar"><span style="flex:0 0 9em">2 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>5.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3.3 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:74%"></i><span>7.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>3.3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in this model, a bank without a binding promise leads to one outcome only. In the standard case, inflation is 5.4% a year.</li>
+<li>The reason: high new prices attract fewer buyers and so count less. This weakens the pull to follow others upward.</li>
+<li>If prices last five quarters instead of 3.3, inflation falls from 9.7% to 7.2%, but both kinds of harm grow.</li>
+<li>When a bank gains the power to bind itself, inflation falls step by step. The gain equals 0.216% of spending per quarter.</li>
+<li>When it loses that power, inflation first jumps above its later level. The loss is about the same, 0.219%.</li>
+<li>A short surprise at the start only works for a bank that can also promise low inflation afterward.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>That there is only one outcome isn’t proven. It’s what the computer found in every case tried.</li>
+<li>Firms can’t choose when to change a price. Models in which they can are still too heavy for this kind of analysis.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real central banks have goals, laws and a reputation. The model leaves reputation out on purpose.</li>
+<li>The size of the loss depends on the chosen settings. It’s not an estimate for any country.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discretion</dt><dd style="margin:0 0 18px">Deciding anew each time, without being bound by a promise.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">A promise about later actions that can’t be broken.</dd>
+<dt style="font-weight:600">Time inconsistency</dt><dd style="margin:0 0 18px">A plan that is best today but tempting to break tomorrow.</dd>
+<dt style="font-weight:600">Calvo model</dt><dd style="margin:0 0 18px">A model in which firms can change prices only by chance.</dd>
+<dt style="font-weight:600">Taylor model</dt><dd style="margin:0 0 18px">A model in which each price lasts for a fixed time.</dd>
+<dt style="font-weight:600">Relative price distortion</dt><dd style="margin:0 0 18px">Waste that arises because similar goods have different prices.</dd>
+<dt style="font-weight:600">Markup</dt><dd style="margin:0 0 18px">How far a price lies above cost.</dd>
+<dt style="font-weight:600">Markov-perfect equilibrium</dt><dd style="margin:0 0 18px">An outcome in which actions depend only on the present state.</dd>
+<dt style="font-weight:600">Inflation bias</dt><dd style="margin:0 0 18px">Extra inflation caused by the temptation to surprise.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">A situation in which nothing changes any more.</dd>
+<dt style="font-weight:600">Euler equation</dt><dd style="margin:0 0 18px">A rule for weighing today against tomorrow.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Van Zandweghe, W., &amp; Wolman, A. L. (2019). Discretionary monetary policy in the Calvo model. Quantitative Economics, 10(1), 387–418. https://doi.org/10.3982/qe855</div>
+<div class="cite" data-cite="bib">@article{vanzandweghe2019discretionary,
+  author  = {Van Zandweghe, Willem and Wolman, Alexander L.},
+  title   = {Discretionary Monetary Policy in the {Calvo} Model},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {387--418},
+  doi     = {10.3982/qe855}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe855" style="overflow-wrap:anywhere">10.3982/qe855</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a government keep a promise about taxes?</p><a href="../TA-1195/"><b>Time-consistent optimal fiscal policy over the business cycle</b></a><p style="font-size:17px;margin-top:4px">The same temptation, with taxes in place of money. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if monetary policy switches back and forth?</p><a href="../TA-1100/"><b>Monetary policy switching and indeterminacy</b></a><p style="font-size:17px;margin-top:4px">More on how expectations shape what a central bank can do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

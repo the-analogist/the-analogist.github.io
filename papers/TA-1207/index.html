@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating price sensitivity of economic agents using discontinuity in nonlinear contracts | The Analogist</title>
+<meta name="description" content="Some contracts pay for part of each bill, then nothing for a stretch, then a part again. This paper shows how to learn from such steps how strongly someone reacts to pay. For US transplants, the reaction seems larger for sicker patients.">
+<meta property="og:title" content="Estimating price sensitivity of economic agents using discontinuity in nonlinear contracts | The Analogist">
+<meta property="og:description" content="Some contracts pay for part of each bill, then nothing for a stretch, then a part again. This paper shows how to learn from such steps how strongly someone reacts to pay. For US transplants, the reaction seems larger for sicker patients.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health; Microeconomics</a>, What do hospitals do when an insurer stops paying for a while?</p><h1>Estimating price sensitivity of economic agents using discontinuity in nonlinear contracts</h1><p>Patrick Bajari; Han Hong; Minjung Park; Robert Town. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/07/01/Estimating-price-sensitivity-of-economic-agents-using-discontinuity-in-nonlinear-contracts" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1207</p></div></section>
+<section class="line1">In one line: some contracts pay for part of each bill, then nothing for a stretch, then a part again. This paper shows how to learn from such steps how strongly someone reacts to pay. For US transplants, the reaction seems larger for sicker patients.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A row of tractor bills</h2>
+<p>Merle’s workshop repairs tractors for a farm insurer. The insurer’s rule has two marks. Up to the first mark, it pays three quarters of each bill. Between the marks, it pays nothing more. Beyond the second, it pays half of whatever comes on top.</p>
+<p>“Does the rule change what we do?” asks Enno.</p>
+<p>“We fix what’s broken,” says Merle.</p>
+<p>Enno isn’t sure. But he can’t just compare small bills with large ones. Large bills come from badly damaged tractors, and the size of the bill decides which part of the rule applies.</p>
+<p>So he lays all bills in one long row on the floor, smallest on the left. “This is also the row from least to most damaged,” he says. “You do more for a tractor that is worse off. That never changes.”</p>
+<p>Then he walks along. Up to the second mark, the bills grow slowly from one to the next. Just past it, they grow in big steps.</p>
+<p>“The damage doesn’t jump there,” says Enno. “Only the money does.”</p>
+<p>Merle walks along the row, too, and stops at the mark.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Merle’s workshop</td><td>A hospital that does transplants</td></tr>
+<tr><td>The rule with two marks</td><td>The contract with a stretch without pay</td></tr>
+<tr><td>Row from smallest to largest bill</td><td>Patients sorted by spending</td></tr>
+<tr><td>“Also the row of damage”</td><td>Higher spending stands for sicker patients</td></tr>
+<tr><td>Bigger steps past the mark</td><td>Spending rises faster with illness</td></tr>
+<tr><td>“Only the money does”</td><td>The key assumption</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A tractor’s damage can be seen. How sick a patient is, the insurer can’t see, and spending more isn’t wrong in itself. The study can’t say whether care was missing below the mark or too much above it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>It’s hard to see how people react to a price if their own choice decides which price they get. That is so for phone plans, taxes and hospital contracts.</p>
+<h3>What they did</h3><p>Patrick Bajari, Han Hong, Minjung Park and Robert Town suggest a way out. If sicker patients always get more care, their rank by spending is also their rank by illness. At the point where pay jumps, one can then look for two things: a gap in spending, and a change in how fast it rises. They test this with contracts between a large US insurer and hospitals, 2004 to 2007.</p>
+<h3>What they found</h3><p>In 29 of 38 cases, spending rises clearly faster once the hospital is paid again. When pay drops by about 50 cents per dollar, hospitals cut about $970 more for a patient just one step sicker. No clear gap shows up.</p>
+<h3>Why it matters</h3><p>So making hospitals carry more of the cost may hit sicker patients harder. The method also suits other prices with steps, such as electricity rates.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data hold bills and contracts for bone marrow, kidney and liver transplants. In the contracts studied, pay stops at one amount and starts again at a higher one.</p>
+<p>At the first mark, many bills pile up at the same amount, so ranks can’t be read there. The authors use only the second mark.</p>
+<p>They sort each hospital’s patients by charges and compare the slope just before and just after the mark.</p>
+<p>The key assumption: without the change in pay, spending would rise smoothly with illness. Also, only one trait of patients matters, and bills contain no errors.</p>
+<p>As support, hospital records from California show that higher charges go with a higher risk of death.</p>
+<p>As a check, they repeat this for hospitals whose pay never starts again. There, 6 of 13 cases show a clear change too, but it is smaller on average.</p>
+<p>A second method looks at each hospital alone. It points the same way in about half of the cases, and in none of three comparison cases.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">change in slope = how fast spending rises with illness just after the mark − how fast it rises just before</p>
+<p style="max-width:66ch;margin-bottom:24px">φ<sub>SLOPE</sub> = q′(θ* from above) − q′(θ* from below)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>q</td><td>Charges for a patient</td><td>The bill for a tractor</td></tr>
+<tr><td>θ</td><td>The patient’s rank by illness, from 0 to 1</td><td>Place in the row</td></tr>
+<tr><td>θ*</td><td>The rank at which the hospital moves past the mark</td><td>The second mark</td></tr>
+<tr><td>q′</td><td>How much charges rise from one rank to the next</td><td>Size of the steps along the row</td></tr>
+<tr><td>φ<sub>SLOPE</sub></td><td>Change in that rise at the mark</td><td>Suddenly bigger steps</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>φ</i><sub>SLOPE</sub>. For the first bone marrow hospital it means $1,990 more for each step of one percent in the ranking. Its pay beyond the mark is 60 cents per dollar, against nothing before.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Is it really the pay?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average change in slope, in dollars per step of one percent in the ranking.</p>
+<div class="dbar"><span style="flex:0 0 9em">Pay starts again</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1,093</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Pay never starts again</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>733</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: after pay starts again, spending rises faster with illness in 29 of 38 cases. So reactions to pay seem to differ between patients.</li>
+<li>Among clear cases, the extra change per step ranges from $269 for one kidney hospital to $2,828 for one liver hospital.</li>
+<li>The gap in spending is never clearly different from zero. The authors find that puzzling, since earlier studies found that hospitals do react to pay.</li>
+<li>A likely reason: two patients with slightly odd bills are enough to hide a gap.</li>
+<li>Hospitals without the second mark also show an average change of $733. So part of the result has nothing to do with pay.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Few patients per hospital: often fewer than 40 above the first mark.</li>
+<li>The bills don’t show what hospitals change, such as tests or days in bed.</li>
+<li>The method fails if there are errors in bills or if patients differ in several ways that matter.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Because hospitals without the second mark show two thirds of the change, the $970 is probably too high.</li>
+<li>Charges are list prices. What care really costs is much lower.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nonlinear contract</dt><dd style="margin:0 0 18px">A contract in which the price per unit changes with the amount.</dd>
+<dt style="font-weight:600">Donut hole</dt><dd style="margin:0 0 18px">A stretch in which the insurer pays nothing extra.</dd>
+<dt style="font-weight:600">Marginal reimbursement rate</dt><dd style="margin:0 0 18px">What is paid back for one more dollar spent.</dd>
+<dt style="font-weight:600">Price sensitivity</dt><dd style="margin:0 0 18px">How strongly someone reacts to a price.</dd>
+<dt style="font-weight:600">Bunching</dt><dd style="margin:0 0 18px">Many people choosing exactly the same point.</dd>
+<dt style="font-weight:600">Quantile function</dt><dd style="margin:0 0 18px">A list of values sorted by rank.</dd>
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing cases just before and just after a cutoff.</dd>
+<dt style="font-weight:600">Placebo test</dt><dd style="margin:0 0 18px">A check where no effect should appear.</dd>
+<dt style="font-weight:600">Moral hazard</dt><dd style="margin:0 0 18px">Using more because someone else pays.</dd>
+<dt style="font-weight:600">Cost sharing</dt><dd style="margin:0 0 18px">Splitting a bill between insurer and others.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bajari, P., Hong, H., Park, M., &amp; Town, R. (2017). Estimating price sensitivity of economic agents using discontinuity in nonlinear contracts. Quantitative Economics, 8(2), 397–433. https://doi.org/10.3982/qe602</div>
+<div class="cite" data-cite="bib">@article{bajari2017estimating,
+  author  = {Bajari, Patrick and Hong, Han and Park, Minjung and Town, Robert},
+  title   = {Estimating Price Sensitivity of Economic Agents Using Discontinuity in Nonlinear Contracts},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {2},
+  pages   = {397--433},
+  doi     = {10.3982/qe602}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe602" style="overflow-wrap:anywhere">10.3982/qe602</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does pay change how doctors treat a heart attack?</p><a href="../TA-1115/"><b>Physicians’ financial incentives and treatment choices in heart attack management</b></a><p style="font-size:17px;margin-top:4px">Another case of care that follows money. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains when insurers are paid more?</p><a href="../TA-0052/"><b>Do Larger Health Insurance Subsidies Benefit Patients or Producers? Evidence from Medicare Advantage</b></a><p style="font-size:17px;margin-top:4px">More on what happens to money in US health insurance. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
