@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems | The Analogist</title>
+<meta name="description" content="Large models of the economy are hard to solve because anything can happen at any time. This method plans each step as if nothing more would go wrong, then lets a surprise happen and plans anew. An ordinary desktop computer can do it.">
+<meta property="og:title" content="A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems | The Analogist">
+<meta property="og:description" content="Large models of the economy are hard to solve because anything can happen at any time. This method plans each step as if nothing more would go wrong, then lets a surprise happen and plans anew. An ordinary desktop computer can do it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can one plan ahead if the future is full of surprises?</p><h1>A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems</h1><p>Yongyang Cai; Kenneth L. Judd. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/05/01/A-Simple-but-Powerful-Simulated-Certainty-Equivalent-Approximation-Method-for-Dynamic-Stochastic-Problems" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1211</p></div></section>
+<section class="line1">In one line: large models of the economy are hard to solve because anything can happen at any time. This method plans each step as if nothing more would go wrong, then lets a surprise happen and plans anew. An ordinary desktop computer can do it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Across Europe by train</h2>
+<p>Gesine and Reimar want to go by train from Hamburg to Lisbon. How many sandwiches should they pack? That depends on how long they’ll be on the way, and trains are late sometimes.</p>
+<p>Reimar tries to make a plan for every case. If the first train is late, then this. If the second one is late too, then that. After an hour the table is covered in paper, and they’ve only got as far as Paris.</p>
+<p>“Let’s play it instead,” says Gesine.</p>
+<p>She pretends that all trains are on time and finds the best route. Then she rolls a die for the first train. A six: one hour late. So from the next station, she looks for the best route again, once more as if all other trains were on time. Then she rolls again.</p>
+<p>After ten minutes they’ve arrived in Lisbon, on paper. They play it again, and again.</p>
+<p>By the evening they’ve made the trip forty times. Most took about two days, the worst one three.</p>
+<p>“Sandwiches for three days, then,” says Reimar.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The trip to Lisbon</td><td>The path of an economy over many years</td></tr>
+<tr><td>Late trains</td><td>Shocks, such as a drop in productivity</td></tr>
+<tr><td>A plan for every case</td><td>Methods that solve the model for all states</td></tr>
+<tr><td>“All other trains are on time”</td><td>Planning as if no more shocks came</td></tr>
+<tr><td>A new route at each station</td><td>Solving again after each shock</td></tr>
+<tr><td>Forty trips</td><td>A thousand simulated paths</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">If it’s about how much safety one wants, the trick fails. Someone who pretends that trains are never late would never buy insurance for delays. The method can’t answer such questions either.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists use models in which people plan ahead while shocks can hit at any time. Some models have many countries, or a climate that keeps changing. Others have hard stops such as “interest can’t fall below zero”. There, the usual methods soon get stuck.</p>
+<h3>What they did</h3><p>Yongyang Cai and Kenneth L. Judd suggest a simple way. At each point in time, all future shocks are replaced by their average. The easier model is solved, and only the first step is used. Then a random shock is drawn, and one starts again from there. This is done many times.</p>
+<h3>What they found</h3><p>They solve a model with up to 200 countries and 400 changing quantities in about 16 hours on a desktop computer. A model of climate and economy takes 1.8 hours. Errors are mostly below one percent.</p>
+<h3>Why it matters</h3><p>Many models that needed a supercomputer or couldn’t be solved come within reach. For choices that are all about risk, such as which shares to buy, the method isn’t suitable.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>There are four test cases. The first is a small growth model with a known answer. Then come many countries, climate and economy, and interest rates that can’t go below zero.</p>
+<p>For each, the authors create up to 1,000 paths over 20 to 100 periods.</p>
+<p>The paths don’t depend on each other. So more processors can share the work.</p>
+<p>The key assumption: for today’s decision, the average future is a good enough guide. The size of the risk itself is left out.</p>
+<p>As a check, they measure how far a basic rule of good planning is broken. A dollar saved today should be worth just as much later.</p>
+<p>For the climate model they also compare with a slower and more exact method. The best carbon tax differs by 0.3% on average and by 2.3% at most.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">best plan from today on = highest total well-being, if all future shocks take their average value</p>
+<p style="max-width:66ch;margin-bottom:24px">max Σ<sub>t≥s</sub> β<sup>t−s</sup> · u(x<sub>t</sub>, a<sub>t</sub>)  with  x<sub>t+1</sub> = g(x<sub>t</sub>, a<sub>t</sub>, 0)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s</td><td>Today</td><td>The station one is at</td></tr>
+<tr><td>x<sub>t</sub></td><td>State of the economy, such as its machines</td><td>Place and time of day</td></tr>
+<tr><td>a<sub>t</sub></td><td>Decision, such as how much to spend</td><td>The next train</td></tr>
+<tr><td>β</td><td>Weight of the future</td><td>No match in the story</td></tr>
+<tr><td>g(…, 0)</td><td>How things go on without a shock</td><td>“All other trains are on time”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is the 0. It stands where the shock would be. Once today’s decision is made, a real shock is drawn in its place, and the problem is solved again from the new state.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>More countries, more hours</h2>
+<p style="max-width:66ch;margin-bottom:18px">Computing time for 1,000 paths on a desktop computer, in hours.</p>
+<div class="dbar"><span style="flex:0 0 9em">10 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.18</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">50 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>1.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">100 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>3.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">200 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>16.1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the method solves models with hundreds of changing quantities on a desktop computer, with an accuracy of two to three digits.</li>
+<li>Accuracy doesn’t fall when the model grows. With 10 or with 200 countries, the largest error is about 0.7%.</li>
+<li>Adding a separate shock for each country hardly takes longer, since future shocks are replaced by averages anyway.</li>
+<li>In the climate model, the best carbon tax in 2100 lies between $185 and $282 per ton of carbon, depending on luck.</li>
+<li>The model with a floor for interest rates takes four minutes. The largest error is about 0.3%.</li>
+<li>If a shock can happen only once, all possible paths can be worked out. For 200 countries, that takes 17 minutes.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can’t be used if the fear of risk itself matters, as with share portfolios.</li>
+<li>Other methods can be made more exact by adding computing time. Here that’s possible only to a degree.</li>
+<li>For small models without limits, other methods can be faster.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The errors measure how well the equations are met. Whether the model describes the world is another question.</li>
+<li>The climate example leaves out sudden climate changes and is simpler than the authors’ earlier model.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">A fixed value that takes the place of an uncertain one.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Playing through a model many times with random events.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">An unexpected event that hits the economy.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">Computing time explodes as a model gets more variables.</dd>
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">A quantity that describes where a model stands.</dd>
+<dt style="font-weight:600">Occasionally binding constraint</dt><dd style="margin:0 0 18px">A limit that matters only at times.</dd>
+<dt style="font-weight:600">Euler equation</dt><dd style="margin:0 0 18px">A rule that today’s and tomorrow’s use of money are in balance.</dd>
+<dt style="font-weight:600">Nonstationary model</dt><dd style="margin:0 0 18px">A model whose rules change over time.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The point below which interest rates can’t fall.</dd>
+<dt style="font-weight:600">Integrated assessment model</dt><dd style="margin:0 0 18px">A model of economy and climate together.</dd>
+<dt style="font-weight:600">Parallel computing</dt><dd style="margin:0 0 18px">Many processors working at the same time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cai, Y., &amp; Judd, K. L. (2023). A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems. Quantitative Economics, 14(2), 651–687. https://doi.org/10.3982/qe1835</div>
+<div class="cite" data-cite="bib">@article{cai2023simple,
+  author  = {Cai, Yongyang and Judd, Kenneth L.},
+  title   = {A Simple but Powerful Simulated Certainty Equivalent Approximation Method for Dynamic Stochastic Problems},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {2},
+  pages   = {651--687},
+  doi     = {10.3982/qe1835}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1835" style="overflow-wrap:anywhere">10.3982/qe1835</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if one plans without surprises from many starting points?</p><a href="../TA-1154/"><b>A nonlinear certainty equivalent approximation method for dynamic stochastic problems</b></a><p style="font-size:17px;margin-top:4px">An earlier method built on the same idea. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the best guess about climate harm is too low?</p><a href="../TA-1098/"><b>Robust dynamic energy use and climate change</b></a><p style="font-size:17px;margin-top:4px">A case in which not knowing changes the answer a lot. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
