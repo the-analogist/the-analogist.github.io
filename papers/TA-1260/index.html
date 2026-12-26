@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three reasons to price carbon under uncertainty | The Analogist</title>
+<meta name="description" content="Each ton of CO&lt;sub&gt;2&lt;/sub&gt; does harm in three ways. It slows the economy, makes disasters more frequent, and brings a point of no return closer. This paper finds a short formula for the right price. It comes very close to a full computer solution. Most of the price is due to disasters.">
+<meta property="og:title" content="Three reasons to price carbon under uncertainty | The Analogist">
+<meta property="og:description" content="Each ton of CO&lt;sub&gt;2&lt;/sub&gt; does harm in three ways. It slows the economy, makes disasters more frequent, and brings a point of no return closer. This paper finds a short formula for the right price. It comes very close to a full computer solution. Most of the price is due to disasters.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Environment" style="color:var(--mute)">Environment</a>, What should a ton of CO<sub>2</sub> cost, and can one work it out without a supercomputer?</p><h1>Three reasons to price carbon under uncertainty: Accuracy of simple rules</h1><p>Ton van den Bremer; Christoph Hambel; Frederick van der Ploeg. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/07/01/Three-Reasons-to-Price-Carbon-under-Uncertainty-Accuracy-of-Simple-Rules" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1260</p></div></section>
+<section class="line1">In one line: each ton of CO<sub>2</sub> does harm in three ways. It slows the economy, makes disasters more frequent, and brings a point of no return closer. This paper finds a short formula for the right price. It comes very close to a full computer solution. Most of the price is due to disasters.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>She calculated all winter. He used the back of a receipt.</h2>
+<p>Up to the mountain hut leads one gravel road. Every truck that uses it leaves something behind. Vreni and her uncle Kasimir want to charge for each trip, but how much?</p>
+<p>“First, ruts,” says Kasimir. “Every truck makes them a bit deeper, and from then on everyone drives slower.”</p>
+<p>“Second, washouts,” says Vreni. “The more worn the road, the more often the rain takes a piece of it.”</p>
+<p>They both look up at the slope above the last bend. “And third, that,” says Kasimir. “Some day it may start to slide. Not fast. But there’d be no stopping it.”</p>
+<p>Vreni spends the winter at the computer. She plays through thousands of years of rain. In March she has a price.</p>
+<p>Kasimir takes the receipt from the bakery and writes down one line. Harm from the ruts, plus harm from the washouts, a bit for the slope. All of it divided by how little they care about later years.</p>
+<p>The two prices are less than one percent apart.</p>
+<p>“And if we think about the grandchildren as much as about ourselves?” asks Vreni. Kasimir changes one number on the receipt. The price is four times as high.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A truck trip</td><td>A ton of CO<sub>2</sub></td></tr>
+<tr><td>Ruts that slow everyone</td><td>Warming lowers what the economy produces</td></tr>
+<tr><td>Washouts</td><td>Climate disasters that keep coming back</td></tr>
+<tr><td>The slope above the last bend</td><td>A tipping point of the climate</td></tr>
+<tr><td>Vreni’s winter at the computer</td><td>The full numerical solution</td></tr>
+<tr><td>The back of a receipt</td><td>The simple rule</td></tr>
+<tr><td>Thinking about the grandchildren</td><td>A lower discount rate</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A road can be repaired if there’s enough gravel. In this paper, warming stays, and so does the harm. The trip price is also local, while a ton of CO<sub>2</sub> has the same effect wherever it is released.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A price on CO<sub>2</sub> should match the harm that one more ton does. To calculate it with all the uncertainties, one normally needs heavy computing. The results are then hard to understand.</p>
+<h3>What they did</h3><p>Van den Bremer, Hambel and van der Ploeg derive a formula that fits on one line. It includes three kinds of harm: less output, more frequent disasters and the risk of a tipping point. They compare the formula with an exact computer solution.</p>
+<h3>What they found</h3><p>With interest rates as on the market, the formula gives 39.11 dollars a ton, and the computer 38.86. If one cares more about later generations, the price rises to about 170 dollars. Disasters account for 62% to 70% of it.</p>
+<h3>Why it matters</h3><p>Studies that count only the slow loss of output miss the largest part. And the choice of how much the future counts matters more than the choice between formula and computer.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model joins an economy that grows and suffers random setbacks with a climate that warms in line with all CO<sub>2</sub> released so far.</p>
+<p>Disasters become more frequent with each degree. The numbers come from a disaster database and an earlier study.</p>
+<p>A tipping point can start once warming passes 1 degree. Its full effect takes about 50 years.</p>
+<p>The formula rests on a trick from physics. The effects of climate are small compared with the size and growth of the economy, so one can solve an easier problem and correct it.</p>
+<p>The economic part is set so that the model matches returns on shares and safe savings.</p>
+<p>Then the authors try the formula on models it wasn’t made for, for example with a green and a dirty sector.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">carbon price = warming per ton × size of the economy × (lost output + extra disaster losses) ÷ discount rate</p>
+<p style="max-width:66ch;margin-bottom:24px">P ≈ χ · Y · (d + λ · L) / r*</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P</td><td>The right price for a ton of CO<sub>2</sub></td><td>The charge per trip</td></tr>
+<tr><td>χ</td><td>Warming per ton</td><td>Wear per truck</td></tr>
+<tr><td>Y</td><td>Size of the world economy</td><td>How much traffic depends on the road</td></tr>
+<tr><td>d</td><td>Output lost per degree</td><td>Ruts</td></tr>
+<tr><td>λ · L</td><td>Extra disasters per degree, times the loss from each</td><td>Washouts</td></tr>
+<tr><td>r*</td><td>Discount rate, adjusted for growth and risk</td><td>How little later years count</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters most is r*. At 5.3% a year, the price is about 39 dollars. At 2%, it’s about 170. This is a shortened form. The paper adds two terms for tipping and measures disaster losses with an adjustment for fear of risk.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What makes up the price of a ton?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Dollars per ton of CO<sub>2</sub>, computer solution, discount rate 2% a year.</p>
+<div class="dbar"><span style="flex:0 0 9em">More frequent disasters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>119.94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Less output</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>37.25</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Tipping point</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>15.22</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a one-line formula comes within 1% of the exact carbon price at market interest rates, and within 2.5% at a low discount rate.</li>
+<li>At market rates, a ton should cost about 39 dollars. With a discount rate of 2%, it’s 172 dollars by computer and 168 by formula.</li>
+<li>Disasters are the largest part of the price, 62% at market rates and nearly 70% at the low rate.</li>
+<li>The tipping point adds only 2% at market rates, but almost 9% at the low rate. Its harm comes late and falls on future people.</li>
+<li>If tipping does begin, the right price jumps by about 20%.</li>
+<li>The formula also holds up in other models. The largest error was 6.3%, in an economy with a green and a dirty sector.</li>
+<li>It fails for disasters and tipping in a model where an economy slowly recovers after a blow.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The numbers for tipping points are very uncertain, since none has been observed yet.</li>
+<li>The formula works best if damages are small compared with the economy and the discount rate isn’t too low.</li>
+<li>Only one tipping point and one kind of disaster are included.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The authors mention other studies with a higher price. One recent study arrives at about six times their value.</li>
+<li>A formula that matches a model is only as right as the model.</li>
+<li>How much the future should count can’t be measured alone. It’s a question of values, too.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social cost of carbon</dt><dd style="margin:0 0 18px">The harm done by one more ton of CO<sub>2</sub>, in money.</dd>
+<dt style="font-weight:600">Discount rate</dt><dd style="margin:0 0 18px">How much less a dollar counts if it comes a year later.</dd>
+<dt style="font-weight:600">Tipping point</dt><dd style="margin:0 0 18px">A point after which a change goes on by itself.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">Harm to others that isn’t in the price.</dd>
+<dt style="font-weight:600">Climate disaster</dt><dd style="margin:0 0 18px">A sudden loss, for example from a flood or a storm.</dd>
+<dt style="font-weight:600">Damage function</dt><dd style="margin:0 0 18px">A rule for how much harm each degree does.</dd>
+<dt style="font-weight:600">Perturbation method</dt><dd style="margin:0 0 18px">Solving an easier problem and adding small corrections.</dd>
+<dt style="font-weight:600">Epstein–Zin preferences</dt><dd style="margin:0 0 18px">A way to separate dislike of risk from dislike of ups and downs over time.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">Setting a model’s numbers so that it matches known facts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">van den Bremer, T., Hambel, C., &amp; van der Ploeg, F. (2026). Three reasons to price carbon under uncertainty: Accuracy of simple rules. Quantitative Economics, 17(3), 858–894. https://doi.org/10.3982/qe2681</div>
+<div class="cite" data-cite="bib">@article{vandenbremer2026three,
+  author  = {van den Bremer, Ton and Hambel, Christoph and van der Ploeg, Frederick},
+  title   = {Three Reasons to Price Carbon under Uncertainty: Accuracy of Simple Rules},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {3},
+  pages   = {858--894},
+  doi     = {10.3982/qe2681}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2681" style="overflow-wrap:anywhere">10.3982/qe2681</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the best guess about harm is too low?</p><a href="../TA-1098/"><b>Robust dynamic energy use and climate change</b></a><p style="font-size:17px;margin-top:4px">Planning for the worst case changes the answer. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Were there errors in a famous climate model?</p><a href="../TA-0518/"><b>The Climate in Climate Economics</b></a><p style="font-size:17px;margin-top:4px">Two mistakes that hid each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

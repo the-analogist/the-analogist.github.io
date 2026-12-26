@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average crossing time | The Analogist</title>
+<meta name="description" content="Investors like to say that markets return to their average. But experts test this in different ways, and the tests disagree. This paper proposes something simple: count how long a series stays on one side of its average before it crosses over.">
+<meta property="og:title" content="Average crossing time | The Analogist">
+<meta property="og:description" content="Investors like to say that markets return to their average. But experts test this in different ways, and the tests disagree. This paper proposes something simple: count how long a series stays on one side of its average before it crosses over.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Do share prices always come back to normal?</p><h1>Average crossing time: An alternative characterization of mean aversion and reversion</h1><p>John B. Donaldson; Rajnish Mehra. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/07/01/Average-crossing-time-An-alternative-characterization-of-mean-aversion-and-reversion" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1258</p></div></section>
+<section class="line1">In one line: investors like to say that markets return to their average. But experts test this in different ways, and the tests disagree. This paper proposes something simple: count how long a series stays on one side of its average before it crosses over.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Don’t ask if they come back. Count how often they cross the line.</h2>
+<p>On the bottom of the pool there’s a black line. During backstroke, though, nobody can see it.</p>
+<p>Coach Radka stands on the diving tower and looks down. She wants to know who swims straight.</p>
+<p>“Easy,” says her assistant Benno. “If someone drifts left and the next stroke goes right, they’re correcting. If not, they aren’t.” He watches for ten minutes. By his rule, only one child passes: little Amaru, who zigzags like a sewing machine.</p>
+<p>“But Livia comes back, too,” says Radka. “Just not right away. She’s left of the line for four strokes, then right of it for five.”</p>
+<p>So she counts something else. How many strokes does a child take, and how often do they cross the line? Forty strokes, twenty crossings: two strokes per side. That’s Amaru. Forty strokes, nine crossings: that’s Livia.</p>
+<p>Then there’s Oskar. In one length, he crosses twice. She lets him swim ten lengths. His number gets bigger and bigger.</p>
+<p>Radka writes it down and underlines it. “He isn’t holding any line at all.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The black line</td><td>The average of a series</td></tr>
+<tr><td>A stroke</td><td>One period, such as a quarter</td></tr>
+<tr><td>Benno’s rule</td><td>The usual test: does a move up tend to be followed by a move down?</td></tr>
+<tr><td>Strokes per crossing</td><td>Average crossing time</td></tr>
+<tr><td>Livia, who comes back slowly</td><td>A series that fails the usual test and still keeps returning</td></tr>
+<tr><td>Oskar, whose number keeps growing</td><td>A series without a fixed average</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The swimmers can be told where the line is. In markets, the average itself has to be estimated from the data. And a share price isn’t trying to swim straight.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If high returns tend to be followed by low ones, that matters for anyone who saves for decades. The term for it is mean reversion. But there are several definitions, and they don’t agree.</p>
+<h3>What they did</h3><p>Donaldson and Mehra compare four common definitions. Then they add their own yardstick: the average time a series stays above or below its average before it crosses. They work it out with proofs, with a small model of the economy and with prices of US funds.</p>
+<h3>What they found</h3><p>The usual test turns out to be very strict. For series that behave alike above and below the average, it means crossing at least every second period. Many series that always return would fail it. In the model, even returns on shares fail once good and bad times last longer.</p>
+<h3>Why it matters</h3><p>So “returns to its average or not” is the wrong question. It’s better to ask how fast.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a simple series that moves up and down around a fixed average.</p>
+<p>The most common test looks at two neighboring periods. If high tends to be followed by low, the series counts as mean reverting.</p>
+<p>The new measure divides the length of a series by the number of times it crosses its average. It can also be split into time above and time below.</p>
+<p>The authors prove how the two are linked. If the series behaves alike on both sides, the old test is passed only when the crossing time is at most two.</p>
+<p>Then they run a standard model of an economy thousands of times and measure the prices and returns in it.</p>
+<p>The measure is precise there. With long series, its error for returns is rarely above 2%.</p>
+<p>Last, they compute it for nine US series, by day, month and quarter, from the 1990s or 2000s to 2017.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average crossing time = number of periods ÷ number of times the series crosses its average</p>
+<p style="max-width:66ch;margin-bottom:24px">ACT = N / C</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ACT</td><td>Average crossing time</td><td>Strokes per side of the line</td></tr>
+<tr><td>N</td><td>Number of periods</td><td>Number of strokes</td></tr>
+<tr><td>C</td><td>Number of crossings</td><td>How often the child crosses the line</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is 2. Pure chance gives an average crossing time of 2 in a balanced series. The usual test calls only series below that mean reverting. The formula is a good approximation for long series.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long do the series stay on one side?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average crossing time in the model, in periods, when good and bad times last long (persistence 0.95).</p>
+<div class="dbar"><span style="flex:0 0 9em">Return on shares</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>2.54</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Return on bonds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:20%"></i><span>2.80</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Price of shares</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>14.32</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a series can return to its average again and again and still fail the usual tests. The average crossing time shows how fast it returns.</li>
+<li>In the simplest model, only the return on shares passes the usual test. Its crossing time is 1.66. For the return on bonds it’s 2.61.</li>
+<li>If ups and downs in the economy last longer, as they do in real life, returns on shares fail as well. Their crossing time rises to 2.54.</li>
+<li>The usual test can hide a lot. Three series with no link between neighbors at all had crossing times of 2, 2.762 and 19.053.</li>
+<li>In US data by quarter, five of nine series fail the usual test. By day, eight of nine pass it.</li>
+<li>For a fund that follows the 500 large US companies, the crossing time is 2.3 quarters, or 1.92 days with daily data.</li>
+<li>If a series has no fixed average, its crossing time keeps growing with more data. That could become a test of its own.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>One number can’t say everything. Series with the same crossing time can still behave differently.</li>
+<li>For short series, it matters how one counts the unfinished stretch at the end.</li>
+<li>The authors leave one of the four older definitions to later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The measure describes the past. It doesn’t tell anyone when to buy or sell.</li>
+<li>The quarterly data cover only 11 to 27 years, so the crossing times there are rough.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mean</dt><dd style="margin:0 0 18px">The average.</dd>
+<dt style="font-weight:600">Mean reversion</dt><dd style="margin:0 0 18px">The tendency to come back to the average.</dd>
+<dt style="font-weight:600">Mean aversion</dt><dd style="margin:0 0 18px">The opposite label: high tends to be followed by high for a while.</dd>
+<dt style="font-weight:600">Autocorrelation</dt><dd style="margin:0 0 18px">How strongly a value is linked to the one before it.</dd>
+<dt style="font-weight:600">Stationary</dt><dd style="margin:0 0 18px">Moving around without drifting away for good.</dd>
+<dt style="font-weight:600">Random walk</dt><dd style="margin:0 0 18px">Each step starts where the last one ended, with no pull back.</dd>
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How long a shock can still be felt.</dd>
+<dt style="font-weight:600">Equity</dt><dd style="margin:0 0 18px">Shares in companies.</dd>
+<dt style="font-weight:600">Half-life</dt><dd style="margin:0 0 18px">The time until half of a gap has closed.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Donaldson, J. B., &amp; Mehra, R. (2021). Average crossing time: An alternative characterization of mean aversion and reversion. Quantitative Economics, 12(3), 903–944. https://doi.org/10.3982/qe1560</div>
+<div class="cite" data-cite="bib">@article{donaldson2021average,
+  author  = {Donaldson, John B. and Mehra, Rajnish},
+  title   = {Average Crossing Time: An Alternative Characterization of Mean Aversion and Reversion},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {3},
+  pages   = {903--944},
+  doi     = {10.3982/qe1560}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1560" style="overflow-wrap:anywhere">10.3982/qe1560</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does inflation calm down quickly?</p><a href="../TA-0967/"><b>Inference in a stationary/nonstationary autoregressive time-varying-parameter model</b></a><p style="font-size:17px;margin-top:4px">The same question for prices in the shops. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can share prices float on belief alone?</p><a href="../TA-0991/"><b>A Bayesian dynamic stochastic general equilibrium model of stock market bubbles and business cycles</b></a><p style="font-size:17px;margin-top:4px">A model of bubbles, tried on US data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
