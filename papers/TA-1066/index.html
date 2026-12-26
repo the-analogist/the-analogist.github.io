@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty quantification and global sensitivity analysis for economic models | The Analogist</title>
+<meta name="description" content="Every model rests on numbers that nobody knows exactly. Changing them one at a time can give the wrong idea. This paper tests all of them together and needs only about 150 runs of the model.">
+<meta property="og:title" content="Uncertainty quantification and global sensitivity analysis for economic models | The Analogist">
+<meta property="og:description" content="Every model rests on numbers that nobody knows exactly. Changing them one at a time can give the wrong idea. This paper tests all of them together and needs only about 150 runs of the model.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Which guesses in an economic model really matter?</p><h1>Uncertainty quantification and global sensitivity analysis for economic models</h1><p>Daniel Harenberg; Stefano Marelli; Bruno Sudret; Viktor Winschel. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/01/01/Uncertainty-quantification-and-global-sensitivity-analysis-for-economic-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1066</p></div></section>
+<section class="line1">In one line: every model rests on numbers that nobody knows exactly. Changing them one at a time can give the wrong idea. This paper tests all of them together and needs only about 150 runs of the model.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eight sliders</h2>
+<p>On the desk for the stage lights there are eight sliders. The play starts on Friday, and Rika wants to know which ones light up the back curtain.</p>
+<p>She pulls all of them down. Then she pushes up number seven a bit. Almost nothing. “Forget seven,” she says to Onno. “Eight is the one.”</p>
+<p>Onno puts all of them in the middle. He pushes up number seven a bit. The curtain blazes.</p>
+<p>“But that’s the same slider,” says Rika.</p>
+<p>“Eight opens the flap in front of the lamp,” says Onno. “With the flap nearly shut, the lamp can’t do much.”</p>
+<p>So they close their eyes and push the sliders around at random. Onno writes down where each one stands and how bright the curtain is. They do it thirty times.</p>
+<p>Then they sit over the list with their cocoa.</p>
+<p>“Seven most of all,” says Rika. “Then eight. And the two together do extra.”</p>
+<p>“And one to five?”</p>
+<p>“Nothing for the curtain. We can leave them alone.”</p>
+<p>She sticks a red dot on seven.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The eight sliders</td><td>The model’s eight uncertain numbers</td></tr>
+<tr><td>The brightness of the curtain</td><td>A result of the model</td></tr>
+<tr><td>All down, then one up</td><td>The common test: change one number at a time</td></tr>
+<tr><td>The flap in front of the lamp</td><td>Two numbers that work together</td></tr>
+<tr><td>Thirty random settings</td><td>Running the model with random mixes</td></tr>
+<tr><td>Red dot on seven</td><td>The number that needs the most care</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The method also fits a smooth formula to the runs. The rest is then read off this formula without running the model again. The stage is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Models of the economy need numbers such as how fast machines wear out. Many of these are uncertain. So how far can we trust the results?</p>
+<h3>What they did</h3><p>Daniel Harenberg, Stefano Marelli, Bruno Sudret and Viktor Winschel brought a method from engineering to economics. They give each uncertain number a plausible range. They run the model with many random mixes. Then they split up how much of the swings in the result comes from each number, and from pairs. They tried it on a well-known business cycle model with eight such numbers.</p>
+<h3>What they found</h3><p>For each of the two main results, only three numbers mattered. How long productivity shocks last mattered most for the size of the swings in output. Changing one number at a time gave no clear answer: the ranking flipped with the starting point.</p>
+<h3>Why it matters</h3><p>Researchers can see where care is needed and which numbers can simply be fixed.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each number is drawn at random between a lowest and a highest plausible value from earlier studies.</p>
+<p>The model is solved for each mix. A formula made of simple curves is then fitted to the results.</p>
+<p>From this formula the shares can be computed directly. Otherwise thousands of runs would be needed.</p>
+<p>The key assumption is that the ranges are sensible and that the numbers vary independently of each other.</p>
+<p>In support, the shares hardly change after about 120 runs. For pairs it takes about 220.</p>
+<p>Even when the model is solved less exactly, the ranking stays the same.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">importance of a number = swings that it causes, alone and with others / all swings in the result</p>
+<p style="max-width:66ch;margin-bottom:24px">S<sub>i</sub><sup>T</sup> = Σ<sub>u contains i</sub> D<sub>u</sub> / D</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>S<sub>i</sub><sup>T</sup></td><td>Total importance of number i</td><td>How much slider seven matters</td></tr>
+<tr><td>D<sub>u</sub></td><td>Swings caused by a group u of numbers</td><td>Slider seven alone, or seven with eight</td></tr>
+<tr><td>D</td><td>All swings in the result</td><td>How much the curtain’s brightness varies</td></tr>
+<tr><td>u contains i</td><td>Every group in which i takes part</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For the swings in output, the persistence of shocks has a total share of about 0.6, by our reading of Figure 6. A share near zero means the number can be fixed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What drives the swings in output</h2>
+<p style="max-width:66ch;margin-bottom:18px">Total share of each number. Our reading of Figure 6, so approximate. Shares can add up to more than 1, because pairs count for both.</p>
+<div class="dbar"><span style="flex:0 0 9em">How long productivity shocks last</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 0.60</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Size of the shocks</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>about 0.36</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Share of income going to capital</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>about 0.10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The other five</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>about 0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: only three of the eight numbers matter for the swings in output. How long shocks last comes first.</li>
+<li>With one change at a time, the ranking of the two shock numbers flips. It depends on where you start.</li>
+<li>The ratio of capital to output also depends on only three numbers. The most important is the share of income that goes to capital.</li>
+<li>If people become more patient (0.97 to 0.99 in the model), this ratio rises from about 2.2 to 4 on average.</li>
+<li>The longer shocks last, the more a small error in that number matters.</li>
+<li>The value of leisure and the cost of adjusting machines had no effect on any of the six results studied.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The shares depend on the chosen ranges. So these must be picked with care.</li>
+<li>If the uncertain numbers are linked with each other, the shares are harder to read.</li>
+<li>The method shows how sensitive a model is. It doesn’t test whether the model itself is right.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The example is a simple model that can be solved fast. For large models the paper points to other fields.</li>
+<li>Values from figures are our own readings.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Business cycle</dt><dd style="margin:0 0 18px">Ups and downs of the economy over a few years.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">Choosing a model’s numbers so that it fits known facts.</dd>
+<dt style="font-weight:600">Global sensitivity analysis</dt><dd style="margin:0 0 18px">Testing all uncertain numbers at once over their whole range.</dd>
+<dt style="font-weight:600">Interaction</dt><dd style="margin:0 0 18px">The effect of one number depends on another.</dd>
+<dt style="font-weight:600">Local sensitivity analysis</dt><dd style="margin:0 0 18px">Testing small changes around one starting point.</dd>
+<dt style="font-weight:600">Polynomial chaos expansion</dt><dd style="margin:0 0 18px">A formula of simple curves that stands in for the model.</dd>
+<dt style="font-weight:600">Sobol’ index</dt><dd style="margin:0 0 18px">The share of the swings in a result that comes from a number or group.</dd>
+<dt style="font-weight:600">Univariate effect</dt><dd style="margin:0 0 18px">How the average result changes when one number moves.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Harenberg, D., Marelli, S., Sudret, B., &amp; Winschel, V. (2019). Uncertainty quantification and global sensitivity analysis for economic models. Quantitative Economics, 10(1), 1–41. https://doi.org/10.3982/qe866</div>
+<div class="cite" data-cite="bib">@article{harenberg2019uncertainty,
+  author  = {Harenberg, Daniel and Marelli, Stefano and Sudret, Bruno and Winschel, Viktor},
+  title   = {Uncertainty Quantification and Global Sensitivity Analysis for Economic Models},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {1--41},
+  doi     = {10.3982/qe866}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe866" style="overflow-wrap:anywhere">10.3982/qe866</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a number was copied from an older study?</p><a href="../TA-0791/"><b>Sensitivity to Calibrated Parameters</b></a><p style="font-size:17px;margin-top:4px">A quick way to see how much hangs on it. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a famous model has hidden errors?</p><a href="../TA-0518/"><b>The Climate in Climate Economics</b></a><p style="font-size:17px;margin-top:4px">Two errors in a climate model hid each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

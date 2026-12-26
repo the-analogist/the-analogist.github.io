@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian inference on structural impulse response functions | The Analogist</title>
+<meta name="description" content="People often know things before they show up in the data. Common methods can’t handle that. This one starts from rough guesses about how the economy reacts and lets the data correct them.">
+<meta property="og:title" content="Bayesian inference on structural impulse response functions | The Analogist">
+<meta property="og:description" content="People often know things before they show up in the data. Common methods can’t handle that. This one starts from rough guesses about how the economy reacts and lets the data correct them.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How does the economy react to news about the future?</p><h1>Bayesian inference on structural impulse response functions</h1><p>Mikkel Plagborg-Møller. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/01/01/Bayesian-inference-on-structural-impulse-response-functions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1068</p></div></section>
+<section class="line1">In one line: people often know things before they show up in the data. Common methods can’t handle that. This one starts from rough guesses about how the economy reacts and lets the data correct them.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Eighteen candies</h2>
+<p>By the door of the café there’s a candy jar for the children. Each evening Folkert counts what is left.</p>
+<p>“Monday eighteen, Tuesday eighteen,” he reads out. “No one took any. They must have been full.”</p>
+<p>“Or they know something you don’t,” says Merle.</p>
+<p>With a fat crayon she draws two curves in his notebook. “When a school class comes by, the jar drops at once. When there’s word of something better, it goes quiet first and the jar changes later. The truth is somewhere inside the crayon line.”</p>
+<p>“And what was it on Tuesday?”</p>
+<p>“Can’t tell yet. Ask me on Thursday.”</p>
+<p>On Thursday Gesine comes through the door with a tray of warm fudge. The children are already standing outside in a row.</p>
+<p>“Since when have they known?” asks Folkert.</p>
+<p>“Since Monday,” says Gesine.</p>
+<p>Folkert turns back two pages and crosses out “full”. Then he takes a thin pencil and draws a new curve inside the crayon line.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Candies left each evening</td><td>Data such as output and interest rates</td></tr>
+<tr><td>A school class, word of fudge</td><td>Shocks that hit the economy</td></tr>
+<tr><td>The fat crayon curves</td><td>Rough guesses before looking at the data</td></tr>
+<tr><td>The children know since Monday</td><td>People know more than the researcher</td></tr>
+<tr><td>“Ask me on Thursday”</td><td>Later data are needed to understand today</td></tr>
+<tr><td>The thin pencil curve</td><td>The estimate after seeing the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Folkert can ask Gesine. Researchers can’t ask anyone what the shock was. For them, the guesses stay important even with a lot of data. The café is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How does the economy react when people learn that technology will improve soon? The usual method tries to read shocks from past and present data alone. That fails if people react to news that the data don’t show yet.</p>
+<h3>What they did</h3><p>Mikkel Plagborg-Møller proposes to estimate the reactions directly. The researcher first draws how each reaction might look, with a wide band for doubt. The data then narrow the bands. A fast computing trick makes this possible even with hundreds of unknown numbers. The guesses came from a standard model, but the data were free to disagree.</p>
+<h3>What they found</h3><p>For the US from 1954 to 2007, the usual method would have failed. News about technology could barely be read from past and present data. Such news explained little of the growth in output. But it explained much of the longer swings in the real interest rate.</p>
+<h3>Why it matters</h3><p>The method is open about its guesses. The paper also shows which of them the data can correct and which they can’t.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are growth in productivity, growth in output and the real interest rate, for 213 quarters.</p>
+<p>Three shocks drive them: productivity today, news about later productivity, and the central bank’s policy.</p>
+<p>Each reaction lasts up to 16 quarters. The researcher sets the likely size, the doubt and how smooth it is.</p>
+<p>The key assumption is that the guesses about the shapes are sensible. Many shapes fit the data equally well.</p>
+<p>In support, the results change little when the doubt about some reactions is doubled.</p>
+<p>A proof shows that in large samples the method also works if the shocks don’t follow a bell curve.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">data today = sum over past quarters of (reaction after that many quarters × shock back then)</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>t</sub> = Θ<sub>0</sub> ε<sub>t</sub> + Θ<sub>1</sub> ε<sub>t−1</sub> + … + Θ<sub>q</sub> ε<sub>t−q</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub></td><td>What we see in quarter t</td><td>Candies left in the evening</td></tr>
+<tr><td>ε<sub>t</sub></td><td>The shocks in quarter t</td><td>A school class, or word of fudge</td></tr>
+<tr><td>Θ<sub>0</sub></td><td>The reaction at once</td><td>What the jar does the same day</td></tr>
+<tr><td>Θ<sub>1</sub> … Θ<sub>q</sub></td><td>The reaction in later quarters</td><td>What the jar does on the following days</td></tr>
+<tr><td>q</td><td>How long a shock can matter</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Here q is 16. The Θ are the curves themselves. So guesses can be put on them directly, with no detour.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What drives the real interest rate over four years</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the surprises that each shock explains. Our reading of Figure 7, so approximate.</p>
+<div class="dbar"><span style="flex:0 0 9em">News about technology</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 60%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Central bank policy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>about 30%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Productivity today</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>about 10%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the news shock can’t be read from past and present data. They explain most likely less than 30% of it.</li>
+<li>So common methods that rely on such data can’t give correct answers with these three series.</li>
+<li>News explains only about 5% of the surprises in output growth, by our reading of Figure 7. Productivity today explains about 80%.</li>
+<li>In the short run the central bank matters most for the real interest rate. Later on it is news.</li>
+<li>People see higher productivity coming only one quarter ahead. Most of the gain is then lost again.</li>
+<li>Even with endless data, some guesses can’t be checked. The data only show how the series move together over time.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method works best with few series and when there is a model to guide the guesses.</li>
+<li>If the guesses are far off and the data can’t correct them, the result is off too.</li>
+<li>The fast way of computing can’t let the size of the shocks change over time.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Data after 2007 are left out. So the results say nothing about the financial crisis or later years.</li>
+<li>Shares from the figure are our own readings. The paper gives ranges around them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian inference</dt><dd style="margin:0 0 18px">Start with a guess and update it with data.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">How something moves over time after a single shock.</dd>
+<dt style="font-weight:600">Invertible</dt><dd style="margin:0 0 18px">Shocks can be worked out from past and present data.</dd>
+<dt style="font-weight:600">News shock</dt><dd style="margin:0 0 18px">A signal today about something that will happen later.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What we believe after seeing the data.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What we believe before seeing the data.</dd>
+<dt style="font-weight:600">Real interest rate</dt><dd style="margin:0 0 18px">The interest rate minus inflation.</dd>
+<dt style="font-weight:600">Total factor productivity</dt><dd style="margin:0 0 18px">How much is made with the same work and machines.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Plagborg-Møller, M. (2019). Bayesian inference on structural impulse response functions. Quantitative Economics, 10(1), 145–184. https://doi.org/10.3982/qe926</div>
+<div class="cite" data-cite="bib">@article{plagborgmoller2019bayesian,
+  author  = {Plagborg-M{\o}ller, Mikkel},
+  title   = {Bayesian Inference on Structural Impulse Response Functions},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {145--184},
+  doi     = {10.3982/qe926}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe926" style="overflow-wrap:anywhere">10.3982/qe926</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we know only the direction of an effect?</p><a href="../TA-0928/"><b>Inference for VARs Identified with Sign Restrictions</b></a><p style="font-size:17px;margin-top:4px">Honest margins of error for such cases. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What makes oil expensive?</p><a href="../TA-1050/"><b>The importance of supply and demand for oil prices: Evidence from non-Gaussianity</b></a><p style="font-size:17px;margin-top:4px">Rare, violent swings help to decide. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

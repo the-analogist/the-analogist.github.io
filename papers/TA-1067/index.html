@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial identification of spread parameters | The Analogist</title>
+<meta name="description" content="If only a few answers are missing, the measured gap can already be quite wrong. This paper shows how to work out the range in which the truth must lie. It covers almost every common measure of inequality.">
+<meta property="og:title" content="Partial identification of spread parameters | The Analogist">
+<meta property="og:description" content="If only a few answers are missing, the measured gap can already be quite wrong. This paper shows how to work out the range in which the truth must lie. It covers almost every common measure of inequality.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How unequal are incomes if some people don’t tell us theirs?</p><h1>Partial identification of spread parameters</h1><p>Jörg Stoye. <i>Quantitative Economics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2010/11/01/Partial-identification-of-spread-parameters" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1067</p></div></section>
+<section class="line1">In one line: if only a few answers are missing, the measured gap can already be quite wrong. This paper shows how to work out the range in which the truth must lie. It covers almost every common measure of inequality.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The lost slip</h2>
+<p>At the harvest festival five families have each filled a sack of potatoes. The scale printed a slip for every sack. Four slips hang on the string: 10, 20, 20 and 30 kilos. The fifth is gone, and so is the sack.</p>
+<p>“How unequal was it?” asks Birte. “I want to put it on the poster.”</p>
+<p>“Just write what the four show,” says Hauke.</p>
+<p>“And the fifth?”</p>
+<p>Hauke thinks. No sack holds more than 40 kilos. None holds less than nothing.</p>
+<p>“If it held 20, they were all quite close,” he says. “If it was empty, they were far apart. If it was full, too.”</p>
+<p>“But if it was full, the average is also higher,” says Birte.</p>
+<p>She draws a little hill and a valley on the back of the poster. Average along the bottom, gap up the side.</p>
+<p>“And which point is it?”</p>
+<p>Birte looks over at the Folkerts’ table. They’re very quiet today.</p>
+<p>“People with full sacks don’t like to talk about it,” she says. She rubs out the left half.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The lost slip</td><td>People who don’t give their income</td></tr>
+<tr><td>0 to 40 kilos</td><td>The lowest and highest possible value</td></tr>
+<tr><td>20 in the fifth sack</td><td>The guess that makes the gap smallest</td></tr>
+<tr><td>Empty or full</td><td>The guesses that make the gap largest</td></tr>
+<tr><td>The drawing on the poster</td><td>The range of average and inequality together</td></tr>
+<tr><td>“People with full sacks don’t like to talk”</td><td>An assumption about who stays silent</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In real data thousands of answers are missing, and each could be anything. The paper shows how to find the extremes without trying them all. The potatoes are our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Surveys on income have gaps. Some people don’t answer. Researchers often fill the gaps with values from similar people. But what if those who stay silent are different?</p>
+<h3>What they did</h3><p>Jörg Stoye worked out what can still be said for certain. For any given average, the gap is smallest if all missing values sit at one point in the middle. It is largest if they sit at the two ends. This idea works for the Gini coefficient, the variance and many other measures. It also covers other gaps, such as incomes given only in brackets.</p>
+<h3>What they found</h3><p>Two US surveys of men’s wages in 2007 serve as an example. In one, 1.28% of the values were missing or filled in. In the other it was 4.65%. In the worst case, the Gini coefficient could then lie anywhere from about 0.39 to 0.55 in the second survey.</p>
+<h3>Why it matters</h3><p>Measures based on the middle of the distribution were much safer. Mild assumptions about who stays silent also narrow the range a lot.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The true distribution is a mix: one part is seen, the other part is not.</p>
+<p>The unseen part can be anything between the lowest and highest possible value. That gives the worst case.</p>
+<p>Average and inequality are treated as a pair. The range for the pair is much smaller than the two single ranges put together.</p>
+<p>The key assumption, if one wants a narrower range, is about silence. For example, the richer people are, the less likely they are to answer.</p>
+<p>Another version limits how strongly silence may depend on income. A dial k sets that limit.</p>
+<p>All results are proved. The example treats the surveys as if they were the whole population.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true distribution = share seen × seen distribution + share missing × unseen distribution</p>
+<p style="max-width:66ch;margin-bottom:24px">F(y) = p F<sub>1</sub>(y) + (1 − p) F<sub>0</sub>(y)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>F(y)</td><td>Share of people with income up to y</td><td>Share of families with sacks up to y kilos</td></tr>
+<tr><td>p</td><td>Share of people who answered</td><td>Four of five</td></tr>
+<tr><td>F<sub>1</sub></td><td>Distribution of the answers</td><td>The slips on the string</td></tr>
+<tr><td>F<sub>0</sub></td><td>Distribution of the missing ones</td><td>The lost slip</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the second survey 1 − p is 0.0465. F<sub>0</sub> is never seen. All values at one point give the smallest gap, values only at the two ends the largest.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far can the Gini coefficient be off?</h2>
+<p style="max-width:66ch;margin-bottom:18px">0 means that all earn the same, 1 that one person has everything. Our reading of Figures 4 and 6, so approximate.</p>
+<div class="dbar"><span style="flex:0 0 9em">Survey with 4.65% missing: highest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 0.55</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Survey with 4.65% missing: lowest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>about 0.39</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Survey with 1.28% missing: highest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>about 0.42</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Survey with 1.28% missing: lowest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64%"></i><span>about 0.35</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for a given average, the extremes of nearly all measures of spread come from the same two patterns.</li>
+<li>Without the missing values, the Gini coefficient is 0.35 in one survey and 0.40 in the other.</li>
+<li>In the worst case a high average always goes together with high inequality.</li>
+<li>The ratio between the upper and lower quarter is safer. In the smaller survey it stays between about 2.44 and 2.51.</li>
+<li>If silence depends on income only up to a factor of 2, the highest Gini in the larger survey falls from about 0.55 to about 0.46.</li>
+<li>The larger survey has more than 14 times as many people. Yet its range is wider, because more values are missing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Chance errors from the size of the survey aren’t shown.</li>
+<li>The highest income in the data is treated as the highest possible one. So the upper ends of the ranges for the Gini coefficient are doubtful.</li>
+<li>The narrower ranges shown were picked because they work well in this example.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The wages are from 2007 and cover only employed men aged 30 to 60. They serve as an example, not as a statement about inequality in the US.</li>
+<li>Values from figures are our own readings.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Distribution</dt><dd style="margin:0 0 18px">How often each value occurs.</dd>
+<dt style="font-weight:600">Gini coefficient</dt><dd style="margin:0 0 18px">A measure of inequality from 0 (all equal) to 1 (one has all).</dd>
+<dt style="font-weight:600">Interquartile ratio</dt><dd style="margin:0 0 18px">The income at the 75% mark divided by the one at the 25% mark.</dd>
+<dt style="font-weight:600">Mean-preserving spread</dt><dd style="margin:0 0 18px">Moving values outward without changing the average.</dd>
+<dt style="font-weight:600">Missing at random</dt><dd style="margin:0 0 18px">Silence has nothing to do with the answer.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data give a range, not a single number.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">A measure of how far values lie from the average.</dd>
+<dt style="font-weight:600">Worst-case bounds</dt><dd style="margin:0 0 18px">The range if nothing is assumed about missing values.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Stoye, J. (2010). Partial identification of spread parameters. Quantitative Economics, 1(2), 323–357. https://doi.org/10.3982/qe24</div>
+<div class="cite" data-cite="bib">@article{stoye2010partial,
+  author  = {Stoye, J{\"o}rg},
+  title   = {Partial Identification of Spread Parameters},
+  journal = {Quantitative Economics},
+  year    = {2010},
+  volume  = {1},
+  number  = {2},
+  pages   = {323--357},
+  doi     = {10.3982/qe24}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe24" style="overflow-wrap:anywhere">10.3982/qe24</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if wages are missing in a census?</p><a href="../TA-1043/"><b>Sensitivity to missing data assumptions: Theory and an evaluation of the U.S. wage structure</b></a><p style="font-size:17px;margin-top:4px">Another way to deal with gaps. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is pay drifting apart everywhere?</p><a href="../TA-1028/"><b>Global trends in income inequality and income dynamics: New insights from GRID</b></a><p style="font-size:17px;margin-top:4px">A comparison of 13 countries. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

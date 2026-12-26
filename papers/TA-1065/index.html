@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A generalized approach to indeterminacy in linear rational expectations models | The Analogist</title>
+<meta name="description" content="In some models many futures are possible, and moods decide which one comes. Standard software then gives up. This paper adds a small extra equation that lets the software solve both kinds of model.">
+<meta property="og:title" content="A generalized approach to indeterminacy in linear rational expectations models | The Analogist">
+<meta property="og:description" content="In some models many futures are possible, and moods decide which one comes. Standard software then gives up. This paper adds a small extra equation that lets the software solve both kinds of model.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, What if an economic model has more than one answer?</p><h1>A generalized approach to indeterminacy in linear rational expectations models</h1><p>Francesco Bianchi; Giovanni Nicolò. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/07/01/A-generalized-approach-to-indeterminacy-in-linear-rational-expectations-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1065</p></div></section>
+<section class="line1">In one line: in some models many futures are possible, and moods decide which one comes. Standard software then gives up. This paper adds a small extra equation that lets the software solve both kinds of model.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The spare peg</h2>
+<p>In the holiday workshop there’s a machine that winds string pictures. You put pegs into a board and tie on the string. The machine pulls it tight.</p>
+<p>But it only starts if every loop has a peg. If one is missing, it beeps and stops.</p>
+<p>“Half the old boards are missing one,” says Tammo. “We always throw those away.”</p>
+<p>Merle whittles a peg and paints it red. “This one goes with every board.”</p>
+<p>“And if nothing is missing?”</p>
+<p>“Then it goes into the hole at the edge. The string doesn’t touch it there.”</p>
+<p>They try. The machine winds a star, just as before.</p>
+<p>Then they take a board with a gap. Tammo holds the red peg over it. “Where exactly?”</p>
+<p>“Wherever you feel like.”</p>
+<p>He puts it in on the left. The machine hums and winds a crooked fish. He moves it to the right. Now it’s a boat.</p>
+<p>“So which one is correct?”</p>
+<p>“Both,” says Merle. “That’s how it is with this board.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A board with all its pegs</td><td>A model with one single solution</td></tr>
+<tr><td>A board with a gap</td><td>A model with many solutions</td></tr>
+<tr><td>The machine that beeps</td><td>Standard software</td></tr>
+<tr><td>The red peg</td><td>The extra equation</td></tr>
+<tr><td>The hole at the edge</td><td>The extra equation has no effect on the solution</td></tr>
+<tr><td>“Wherever you feel like”</td><td>A mood that moves the economy, called a sunspot shock</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo can see the gap. A researcher often doesn’t know beforehand whether the model has one. The data then help decide. The workshop is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many models of the economy, what people expect helps shape what happens. If the central bank reacts too weakly, several futures can fit the same facts. Then a mere change of mood can move prices and output.</p>
+<h3>What they did</h3><p>Francesco Bianchi and Giovanni Nicolò looked for one method that covers both cases. They add an extra equation for each piece of information that may be missing. If nothing is missing, the equation sits idle. If something is missing, it fills the gap. They prove that the solutions are the same as with older methods. They also mix two search methods so that the computer doesn’t get stuck.</p>
+<h3>What they found</h3><p>They tried it on a US model with price bubbles, for late 1982 to mid-2007. The version with two gaps fit the data best. In the model, the central bank didn’t react strongly enough to inflation and bubbles to rule out moods.</p>
+<h3>Why it matters</h3><p>Researchers can now use common software for such models. They need not know in advance where the border lies.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A model has one stable solution if it has as many explosive parts as variables that depend on expectations.</p>
+<p>Each added equation can be calm or explosive. The researcher sets it explosive where a part is missing.</p>
+<p>The proof shows that the solution of the original model stays the same in both cases.</p>
+<p>The estimate uses growth, inflation and the central bank’s interest rate, each quarter.</p>
+<p>The key assumption is that the model describes the economy well. Whether moods played a role is read through this model.</p>
+<p>In support, the estimates don’t depend on which expectation is tied to the extra equations.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">extra process today = (1 / a) × extra process yesterday − mood shock + surprise in inflation</p>
+<p style="max-width:66ch;margin-bottom:24px">ω<sub>t</sub> = (1/α) ω<sub>t−1</sub> − ν<sub>t</sub> + η<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ω<sub>t</sub></td><td>The extra process at time t</td><td>The red peg</td></tr>
+<tr><td>α</td><td>Decides whether the process is calm (above 1) or explosive (below 1)</td><td>Edge or gap</td></tr>
+<tr><td>ν<sub>t</sub></td><td>Mood shock</td><td>Where Tammo feels like putting the peg</td></tr>
+<tr><td>η<sub>t</sub></td><td>Surprise in inflation</td><td>The shape of the picture</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If α is below 1, the process would explode unless ω is always zero. That forces the surprise η to equal the mood ν. So the gap is closed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long the search takes</h2>
+<p style="max-width:66ch;margin-bottom:18px">Middle number of tries until the search reaches the region that fits best. Source: Table 3.</p>
+<div class="dbar"><span style="flex:0 0 9em">Old search, start with one gap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>874</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New search, start with one gap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Old search, start with no gap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>72</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New search, start with no gap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the extra equations, ordinary software solves models with one answer and models with many.</li>
+<li>For the US from 1982 to 2007, the version with two gaps fits far better than the ones with one or none.</li>
+<li>The central bank’s estimated reaction to inflation is 0.37 (90% range 0.18 to 0.65). Its reaction to bubbles is 0.04.</li>
+<li>A new bubble raises inflation at once, and the effect lasts.</li>
+<li>When people suddenly expect more inflation, inflation and output both rise.</li>
+<li>In an older model for the time after 1982, the two cases fit about equally well. One single answer has a probability of 50.5%.</li>
+<li>In that model the new search moves between the cases much more often. So it explores both.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A search can seem finished before it is. The authors advise checking whether the extra parameters have settled.</li>
+<li>The starting version links moods to no other shock. That is a simple choice, and other choices are allowed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Moods” here are what the model can’t explain otherwise. Nobody measured them directly.</li>
+<li>The text says the new search is nearly 15 times faster in the middle case. Table 3 gives about that ratio for the averages (1,294 against 90). For the middle values it is about 42.</li>
+<li>The text says firms keep a price with a chance of about 25% per quarter. By the paper’s own comparison, that looks more like the chance of changing it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bubble</dt><dd style="margin:0 0 18px">A price that is high only because people expect it to rise.</dd>
+<dt style="font-weight:600">Determinacy</dt><dd style="margin:0 0 18px">A model has exactly one stable solution.</dd>
+<dt style="font-weight:600">Indeterminacy</dt><dd style="margin:0 0 18px">A model has many stable solutions.</dd>
+<dt style="font-weight:600">Metropolis–Hastings algorithm</dt><dd style="margin:0 0 18px">A step-by-step random search for values that fit the data.</dd>
+<dt style="font-weight:600">New Keynesian model</dt><dd style="margin:0 0 18px">A model in which prices change slowly, so interest rates matter for output.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What we believe about a number after seeing the data.</dd>
+<dt style="font-weight:600">Rational expectations</dt><dd style="margin:0 0 18px">People’s forecasts are right on average, given what they know.</dd>
+<dt style="font-weight:600">Sunspot shock</dt><dd style="margin:0 0 18px">A change in mood that has no other cause but still has effects.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bianchi, F., &amp; Nicolò, G. (2021). A generalized approach to indeterminacy in linear rational expectations models. Quantitative Economics, 12(3), 843–868. https://doi.org/10.3982/qe949</div>
+<div class="cite" data-cite="bib">@article{bianchi2021generalized,
+  author  = {Bianchi, Francesco and Nicol{\`o}, Giovanni},
+  title   = {A Generalized Approach to Indeterminacy in Linear Rational Expectations Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {3},
+  pages   = {843--868},
+  doi     = {10.3982/qe949}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe949" style="overflow-wrap:anywhere">10.3982/qe949</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When do large debts drive up prices?</p><a href="../TA-1056/"><b>Strategic interactions in U.S. monetary and fiscal policies</b></a><p style="font-size:17px;margin-top:4px">It depends on what people believe about the government. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why did the US economy calm down?</p><a href="../TA-0990/"><b>Sources of macroeconomic fluctuations: A regime-switching DSGE approach</b></a><p style="font-size:17px;margin-top:4px">A comparison of many models. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
