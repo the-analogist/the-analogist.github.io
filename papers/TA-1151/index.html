@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating macroeconomic models of financial crises | The Analogist</title>
+<meta name="description" content="In many models, foreign lending stops at an exact line of debt. In this one, there’s a gray zone: the closer a country gets to its limit, the likelier the stop. Fitted to Mexico since 1981, the model finds the long and the short crises, mostly without outsize shocks.">
+<meta property="og:title" content="Estimating macroeconomic models of financial crises | The Analogist">
+<meta property="og:description" content="In many models, foreign lending stops at an exact line of debt. In this one, there’s a gray zone: the closer a country gets to its limit, the likelier the stop. Fitted to Mexico since 1981, the model finds the long and the short crises, mostly without outsize shocks.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics; International</a>, Why does lending to a country suddenly stop?</p><h1>Estimating macroeconomic models of financial crises: An endogenous regime-switching approach</h1><p>Gianluca Benigno; Andrew Foerster; Christopher Otrok; Alessandro Rebucci. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/01/01/Estimating-Macroeconomic-Models-of-Financial-Crises-An-Endogenous-Regime-Switching-Approach" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1151</p></div></section>
+<section class="line1">In one line: in many models, foreign lending stops at an exact line of debt. In this one, there’s a gray zone: the closer a country gets to its limit, the likelier the stop. Fitted to Mexico since 1981, the model finds the long and the short crises, mostly without outsize shocks.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Enno’s tab</h2>
+<p>Enno has a tab at Birte’s café. He pays at the end of the month. In return, his bicycle stands in her yard, and she lends him up to about a fifth of what it’s worth.</p>
+<p>“Exactly where is the line?” asks Onno, who washes the dishes.</p>
+<p>“There isn’t one,” says Birte. “When his tab gets close, I start to feel uneasy. The closer it gets, the more likely I am to say: that’s it for now.”</p>
+<p>In May, everything is fine. In June, Enno has soup every day and brings his cousins. The tab grows, and nothing happens. Once, he’s even a little over, and Birte only sighs.</p>
+<p>The next morning, it’s raining. It’s nothing special, just rain. Enno orders a roll, and Birte closes the notebook. “Cash only,” she says.</p>
+<p>Enno is shocked. He eats less, stops the guitar lessons and tries to sell the bicycle, for which he now gets less.</p>
+<p>“Was it the roll?” asks Onno.</p>
+<p>“It was the whole of June,” says Birte.</p>
+<p>By July, Enno’s tab is small again. Birte could open the notebook. She waits another week, and then one more.</p>
+<p>“Closing goes quickly,” she says. “Opening takes me longer.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Enno’s tab</td><td>A country’s debt to foreign lenders</td></tr>
+<tr><td>The bicycle</td><td>Collateral: what the debt is backed by</td></tr>
+<tr><td>Birte’s unease</td><td>The chance of a stop, which rises with debt</td></tr>
+<tr><td>“Cash only”</td><td>A sudden stop in lending</td></tr>
+<tr><td>Rain and a roll</td><td>Ordinary shocks, not big ones</td></tr>
+<tr><td>Selling the bicycle for less</td><td>Falling prices make the limit even tighter</td></tr>
+<tr><td>Waiting another week</td><td>The country leaves the crisis only slowly</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte is one person with a feeling. In the model, a formula sets the chance, and everybody knows it. So people save a little in advance, which Enno doesn’t do. The model also has calm and stormy times that come and go by themselves.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some countries lose foreign lending almost overnight. Models explain this with a debt limit that only binds at times. But they’re so hard to compute that they could rarely be fitted to real data.</p>
+<h3>What they did</h3><p>Gianluca Benigno, Andrew Foerster, Christopher Otrok and Alessandro Rebucci replace the sharp limit with a chance that rises with debt. They develop a fast way to solve such a model and fit it to quarterly data for Mexico from 1981 to 2016.</p>
+<h3>What they found</h3><p>The model tracks the long debt crisis of the 1980s and the short one of 2008 well. It’s less sharp about the start of the crisis of 1994. Nearly all shocks it needs are of ordinary size. Interest rate shocks explain only about 4% of the swings in output growth.</p>
+<h3>Why it matters</h3><p>A crisis can grow out of ordinary events when debt is high. The method can be used for other limits too, such as an interest rate that can’t fall below zero.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>One typical household also runs a firm. It works, invests, imports goods and borrows abroad.</p>
+<p>There are two states: free borrowing, or a limit tied to the value of capital.</p>
+<p>The chance of moving between them depends on how much room is left, and on how badly people want to borrow more.</p>
+<p>Six kinds of shocks hit the economy. Their size switches between calm and stormy times.</p>
+<p>A new approximation solves the model in about a second. That’s more than 800 times faster than a standard method.</p>
+<p>It’s then fitted to six data series, among them growth, investment and the interest rate.</p>
+<p>The authors compare the results with crisis dates that other researchers drew from history.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that lending stops next quarter = a smooth curve that rises as the room left for borrowing shrinks</p>
+<p style="max-width:66ch;margin-bottom:24px">P(stop) = 1 / (1 + e<sup>γ₀ · B*</sup>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P(stop)</td><td>Chance that the limit binds next quarter</td><td>How likely Birte is to say “cash only”</td></tr>
+<tr><td>B*</td><td>Room left for borrowing</td><td>How far the tab is from the limit</td></tr>
+<tr><td>γ₀</td><td>How steep the curve is</td><td>How fast Birte’s unease grows</td></tr>
+<tr><td>e</td><td>A fixed number, about 2.718</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is B*. If no room is left (B* = 0), the chance is exactly one half. The model’s old rivals would say: 100% from here on. The formula is our short form of the paper’s.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What moves output growth in Mexico?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the swings explained by each kind of shock, in percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Short-lived productivity</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>33.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lasting productivity</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>22.9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Import prices</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57%"></i><span>19.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Spending</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>15.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Preferences</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>4.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Interest rate</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>4.2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the model with a debt-driven chance of a stop fits Mexico best. Pure chance does worse, and no limit at all does worst.</li>
+<li>It works with ordinary shocks almost everywhere. Big ones are needed mainly for 1982 and early 1995.</li>
+<li>Lenders accept about 18% of the value of capital as backing. About 77% of wages and imported inputs must be paid in advance with borrowed money.</li>
+<li>A country slides into the crisis state quickly and leaves it only gradually.</li>
+<li>Interest rate shocks matter less than earlier studies found. For foreign trade and borrowing, they explain 9% to 14%.</li>
+<li>Changing between calm and stormy times also matters. Without it, every version of the model fits clearly worse.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The rule for the stop is assumed. It isn’t derived from a contract between lender and borrower.</li>
+<li>The model misses that borrowing was easy in the early 1990s, before the crisis of 1994.</li>
+<li>The method finds one solution but can’t guarantee that it’s the only one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The model swings more than Mexico did: output growth about twice as much, investment about seven times. The authors stress the relations between the series.</li>
+<li>It’s about one country. Others may work differently.</li>
+<li>A shock to “preferences” is a name for something unexplained. It doesn’t tell us what really happened.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Sudden stop</dt><dd style="margin:0 0 18px">A quick end of foreign lending to a country.</dd>
+<dt style="font-weight:600">Collateral</dt><dd style="margin:0 0 18px">Something of value that backs a loan.</dd>
+<dt style="font-weight:600">Occasionally binding constraint</dt><dd style="margin:0 0 18px">A limit that only matters at certain times.</dd>
+<dt style="font-weight:600">Regime switching</dt><dd style="margin:0 0 18px">Moving between states with different rules.</dd>
+<dt style="font-weight:600">Endogenous</dt><dd style="margin:0 0 18px">Determined within the model, here by debt.</dd>
+<dt style="font-weight:600">Current account</dt><dd style="margin:0 0 18px">A country’s balance with the rest of the world.</dd>
+<dt style="font-weight:600">Stochastic volatility</dt><dd style="margin:0 0 18px">Shocks whose usual size changes over time.</dd>
+<dt style="font-weight:600">Bayesian estimation</dt><dd style="margin:0 0 18px">Combining earlier knowledge with data.</dd>
+<dt style="font-weight:600">Precautionary saving</dt><dd style="margin:0 0 18px">Saving because bad times may come.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Benigno, G., Foerster, A., Otrok, C., &amp; Rebucci, A. (2025). Estimating macroeconomic models of financial crises: An endogenous regime-switching approach. Quantitative Economics, 16(1), 1–47. https://doi.org/10.3982/qe2038</div>
+<div class="cite" data-cite="bib">@article{benigno2025estimating,
+  author  = {Benigno, Gianluca and Foerster, Andrew and Otrok, Christopher and Rebucci, Alessandro},
+  title   = {Estimating Macroeconomic Models of Financial Crises: An Endogenous Regime-Switching Approach},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {1},
+  pages   = {1--47},
+  doi     = {10.3982/qe2038}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2038" style="overflow-wrap:anywhere">10.3982/qe2038</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did policy or luck calm the US economy?</p><a href="../TA-0990/"><b>Sources of macroeconomic fluctuations: A regime-switching DSGE approach</b></a><p style="font-size:17px;margin-top:4px">Many models are compared. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do rare disasters change behavior in good years?</p><a href="../TA-1014/"><b>Solution methods for models with rare disasters</b></a><p style="font-size:17px;margin-top:4px">And how can such models be solved fast? Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

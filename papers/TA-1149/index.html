@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On optimal inference in the linear IV model | The Analogist</title>
+<meta name="description" content="When data are weak, an honest range for an answer is sometimes endless. A well-known test was believed to be practically the best there is. This paper asks a question that nobody had asked and finds small gaps. It still recommends the test, now with better reasons.">
+<meta property="og:title" content="On optimal inference in the linear IV model | The Analogist">
+<meta property="og:description" content="When data are weak, an honest range for an answer is sometimes endless. A well-known test was believed to be practically the best there is. This paper asks a question that nobody had asked and finds small gaps. It still recommends the test, now with better reasons.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How often must an honest answer be “it could be anything”?</p><h1>On optimal inference in the linear IV model</h1><p>Donald W. K. Andrews; Vadim Marmer; Zhengfei Yu. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/05/01/On-optimal-inference-in-the-linear-IV-model" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1149</p></div></section>
+<section class="line1">In one line: when data are weak, an honest range for an answer is sometimes endless. A well-known test was believed to be practically the best there is. This paper asks a question that nobody had asked and finds small gaps. It still recommends the test, now with better reasons.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Could be anywhere</h2>
+<p>A lost dog has left paw prints in the wet sand, faint ones. Rika and Tammo both read tracks. Each of them draws a ring on the map: the dog is in here. If the prints are too faint, they have to be honest and write “could be anywhere.”</p>
+<p>Tammo is considered the best. In the yearly contest, the judges hide the dog farther and farther away and see who notices. Nobody has ever beaten Tammo.</p>
+<p>This year, Waltraud is the judge. “I’d like to know something else,” she says. “How often do you end up writing ‘anywhere’?”</p>
+<p>They look through a thousand old maps. Rika wrote it 323 times. Tammo wrote it 350 times, with the same prints.</p>
+<p>It’s quiet for a moment. “That can’t be,” says Tammo.</p>
+<p>“It can,” says Waltraud. “We always moved the dog and never the ring. So nobody noticed.”</p>
+<p>Then she takes out a second pile. On those days, the wind had blown sand into the prints, always from the same side. Tammo knows how to allow for that. Rika doesn’t, and here she wrote “anywhere” far more often than needed.</p>
+<p>“So who should we call when a dog is lost?” asks Rika.</p>
+<p>“Tammo,” says Waltraud. “But now we know what for.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The hidden dog</td><td>The true effect that we want to know</td></tr>
+<tr><td>Faint paw prints</td><td>Weak instruments: outside pushes with little force</td></tr>
+<tr><td>The ring on the map</td><td>A confidence set</td></tr>
+<tr><td>“Could be anywhere”</td><td>A confidence set of infinite length</td></tr>
+<tr><td>Tammo</td><td>The conditional likelihood ratio (CLR) test</td></tr>
+<tr><td>Rika</td><td>The older Anderson–Rubin (AR) test</td></tr>
+<tr><td>Moving the dog, never the ring</td><td>Earlier studies looked at one kind of comparison only</td></tr>
+<tr><td>Sand from one side</td><td>Errors in the two equations that go together</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo and Rika judge by eye. The tests are formulas, and anyone who uses them gets the same ring from the same data. And the best possible result here is a calculated limit, not a third tracker.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To find causes, researchers use outside pushes called instruments. If they’re weak, ordinary methods mislead. Robust tests stay honest, but sometimes the range they give is endless. The CLR test was thought to be practically the best of them.</p>
+<h3>What they did</h3><p>Donald W. K. Andrews, Vadim Marmer and Zhengfei Yu work out how often such a range must be endless at the very least. Then they compare the CLR test with this limit. They use proofs and large simulations.</p>
+<h3>What they found</h3><p>The CLR test isn’t always at the limit. Its range is endless up to 4.9 percentage points more often than necessary. The gap grows with the number of instruments. It nearly disappears if the errors in the two equations are closely related. Averaged over strong and weak instruments, the test is close to the best possible.</p>
+<h3>Why it matters</h3><p>The authors still recommend the CLR test. They also show that a test should do well even for far-fetched values. Otherwise the ranges for sensible ones suffer.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has one cause of interest and several instruments. The errors follow a bell curve.</p>
+<p>The authors prove a link: the chance of an endless range equals one minus the test’s power against very distant values.</p>
+<p>From this, they derive the smallest possible chance for a large class of tests.</p>
+<p>They simulate 50,000 samples for each case, with 2 to 40 instruments of different strength.</p>
+<p>They also compare the power of the CLR test with the best possible, for many values.</p>
+<p>The key assumption: the errors are equally spread and unrelated between observations.</p>
+<p>The link between power and endless ranges is also shown without this assumption, in an appendix.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that the range is endless = 1 − chance that the test rejects a value infinitely far away</p>
+<p style="max-width:66ch;margin-bottom:24px">P(length = ∞) = 1 − lim<sub>|β₀| → ∞</sub> P(test rejects β₀ | true value β<sub>*</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β<sub>*</sub></td><td>The true effect</td><td>Where the dog really is</td></tr>
+<tr><td>β₀</td><td>A value that the test checks</td><td>A place on the map that’s ruled out or not</td></tr>
+<tr><td>P(length = ∞)</td><td>Chance of an endless range</td><td>How often “anywhere” is written</td></tr>
+<tr><td>lim</td><td>What happens as β₀ moves ever further away</td><td>Places far off the map</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is the gap to the limit. With 5 instruments of middling strength and unrelated errors, the best possible is 32.3%. The CLR test has 2.7 points more.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far from the best?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Largest extra chance of an endless range for the CLR test, in percentage points, with unrelated errors.</p>
+<div class="dbar"><span style="flex:0 0 9em">2 instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>1.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:55%"></i><span>2.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>3.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">20 instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:88%"></i><span>4.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">40 instruments</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>4.9</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the CLR test isn’t always close to the best possible. Its range is endless up to 4.9 points more often than it has to be.</li>
+<li>If the errors are unrelated, the older AR test reaches the limit exactly.</li>
+<li>If they’re closely related (0.9), the AR test is far off, by up to 42.6 points with 40 instruments. The CLR test is then almost perfect.</li>
+<li>The authors prove that the CLR test becomes optimal as this relation gets close to 1 or −1, for almost any strength of the instruments.</li>
+<li>At worst, the CLR test misses 6.1 points of power. On average it’s only 0.2 to 1.6 points.</li>
+<li>Averaged over strengths, the gap is at most 2.4 points, and that’s with 40 instruments. With up to 20 it’s at most 1.3.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results on optimality hold for equally spread, unrelated errors. Real data often violate this, and other tests are then needed.</li>
+<li>No test is best in every case. So “close to the best” depends on how cases are averaged.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With a single instrument, the choice doesn’t matter in this way. The paper is about cases with several.</li>
+<li>A finite range that’s very wide can be just as useless as an endless one. The paper mostly counts only the endless ones.</li>
+<li>The proofs are in an online appendix that we haven’t checked.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside push that changes the cause but has no other way to the outcome.</dd>
+<dt style="font-weight:600">Weak instrument</dt><dd style="margin:0 0 18px">An instrument that hardly moves the cause.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values that the data don’t rule out.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance that a test rejects a wrong value.</dd>
+<dt style="font-weight:600">Power envelope</dt><dd style="margin:0 0 18px">The best power that any test of a certain kind can reach.</dd>
+<dt style="font-weight:600">CLR test</dt><dd style="margin:0 0 18px">A test that adjusts its bar to the strength of the instruments.</dd>
+<dt style="font-weight:600">AR test</dt><dd style="margin:0 0 18px">An older robust test from 1949.</dd>
+<dt style="font-weight:600">Endogeneity</dt><dd style="margin:0 0 18px">Hidden factors that influence cause and outcome together.</dd>
+<dt style="font-weight:600">Concentration parameter</dt><dd style="margin:0 0 18px">A number for the strength of the instruments.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andrews, D. W. K., Marmer, V., &amp; Yu, Z. (2019). On optimal inference in the linear IV model. Quantitative Economics, 10(2), 457–485. https://doi.org/10.3982/qe1082</div>
+<div class="cite" data-cite="bib">@article{andrews2019optimal,
+  author  = {Andrews, Donald W. K. and Marmer, Vadim and Yu, Zhengfei},
+  title   = {On Optimal Inference in the Linear {IV} Model},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {2},
+  pages   = {457--485},
+  doi     = {10.3982/qe1082}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1082" style="overflow-wrap:anywhere">10.3982/qe1082</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if there are very many weak pushes?</p><a href="../TA-0993/"><b>Instrumental variable estimation with heteroskedasticity and many instruments</b></a><p style="font-size:17px;margin-top:4px">A small trick repairs the usual methods. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can weak data mislead large models too?</p><a href="../TA-1072/"><b>Frequentist inference in weakly identified dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">Two methods give honest ranges. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

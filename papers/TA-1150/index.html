@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nondegenerate Vuong test and post selection confidence intervals for semi/nonparametric models | The Analogist</title>
+<meta name="description" content="Researchers often ask the data which of two models fits better. A popular test leans toward the bigger one, because more moving parts always hug the data more closely. This paper removes the lean, so a simple and a complex model can compete fairly.">
+<meta property="og:title" content="A nondegenerate Vuong test and post selection confidence intervals for semi/nonparametric models | The Analogist">
+<meta property="og:description" content="Researchers often ask the data which of two models fits better. A popular test leans toward the bigger one, because more moving parts always hug the data more closely. This paper removes the lean, so a simple and a complex model can compete fairly.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Is the bigger model better, or just bigger?</p><h1>A nondegenerate Vuong test and post selection confidence intervals for semi/nonparametric models</h1><p>Zhipeng Liao; Xiaoxia Shi. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/07/01/A-nondegenerate-Vuong-test-and-post-selection-confidence-intervals-for-seminonparametric-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1150</p></div></section>
+<section class="line1">In one line: researchers often ask the data which of two models fits better. A popular test leans toward the bigger one, because more moving parts always hug the data more closely. This paper removes the lean, so a simple and a complex model can compete fairly.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two garden paths</h2>
+<p>After the summer party, the lawn is full of trampled daisies. Merle is delighted. “Now we can see where people walk,” she says. “We’ll put a garden path there.”</p>
+<p>Rika and Tammo each stretch a rope over the grass. Rika’s has three bends. Tammo’s has eleven, and it winds from one flat daisy to the next.</p>
+<p>Merle measures how far each daisy is from the ropes. Tammo wins by a wide margin. He’s already fetching the spade.</p>
+<p>“Wait,” says Merle. “With every bend, you can get closer to these daisies here. Even if the bend is only there because somebody dropped a sausage.”</p>
+<p>“So what?” says Tammo. “Mine is closer.”</p>
+<p>“To this party, yes. The path is for the next one, too.”</p>
+<p>She works out how much closer a rope gets with each extra bend, even if the bend is worth nothing. She takes this off for Tammo’s eleven and for Rika’s three. Tammo is still ahead, but only by a little. It could be chance.</p>
+<p>“Then nobody has won,” says Tammo.</p>
+<p>“Nobody has clearly won,” says Merle. “So we’re free to take the one that’s easier to build.”</p>
+<p>Rika holds out her hand for the spade.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The trampled daisies</td><td>The data</td></tr>
+<tr><td>Rika’s rope</td><td>A simple model with few parameters</td></tr>
+<tr><td>Tammo’s rope</td><td>A large model with many parameters</td></tr>
+<tr><td>The distance to the daisies</td><td>How well each model fits</td></tr>
+<tr><td>The dropped sausage</td><td>Chance in this one sample</td></tr>
+<tr><td>The deduction for each bend</td><td>The correction in the new test</td></tr>
+<tr><td>“Could be chance”</td><td>The difference isn’t statistically clear</td></tr>
+<tr><td>The easier path</td><td>Choosing the simple model for good reasons</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle deducts a fixed amount for each bend. In the test, the deduction is estimated from the data and differs for each part of a model. It also corrects the uncertainty of the comparison, besides the lead itself.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Often, two theories explain the same thing. In 1989, Quang Vuong proposed a test for which of two models lies closer to the truth. It’s widely used. But it can fail if the two models resemble each other, and it favors large ones.</p>
+<h3>What they did</h3><p>Zhipeng Liao and Xiaoxia Shi correct the test so that it works however the two models are related. It also handles models with flexible curves instead of fixed formulas. In addition, they show how to give honest ranges for a model’s numbers after it has been chosen by a test.</p>
+<h3>What they found</h3><p>In simulations, the new test gives false alarms about as often as promised, 5%. The old one often misses this mark and leans toward the large model. In an example on schooling, the old test clearly prefers the large model. The new one finds no clear winner.</p>
+<h3>Why it matters</h3><p>A simple model can now hold its own without tricks. And the test needs only a normal table of the bell curve.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each model is fitted to the data as well as possible. The test compares the two fits.</p>
+<p>The authors work out how much of the fit comes from chance alone and take it off.</p>
+<p>They correct the measure of uncertainty in the same way.</p>
+<p>After that, the test statistic follows the bell curve, whether the models overlap, contain each other or have nothing in common.</p>
+<p>The proof assumes that the number of parameters grows with the data and that observations are independent.</p>
+<p>Simulations with 50,000 samples check the behavior for 500 and 1,000 observations.</p>
+<p>The example uses 1,938 young men from a US survey who were born from 1980 to 1984.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = (difference in fit, minus what extra parameters gain by chance) ÷ (its uncertainty, corrected in the same way)</p>
+<p style="max-width:66ch;margin-bottom:24px">T<sub>n</sub> = √n · [ L<sub>n</sub> − chance gain of model 1 + chance gain of model 2 ] / σ<sub>n</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L<sub>n</sub></td><td>Average fit of model 1 minus that of model 2</td><td>Difference in the distance to the daisies</td></tr>
+<tr><td>chance gain</td><td>Better fit that comes from flexibility alone</td><td>What a worthless bend brings</td></tr>
+<tr><td>σ<sub>n</sub></td><td>Uncertainty of the difference</td><td>How much parties differ</td></tr>
+<tr><td>n</td><td>Number of observations</td><td>Number of daisies</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is 1.96. If the test value is larger, one model is clearly better at the usual 5% level. In the example it’s 1.86, just below. The formula is our short form of the paper’s.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>One question, two answers</h2>
+<p style="max-width:66ch;margin-bottom:18px">Test value for the large schooling model against the small one. Above 1.96 counts as clear.</p>
+<div class="dbar"><span style="flex:0 0 9em">Old test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3.92</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>1.86</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new test keeps its promised error rate, whether the two models are similar or completely different.</li>
+<li>In the simulations, the old test too often declares the larger model the winner and too rarely the smaller one.</li>
+<li>The new test also finds real differences more often over most of the range tried.</li>
+<li>Schooling example: a model with 64 parameters competes with one with 21. The old test clearly favors the large one (p-value 0.000), the new one doesn’t (0.063).</li>
+<li>If a model was chosen by a test, the usual ranges for its numbers can be far too narrow. The corrected ones hold what they promise.</li>
+<li>In the schooling example, this correction makes no difference. The authors say that this is special to the case.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The theory assumes independent observations. Data over time aren’t covered yet.</li>
+<li>The test compares two models at a time, not many.</li>
+<li>If the test finds no winner, other reasons must decide, such as simplicity.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>0.063 isn’t far from 0.05. The large model may still fit better. It just isn’t clear.</li>
+<li>The better of two models can still be a bad one. The test only compares.</li>
+<li>The schooling models are ordinary ones with many parameters. The theory was built for flexible curves and is used here as an approximation.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Model selection</dt><dd style="margin:0 0 18px">Choosing between models with the help of data.</dd>
+<dt style="font-weight:600">Vuong test</dt><dd style="margin:0 0 18px">A test from 1989 for which of two models is closer to the truth.</dd>
+<dt style="font-weight:600">Parameter</dt><dd style="margin:0 0 18px">A number in a model that is set by the data.</dd>
+<dt style="font-weight:600">Overlapping models</dt><dd style="margin:0 0 18px">Models that can give the same answer in some cases but not in all.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without a fixed formula. The data shape the curve.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How often chance alone would give a result at least this strong.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that always goes in the same direction.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that holds the true value with a promised frequency.</dd>
+<dt style="font-weight:600">Post selection inference</dt><dd style="margin:0 0 18px">Honest ranges after a model has been chosen with the same data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Liao, Z., &amp; Shi, X. (2020). A nondegenerate Vuong test and post selection confidence intervals for semi/nonparametric models. Quantitative Economics, 11(3), 983–1017. https://doi.org/10.3982/qe1312</div>
+<div class="cite" data-cite="bib">@article{liao2020nondegenerate,
+  author  = {Liao, Zhipeng and Shi, Xiaoxia},
+  title   = {A Nondegenerate {Vuong} Test and Post Selection Confidence Intervals for Semi/Nonparametric Models},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {3},
+  pages   = {983--1017},
+  doi     = {10.3982/qe1312}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1312" style="overflow-wrap:anywhere">10.3982/qe1312</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which story about prices fits the data best?</p><a href="../TA-0935/"><b>Testing Firm Conduct</b></a><p style="font-size:17px;margin-top:4px">Comparing works better than testing each one alone. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which guesses in a model matter most?</p><a href="../TA-1066/"><b>Uncertainty quantification and global sensitivity analysis for economic models</b></a><p style="font-size:17px;margin-top:4px">It tests all of them together. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
