@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of average effects under magnitude and sign restrictions on confounding | The Analogist</title>
+<meta name="description" content="People with more schooling earn more, but part of that may be ability, which nobody can measure well. You don’t need a perfect measure. It’s enough to assume that ability moves wages no more than it moves a test score. Then one can say between which two values the truth lies.">
+<meta property="og:title" content="Identification of average effects under magnitude and sign restrictions on confounding | The Analogist">
+<meta property="og:description" content="People with more schooling earn more, but part of that may be ability, which nobody can measure well. You don’t need a perfect measure. It’s enough to assume that ability moves wages no more than it moves a test score. Then one can say between which two values the truth lies.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education; Labor</a>, How much of the gain from school is really ability?</p><h1>Identification of average effects under magnitude and sign restrictions on confounding</h1><p>Karim Chalak. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/11/01/Identification-of-average-effects-under-magnitude-and-sign-restrictions-on-confounding" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1196</p></div></section>
+<section class="line1">In one line: people with more schooling earn more, but part of that may be ability, which nobody can measure well. You don’t need a perfect measure. It’s enough to assume that ability moves wages no more than it moves a test score. Then one can say between which two values the truth lies.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Sunflowers and nettles</h2>
+<p>Birte gave plant food to half of her sunflowers. In August those stand 40 centimeters taller than the others.</p>
+<p>“So the plant food adds 40 centimeters,” she says.</p>
+<p>Gesine walks along the fence. “You gave it to the ones by the barn. What if the soil is better over there?”</p>
+<p>“I can’t see soil.”</p>
+<p>“No. But look at the nettles.”</p>
+<p>Nettles grow along the whole fence. Nobody ever fed them. By the barn they’re 30 centimeters taller.</p>
+<p>Birte is annoyed. “So the soil is better. And now I know nothing.”</p>
+<p>“You know quite a lot,” says Gesine. “If sunflowers don’t care about soil, your plant food did all 40. If they care as much as nettles do, 30 come from the soil and 10 from you.”</p>
+<p>“And if they care even more than nettles?”</p>
+<p>“Have you ever seen a plant that’s crazier about good soil than a nettle?”</p>
+<p>Birte hasn’t. She writes on the bag: “Between 10 and 40.” It’s less than she’d hoped for, but she can stand behind it.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Plant food</td><td>Years of schooling</td></tr>
+<tr><td>Height of the sunflowers</td><td>Wage</td></tr>
+<tr><td>Soil</td><td>Ability, which can’t be seen</td></tr>
+<tr><td>Nettles</td><td>A test score</td></tr>
+<tr><td>Soil matters no more to sunflowers than to nettles</td><td>Ability moves wages no more than the test score</td></tr>
+<tr><td>“Between 10 and 40”</td><td>The range for the return to school</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nobody fed the nettles, so they show only the soil. School may well improve a test score directly. The method assumes that it doesn’t, apart from the link through ability.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does another year of school raise wages, or do able people simply stay longer? Ability can’t be observed. Researchers often assume that it plays no part, or that a test measures it perfectly. Both are hard to believe.</p>
+<h3>What they did</h3><p>Karim Chalak shows what can be said with weaker assumptions. One compares how strongly ability moves the wage and how strongly it moves a test score. If the first is no larger than the second, the true effect must lie in a certain range.</p>
+<h3>What they found</h3><p>The method is applied to 2,963 young men in the United States in 1976. A plain comparison gives 7.2% more pay per year of school. The new range runs from 0.1% to 7.2%. Final years pay well: for the 16th year, usually the end of college, the range is 13.3% to 19.5%.</p>
+<h3>Why it matters</h3><p>Black men earned less than white men with similar data. How much of this gap remains once ability is allowed for can’t be settled with these data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper first works out how far standard methods go wrong if something hidden is left out. The formulas also hold when effects differ between people.</p>
+<p>It then uses an imperfect measure of the hidden cause, here a test of knowledge about jobs.</p>
+<p>The key assumption: ability changes the wage by at most as many percent as it changes the test score, and in the same direction.</p>
+<p>Support: earlier studies found that ability explains only a modest part of wages. And if one allows a larger influence, school would mostly seem to lower wages, which is hard to believe.</p>
+<p>The errors in the test must not be linked to schooling once the other data are considered.</p>
+<p>As a check, the paper also uses living near a college. That gives wider ranges.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">true effect = plain difference in wages − ratio × plain difference in test scores</p>
+<p style="max-width:66ch;margin-bottom:24px">β = R<sub>Y</sub> − r · R<sub>W</sub>, with 0 ≤ r ≤ 1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β</td><td>True effect of one more year of school</td><td>What the plant food added</td></tr>
+<tr><td>R<sub>Y</sub></td><td>Wage difference per year of school</td><td>40 centimeters</td></tr>
+<tr><td>R<sub>W</sub></td><td>Test score difference per year of school</td><td>30 centimeters</td></tr>
+<tr><td>r</td><td>How strongly ability moves wages compared with test scores</td><td>How much sunflowers care about soil compared with nettles</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>r</i>. At 0 ability plays no part, at 1 it moves wages as much as scores. If the test were a perfect measure, <i>r</i> would be 0.20. This is the version for one hidden cause.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does one more year of school add to the wage?</h2>
+<p style="max-width:66ch;margin-bottom:18px">In percent. The range shows its lowest and highest value.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ability plays no part</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The test measures it perfectly</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:79%"></i><span>5.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New range, lowest value</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New range, highest value</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7.2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if ability moves wages no more than test scores, a year of school adds between 0.1% and 7.2% to the wage. The plain comparison is the upper limit.</li>
+<li>With chance taken into account, the range runs from −0.7% to 7.9%.</li>
+<li>Years that end with a degree pay more. For the 12th year the range is 1.6% to 14.6%, for the 16th year 13.3% to 19.5%.</li>
+<li>For the 18th year the range is narrow: 13.9% to 14.9%. For the 13th year it’s only 0.7% to 7.8%.</li>
+<li>For the wage gap between Black and white men, the range runs from 18.7% less to 1.5% more. The author calls the data inconclusive about how much discrimination there is.</li>
+<li>A year of school seems to pay about the same for Black men and others.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The assumption about ability may be wrong. The author advises trying several limits.</li>
+<li>There may be other hidden causes besides ability.</li>
+<li>If the errors in the test are linked to schooling, the range is wrong.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data are from 1976 and cover young men in one country.</li>
+<li>A wide range for the wage gap doesn’t mean that there’s no discrimination. It means that these data can’t tell.</li>
+<li>Differences in test scores can themselves come from unequal schools and chances. The paper’s range doesn’t separate this.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Confounder</dt><dd style="margin:0 0 18px">A hidden cause that moves both things one compares.</dd>
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">The error that arises when such a cause is left out.</dd>
+<dt style="font-weight:600">Proxy</dt><dd style="margin:0 0 18px">A stand-in for something that can’t be measured directly.</dd>
+<dt style="font-weight:600">Exogeneity</dt><dd style="margin:0 0 18px">The assumption that no hidden cause is at work.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Finding a range for the truth, not a single number.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Checking how results change when assumptions are loosened.</dd>
+<dt style="font-weight:600">Return to education</dt><dd style="margin:0 0 18px">How much more people earn for a year of school.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that moves schooling but not wages directly.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The average change that a measure causes.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that allows for chance in the data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chalak, K. (2019). Identification of average effects under magnitude and sign restrictions on confounding. Quantitative Economics, 10(4), 1619–1657. https://doi.org/10.3982/qe689</div>
+<div class="cite" data-cite="bib">@article{chalak2019identification,
+  author  = {Chalak, Karim},
+  title   = {Identification of Average Effects under Magnitude and Sign Restrictions on Confounding},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1619--1657},
+  doi     = {10.3982/qe689}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe689" style="overflow-wrap:anywhere">10.3982/qe689</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What’s the most that college can add?</p><a href="../TA-1123/"><b>Concave-monotone treatment response and monotone treatment selection: With an application to the returns to schooling</b></a><p style="font-size:17px;margin-top:4px">Another way to find a limit. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do two methods give different numbers?</p><a href="../TA-0767/"><b>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects</b></a><p style="font-size:17px;margin-top:4px">Three reasons, each with its share. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
