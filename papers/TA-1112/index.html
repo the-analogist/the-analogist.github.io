@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The age-time-cohort problem and the identification of structural parameters in life-cycle models | The Analogist</title>
+<meta name="description" content="People spend differently at 50 than at 30. Is that their age, the year, or when they were born? Data can’t fully say. But one part of the answer is certain: the bend in the curve. This paper shows how to work with the bend alone.">
+<meta property="og:title" content="The age-time-cohort problem and the identification of structural parameters in life-cycle models | The Analogist">
+<meta property="og:description" content="People spend differently at 50 than at 30. Is that their age, the year, or when they were born? Data can’t fully say. But one part of the answer is certain: the bend in the curve. This paper shows how to work with the bend alone.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Is it age, or the times, or the generation?</p><h1>The age-time-cohort problem and the identification of structural parameters in life-cycle models</h1><p>Sam Schulhofer-Wohl. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/The-agetimecohort-problem-and-the-identification-of-structural-parameters-in-lifecycle-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1112</p></div></section>
+<section class="line1">In one line: people spend differently at 50 than at 30. Is that their age, the year, or when they were born? Data can’t fully say. But one part of the answer is certain: the bend in the curve. This paper shows how to work with the bend alone.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The man behind the ad</h2>
+<p>Merle and Folkert are waiting at the airport. Across the hall runs a moving walkway. A long ad hides everything below the knee.</p>
+<p>A man in a hat glides past.</p>
+<p>“He’s in a hurry,” says Merle.</p>
+<p>“Or the belt is fast and he’s just strolling,” says Folkert. “Or it isn’t even on.”</p>
+<p>They could guess. Folkert once read that such belts run at half of walking speed. Merle remembers a faster one. With each guess, the man becomes a different walker.</p>
+<p>Then, next to the picture of the perfume, he slows down. A bit later he speeds up again.</p>
+<p>“That was him,” says Merle.</p>
+<p>“Could have been the belt.”</p>
+<p>“Belts run evenly. Whatever it does, slow or fast, it does all the time. So the slowing down is his.”</p>
+<p>Folkert thinks about it. How fast the man walks, they don’t know. That he slowed down at the perfume and then made up for it, they know exactly.</p>
+<p>“So what do we know about him?” he asks.</p>
+<p>“That he has a wife,” says Merle, “and that he’s decided against it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The man’s speed across the hall</td><td>What the data show: how spending changes</td></tr>
+<tr><td>His own walking</td><td>The effect of age</td></tr>
+<tr><td>The belt, always even</td><td>A straight trend from the times or the generation</td></tr>
+<tr><td>Guessing the belt’s speed</td><td>The usual assumption that fixes the trend</td></tr>
+<tr><td>Slowing down and speeding up</td><td>The bend in the age curve, known for certain</td></tr>
+<tr><td>What it says about him</td><td>The numbers of the model</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">There’s only one belt. In the paper, three things are mixed: age, year and year of birth. And Merle’s guess about the wife is only a joke. The paper needs a model that says which bend goes with which kind of person. If the model predicts a straight line, the bend is no help.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Age is the year minus the year of birth. So a steady trend can come from getting older, from the times or from the generation. No data can separate them. Researchers therefore assume that one of them has no trend, and go on from there.</p>
+<h3>What they did</h3><p>Sam Schulhofer-Wohl shows that this can give wrong answers when a model of people’s lives is fitted to the age curve. Trying out a few assumptions doesn’t repair it. The new method leaves the trend open and fits only the bend.</p>
+<h3>What they found</h3><p>The author then repeats a well-known study of US households. With the usual method, people’s dislike of risk comes out at 0.74. With an open trend in spending, it’s 1.78, more than twice as much.</p>
+<h3>Why it matters</h3><p>More cautious people save more when they are young. So the choice of trend, which often gets one line in a paper, can change the picture of why people save.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is an older result: second and higher differences of the age curve don’t depend on the assumption about trends.</p>
+<p>The method adds one free number for each trend and estimates it together with the model.</p>
+<p>It works under two conditions. The effects of age, time and birth year must add up. And the model must be curved, so that no two sets of its numbers differ by just a straight line.</p>
+<p>It needs only published age curves, not the raw data.</p>
+<p>The example uses the US Consumer Expenditure Survey, with 40 ages and 14 years. It repeats a 2002 study by Gourinchas and Parker.</p>
+<p>The author opens the trends in spending, family size and income one by one, then all three together.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">find the model numbers and the trend that bring the model’s age curve closest to the measured one</p>
+<p style="max-width:66ch;margin-bottom:24px">min<sub>θ, k, c</sub> Σ<sub>a</sub> [ m<sub>a</sub> + k·a + c − q(a; θ) ]²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>m<sub>a</sub></td><td>Measured age effect at age a, under any assumption about trends</td><td>Speed across the hall</td></tr>
+<tr><td>k</td><td>The unknown trend</td><td>Speed of the belt</td></tr>
+<tr><td>c</td><td>A constant</td><td>No match in the story</td></tr>
+<tr><td>q(a; θ)</td><td>Age curve that the model predicts</td><td>How such a man would walk</td></tr>
+<tr><td>θ</td><td>The model’s numbers, such as dislike of risk</td><td>What kind of man he is</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is a short form in which every age counts the same. The number to watch is k. Usually it’s set to zero without much talk. Here it’s estimated.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do people dislike risk?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated risk aversion, by the trends that are left open.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42%"></i><span>0.74</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Family size open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42%"></i><span>0.75</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Income open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47%"></i><span>0.84</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All three open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:93%"></i><span>1.65</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Spending open</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.78</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a model can be fitted to the bend of an age curve alone. Then the answer doesn’t depend on a guess about trends.</li>
+<li>With an open trend in spending, estimated risk aversion rises from 0.74 to 1.78.</li>
+<li>The share of the last bit of wealth that people spend at retirement falls from 6.6% to 5.5%, by nearly a fifth.</li>
+<li>An open trend in family size or income changes little: 0.75 and 0.84.</li>
+<li>The model fits better with the new method, but the data still reject it.</li>
+<li>The example needs a search over only seven numbers. An alternative that estimates everything at once would need 202.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The effects of age, time and birth year must add up. In some models they don’t, for example with a fixed limit on debt.</li>
+<li>With all three trends open, patience can hardly be pinned down anymore.</li>
+<li>The authors of the 2002 study found values from 0.13 to 5.28 in their own checks. So the model itself may not be quite right.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The method throws away what the slope might say. If someone has good reasons to know a trend, the bend alone is less exact.</li>
+<li>The example is about US households only.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Age profile</dt><dd style="margin:0 0 18px">A curve that shows how something changes with age.</dd>
+<dt style="font-weight:600">Buffer-stock saving</dt><dd style="margin:0 0 18px">Saving for bad times.</dd>
+<dt style="font-weight:600">Cohort</dt><dd style="margin:0 0 18px">People born in the same year.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether data can tell two explanations apart.</dd>
+<dt style="font-weight:600">Life-cycle model</dt><dd style="margin:0 0 18px">A model of how people earn, save and spend over their lives.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much someone dislikes uncertainty.</dd>
+<dt style="font-weight:600">Second difference</dt><dd style="margin:0 0 18px">The change of a change. It measures how a curve bends.</dd>
+<dt style="font-weight:600">Structural parameter</dt><dd style="margin:0 0 18px">A number in a model that describes people themselves.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Schulhofer-Wohl, S. (2018). The age-time-cohort problem and the identification of structural parameters in life-cycle models. Quantitative Economics, 9(2), 643–658. https://doi.org/10.3982/qe738</div>
+<div class="cite" data-cite="bib">@article{schulhoferwohl2018age,
+  author  = {Schulhofer-Wohl, Sam},
+  title   = {The Age-Time-Cohort Problem and the Identification of Structural Parameters in Life-Cycle Models},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {643--658},
+  doi     = {10.3982/qe738}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe738" style="overflow-wrap:anywhere">10.3982/qe738</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much hangs on numbers fixed by hand?</p><a href="../TA-0791/"><b>Sensitivity to Calibrated Parameters</b></a><p style="font-size:17px;margin-top:4px">A quick way to check it. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if one tests all numbers of a model at once?</p><a href="../TA-1066/"><b>Uncertainty quantification and global sensitivity analysis for economic models</b></a><p style="font-size:17px;margin-top:4px">About 150 runs are enough. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

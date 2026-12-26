@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physicians’ financial incentives and treatment choices in heart attack management | The Analogist</title>
+<meta name="description" content="After a heart attack, doctors can often choose between pills, a small balloon in the artery and open surgery. In US data, they choose a treatment more often when it pays better. With one fixed fee for each patient, about one in five patients would be treated differently.">
+<meta property="og:title" content="Physicians’ financial incentives and treatment choices in heart attack management | The Analogist">
+<meta property="og:description" content="After a heart attack, doctors can often choose between pills, a small balloon in the artery and open surgery. In US data, they choose a treatment more often when it pays better. With one fixed fee for each patient, about one in five patients would be treated differently.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health</a>, Does the fee change the treatment?</p><h1>Physicians’ financial incentives and treatment choices in heart attack management</h1><p>Dominic Coey. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/11/01/Physicians-financial-incentives-and-treatment-choices-in-heart-attack-management" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1115</p></div></section>
+<section class="line1">In one line: after a heart attack, doctors can often choose between pills, a small balloon in the artery and open surgery. In US data, they choose a treatment more often when it pays better. With one fixed fee for each patient, about one in five patients would be treated differently.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A patch or a new plank</h2>
+<p>Two rowing clubs bring their wooden boats to Reimar, the boatbuilder at the lake. Each club has fixed prices with him.</p>
+<p>The north club pays little for a patch and a lot for a new plank. The south club pays more for a patch and less for a plank.</p>
+<p>When a boat has a hole you can put your foot through, there’s nothing to think about. It gets a plank, whoever owns it. With a scratch it’s just as clear.</p>
+<p>But there are the boats in between. A soft spot, a crack as long as a finger. One could patch it. One could also say: better safe than sorry.</p>
+<p>Birte does Reimar’s books. One evening she puts two lists side by side.</p>
+<p>“The north club gets a lot of planks,” she says.</p>
+<p>“They row harder.”</p>
+<p>“I’ve looked at the damage. Same cracks, same spots.”</p>
+<p>Reimar takes the lists. He has never replaced a sound plank in his life, and he says so.</p>
+<p>“I believe you,” says Birte. “It’s only the ones where you had to think.”</p>
+<p>Reimar reads on for a while.</p>
+<p>“What if both just paid me by the boat?” he asks.</p>
+<p>“Then I’d make one list,” says Birte.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two clubs</td><td>Types of health insurance</td></tr>
+<tr><td>Patch or plank</td><td>Drugs or a procedure on the heart</td></tr>
+<tr><td>Different prices for the same work</td><td>What the insurers pay the doctors</td></tr>
+<tr><td>The cracks in between</td><td>Patients for whom the best treatment isn’t clear</td></tr>
+<tr><td>Same cracks, same spots</td><td>Comparing patients with similar health records</td></tr>
+<tr><td>Paid by the boat</td><td>One fixed fee per patient</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte can look at every crack. The study sees patients only through their records, and something important may be missing there. And a patch or a plank is about a boat. For patients, a wrong choice in either direction can be far more serious.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>US doctors do many more heart procedures than doctors in most rich countries. Many are paid for each thing they do. Does the money play a part? It’s hard to tell, since bills show only the treatment that was given and not what another one would have paid.</p>
+<h3>What they did</h3><p>Dominic Coey uses records of 66,014 heart attack patients with private insurance. Types of insurance pay different amounts for the same work. The missing prices are rebuilt from the prices of 195 single services.</p>
+<h3>What they found</h3><p>When a treatment pays 1% more, it’s chosen more often. The rise is between 0.34% for the balloon and 0.87% for bypass surgery. With one fixed fee per patient, 18% fewer would get either of the two.</p>
+<h3>Why it matters</h3><p>The cost of doctors would fall by 27%. For the whole country and with hospital costs falling alike, that’s about $5 billion a year. The likely harm to patients is smaller than that, by the author’s rough estimate.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data cover 2002 to 2007 and come from insurers of large US firms.</p>
+<p>First step: how much does each type of insurance pay for each service, and so for each treatment?</p>
+<p>Second step: a model of how doctors choose among five treatments, given the pay and the patient’s health.</p>
+<p>Key assumption: among patients with the same records, the type of insurance matters for treatment only through the prices.</p>
+<p>In support, the author shows that insurers with careful treatment don’t have healthier members. Their members have slightly more heart attacks.</p>
+<p>A second test compares employers instead of patients. It also rejects the idea that pay doesn’t matter.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what a treatment is worth to the doctor = weight of money × log of the pay + how well it suits this patient</p>
+<p style="max-width:66ch;margin-bottom:24px">U<sub>ij</sub> = β<sub>p</sub> · log p<sub>ij</sub> + X<sub>i</sub>β<sub>j</sub> + e<sub>ij</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>U<sub>ij</sub></td><td>Value of treatment j for patient i, as the doctor sees it</td><td>What speaks for a plank</td></tr>
+<tr><td>p<sub>ij</sub></td><td>What the doctors would be paid for it</td><td>The club’s price</td></tr>
+<tr><td>β<sub>p</sub></td><td>Weight of money</td><td>What Birte’s lists show</td></tr>
+<tr><td>X<sub>i</sub></td><td>Health record, age, hospital and more</td><td>Size and place of the crack</td></tr>
+<tr><td>e<sub>ij</sub></td><td>Everything the data don’t show</td><td>What only Reimar saw</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is a short form. If β<sub>p</sub> were zero, pay wouldn’t matter. The fixed fee is modeled by setting it to zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What would a fixed fee change?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of patients by treatment in the model. The first number is with today’s fees.</p>
+<div class="dbar"><span style="flex:0 0 9em">Drugs only, now</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>12.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Drugs only, fixed fee</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>18.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Balloon, now</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>53.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Balloon, fixed fee</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:88%"></i><span>46.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bypass, now</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>8.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bypass, fixed fee</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>3.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: doctors choose a treatment more often when it pays more, even after a heart attack.</li>
+<li>With one fixed fee per patient, 20% of patients would get a different treatment, give or take 6 points of standard error.</li>
+<li>Bypass surgery would fall by 61%. Drugs or a mere look into the arteries would rise by 50%.</li>
+<li>Under the strictest type of insurance, 17% of patients get only drugs. Under the most common type it’s 11%.</li>
+<li>For severe heart attacks, pay matters less. For bypass surgery, the response is almost 50% larger in the milder kind.</li>
+<li>The savings would be around $7,600 per patient. In a cautious example, patients would lose the worth of slightly over $5,000.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The data don’t show how patients fared later. The harm to them is worked out from the doctors’ choices, with rough assumptions.</li>
+<li>If types of insurance influence treatment in other ways than by price, the result is off. The author finds no sign of it.</li>
+<li>The savings on hospital costs are assumed to be as large, in percent, as those on doctors.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The patients were mostly under 65 and insured through large firms. Older people may be treated differently.</li>
+<li>Treatment of heart attacks has changed since 2007. The numbers may be different today.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Angiography</dt><dd style="margin:0 0 18px">An X-ray look into the arteries of the heart.</dd>
+<dt style="font-weight:600">Angioplasty</dt><dd style="margin:0 0 18px">Opening an artery with a tiny balloon.</dd>
+<dt style="font-weight:600">Bundled payment</dt><dd style="margin:0 0 18px">One fixed fee for the whole treatment.</dd>
+<dt style="font-weight:600">Bypass surgery</dt><dd style="margin:0 0 18px">An operation that leads blood around a blocked artery.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent something changes when something else rises by 1%.</dd>
+<dt style="font-weight:600">Fee-for-service</dt><dd style="margin:0 0 18px">Payment for each single thing a doctor does.</dd>
+<dt style="font-weight:600">HMO</dt><dd style="margin:0 0 18px">A US insurance with a tight circle of doctors.</dd>
+<dt style="font-weight:600">Marginal patient</dt><dd style="margin:0 0 18px">Someone for whom two treatments are about equally good.</dd>
+<dt style="font-weight:600">PPO</dt><dd style="margin:0 0 18px">A US insurance with a wide circle of doctors.</dd>
+<dt style="font-weight:600">Probit model</dt><dd style="margin:0 0 18px">A formula for the chance of a choice.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Coey, D. (2015). Physicians’ financial incentives and treatment choices in heart attack management. Quantitative Economics, 6(3), 703–748. https://doi.org/10.3982/qe365</div>
+<div class="cite" data-cite="bib">@article{coey2015physicians,
+  author  = {Coey, Dominic},
+  title   = {Physicians' Financial Incentives and Treatment Choices in Heart Attack Management},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {3},
+  pages   = {703--748},
+  doi     = {10.3982/qe365}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe365" style="overflow-wrap:anywhere">10.3982/qe365</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should people be paid for success?</p><a href="../TA-1097/"><b>The provision of wage incentives: A structural estimation using contracts variation</b></a><p style="font-size:17px;margin-top:4px">A simple bonus does nearly as well as the best scheme. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gets the money when a state insures the poor?</p><a href="../TA-0446/"><b>The Value of Medicaid: Interpreting Results from the Oregon Health Insurance Experiment</b></a><p style="font-size:17px;margin-top:4px">Often those who used to treat them for less. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
