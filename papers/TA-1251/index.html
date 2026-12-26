@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An analytical framework to price long-dated climate-exposed assets | The Analogist</title>
+<meta name="description" content="Climate change makes the far future poorer and less certain. So people save more, and long-term interest rates fall a little. And to be safe from a hot future, they would pay more than the damage they expect.">
+<meta property="og:title" content="An analytical framework to price long-dated climate-exposed assets | The Analogist">
+<meta property="og:description" content="Climate change makes the far future poorer and less certain. So people save more, and long-term interest rates fall a little. And to be safe from a hot future, they would pay more than the damage they expect.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Environment" style="color:var(--mute)">Environment; Macroeconomics</a>, What does a warmer world do to interest rates?</p><h1>An analytical framework to price long-dated climate-exposed assets</h1><p>Pauline Chikhani; Jean-Paul Renne. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/11/01/An-Analytical-Framework-to-Price-Long-Dated-Climate-Exposed-Assets" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1251</p></div></section>
+<section class="line1">In one line: climate change makes the far future poorer and less certain. So people save more, and long-term interest rates fall a little. And to be safe from a hot future, they would pay more than the damage they expect.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Why pay for twelve when you expect ten?</h2>
+<p>In winter, Mr. Aalto floods the tennis court. When it freezes, it’s an ice rink, and he rents out skates. When it’s warm, it’s a puddle.</p>
+<p>His niece Mio does the books. In the last few winters, ten days were too warm, give or take.</p>
+<p>Now Mr. Aalto has made a deal with the man from the harbor. At the end of the winter, he pays him twelve coins. In return, he gets one coin for every warm day.</p>
+<p>Mio puts down the pencil. “You pay twelve and get ten. You lose two.”</p>
+<p>“Most years, yes.”</p>
+<p>“Then why do it?”</p>
+<p>Mr. Aalto points out of the window at the ice. “In a cold winter, I have plenty of coins. Then I don’t miss the two. But in a winter with thirty warm days, nobody rents skates. That’s when I need the thirty.”</p>
+<p>Mio thinks about it. Then she sees the tin on the shelf. It’s fuller than last year. “And what’s that for?”</p>
+<p>“Winters are getting less certain,” says Mr. Aalto. “So I put more away.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rink</td><td>The economy, which heat can damage</td></tr>
+<tr><td>Ten warm days, give or take</td><td>The expected temperature</td></tr>
+<tr><td>Twelve coins for sure</td><td>The price of a swap on temperature</td></tr>
+<tr><td>The two coins he loses</td><td>The climate risk premium</td></tr>
+<tr><td>Thirty warm days and no skaters</td><td>A hot world in which people are poorer</td></tr>
+<tr><td>The fuller tin</td><td>More saving, which pushes interest rates down</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mr. Aalto finds a partner who doesn’t mind the heat. The whole world can’t do that, since a hot world hurts nearly everyone. Also, his skates don’t make winters warmer. In the study, production does.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some investments run for 50 or 100 years. Climate change matters for them. But models that join climate and economy are slow, and pricing one asset can take many simulations.</p>
+<h3>What they did</h3><p>Chikhani and Renne build a model with emissions, temperature, sea level, thawing soils and the damage they do. They choose its parts so that prices follow from step-by-step formulas. So it can be solved at once. They set it to match what climate science expects for 2100, and also how unsure it is.</p>
+<h3>What they found</h3><p>By 2100, the interest rate for ten years falls by about 0.3 percentage points. Two thirds come from slower growth, one third from more caution. People would accept a sure temperature about 0.09°C above the expected one. A ton of CO<sub>2</sub> does harm worth about $270.</p>
+<h3>Why it matters</h3><p>These numbers hang on how bad the damage will be. If it is half as large, the harm per ton falls by more than half.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>In the model, production causes emissions, emissions cause warming, and warming makes disasters likelier. Disasters destroy machines and buildings.</p>
+<p>People split what they make between spending, investing and cutting emissions. The path for cutting emissions is chosen once, at the start.</p>
+<p>All random parts belong to one family for which averages of future values have simple formulas. That makes the model fast.</p>
+<p>The damage is set to 5% of output at 2°C of warming in 2100 and 10% at 4°C, before harm from rising seas.</p>
+<p>For bonds, swaps and options, the authors use the value people give to money in good and bad times.</p>
+<p>The key assumption: one typical person stands for everyone. The authors check some shortcuts, for example the straight-line formula for the greenhouse effect.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">extra price for safety = how strongly heat and hard times go together ÷ price of a safe bond</p>
+<p style="max-width:66ch;margin-bottom:24px">T<sup>swap</sup> − E[T] = Cov(M, T) / B</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>T<sup>swap</sup></td><td>Sure temperature agreed today</td><td>Twelve coins</td></tr>
+<tr><td>E[T]</td><td>Expected temperature</td><td>Ten warm days</td></tr>
+<tr><td>M</td><td>Value of money at that later time, high when people are poor</td><td>How badly he needs a coin</td></tr>
+<tr><td>Cov(M, T)</td><td>Whether heat and need come together</td><td>Warm winter, empty till</td></tr>
+<tr><td>B</td><td>Today’s price of one safe dollar at that later time</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is Cov(M, T). Two forces pull on it. Heat does damage, so a hot world is poor: that makes it positive. But a world that grew fast is both rich and hot: that makes it smaller. In the model, damage wins, and the result is about 0.09°C.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What is the harm from one ton of CO<sub>2</sub>?</h2>
+<p style="max-width:66ch;margin-bottom:18px">In 2020 US dollars, under different assumptions.</p>
+<div class="dbar"><span style="flex:0 0 9em">Main version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>$270</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">People care more about the future</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>$1,289</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">People care less about the future</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>$114</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Half the damage</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>$112</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No uncertainty at all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>$209</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: climate risk slowly lowers long-term interest rates, by about 0.3 percentage points for ten-year loans by 2100.</li>
+<li>If climate harm were known for sure, the fall would be about 0.2 points. The rest is the price of not knowing.</li>
+<li>The chance of more than 4°C of warming in 2100 is 11% in the model. Investors would price it as if it were 13%.</li>
+<li>If climate damage also pushes up prices, normal bonds that don’t protect against inflation must pay a bit more.</li>
+<li>The harm from one ton of CO<sub>2</sub> is $270 in the main version. It depends most on how much people care about the future.</li>
+<li>Without gases from thawing soils it would be 26% lower, and without harm from rising seas 12% lower.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model leaves out normal ups and downs of the economy. So its interest rates are not meant to match today’s markets.</li>
+<li>The simple formula for the greenhouse effect works less well if emissions rise very sharply.</li>
+<li>People fix the path for cutting emissions once. Letting them revise it changes little in the authors’ tests.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With a different, common way to describe people’s wishes, the harm per ton is only $35 to $215. The choice of model matters a lot.</li>
+<li>The world is treated as one economy. Who bears the damage doesn’t show up.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Integrated assessment model</dt><dd style="margin:0 0 18px">A model that joins climate and economy.</dd>
+<dt style="font-weight:600">Social cost of carbon</dt><dd style="margin:0 0 18px">The harm done by one more ton of CO<sub>2</sub>, in money.</dd>
+<dt style="font-weight:600">Risk premium</dt><dd style="margin:0 0 18px">The extra paid or earned for bearing a risk.</dd>
+<dt style="font-weight:600">Swap</dt><dd style="margin:0 0 18px">A deal to trade a fixed payment for one that depends on something.</dd>
+<dt style="font-weight:600">Option</dt><dd style="margin:0 0 18px">A paper that pays only if something happens.</dd>
+<dt style="font-weight:600">Risk-neutral probability</dt><dd style="margin:0 0 18px">A chance as prices show it, with bad outcomes counted more.</dd>
+<dt style="font-weight:600">Yield</dt><dd style="margin:0 0 18px">The yearly return on a bond.</dd>
+<dt style="font-weight:600">Term structure</dt><dd style="margin:0 0 18px">How interest rates differ between short and long loans.</dd>
+<dt style="font-weight:600">Precautionary saving</dt><dd style="margin:0 0 18px">Saving because the future is uncertain.</dd>
+<dt style="font-weight:600">Permafrost</dt><dd style="margin:0 0 18px">Ground that has been frozen for years and gives off gases when it thaws.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chikhani, P., &amp; Renne, J.-P. (2025). An analytical framework to price long-dated climate-exposed assets. Quantitative Economics, 16(4), 1093–1146. https://doi.org/10.3982/qe2570</div>
+<div class="cite" data-cite="bib">@article{chikhani2025analytical,
+  author  = {Chikhani, Pauline and Renne, Jean-Paul},
+  title   = {An Analytical Framework to Price Long-Dated Climate-Exposed Assets},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {4},
+  pages   = {1093--1146},
+  doi     = {10.3982/qe2570}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2570" style="overflow-wrap:anywhere">10.3982/qe2570</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Was the climate part of a famous model wrong?</p><a href="../TA-0518/"><b>The Climate in Climate Economics</b></a><p style="font-size:17px;margin-top:4px">Two errors that hid each other. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one plan for the worst case?</p><a href="../TA-1098/"><b>Robust dynamic energy use and climate change</b></a><p style="font-size:17px;margin-top:4px">Energy use when the harm is unknown. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
