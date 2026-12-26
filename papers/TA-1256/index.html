@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation and inference in games of incomplete information with unobserved heterogeneity and large state space | The Analogist</title>
+<meta name="description" content="Markets can differ in ways the players know but researchers don’t. The data then contain two hidden groups in every market, without names. Which belongs with which? Trying all combinations could take forever. This paper drops wrong combinations early and is done in under a second.">
+<meta property="og:title" content="Estimation and inference in games of incomplete information with unobserved heterogeneity and large state space | The Analogist">
+<meta property="og:description" content="Markets can differ in ways the players know but researchers don’t. The data then contain two hidden groups in every market, without names. Which belongs with which? Trying all combinations could take forever. This paper drops wrong combinations early and is done in under a second.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do you sort data when nobody has labeled the groups?</p><h1>Estimation and inference in games of incomplete information with unobserved heterogeneity and large state space</h1><p>Yanqin Fan; Shuo Jiang; Xuetao Shi. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2024/11/01/Estimation-and-Inference-in-Games-of-Incomplete-Information-with-Unobserved-Heterogeneity-and-Large-State-Space" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1256</p></div></section>
+<section class="line1">In one line: markets can differ in ways the players know but researchers don’t. The data then contain two hidden groups in every market, without names. Which belongs with which? Trying all combinations could take forever. This paper drops wrong combinations early and is done in under a second.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two times on every sheet. No names on any.</h2>
+<p>Two bus drivers share all the routes in the valley. Every route has a sheet with two driving times. The names are missing.</p>
+<p>Alma wants to know how long each driver stops at a bus stop. “Easy,” she thinks. “I’ll put one driver’s times in a pile.” But which of the two on each sheet?</p>
+<p>There are 18 routes. With two choices on every sheet, she soon has more than a hundred thousand possible piles.</p>
+<p>Her uncle Ruben drove buses himself. “A driver has habits,” he says. “So many minutes per mile, so many per stop. The right pile fits one habit all the way through. A mixed pile doesn’t fit any.”</p>
+<p>Alma starts with ten sheets. She tries out piles. Most of them are off right away, and she needn’t even look at the other eight sheets for those.</p>
+<p>Three piles are left. She adds two more sheets, throws out what doesn’t fit, then two more.</p>
+<p>By the time the tea is ready, one pile is left. The other driver is simply the rest.</p>
+<p>“Which one’s the slow one?” asks Ruben. She turns the pile over. “Can’t say who it is. But I know how they drive.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A route</td><td>A visible market situation</td></tr>
+<tr><td>The two drivers</td><td>Two hidden states of a market</td></tr>
+<tr><td>Two times without names</td><td>Two estimated patterns of behavior without labels</td></tr>
+<tr><td>A driver’s habits</td><td>The payoffs that explain behavior</td></tr>
+<tr><td>One pile</td><td>One way to match hidden states across situations</td></tr>
+<tr><td>Throwing out piles after ten sheets</td><td>Dropping wrong matches in the first step</td></tr>
+<tr><td>Two more sheets at a time</td><td>Adding conditions step by step</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Alma has exact times. Researchers have estimates with noise, so they must keep a few extra piles to be safe. In the paper’s general case, one driver may also have two habits. That stands for a game with several outcomes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many markets, firms decide without knowing everything about their rivals. Researchers want to learn the payoffs behind these choices. But markets also differ in ways the firms can see and researchers can’t.</p>
+<h3>What they did</h3><p>For each visible situation, data can reveal how players behave in each hidden state. But the states come without names, so one doesn’t know which belong together across situations. Fan, Jiang and Shi use a fact shown earlier: only the right match fits one set of payoffs.</p>
+<h3>What they found</h3><p>Their method checks a few situations first, removes matches that clearly don’t fit, and then adds more. In tests with invented data, it picks the right match in 99% of cases or more with enough data. It needs less than one second even with more than 10<sup>29</sup> possible matches.</p>
+<h3>Why it matters</h3><p>They also give a test for statements about payoffs, and a way to tell hidden states from several possible outcomes of one game.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Step one uses known methods. For each visible situation, it finds how likely each player is to act in each hidden state.</p>
+<p>Step two writes down what payoffs these choices imply. For the right match, all equations agree. For a wrong match, they contradict each other.</p>
+<p>The new part is the order. The method starts with a small set of equations, keeps the matches with the smallest contradictions, and adds two equations at a time.</p>
+<p>The authors prove that with enough data, the right match survives and the computing time grows only in line with the number of equations.</p>
+<p>If one game can end in several ways, there are more groups than hidden states. The authors then bundle groups with nearly the same payoffs.</p>
+<p>The key assumption: wrong matches really do contradict each other. In random trials with one of the games, this always held.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gap = payoff seen in the choices − rivals’ behavior × true payoffs</p>
+<p style="max-width:66ch;margin-bottom:24px">G<sub>c</sub>(π) = Π<sub>c</sub> − P<sub>c</sub> · π = 0, only for the right c</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c</td><td>One way to match the hidden states</td><td>One pile of times</td></tr>
+<tr><td>Π<sub>c</sub></td><td>Expected payoffs read from the choices</td><td>The driving times in the pile</td></tr>
+<tr><td>P<sub>c</sub></td><td>How likely the rivals’ actions are</td><td>Miles and stops on each route</td></tr>
+<tr><td>π</td><td>The true payoffs</td><td>Minutes per mile and per stop</td></tr>
+<tr><td>G<sub>c</sub></td><td>The gap</td><td>How badly the pile fits one habit</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The gap can be zero only for the right match. The hard part is the number of matches: with 18 situations there are 131,072 of them, and each new situation doubles the count.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is the right match found?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Invented data, first test game with 18 situations. Observations per situation.</p>
+<div class="dbar"><span style="flex:0 0 9em">250 observations</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">500 observations</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99.6%"></i><span>99.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">750 observations</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: hidden groups can be matched across many situations quickly and correctly, by dropping bad matches early.</li>
+<li>With 27 situations, checking all matches takes about 3,000 seconds. The new method takes well under one.</li>
+<li>In an example with 18 situations, the first step cuts 512 beginnings down to 3. That removes 130,304 of the 131,072 matches at once.</li>
+<li>Even with 288 situations in one test game, the method takes less than half a second.</li>
+<li>With little data it makes more mistakes. With 250 observations per situation, it finds the right match in 74% to 97% of runs.</li>
+<li>The test for payoffs stays on the safe side. At a level of 5%, it wrongly says no in 2.5% to 4.7% of runs.</li>
+<li>With several outcomes per game, the bundling is right in at least 96% of runs and takes about five seconds.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If games end in several ways in a large share of situations, few matches can be dropped early, and the speed is lost.</li>
+<li>The first step can be weak with little data, and its errors carry over.</li>
+<li>The number of hidden states has to be fixed and small.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Everything is tested on invented data. The paper has no real market.</li>
+<li>The settings the authors recommend come from their own test games. Other games may need others.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Game of incomplete information</dt><dd style="margin:0 0 18px">A game in which each player knows something the others don’t.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences that exist but aren’t in the data.</dd>
+<dt style="font-weight:600">Payoff</dt><dd style="margin:0 0 18px">What a player gains from an action.</dd>
+<dt style="font-weight:600">Matching-types problem</dt><dd style="margin:0 0 18px">Not knowing which hidden group in one situation belongs to which in another.</dd>
+<dt style="font-weight:600">Multiple equilibria</dt><dd style="margin:0 0 18px">The same game can end in more than one stable way.</dd>
+<dt style="font-weight:600">Conditional choice probability</dt><dd style="margin:0 0 18px">How likely a player is to act in a given situation.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">An equation that should hold on average in the data.</dd>
+<dt style="font-weight:600">Tuning parameter</dt><dd style="margin:0 0 18px">A setting the user must choose.</dd>
+<dt style="font-weight:600">Linear time</dt><dd style="margin:0 0 18px">Twice the size takes about twice as long.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">A test with invented data for which the truth is known.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fan, Y., Jiang, S., &amp; Shi, X. (2024). Estimation and inference in games of incomplete information with unobserved heterogeneity and large state space. Quantitative Economics, 15(4), 893–938. https://doi.org/10.3982/qe2169</div>
+<div class="cite" data-cite="bib">@article{fan2024estimation,
+  author  = {Fan, Yanqin and Jiang, Shuo and Shi, Xuetao},
+  title   = {Estimation and Inference in Games of Incomplete Information with Unobserved Heterogeneity and Large State Space},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {4},
+  pages   = {893--938},
+  doi     = {10.3982/qe2169}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2169" style="overflow-wrap:anywhere">10.3982/qe2169</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Hidden differences, or two endings of one game?</p><a href="../TA-1071/"><b>Identification of games of incomplete information with multiple equilibria and unobserved heterogeneity</b></a><p style="font-size:17px;margin-top:4px">When data can tell the two apart. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can one learn from unmarked groups?</p><a href="../TA-1025/"><b>Partial identification of finite mixtures in econometric models</b></a><p style="font-size:17px;margin-top:4px">Mixed groups with fewer assumptions. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
