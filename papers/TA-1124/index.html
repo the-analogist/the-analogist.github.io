@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification and estimation of network formation and network interaction models with the exponential probability distribution | The Analogist</title>
+<meta name="description" content="Students with good grades often have friends with good grades. Do they learn from each other, or did they pick each other for that reason? In this study of US high schools, both are true for grades. With smoking, friends influence each other too, but it isn’t why they became friends.">
+<meta property="og:title" content="Specification and estimation of network formation and network interaction models with the exponential probability distribution | The Analogist">
+<meta property="og:description" content="Students with good grades often have friends with good grades. Do they learn from each other, or did they pick each other for that reason? In this study of US high schools, both are true for grades. With smoking, friends influence each other too, but it isn’t why they became friends.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education; Behavioral</a>, Do friends make good grades, or do good grades make friends?</p><h1>Specification and estimation of network formation and network interaction models with the exponential probability distribution</h1><p>Chih-Sheng Hsieh; Lung-Fei Lee; Vincent Boucher. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/11/01/Specification-and-estimation-of-network-formation-and-network-interaction-models-with-the-exponential-probability-distribution" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1124</p></div></section>
+<section class="line1">In one line: students with good grades often have friends with good grades. Do they learn from each other, or did they pick each other for that reason? In this study of US high schools, both are true for grades. With smoking, friends influence each other too, but it isn’t why they became friends.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One tent ties knots, another one hums</h2>
+<p>On the first evening at sailing camp, the children choose their tents. By Friday, Levke, who runs the camp, notices something.</p>
+<p>In the blue tent, everyone can tie a bowline with their eyes shut. In the green tent, everyone hums. All day long, while brushing their teeth, too.</p>
+<p>“They catch it from each other,” says Hauke, the cook. “Knots and humming alike.”</p>
+<p>Levke isn’t sure. On Monday she had asked the children why they went where they went.</p>
+<p>“I’m with Onno because he can do knots,” said one in the blue tent. “And I want to learn them.” Two others said the same. They could tie a bit already.</p>
+<p>In the green tent, nobody had said a word about humming.</p>
+<p>“So with the knots, some of it was there before,” says Levke. “They moved in together because of it. If I say the tent did it all, I give the tent too much credit.”</p>
+<p>“And the humming?”</p>
+<p>“That came from the tent. Nobody chose it.”</p>
+<p>Hauke nods and stirs the soup. After a while Levke tilts her head.</p>
+<p>“Hauke,” she says, “which tent do you sleep next to?”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Choosing a tent</td><td>Choosing friends</td></tr>
+<tr><td>Knots</td><td>Grades</td></tr>
+<tr><td>Humming</td><td>Smoking</td></tr>
+<tr><td>“I’m with Onno because he can do knots”</td><td>Students expect to gain from friends who learn well</td></tr>
+<tr><td>The tent spreads both</td><td>Friends influence each other in both</td></tr>
+<tr><td>“I give the tent too much credit”</td><td>If one ignores how friends are chosen, the influence looks too large</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In a tent, everyone knows everyone. In the study, friendship can be one-sided: one student names another who doesn’t name them back. And Levke could simply ask. The authors have only one look at each school and must work out the reasons from the pattern.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Friends are often alike. That can have two reasons: they influence each other, or like picks like. If the second is ignored, influence looks stronger than it is. This is a well-known problem for research on schools.</p>
+<h3>What they did</h3><p>Chih-Sheng Hsieh, Lung-Fei Lee and Vincent Boucher put both into one model. First students choose friends, and they already think of what they will gain. Then they choose how much to study or smoke. They use data on 1,036 students in 15 small US schools.</p>
+<h3>What they found</h3><p>The gain from learning together matters when students choose friends. The gain from smoking together doesn’t. Still, friends influence each other in both. For grades, the influence is about half as large as it looks when friend choice is ignored.</p>
+<h3>Why it matters</h3><p>The method can be used wherever people choose their contacts themselves, for example among researchers or doctors.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data come from Add Health, a large survey. Students named up to five female and five male friends.</p>
+<p>Grades run from 1 to 4. Smoking is measured on a scale from 0 to 7. About 73% didn’t smoke.</p>
+<p>In the model, a friendship can depend on others. Friends of friends become friends more easily, for example.</p>
+<p>The model also allows for hidden traits that affect friendships and grades at once.</p>
+<p>The number of possible friendship networks is far too large to go through. So the authors use a computer method that draws networks at random and compares them.</p>
+<p>With made-up data, they check that the method finds the right values.</p>
+<p>The key assumption: all students know each other. That’s why the authors use schools with fewer than 120 students.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">own grade = λ × sum of friends’ grades + own traits + friends’ traits + hidden traits</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>i</sub> = λ Σ<sub>j</sub> w<sub>ij</sub> y<sub>j</sub> + traits + hidden traits</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>i</sub></td><td>Grade average of student i</td><td>How well a child ties knots</td></tr>
+<tr><td>w<sub>ij</sub></td><td>1 if i names j as a friend, otherwise 0</td><td>Who sleeps in which tent</td></tr>
+<tr><td>λ</td><td>How much a friend’s grade changes one’s own</td><td>What the tent itself does</td></tr>
+<tr><td>Hidden traits</td><td>What the data don’t show, but what draws friends together</td><td>“They could tie a bit already”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For grades, λ is 0.0177. If one friend’s average rises by a full point, one’s own rises by about 0.02 points. With many friends it adds up. Without looking at how friends are chosen, λ would be 0.0330.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large does the influence on grades look?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect of one friend’s grade on one’s own, depending on what the model takes into account.</p>
+<div class="dbar"><span style="flex:0 0 9em">Friend choice ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.0330</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only hidden traits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>0.0239</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only gains from friends</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57%"></i><span>0.0189</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>0.0177</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: students choose friends partly because they expect to gain in learning. Smoking plays no measurable part in the choice.</li>
+<li>Friends influence each other’s grades, but only about half as much as a simple analysis says: 0.0177 instead of 0.0330.</li>
+<li>Most of the error disappears once the model includes that students choose friends for what they gain.</li>
+<li>Friends also influence each other’s smoking. There the correction is small: 0.105 instead of 0.113.</li>
+<li>If the grades of all friends rise by one typical step, one’s own average rises by about 0.15 points on average.</li>
+<li>Students name others more often if they have the same age, sex or background, and if the other one has named them, too.</li>
+<li>Having friends in common makes a friendship more likely. Being popular alone hardly matters.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model assumes that everyone knows everything about everyone. That may fit small schools, but not other places.</li>
+<li>It works for things that can be more or less, such as grades. Yes-or-no choices would need another approach.</li>
+<li>The authors see each school only once and can’t follow how friendships begin.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The schools have at most about 100 students in the sample. In large schools, choosing friends may work differently.</li>
+<li>The survey is from the mid-1990s. How students smoke and stay in touch has changed a lot since then.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian method</dt><dd style="margin:0 0 18px">A way to update what one believes with each piece of data.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">The tendency to connect with people who are like oneself.</dd>
+<dt style="font-weight:600">Incentive</dt><dd style="margin:0 0 18px">A gain that makes people do something.</dd>
+<dt style="font-weight:600">MCMC</dt><dd style="margin:0 0 18px">A computer method that explores possible answers by taking random steps.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">A set of people and the links between them.</dd>
+<dt style="font-weight:600">Peer effect</dt><dd style="margin:0 0 18px">The influence of friends or classmates on what one does.</dd>
+<dt style="font-weight:600">Selection bias</dt><dd style="margin:0 0 18px">An error that arises because people choose their group themselves.</dd>
+<dt style="font-weight:600">Social multiplier</dt><dd style="margin:0 0 18px">A small change that grows as it passes from friend to friend.</dd>
+<dt style="font-weight:600">Transitive triad</dt><dd style="margin:0 0 18px">Three people of whom two are friends through the third.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hsieh, C.-S., Lee, L.-F., &amp; Boucher, V. (2020). Specification and estimation of network formation and network interaction models with the exponential probability distribution. Quantitative Economics, 11(4), 1349–1390. https://doi.org/10.3982/qe944</div>
+<div class="cite" data-cite="bib">@article{hsieh2020specification,
+  author  = {Hsieh, Chih-Sheng and Lee, Lung-Fei and Boucher, Vincent},
+  title   = {Specification and Estimation of Network Formation and Network Interaction Models with the Exponential Probability Distribution},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {4},
+  pages   = {1349--1390},
+  doi     = {10.3982/qe944}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe944" style="overflow-wrap:anywhere">10.3982/qe944</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Friends or just similar people?</p><a href="../TA-0796/"><b>Estimation of Peer Effects in Endogenous Social Networks: Control Function Approach</b></a><p style="font-size:17px;margin-top:4px">The number of friends gives a hint. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who works less because others watch?</p><a href="../TA-0058/"><b>How Does Peer Pressure Affect Educational Investments?</b></a><p style="font-size:17px;margin-top:4px">When good results become public in class. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

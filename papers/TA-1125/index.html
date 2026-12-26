@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models | The Analogist</title>
+<meta name="description" content="Models of firms need a number for patience: how much does a profit next year count today? Mostly, researchers just pick one. This paper shows that the number can often be worked out from what firms do. So can the cost of getting in and out of a market.">
+<meta property="og:title" content="Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models | The Analogist">
+<meta property="og:description" content="Models of firms need a number for patience: how much does a profit next year count today? Mostly, researchers just pick one. This paper shows that the number can often be worked out from what firms do. So can the cost of getting in and out of a market.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can one see how patient a firm is?</p><h1>Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models</h1><p>Tatiana Komarova; Fabio Sanches; Daniel Silva Junior; Sorawoot Srisuma. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/11/01/Joint-analysis-of-the-discount-factor-and-payoff-parameters-in-dynamic-discrete-choice-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1125</p></div></section>
+<section class="line1">In one line: models of firms need a number for patience: how much does a profit next year count today? Mostly, researchers just pick one. This paper shows that the number can often be worked out from what firms do. So can the cost of getting in and out of a market.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The puppet theater on gray mornings</h2>
+<p>Folkert has a puppet theater at the beach. Each morning he looks at the sky and decides: open or not? If he closes, he takes the stage down.</p>
+<p>Rika sells rolls next to him and has written it all down, for three summers.</p>
+<p>“On gray mornings you open much more often if the stage is still up from the day before,” she says. “Same sky, same forecast. So it’s the work with the stage.”</p>
+<p>“Setting it up is terrible,” says Folkert.</p>
+<p>“Or taking it down. I can’t see which. I only see both together.”</p>
+<p>Folkert grins. “What else do you see?”</p>
+<p>“That you think of tomorrow.” Rika turns a page. “Two mornings, both gray, both with the stage down. On one, the forecast for the next day was sunny. On the other, it was rain. Before sunny days you set up early. For a few children and hardly any money.”</p>
+<p>“Well, then it’s up,” says Folkert.</p>
+<p>“That’s what I mean. If only today counted for you, you’d have stayed in bed.”</p>
+<p>Folkert looks at the sky. It’s gray. “And tomorrow?” he asks.</p>
+<p>“Sun,” says Rika, and he goes to get the poles.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Opening or not</td><td>A firm’s choice to be in a market</td></tr>
+<tr><td>The stage from the day before</td><td>What the firm did last time</td></tr>
+<tr><td>Setting up and taking down</td><td>The cost of entry and what one gets back on leaving</td></tr>
+<tr><td>“I only see both together”</td><td>Only the sum of the two can be found in the data</td></tr>
+<tr><td>Sunny or rainy tomorrow</td><td>Different prospects with the same situation today</td></tr>
+<tr><td>“You think of tomorrow”</td><td>The discount factor, a number for patience</td></tr>
+<tr><td>Rika’s notes</td><td>Data on many decisions</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Rika compares pairs of mornings that differ in one thing only. The authors don’t need such lucky pairs. They assume a simple form for profits and then use all the data at once. And no firm in the data would get up early for a few children.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A firm that builds a plant thinks about the years ahead. Models of such choices contain a discount factor, a number for how much the future counts. Most studies just assume it, for example 0.9 or 0.95.</p>
+<h3>What they did</h3><p>Tatiana Komarova, Fabio Sanches, Daniel Silva Junior and Sorawoot Srisuma ask if one can learn it from the data, together with the costs. They prove when it works, for the kind of model that is used most often.</p>
+<h3>What they found</h3><p>It works even if some costs can’t be pinned down and must be set by hand. A wrong guess there doesn’t spoil the number for patience. And the lost cost of entering and leaving can be read directly from how often firms do what.</p>
+<h3>Why it matters</h3><p>For US cement makers, patience comes out at 0.94 to 1.00. After a clean air law of 1990, entering the market cost more. So the authors advise others to estimate the number instead of assuming it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has firms that choose in each period among a few options, for example six sizes of a plant, with zero for being out.</p>
+<p>Profit today is a sum of parts, each with an unknown weight. For any given patience, the best weights are easy to compute.</p>
+<p>So the search comes down to one number between 0 and 1. One can try all values and take the one that fits best.</p>
+<p>If several values fit equally well, the curve is flat there. That’s a warning that the data don’t say enough.</p>
+<p>The key assumption for the entry costs: what a firm did last time matters only for the cost of changing.</p>
+<p>Tests with made-up data show that it works with large samples. With 100 observations, patience comes out about 0.08 too low on average.</p>
+<p>The real data cover cement plants in the US from 1980 to 1998.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a choice = profit today + β × expected value of all that follows</p>
+<p style="max-width:66ch;margin-bottom:24px">v(a, x) = π(a, x) + β · E[ V(x′) | a, x ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v(a, x)</td><td>What choice a is worth in situation x</td><td>Is it worth getting up?</td></tr>
+<tr><td>π(a, x)</td><td>Profit in this period, minus the cost of changing</td><td>A few children, and the work with the stage</td></tr>
+<tr><td>β</td><td>Discount factor: how much the future counts, from 0 to 1</td><td>How much Folkert thinks of tomorrow</td></tr>
+<tr><td>V(x′)</td><td>What the next situation is worth</td><td>A sunny day with the stage up</td></tr>
+<tr><td>E</td><td>Expected value</td><td>The forecast</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For cement makers before the law, β is 0.956 or 0.999, depending on the method. After it, it’s 0.938 or 0.946. With a value of 0.95, a dollar next year counts as 95 cents today.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does it cost to enter and leave?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Lost cost of entry for a small, a medium and the largest cement plant, in the units of the model.</p>
+<div class="dbar"><span style="flex:0 0 9em">Small, before 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>2.78</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Small, after 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>5.66</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Medium, before 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>23.28</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Medium, after 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>36.10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Largest, before 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>54.25</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Largest, after 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>64.22</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in the usual kind of model, patience can be estimated together with the costs. One doesn’t have to assume it.</li>
+<li>The result doesn’t depend on how one sets costs that can’t be known.</li>
+<li>The lost cost of entry can be found without knowing how patient firms are or how much they earn.</li>
+<li>For US cement makers, the discount factor lies between 0.94 and 1.00. That’s near the values that others assume.</li>
+<li>The estimates are rough. A value of 0.9, as in an earlier study, can’t be ruled out.</li>
+<li>After the law of 1990, the lost cost of entering with a small plant was about twice as high.</li>
+<li>Two different ways to compute the costs of change give similar answers. That speaks for the model.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof holds for models in which profit is a simple sum of parts. Others may be much harder.</li>
+<li>The cost of entry and the value on leaving can’t be separated without further knowledge.</li>
+<li>For the example, the authors assume that all regions work in the same way. A test by others raises doubts about that before 1990.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The costs rose after the law, but that alone doesn’t prove that the law was the cause.</li>
+<li>A number near 1 means almost endless patience. With margins this wide, one shouldn’t read much into it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">A number from 0 to 1 that says how much the future counts today.</dd>
+<dt style="font-weight:600">Dynamic model</dt><dd style="margin:0 0 18px">A model in which today’s choices change what’s possible tomorrow.</dd>
+<dt style="font-weight:600">Entry cost</dt><dd style="margin:0 0 18px">What it costs to start in a market.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether data can pin down a number at all.</dd>
+<dt style="font-weight:600">Normalization</dt><dd style="margin:0 0 18px">Setting an unknown number by hand, often to zero.</dd>
+<dt style="font-weight:600">Payoff</dt><dd style="margin:0 0 18px">What a choice brings in.</dd>
+<dt style="font-weight:600">Scrap value</dt><dd style="margin:0 0 18px">What a firm still gets for its plant when it leaves.</dd>
+<dt style="font-weight:600">Sunk cost</dt><dd style="margin:0 0 18px">Money that is gone for good.</dd>
+<dt style="font-weight:600">Switching cost</dt><dd style="margin:0 0 18px">What it costs to change from one choice to another.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Komarova, T., Sanches, F., Silva Junior, D., &amp; Srisuma, S. (2018). Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models. Quantitative Economics, 9(3), 1153–1194. https://doi.org/10.3982/qe675</div>
+<div class="cite" data-cite="bib">@article{komarova2018joint,
+  author  = {Komarova, Tatiana and Sanches, Fabio and Silva Junior, Daniel and Srisuma, Sorawoot},
+  title   = {Joint Analysis of the Discount Factor and Payoff Parameters in Dynamic Discrete Choice Models},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {3},
+  pages   = {1153--1194},
+  doi     = {10.3982/qe675}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe675" style="overflow-wrap:anywhere">10.3982/qe675</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can two kinds of patience look the same?</p><a href="../TA-0932/"><b>Identifying the Discount Factor in Dynamic Discrete Choice Models</b></a><p style="font-size:17px;margin-top:4px">A warning from another study. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which what-if questions can be answered?</p><a href="../TA-1045/"><b>Identification of counterfactuals in dynamic discrete choice models</b></a><p style="font-size:17px;margin-top:4px">Even if some costs stay unknown. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

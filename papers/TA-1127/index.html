@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing for fundamental vector moving average representations | The Analogist</title>
+<meta name="description" content="When people know early that a tax will change, they react long before it shows up in the statistics. Researchers who look only at the statistics then get cause and effect wrong. This test shows whether that may have happened. It needs no data beyond those already in use.">
+<meta property="og:title" content="Testing for fundamental vector moving average representations | The Analogist">
+<meta property="og:description" content="When people know early that a tax will change, they react long before it shows up in the statistics. Researchers who look only at the statistics then get cause and effect wrong. This test shows whether that may have happened. It needs no data beyond those already in use.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Do people know things that aren’t in the data?</p><h1>Testing for fundamental vector moving average representations</h1><p>Bin Chen; Jinho Choi; Juan Carlos Escanciano. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/03/01/Testing-for-fundamental-vector-moving-average-representations" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1127</p></div></section>
+<section class="line1">In one line: when people know early that a tax will change, they react long before it shows up in the statistics. Researchers who look only at the statistics then get cause and effect wrong. This test shows whether that may have happened. It needs no data beyond those already in use.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Onno’s surprises at the cheese counter</h2>
+<p>Onno sells cheese. Each morning he works out from the days before how much he will sell. In the evening he writes down how far off he was. He calls it his surprise.</p>
+<p>“If my rule is good,” he says to Gesine, who does the books, “then surprises are surprises. Nothing hints at them.”</p>
+<p>Gesine leafs through the notebook. For a while she says nothing.</p>
+<p>“After small ones, nothing happens,” she says. “But here: way too little on a Thursday. Two days later, way too much. And here again. And in May.”</p>
+<p>“Chance?”</p>
+<p>“Three times? Real surprises don’t announce themselves. These do.” She taps the page. “For you it was a surprise. For your customers it wasn’t.”</p>
+<p>Onno thinks about it. Those Saturdays were village festivals. Everyone brought cheese boards. And on the Thursday before, they had all held back, since they were going to buy a lot on Saturday anyway.</p>
+<p>“They knew,” he says. “It was on the poster outside the bakery.”</p>
+<p>“And you only look at your till.”</p>
+<p>From then on, a second column stands in the notebook: posters. Gesine checks it in the fall. The surprises are smaller, and she can’t find a pattern anymore.</p>
+<p>“Now they’re real,” she says.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The cheese sales in the notebook</td><td>Data on spending, taxes and output</td></tr>
+<tr><td>Onno’s rule</td><td>The usual model, which predicts from the past</td></tr>
+<tr><td>His surprises</td><td>What is left over after the prediction</td></tr>
+<tr><td>The customers know about the festival</td><td>Firms and households know early about new taxes or spending</td></tr>
+<tr><td>A pattern in the surprises</td><td>The test raises an alarm</td></tr>
+<tr><td>The column for posters</td><td>A variable for news, added to the model</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gesine sees the pattern with her bare eyes. The authors’ test is needed because such patterns are faint. It also works only if shocks don’t follow a bell curve. With a perfect bell curve, the two cases look exactly alike in the data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers often study how the economy reacts to surprises, such as new government spending. The usual way takes what a model can’t predict and treats it as the surprise. But if people knew earlier, that’s wrong.</p>
+<h3>What they did</h3><p>Bin Chen, Jinho Choi and Juan Carlos Escanciano show how to notice this. If the leftovers are the true shocks, they can’t be predicted from their own past in any way. If they aren’t, a hidden pattern remains. The authors turn this into a test.</p>
+<h3>What they found</h3><p>In made-up data, the test rarely raises a false alarm. It finds the problem more often the more data there are. A famous study on government spending from 2002 passes. One from 2011 passes in full, but a slim version with two variables fails. Adding news about defense spending fixes it.</p>
+<h3>Why it matters</h3><p>The test costs little and can be run before anyone trusts such a model.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a model that predicts several series from their own past. The leftovers are called Wold innovations.</p>
+<p>By construction, these leftovers show no simple, straight-line pattern. The test looks for any other pattern in the average.</p>
+<p>It uses all past periods at once, so one doesn’t have to choose a few of them.</p>
+<p>The key assumption: the true shocks are independent and don’t follow a bell curve. In both studies, the data clearly reject the bell curve.</p>
+<p>The authors try the test on a small model in which people learn about taxes two quarters ahead.</p>
+<p>Then they apply it to US quarterly data, for example from 1947 to 1997 in the first study.</p>
+<p>They also vary how many past quarters the model uses.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">no hidden news: the expected leftover, given all earlier leftovers, is zero</p>
+<p style="max-width:66ch;margin-bottom:24px">E[ u<sub>t</sub> | u<sub>t−1</sub>, u<sub>t−2</sub>, … ] = 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u<sub>t</sub></td><td>What the model couldn’t predict in period t</td><td>Onno’s surprise that evening</td></tr>
+<tr><td>u<sub>t−1</sub>, u<sub>t−2</sub></td><td>The leftovers from before</td><td>The surprises of the last days</td></tr>
+<tr><td>E[ … | … ]</td><td>What one expects if one knows the past</td><td>What Gesine would guess from the notebook</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With 500 quarters and strongly lopsided shocks, the test finds the problem in 98.4% of cases. With 100 quarters, which is 25 years, it’s only 25.9%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does the test notice the problem?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of made-up data sets with hidden news in which the test raises an alarm, at the 5% level.</p>
+<div class="dbar"><span style="flex:0 0 9em">Lopsided shocks, 100 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:26%"></i><span>25.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lopsided shocks, 250 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>75.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lopsided shocks, 500 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Even shocks, 100 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>8.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Even shocks, 250 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:24%"></i><span>24.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Even shocks, 500 quarters</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>51.8%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the leftovers are the true shocks exactly when nothing in their past predicts them. That holds if the shocks don’t follow a bell curve.</li>
+<li>So one can test for hidden news without knowing what people knew.</li>
+<li>Where there is no hidden news, the test raises a false alarm in about 5% of cases or fewer, just as it should.</li>
+<li>It works better the more lopsided the shocks are, the more data there are and the worse the problem is.</li>
+<li>The spending study by Blanchard and Perotti (2002) passes clearly, with a p-value of 0.783.</li>
+<li>The study by Ramey (2011) passes as well, with a p-value of 0.369.</li>
+<li>A slim version with only spending and output fails. With news about defense spending added, it passes again (p-value 0.473).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test can’t do anything if the shocks follow a bell curve.</li>
+<li>It can miss some patterns, since it looks at one earlier period at a time.</li>
+<li>If the test raises an alarm, it doesn’t say how the true shocks can be found.</li>
+<li>Series that hardly return to their average must be transformed first.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With the usual length of economic data, the test often misses the problem. Passing it is no proof that all is well.</li>
+<li>The slim version fails only with two past quarters. With three or four, it passes even without the news.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Fiscal foresight</dt><dd style="margin:0 0 18px">When people know about taxes or spending before they change.</dd>
+<dt style="font-weight:600">Fundamental</dt><dd style="margin:0 0 18px">Said of shocks that can be worked out from the data up to today.</dd>
+<dt style="font-weight:600">Invertible</dt><dd style="margin:0 0 18px">Here the same as fundamental.</dd>
+<dt style="font-weight:600">Martingale difference</dt><dd style="margin:0 0 18px">A series whose next value can’t be predicted from its past, on average.</dd>
+<dt style="font-weight:600">Moving average</dt><dd style="margin:0 0 18px">A model in which today depends on present and past shocks.</dd>
+<dt style="font-weight:600">Normal distribution</dt><dd style="margin:0 0 18px">The bell curve.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely such data would be if there were no problem.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test finds a problem that is really there.</dd>
+<dt style="font-weight:600">VAR</dt><dd style="margin:0 0 18px">A model that predicts several series from their common past.</dd>
+<dt style="font-weight:600">Wold innovation</dt><dd style="margin:0 0 18px">What is left after the best straight-line prediction from the past.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, B., Choi, J., &amp; Escanciano, J. C. (2017). Testing for fundamental vector moving average representations. Quantitative Economics, 8(1), 149–180. https://doi.org/10.3982/qe393</div>
+<div class="cite" data-cite="bib">@article{chen2017testing,
+  author  = {Chen, Bin and Choi, Jinho and Escanciano, Juan Carlos},
+  title   = {Testing for Fundamental Vector Moving Average Representations},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {1},
+  pages   = {149--180},
+  doi     = {10.3982/qe393}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe393" style="overflow-wrap:anywhere">10.3982/qe393</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can one do if people know things early?</p><a href="../TA-1068/"><b>Bayesian inference on structural impulse response functions</b></a><p style="font-size:17px;margin-top:4px">Start from rough guesses and let the data correct them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does a surprise work over the years?</p><a href="../TA-0344/"><b>Local Projection Inference Is Simpler and More Robust Than You Think</b></a><p style="font-size:17px;margin-top:4px">The direct way is more reliable. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

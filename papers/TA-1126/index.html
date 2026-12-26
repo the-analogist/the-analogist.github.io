@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference on semiparametric multinomial response models | The Analogist</title>
+<meta name="description" content="Common models of choice assume a lot about hidden tastes, and the assumptions are often wrong. This method gets by with less. It compares two choices in which all options but one look the same. Whatever changes between the two must then come from that one option.">
+<meta property="og:title" content="Inference on semiparametric multinomial response models | The Analogist">
+<meta property="og:description" content="Common models of choice assume a lot about hidden tastes, and the assumptions are often wrong. This method gets by with less. It compares two choices in which all options but one look the same. Whatever changes between the two must then come from that one option.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What makes people pick one brand and not another?</p><h1>Inference on semiparametric multinomial response models</h1><p>Shakeeb Khan; Fu Ouyang; Elie Tamer. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/07/01/Inference-on-semiparametric-multinomial-response-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1126</p></div></section>
+<section class="line1">In one line: common models of choice assume a lot about hidden tastes, and the assumptions are often wrong. This method gets by with less. It compares two choices in which all options but one look the same. Whatever changes between the two must then come from that one option.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Where the cat sleeps</h2>
+<p>Waltraud’s cat sleeps on the sofa, on the windowsill or in the laundry basket. Nobody can tell beforehand which it will be. Waltraud wants to know what draws her to the windowsill.</p>
+<p>“The sun,” says Merle, her neighbor.</p>
+<p>“That’s what I think. But look at Tuesday: sun, and she was in the basket.”</p>
+<p>“What was in the basket?”</p>
+<p>“Warm towels.”</p>
+<p>So that’s how it is. On some days there are towels, on others a blanket lies on the sofa, and everything mixes. Waltraud gets out her notes. She has one for each day since September.</p>
+<p>“We look for pairs,” says Merle. “Two days on which sofa and basket were the same. Only the windowsill may differ.”</p>
+<p>They push slips of paper across the kitchen table. In the end nine pairs are left. In two of them, the cat slept in the same place on both days, so these say nothing. In six of the other seven, she took the windowsill on the sunnier day.</p>
+<p>“And why did she like the basket on Wednesday, with no towels in it?” asks Waltraud.</p>
+<p>“Because she was there on Tuesday,” says Merle. “That’s habit. For that you need more days in a row.”</p>
+<p>The cat jumps on the table and lies down on the slips.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The cat’s three places</td><td>Brands on a shelf</td></tr>
+<tr><td>Sun, towels, blanket</td><td>Prices, displays and ads</td></tr>
+<tr><td>Two days with the same sofa and basket</td><td>Two choices in which all other options look the same</td></tr>
+<tr><td>Same place on both days, so no use</td><td>Only people who switch give information</td></tr>
+<tr><td>Wednesday in the basket</td><td>Habit: the last choice affects the next one</td></tr>
+<tr><td>Few pairs left</td><td>The method needs a lot of data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Waltraud has one cat with fixed habits. The method works with many people whose hidden tastes may differ in any way. And she only counts how often the sun wins. The authors work out how much each trait weighs compared with the others.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When people choose among several options, researchers mostly use a model called logit. It assumes that hidden tastes for the options have nothing to do with each other. If two brands are much alike, that’s hardly true.</p>
+<h3>What they did</h3><p>Shakeeb Khan, Fu Ouyang and Elie Tamer propose a method without this assumption. They compare choices in which all options but one are the same. There are versions for one-time data, for repeated choices and for choices with habits.</p>
+<h3>What they found</h3><p>With one-time data, the method gets precise at the usual speed. With repeated choices it needs far more data, and more so the more options there are. In data on cracker purchases, its results for repeated choices differ clearly from logit.</p>
+<h3>Why it matters</h3><p>That’s a hint that the common model can mislead. For firms and authorities that use such numbers, it’s worth checking.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each pair of choices, the method checks if the other options look the same. If so, only the remaining option can explain the difference.</p>
+<p>It then looks for weights that predict as often as possible in which case this option is chosen more.</p>
+<p>With repeated choices, it compares each person only with themselves. Lasting tastes then drop out.</p>
+<p>If habits are included, at least four purchases per person are needed.</p>
+<p>The key assumption for exact answers: at least one trait, such as the price, can take many values. Without it, the method gives only a range.</p>
+<p>Tests with made-up data use 250 to 10,000 people, each repeated 1,000 times.</p>
+<p>The real data cover 3,292 purchases of crackers by 136 households in Rome, Georgia, over two years.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">if all other options are the same: the better option 1 looks, the more often it is chosen</p>
+<p style="max-width:66ch;margin-bottom:24px">P(y<sub>1s</sub> = 1) &gt; P(y<sub>1t</sub> = 1)  exactly when  (x<sub>1s</sub> − x<sub>1t</sub>)′β &gt; 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>1s</sub></td><td>1 if option 1 is chosen in case s, otherwise 0</td><td>The cat on the windowsill that day</td></tr>
+<tr><td>x<sub>1s</sub>, x<sub>1t</sub></td><td>What option 1 looks like in cases s and t</td><td>How sunny it was on the two days</td></tr>
+<tr><td>β</td><td>How much each trait counts</td><td>How much the cat likes sun</td></tr>
+<tr><td>P</td><td>Probability</td><td>How often it happens</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For crackers, an ad in the newspaper gets a weight of 0.119, with the weight on the price (in logs) set to −1. By our own math, that’s worth about as much as an 11% lower price.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does a newspaper ad count?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Weight of an ad compared with the price, by method and by what the model takes into account.</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple, new method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>0.119</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple, logit</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:63%"></i><span>0.157</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With lasting tastes, new method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>0.086</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With lasting tastes, logit</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>0.227</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With habits too, new method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.250</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With habits too, logit</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>0.248</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one can find out what counts in a choice among many options without assuming how hidden tastes hang together.</li>
+<li>For one-time data, the method gets precise as fast as standard methods do. Four times as many people halve the error.</li>
+<li>With repeated choices, precision grows more slowly. Each extra option makes it harder.</li>
+<li>In the made-up data, logit is far off when hidden tastes depend on each other, even with 10,000 people.</li>
+<li>In the simple version, an ad raises the odds that a cracker brand is bought. A special display has no clear effect.</li>
+<li>With habits in the model, logit says that a display scares buyers away. The new method says it attracts them, which makes more sense.</li>
+<li>The last purchase counts, too. People tend to stay with their brand.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With repeated choices, many observations drop out because few pairs match. Results stay rough even with large samples.</li>
+<li>For the versions with repeated choices, the authors give no margins of error for the crackers.</li>
+<li>A two-step variant does somewhat better in tests, but it isn’t proven yet.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Prices may react to demand. The authors leave this aside in the example.</li>
+<li>The cracker data come from 136 households in one town. They show how the method works, not how people shop in general.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data to see how much a result varies.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">A lasting trait of a person that isn’t in the data.</dd>
+<dt style="font-weight:600">IIA</dt><dd style="margin:0 0 18px">The assumption that a new option takes the same share from all others.</dd>
+<dt style="font-weight:600">Logit</dt><dd style="margin:0 0 18px">A common formula for the probability of a choice.</dd>
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Comparing only cases that are alike in all other respects.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same people over time.</dd>
+<dt style="font-weight:600">Semiparametric</dt><dd style="margin:0 0 18px">With a fixed formula for one part and none for the rest.</dd>
+<dt style="font-weight:600">State dependence</dt><dd style="margin:0 0 18px">When today’s choice depends on the last one.</dd>
+<dt style="font-weight:600">Scanner data</dt><dd style="margin:0 0 18px">Purchases recorded at the checkout.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Khan, S., Ouyang, F., &amp; Tamer, E. (2021). Inference on semiparametric multinomial response models. Quantitative Economics, 12(3), 743–777. https://doi.org/10.3982/qe1315</div>
+<div class="cite" data-cite="bib">@article{khan2021inference,
+  author  = {Khan, Shakeeb and Ouyang, Fu and Tamer, Elie},
+  title   = {Inference on Semiparametric Multinomial Response Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {3},
+  pages   = {743--777},
+  doi     = {10.3982/qe1315}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1315" style="overflow-wrap:anywhere">10.3982/qe1315</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Not liked, or not even considered?</p><a href="../TA-0571/"><b>Peer Effects in Consideration and Preferences</b></a><p style="font-size:17px;margin-top:4px">Two reasons why an option isn’t chosen. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if each person is seen only a few times?</p><a href="../TA-0807/"><b>Bounds on Average Effects in Discrete Choice Panel Data Models</b></a><p style="font-size:17px;margin-top:4px">Then a range has to do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
