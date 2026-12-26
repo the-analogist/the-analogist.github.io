@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An empirical model of non-equilibrium behavior in games | The Analogist</title>
+<meta name="description" content="Researchers often sort players into types: this one thinks one step ahead, that one two. This paper lets one person switch between ways of thinking. In data from a guessing game, all five types it finds do switch. The most common type often plays without any clear plan.">
+<meta property="og:title" content="An empirical model of non-equilibrium behavior in games | The Analogist">
+<meta property="og:description" content="Researchers often sort players into types: this one thinks one step ahead, that one two. This paper lets one person switch between ways of thinking. In data from a guessing game, all five types it finds do switch. The most common type often plays without any clear plan.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral; Microeconomics</a>, Do people always think the same way in a game?</p><h1>An empirical model of non-equilibrium behavior in games</h1><p>Brendan Kline. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/03/01/An-empirical-model-of-nonequilibrium-behavior-in-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1174</p></div></section>
+<section class="line1">In one line: researchers often sort players into types: this one thinks one step ahead, that one two. This paper lets one person switch between ways of thinking. In data from a guessing game, all five types it finds do switch. The most common type often plays without any clear plan.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Tea people and cocoa people</h2>
+<p>Merle has made breakfast at the youth hostel for one day. Half of the guests took tea, half took cocoa.</p>
+<p>“I know our guests now,” she says. “There are tea people and cocoa people.”</p>
+<p>Onno has worked here for years. “Maybe,” he says. “Or everybody likes both and tosses a coin each morning. From one breakfast, you couldn’t tell.”</p>
+<p>Merle thinks about it. He’s right. Both would give her the same empty cups.</p>
+<p>So she starts a list, with one line for each guest. After five mornings it looks different. Some lines say tea, tea, tea. Others say tea, cocoa, cocoa, tea.</p>
+<p>Then there’s Levke. Her line makes no sense at all: tea, juice, cocoa, water.</p>
+<p>“She takes whatever is closest,” says Onno. “And that causes trouble. If she has tea in her hand, you’ll think she’s a tea person.”</p>
+<p>Merle looks at the list again. “But she sometimes takes water. A tea person never would. So I can work out how often she just grabs something. Then I know how much of her tea was real tea.”</p>
+<p>By Sunday she has thrown out her two groups. “Hardly anyone is one kind of person,” she says. “Most are a bit of everything, in different amounts.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A cup of tea or cocoa</td><td>A guess in the game</td></tr>
+<tr><td>A tea habit</td><td>A fixed way of thinking, such as one step ahead</td></tr>
+<tr><td>Taking whatever is closest</td><td>Any choice that some reason could support</td></tr>
+<tr><td>One breakfast</td><td>Data from a single game</td></tr>
+<tr><td>The list over several mornings</td><td>Many games played by the same person</td></tr>
+<tr><td>Water in Levke’s hand</td><td>A choice that only the loose way of thinking allows</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tea is a taste. In the paper, people guess what somebody else will do, and each choice depends on how far they think ahead about the other person.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many games people don’t play as the classic theory says. Researchers have other ideas, such as thinking only one or two steps ahead. But they usually assume that each person uses one way of thinking all the time.</p>
+<h3>What they did</h3><p>Brendan Kline builds a model in which each person may mix several ways. It includes a loose kind of reasoning: any choice counts as long as some belief supports it. Kline proves when data can reveal the mix.</p>
+<h3>What they found</h3><p>The model is then used on an older experiment with 88 people and 16 guessing games. Five types fit best. The largest, 44% of people, uses no real reasoning in about half of its games. No type sticks to one way.</p>
+<h3>Why it matters</h3><p>Predictions depend on how people think. The proof also tells researchers how to plan experiments: the same person must play several games that are different enough.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The games are for two. You score more the closer you are to a target, such as 0.7 times the other person’s guess.</p>
+<p>The model allows three ways of thinking. One is the classic balance, in which both guesses fit each other.</p>
+<p>The second starts from a player who guesses at random and then thinks one or two steps ahead. It always gives one exact number.</p>
+<p>The third only rules out guesses that no belief could justify. It allows a whole range of numbers.</p>
+<p>To tell up to R types apart, each person must play at least 2R − 1 suitable games. That’s enough, by Kline’s proof.</p>
+<p>Players met new opponents and saw no results until the end, so learning plays almost no part.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of a guess = sum over ways of thinking of (how often this type uses it × how likely the guess is then)</p>
+<p style="max-width:66ch;margin-bottom:24px">P(y) = Σ<sub>k</sub> Λ<sub>r</sub>(k) · f<sub>k</sub>(y)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y</td><td>The guess we see</td><td>The cup in the hand</td></tr>
+<tr><td>r</td><td>The type of person</td><td>One line on the list</td></tr>
+<tr><td>k</td><td>A way of thinking</td><td>Tea habit, cocoa habit, or whatever is closest</td></tr>
+<tr><td>Λ<sub>r</sub>(k)</td><td>How often type r uses it</td><td>Share of mornings</td></tr>
+<tr><td>f<sub>k</sub>(y)</td><td>How likely this guess is under k</td><td>How likely tea is if you grab anything</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We wrote this in short form, for one game and without slips in arithmetic. For the largest type, <i>Λ</i> is 0.49 for no reasoning and 0.31 for one loose step.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large are the five types?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of people, with the way of thinking each uses most.</p>
+<div class="dbar"><span style="flex:0 0 9em">No reasoning</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>44%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One exact step</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>20%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two exact steps, mixed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>15%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Classic balance</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>15%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two exact steps, nearly always</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: people differ from each other, and the same person also switches between ways of thinking.</li>
+<li>The largest type uses no reasoning in 49% of cases and one loose step in 31%.</li>
+<li>The second type, 20% of people, thinks exactly one step ahead in 70% of cases.</li>
+<li>The type that uses the classic balance most does so in only 45% of cases.</li>
+<li>Only the smallest type is nearly constant. It uses two exact steps in 90% of cases.</li>
+<li>Allowing for slips in arithmetic hardly changes the results.</li>
+<li>The numbers fit older work. By this model about 14% should show two exact steps in at least 7 games. Earlier authors counted 13.6%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model describes switching but doesn’t explain why people do it.</li>
+<li>Learning and differences in difficulty between games aren’t part of the model.</li>
+<li>The researcher must list the possible ways of thinking beforehand.</li>
+<li>Other people or other games might give other shares.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There are only 88 people, so the small types rest on a handful of players.</li>
+<li>“No reasoning” here means that guesses are spread evenly. A player may still have had a reason we can’t see.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Game theory</dt><dd style="margin:0 0 18px">The study of choices that depend on what others choose.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody could do better by changing only their own choice.</dd>
+<dt style="font-weight:600">Level-k thinking</dt><dd style="margin:0 0 18px">Thinking a fixed number of steps ahead, starting from a random player.</dd>
+<dt style="font-weight:600">Dominated strategy</dt><dd style="margin:0 0 18px">A choice that’s never best, whatever the others do.</dd>
+<dt style="font-weight:600">Rationalizability</dt><dd style="margin:0 0 18px">Keeping only choices that some sensible belief supports.</dd>
+<dt style="font-weight:600">Point identification</dt><dd style="margin:0 0 18px">When perfect data would leave only one possible answer.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">Differences between people, or within one person over time.</dd>
+<dt style="font-weight:600">Guessing game</dt><dd style="margin:0 0 18px">A game in which you aim at a multiple of the other’s number.</dd>
+<dt style="font-weight:600">Information criterion</dt><dd style="margin:0 0 18px">A score that rewards good fit and punishes extra parts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kline, B. (2018). An empirical model of non-equilibrium behavior in games. Quantitative Economics, 9(1), 141–181. https://doi.org/10.3982/qe647</div>
+<div class="cite" data-cite="bib">@article{kline2018empirical,
+  author  = {Kline, Brendan},
+  title   = {An Empirical Model of Non-Equilibrium Behavior in Games},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {1},
+  pages   = {141--181},
+  doi     = {10.3982/qe647}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe647" style="overflow-wrap:anywhere">10.3982/qe647</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people learn from others?</p><a href="../TA-1143/"><b>Learning in network games</b></a><p style="font-size:17px;margin-top:4px">What people look at tells more than what they choose. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we work out what a rival wants from what it does?</p><a href="../TA-1135/"><b>Minimum distance estimators for dynamic games</b></a><p style="font-size:17px;margin-top:4px">From actions back to reasons. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
