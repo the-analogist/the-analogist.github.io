@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The importance of supply and demand for oil prices | The Analogist</title>
+<meta name="description" content="Does oil get expensive because less is pumped, or because more is wanted? Studies have disagreed for years. This one lets rare, violent swings in the data help decide. By its count, surprises in supply explain only about 6% of the ups and downs in the price.">
+<meta property="og:title" content="The importance of supply and demand for oil prices | The Analogist">
+<meta property="og:description" content="Does oil get expensive because less is pumped, or because more is wanted? Studies have disagreed for years. This one lets rare, violent swings in the data help decide. By its count, surprises in supply explain only about 6% of the ups and downs in the price.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Energy" style="color:var(--mute)">Energy; Macroeconomics</a>, Who moves the price of oil, sellers or buyers?</p><h1>The importance of supply and demand for oil prices: Evidence from non-Gaussianity</h1><p>Robin Braun. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/11/01/The-importance-of-supply-and-demand-for-oil-prices-evidence-from-non-Gaussianity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1050</p></div></section>
+<section class="line1">In one line: does oil get expensive because less is pumped, or because more is wanted? Studies have disagreed for years. This one lets rare, violent swings in the data help decide. By its count, surprises in supply explain only about 6% of the ups and downs in the price.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two cousins, a tablecloth and the sugar bowl</h2>
+<p>On the long table lies a waxed tablecloth, and on it stands a leaky sugar bowl. Jorinde tugs at one side, Folkert at the other.</p>
+<p>They aren’t allowed to, so each does it only when Grandmother isn’t looking. The bowl shifts a little, and wherever it stops it leaves a few grains.</p>
+<p>After an hour there is a round patch of sugar on the cloth.</p>
+<p>“Who pushed it towards the window?” asks Grandmother.</p>
+<p>From a round patch you can’t tell. Both could have done it.</p>
+<p>But now and then one of them sneezed or slipped off the chair. Then the bowl shot away with a jerk.</p>
+<p>Grandmother puts on her glasses. Two thin trails stick out of the patch. One runs almost straight towards the window. The other runs mostly along the table, past the butter.</p>
+<p>“That’s the way you pull,” she says to Jorinde. “And that’s yours, Folkert.”</p>
+<p>She goes back to the grains near the window and counts.</p>
+<p>“Nearly all Jorinde,” she says.</p>
+<p>Folkert reaches for a biscuit. “Told you,” he says with his mouth full.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Towards the window</td><td>A higher oil price</td></tr>
+<tr><td>Along the table</td><td>A change in the amount of oil</td></tr>
+<tr><td>Jorinde’s tugs</td><td>Demand surprises</td></tr>
+<tr><td>Folkert’s tugs</td><td>Supply surprises</td></tr>
+<tr><td>The trails left by jerks</td><td>Extreme months that reveal the direction of each force</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The two cousins must tug without regard to each other, or the trails mislead. For oil that is an assumption, and the author tests how plausible it is. The table is our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When the oil price jumps, supply and demand are both at work, and only the result is visible. Some studies say that supply hardly matters. Others give it more than a third. Much depends on what the researcher assumes beforehand.</p>
+<h3>What they did</h3><p>Robin Braun starts from a leading model with mild assumptions and adds one source of information: the shape of the data. Big surprises come far more often than a bell curve allows. The data are monthly and run from 1974 to 2019.</p>
+<h3>What they found</h3><p>With the shape included, supply surprises explain about 6% of the movement in the price over 16 months. Without it, the same model says 29%. Oil producers barely react to the price in the same month.</p>
+<h3>Why it matters</h3><p>So demand is the main driver by this count. The result supports earlier work without its strict assumptions.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has four series: world oil production, world industrial activity, the real oil price and oil stocks.</p>
+<p>It separates four kinds of surprise: supply, economic activity, demand for use, and demand for storage.</p>
+<p>The mild assumptions are taken from a study by Baumeister and Hamilton, so that both versions can be compared.</p>
+<p>The shape of each surprise is not fixed in advance. It is learned from the data.</p>
+<p>A key assumption is that the surprises are independent of each other. One test finds nothing against it, and a second finds only weak evidence.</p>
+<p>As a check, the author uses only data from 1985 on. Supply then explains about 19%, against 29% without the shape.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">change in oil production = reaction of producers × change in price + supply surprise</p>
+<p style="max-width:66ch;margin-bottom:24px">q<sub>t</sub> = α p<sub>t</sub> + ε<sub>t</sub><sup>s</sup>,&nbsp; q<sub>t</sub> = β p<sub>t</sub> + ε<sub>t</sub><sup>d</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>q<sub>t</sub></td><td>Change in the amount of oil</td><td>How far the bowl moves along the table</td></tr>
+<tr><td>p<sub>t</sub></td><td>Change in the price</td><td>How far it moves towards the window</td></tr>
+<tr><td>α</td><td>How strongly supply reacts to the price</td><td>The slant of Jorinde’s trail</td></tr>
+<tr><td>β</td><td>How strongly demand reacts to the price</td><td>The slant of Folkert’s trail</td></tr>
+<tr><td>ε<sup>s</sup>, ε<sup>d</sup></td><td>Surprises in supply and demand</td><td>The tugs of Folkert and Jorinde</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is a small version of the model with two forces. If α is near zero, producers can’t respond quickly. Then a jump in demand shows up almost entirely in the price. In the full model α ends up very close to zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much supply surprises explain</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the movement in the real oil price over 16 months. Middle estimates.</p>
+<div class="dbar"><span style="flex:0 0 9em">Without the shape of the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>29%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Data from 1985 on, with the shape</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:66%"></i><span>19%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With the shape of the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>6%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: supply surprises explain about 6% of oil price movements over 16 months (90% range 3% to 11%).</li>
+<li>Without the shape of the data the figure is 29%, with a wide range from 15% to 50%.</li>
+<li>Surprises in demand for use explain about 80% with the shape and 53% without it.</li>
+<li>Supply reacts hardly at all to the price within a month. Demand reacts more than thought before: the most likely value is −0.9.</li>
+<li>Supply surprises have by far the most extreme months. Their kurtosis is about 12.8, where a bell curve has 3.</li>
+<li>A supply cut that raises the price as much as before now has to be larger, and it hurts world activity more.</li>
+<li>Ruling out very strong reactions of demand raises the share of supply to about 8%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method needs surprises that are truly independent. Shared calm and stormy times could mislead it.</li>
+<li>Many oil experts find such a strong reaction of demand implausible. The author therefore also runs the model with a limit on it.</li>
+<li>The tests of independence come from a different school of statistics and are used only as a guide.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In its robustness section the paper says in words that supply explains about 10% when demand is limited; the table shows 8%. We use the table.</li>
+<li>A small average share doesn’t mean that a single supply crisis can’t matter.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Supply shock</dt><dd style="margin:0 0 18px">A surprise change in how much is produced.</dd>
+<dt style="font-weight:600">Demand shock</dt><dd style="margin:0 0 18px">A surprise change in how much is wanted.</dd>
+<dt style="font-weight:600">Price elasticity</dt><dd style="margin:0 0 18px">By how many percent an amount changes when the price rises by 1%.</dd>
+<dt style="font-weight:600">Structural vector autoregression</dt><dd style="margin:0 0 18px">A model of several series over time that separates the forces behind them.</dd>
+<dt style="font-weight:600">Non-Gaussian</dt><dd style="margin:0 0 18px">Not shaped like a bell curve.</dd>
+<dt style="font-weight:600">Kurtosis</dt><dd style="margin:0 0 18px">A measure of how often extreme values occur.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What a researcher assumes before looking at the data.</dd>
+<dt style="font-weight:600">Credible set</dt><dd style="margin:0 0 18px">A range that contains the true value with a stated probability, given the model.</dd>
+<dt style="font-weight:600">Forecast error variance decomposition</dt><dd style="margin:0 0 18px">How much of the unexpected movement each force explains.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Braun, R. (2023). The importance of supply and demand for oil prices: Evidence from non-Gaussianity. Quantitative Economics, 14(4), 1163–1198. https://doi.org/10.3982/qe2091</div>
+<div class="cite" data-cite="bib">@article{braun2023importance,
+  author  = {Braun, Robin},
+  title   = {The Importance of Supply and Demand for Oil Prices: Evidence from Non-{Gaussianity}},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {4},
+  pages   = {1163--1198},
+  doi     = {10.3982/qe2091}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2091" style="overflow-wrap:anywhere">10.3982/qe2091</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does costly oil hurt more than cheap oil helps?</p><a href="../TA-0980/"><b>Are the responses of the U.S. economy asymmetric in energy price increases and decreases?</b></a><p style="font-size:17px;margin-top:4px">Shows how a way of counting can mislead. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which kind of uncertainty does more harm?</p><a href="../TA-1030/"><b>The origins and effects of macroeconomic uncertainty</b></a><p style="font-size:17px;margin-top:4px">Separates demand and supply in another way. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
