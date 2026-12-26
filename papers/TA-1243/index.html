@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sufficient statistics for frictional wage dispersion and growth | The Analogist</title>
+<meta name="description" content="If good pay came mostly from landing a good job by luck, people who lose their job through no fault of their own would start again at random. They don’t. In the US, luck in the job search explains less than a fifth of pay differences.">
+<meta property="og:title" content="Sufficient statistics for frictional wage dispersion and growth | The Analogist">
+<meta property="og:description" content="If good pay came mostly from landing a good job by luck, people who lose their job through no fault of their own would start again at random. They don’t. In the US, luck in the job search explains less than a fifth of pay differences.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Is good pay a matter of luck in finding the right job?</p><h1>Sufficient statistics for frictional wage dispersion and growth</h1><p>Rune Vejlin; Gregory F. Veramendi. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/07/01/Sufficient-Statistics-for-Frictional-Wage-Dispersion-and-Growth" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1243</p></div></section>
+<section class="line1">In one line: if good pay came mostly from landing a good job by luck, people who lose their job through no fault of their own would start again at random. They don’t. In the US, luck in the job search explains less than a fifth of pay differences.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>What happens when the rain washes the chalk away?</h2>
+<p>Every Saturday, twelve street musicians play in the old town. Each has a spot, marked with chalk. Some spots are better: the bridge, the fountain. Nobody wants the one by the parking garage.</p>
+<p>Mirte plays the clarinet at the fountain. She earns a lot. “It’s the spot,” says Jelle, who drums by the garage.</p>
+<p>“It’s the clarinet,” says Mirte.</p>
+<p>Then it rains all week, and the chalk is gone. On Saturday, everyone draws a new spot from a cap.</p>
+<p>Mirte gets the shoe shop. In the evening, all twelve count their coins and compare them with last week’s. Those who had a lot before mostly have a lot again. Mirte has a bit less. Jelle, now at the bridge, has a bit more, but nowhere near as much as Mirte.</p>
+<p>“Fine,” he says. “It’s the clarinet.”</p>
+<p>Mirte keeps looking at the list. “Seven of us have less than before.”</p>
+<p>“That’s bad?”</p>
+<p>“No, but it tells you something. If everyone had fought their way up to the best spots over the years, nearly all of us would have less today. If nobody had moved up at all, it’d be six.”</p>
+<p>“So a few moved up,” says Jelle. “I didn’t.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The musicians</td><td>Workers</td></tr>
+<tr><td>The spots</td><td>Employers that pay better or worse</td></tr>
+<tr><td>The rain</td><td>A plant closing or a layoff</td></tr>
+<tr><td>Drawing from the cap</td><td>Finding the next job</td></tr>
+<tr><td>Those with a lot have a lot again</td><td>Pay before and after moves together</td></tr>
+<tr><td>Seven of twelve have less</td><td>The share who earn less in the new job</td></tr>
+<tr><td>Fighting for better spots</td><td>Climbing up by changing jobs</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The musicians draw a new spot the same day. Displaced workers search for weeks or months, and some don’t find work. The study looks at those who found a full-time job within a year.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People with the same skills can earn different pay because one of them found a better employer. Economists call this the effect of search frictions. But how large is it? Usually one needs a big model to say.</p>
+<h3>What they did</h3><p>Vejlin and Veramendi need just two numbers. They look at US workers who lost a job because of a closed plant or a layoff and then found a new one. The first number: how closely does pay after the loss follow pay before? The second: how many earn less than before?</p>
+<h3>What they found</h3><p>Pay before and after is closely linked. So luck in the search explains at most 15 to 20% of pay differences. That share fell from about 25% in the 1980s to about 14% in 2006 to 2014. About 59% earn less than before. This is close to the half one would expect if nobody had climbed to a better job.</p>
+<h3>Why it matters</h3><p>So most pay growth over a working life comes from learning. Climbing to better-paying employers brings only about 15% of it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are two US surveys: one on displaced workers (1984 to 2016) and one that follows households (panels from 1996 to 2008). Workers are 25 to 54 years old.</p>
+<p>Losing a job this way resets the search. The new employer is a fresh draw, and the worker is the same. So whatever pay before and after have in common belongs to the worker.</p>
+<p>The second number rests on counting. If someone had one offer before, the new one is worse with a chance of 1/2. With two offers before, it’s 2/3.</p>
+<p>The authors correct for errors in reported pay.</p>
+<p>Then they build two full models of job search to check the results and to split up pay growth over 25 years.</p>
+<p>The key assumption: such a job loss hits people whatever their pay. The next pay then depends on the worker, but not on luck in the last job. In support, the pay of these workers looks like that of all workers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance of earning less = offers so far ÷ (offers so far + 1)</p>
+<p style="max-width:66ch;margin-bottom:24px">Pr( w<sub>after</sub> &lt; w<sub>before</sub> | n ) = n / (n + 1)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w<sub>before</sub></td><td>Pay in the lost job</td><td>Mirte’s coins last week</td></tr>
+<tr><td>w<sub>after</sub></td><td>Pay in the next job</td><td>Her coins today</td></tr>
+<tr><td>n</td><td>Offers so far in this stretch of work, counting the first</td><td>Spots a musician could choose between</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is how far the share lies above one half. With one offer it’s 1/2. With nine offers to pick from, it would be 9/10. The US figure of about 0.60 means that many people never got a better offer before they lost the job.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much is luck in the job search?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of each total that comes from search, in the model with a job ladder.</p>
+<div class="dbar"><span style="flex:0 0 9em">Pay differences between people</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>16%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Pay growth over 25 years</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>16%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: luck in the job search explains less than 20% of US pay differences, and about 15% of pay growth over 25 years.</li>
+<li>Pay before and after a job loss has a correlation of 0.76 in one survey and 0.72 in the other. Corrected for errors, it’s 0.86 and 0.81.</li>
+<li>After correction, about 60% of displaced workers earn less than before.</li>
+<li>At least about 40% of workers get no better offer before their stretch of work ends.</li>
+<li>For college graduates it’s at least 60%. They hardly gain from job hopping.</li>
+<li>People change jobs far more often than this would suggest. Two things can explain it: some moves aren’t voluntary, and some people take a job for reasons other than pay.</li>
+<li>Climbing by changing jobs matters more at the end of a boom.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The first number is an upper limit for luck, because other things can also change pay.</li>
+<li>The number of better offers can only be given as a range.</li>
+<li>The two models give very different numbers for how often offers come.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only people who found a full-time job within a year are counted. Those who searched longer had earned roughly 13 to 15% less even before.</li>
+<li>A small share for luck doesn’t make pay fair. It only says that the differences go with the person, whatever the reasons.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Search frictions</dt><dd style="margin:0 0 18px">Finding a job takes time and luck.</dd>
+<dt style="font-weight:600">Displaced worker</dt><dd style="margin:0 0 18px">Someone who lost a job through no fault of their own.</dd>
+<dt style="font-weight:600">Wage dispersion</dt><dd style="margin:0 0 18px">How much pay differs between people.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two numbers move together. 1 is perfect.</dd>
+<dt style="font-weight:600">Job ladder</dt><dd style="margin:0 0 18px">Moving step by step to better-paying employers.</dd>
+<dt style="font-weight:600">Human capital</dt><dd style="margin:0 0 18px">Skills and knowledge that raise pay.</dd>
+<dt style="font-weight:600">Compensating differentials</dt><dd style="margin:0 0 18px">Pay differences that make up for good or bad sides of a job.</dd>
+<dt style="font-weight:600">Sufficient statistic</dt><dd style="margin:0 0 18px">One number that holds all one needs to answer a question.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">Wrongly reported or recorded values.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Vejlin, R., &amp; Veramendi, G. F. (2023). Sufficient statistics for frictional wage dispersion and growth. Quantitative Economics, 14(3), 935–979. https://doi.org/10.3982/qe1485</div>
+<div class="cite" data-cite="bib">@article{vejlin2023sufficient,
+  author  = {Vejlin, Rune and Veramendi, Gregory F.},
+  title   = {Sufficient Statistics for Frictional Wage Dispersion and Growth},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {3},
+  pages   = {935--979},
+  doi     = {10.3982/qe1485}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1485" style="overflow-wrap:anywhere">10.3982/qe1485</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much of pay comes from the employer?</p><a href="../TA-0347/"><b>Leave-Out Estimation of Variance Components</b></a><p style="font-size:17px;margin-top:4px">The same question with data on firms and workers. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people with experience find jobs differently?</p><a href="../TA-1189/"><b>Experience and worker flows</b></a><p style="font-size:17px;margin-top:4px">They have learned to spot a bad job. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

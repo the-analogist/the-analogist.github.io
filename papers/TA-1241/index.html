@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification testing for conditional moment restrictions under local identification failure | The Analogist</title>
+<meta name="description" content="The usual check of a model asks a few questions. When the answer hardly changes near the best guess, that check can be fooled in both directions. This paper’s check asks more and more questions, and it catches the wrong models.">
+<meta property="og:title" content="Specification testing for conditional moment restrictions under local identification failure | The Analogist">
+<meta property="og:description" content="The usual check of a model asks a few questions. When the answer hardly changes near the best guess, that check can be fooled in both directions. This paper’s check asks more and more questions, and it catches the wrong models.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How do you catch a wrong model that looks right everywhere you check?</p><h1>Specification testing for conditional moment restrictions under local identification failure</h1><p>Prosper Dovonon; Nikolay Gospodinov. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2024/07/01/Specification-Testing-for-Conditional-Moment-Restrictions-under-Local-Identification-Failure" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1241</p></div></section>
+<section class="line1">In one line: the usual check of a model asks a few questions. When the answer hardly changes near the best guess, that check can be fooled in both directions. This paper’s check asks more and more questions, and it catches the wrong models.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Is there a still spot on the raft?</h2>
+<p>A wooden raft floats on the lake. Linnea wants to put her cup of juice down on it.</p>
+<p>“There must be a spot that doesn’t go up and down,” she says. “Around the middle.”</p>
+<p>Oskar rocks the raft from the left. Linnea watches the cup. Then he rocks it from the right. The cup hardly moves.</p>
+<p>“Found it.” She pushes the cup a finger’s width further. Still nothing. Two fingers. Still nothing. Near the middle it makes almost no difference, so she can’t say exactly where the best spot is.</p>
+<p>“And you’re sure it’s a still spot?” asks Oskar.</p>
+<p>“We tried it twice.”</p>
+<p>“Twice the same kind of rocking.”</p>
+<p>So they try everything. Oskar jumps in from the front, then from the back. They wait for wind. They wait for the ferry.</p>
+<p>The ferry’s wave is long and flat. It lifts the whole raft at once, middle and all. The juice lands on Linnea’s knees.</p>
+<p>“So there’s no such spot,” she says, and licks her hand. “Not with a ferry around.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The still spot</td><td>A mix of assets whose swings stay the same</td></tr>
+<tr><td>Rocking from left and right</td><td>The usual check with a few conditions</td></tr>
+<tr><td>Two fingers further, no difference</td><td>A flat stretch where the misfit hardly changes</td></tr>
+<tr><td>Wind, jumps and ferry</td><td>More and more conditions as the data grow</td></tr>
+<tr><td>The ferry’s wave</td><td>The condition that exposes the wrong model</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On the lake, one spilled cup settles it. In data, there’s chance, so the test must say how much misfit is normal. And Linnea finds no still spot, while the authors’ bond data don’t rule one out.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many economic models say that a certain error should be zero on average, whatever one knew before. To check this, researchers pick a few conditions and measure how far they are from zero. The usual check is called the J test.</p>
+<h3>What they did</h3><p>It has a blind spot. In some models, the misfit has no slope near the right value. It only curves. Then the J test rejects correct models too often, and it may also let wrong ones pass. Dovonon and Gospodinov let the number of conditions grow slowly with the data. They prove that the new test then works, with a slope or without.</p>
+<h3>What they found</h3><p>In computer tests with 2,000 observations, it caught 98% of the wrong models. The J test caught about 6%, hardly more than by pure chance.</p>
+<h3>Why it matters</h3><p>The authors use it on US government bonds. Do the swings of short and long bonds share one common force? The test finds nothing against it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model says that an error is zero on average, given what is known. That gives endless conditions, because one can multiply the error by any function of the known facts.</p>
+<p>The authors use a growing list of such functions, for example cosines. The test adds up all the misfits, subtracts what chance alone would bring, and compares the rest with a bell curve.</p>
+<p>Proofs cover data over time whose memory fades. They needed a new limit rule for this kind of sum.</p>
+<p>The main example is common volatility. If two assets share one source of swings, some mix of them has constant swings. That is just the case with the flat stretch.</p>
+<p>Simulations use 10,000 made-up data sets per case, with 2,000 to 10,000 observations.</p>
+<p>The key assumption: the list of conditions grows, but slowly enough compared with the data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test = (total misfit − number of conditions) ÷ √(2 × number of conditions)</p>
+<p style="max-width:66ch;margin-bottom:24px">Z = ( n · g′ V<sup>−1</sup> g − k ) / √(2k)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n</td><td>Number of observations</td><td>How long they watch the cup</td></tr>
+<tr><td>g</td><td>Average misfit in each condition</td><td>How far the cup moves</td></tr>
+<tr><td>V</td><td>How much the misfits wobble by chance</td><td>Small ripples that are always there</td></tr>
+<tr><td>k</td><td>Number of conditions, growing with n</td><td>Kinds of waves tried</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is k. If the model is right, the total misfit is about k, so the top is near zero. In a wrong model the misfit grows with the data and soon leaves k far behind. The formula is shortened.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a wrong model caught?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Two assets, 2,000 observations, test at the 5% level.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual J test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>5.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a test with a slowly growing list of conditions is valid with or without a slope near the right value. With enough data, it catches every wrong model.</li>
+<li>With 10,000 observations, the new test wrongly rejects a correct model in 5.9% of cases. It should be 5%. The J test does so in 7.7%.</li>
+<li>For the J test, more data make this worse. With 50,000 observations, it wrongly rejects in 11.3% of cases.</li>
+<li>A longer fixed list of conditions can help. In one type of wrong model it caught 83%, but in another only 6%.</li>
+<li>With three assets, the new test needs more data. It caught 42% of the wrong models with 2,000 observations and 96% with 5,000.</li>
+<li>The estimates also settle faster in the flat directions than with a fixed list.</li>
+<li>For five groups of US bonds from 1952 to 2020, the test does not reject a common source of swings (p-value 0.533).</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How many conditions to use is set by a rule of thumb.</li>
+<li>Making the test better by resampling the data is hard here.</li>
+<li>They did not study how well it catches models that are only slightly wrong.</li>
+<li>The exact spread of the estimate is known only for one unknown number.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Not rejecting a model is no proof that it’s true. It only means that these data don’t speak against it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Conditional moment restriction</dt><dd style="margin:0 0 18px">A rule that an error is zero on average, whatever was known before.</dd>
+<dt style="font-weight:600">J test</dt><dd style="margin:0 0 18px">The usual check of whether several conditions fit together.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Being able to pin down one value from the data.</dd>
+<dt style="font-weight:600">First-order identification failure</dt><dd style="margin:0 0 18px">Near the right value, the misfit has no slope.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How much a price swings.</dd>
+<dt style="font-weight:600">Common volatility</dt><dd style="margin:0 0 18px">Several assets share the same source of swings.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely such data, or stranger ones, would be if the model were right.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test catches a wrong model.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dovonon, P., &amp; Gospodinov, N. (2024). Specification testing for conditional moment restrictions under local identification failure. Quantitative Economics, 15(3), 849–891. https://doi.org/10.3982/qe2242</div>
+<div class="cite" data-cite="bib">@article{dovonon2024specification,
+  author  = {Dovonon, Prosper and Gospodinov, Nikolay},
+  title   = {Specification Testing for Conditional Moment Restrictions under Local Identification Failure},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {3},
+  pages   = {849--891},
+  doi     = {10.3982/qe2242}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2242" style="overflow-wrap:anywhere">10.3982/qe2242</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you test for news that people know but the data don’t show?</p><a href="../TA-1127/"><b>Testing for fundamental vector moving average representations</b></a><p style="font-size:17px;margin-top:4px">Another check for something hidden. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the data barely move the thing you study?</p><a href="../TA-1149/"><b>On optimal inference in the linear IV model</b></a><p style="font-size:17px;margin-top:4px">When the starting point of a study is weak. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

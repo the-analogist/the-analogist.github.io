@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification, data combination, and the risk of disclosure | The Analogist</title>
+<meta name="description" content="Two data sets without names can often be joined through rare details. That gives exact answers, but it also shows who is who. If people’s privacy is guaranteed, research can only get a range. This paper shows how the two are linked.">
+<meta property="og:title" content="Identification, data combination, and the risk of disclosure | The Analogist">
+<meta property="og:description" content="Two data sets without names can often be joined through rare details. That gives exact answers, but it also shows who is who. If people’s privacy is guaranteed, research can only get a range. This paper shows how the two are linked.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can research learn from joined data without exposing anyone?</p><h1>Identification, data combination, and the risk of disclosure</h1><p>Tatiana Komarova; Denis Nekipelov; Evgeny Yakovlev. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/03/01/Identification-data-combination-and-the-risk-of-disclosure" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1244</p></div></section>
+<section class="line1">In one line: two data sets without names can often be joined through rare details. That gives exact answers, but it also shows who is who. If people’s privacy is guaranteed, research can only get a range. This paper shows how the two are linked.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who has a tortoise?</h2>
+<p>Do children who sleep longer run faster? Mr. Lindqvist has two lists from his class. One says how long each child sleeps. The other says how fast they ran on sports day. There are no names on either of them, only which pet each child has.</p>
+<p>“That doesn’t help,” he says. “Eleven have a cat.”</p>
+<p>His daughter Tuva looks over his shoulder. “This one has a tortoise.” She points to the other list. “And here’s a tortoise again. That’s the same child. Ten hours of sleep, and really fast.”</p>
+<p>“Right,” says Mr. Lindqvist. Then he stops. “It’s Pelle. Everybody knows Pelle’s tortoise. Now we know how long he sleeps.”</p>
+<p>He takes a pen and changes “tortoise” to “other pet” on both lists. There’s one more child in that group, the one with the stick insects. Now there are two lines on each side.</p>
+<p>“Which one belongs to which?” asks Tuva.</p>
+<p>“That’s the point. You’re right only half the time.”</p>
+<p>“But then I can’t tell exactly how sleep and running go together.”</p>
+<p>“No,” he says. “Only roughly. And Pelle has his peace.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Two lists without names</td><td>Two data sets that belong together</td></tr>
+<tr><td>The pet</td><td>A detail found in both sets</td></tr>
+<tr><td>The tortoise</td><td>A rare value that gives a person away</td></tr>
+<tr><td>Knowing how long Pelle sleeps</td><td>Disclosure: private facts become known</td></tr>
+<tr><td>“Other pet”</td><td>A guarantee that at least two people look alike</td></tr>
+<tr><td>Right only half the time</td><td>A limit on how sure a link can be</td></tr>
+<tr><td>“Only roughly”</td><td>A range in place of one value</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tuva has one tortoise to go on. Researchers have thousands of rare values and can find patterns in them. And Mr. Lindqvist blurs the lists himself. In real life, those who hold the data and those who study them are often different people.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Important facts often sit in separate data sets: health here, income there. Names are removed to protect people. But rare details, such as an unusual age in a small town, still let one join the sets.</p>
+<h3>What they did</h3><p>Komarova, Nekipelov and Yakovlev ask what research can learn from this. They study a rule that links two records when a rare value matches. Then they add a promise by the data holder: a link must be wrong with at least a certain chance.</p>
+<h3>What they found</h3><p>Without such a promise, enough rare values can pin down the exact answer. With it, only a range is left, even with endless data. The stronger the promise, the wider the range. A strong form of privacy and an exact answer can’t both be had this way.</p>
+<h3>Why it matters</h3><p>A survey of Russian households shows what’s at stake. From 2009 on, the data no longer say which neighborhood a family lives in. Without this detail, a study of schooling would blame something on the families that comes from the place.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A record in one set is linked to one in the other if both have a rare value and the two are nearly equal. Common values are ignored, because too many people share them.</p>
+<p>The promise is a number: the smallest chance that a link is wrong. If at least two people always look alike, it’s 1/2. With three it’s 2/3.</p>
+<p>Proofs look at what is left as both sets grow without end. The result is a set of possible answers.</p>
+<p>Small computer tests with 1,000 people, repeated 200 times, show how the range grows with the promise.</p>
+<p>The real data follow over 4,000 Russian households from 1992 to 2014. The authors rebuild the missing neighborhoods as well as they can and compare the results.</p>
+<p>The key assumption: among rare values, whether a link succeeds has nothing to do with the relation one wants to study.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">measured link = (1 − chance of a wrong match) × true link</p>
+<p style="max-width:66ch;margin-bottom:24px">b = (1 − π) · b<sub>0</sub>, with π ≥ γ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b<sub>0</sub></td><td>The true effect</td><td>How much sleep really helps with running</td></tr>
+<tr><td>b</td><td>The effect measured in the joined data</td><td>What Tuva works out</td></tr>
+<tr><td>π</td><td>Actual chance of a wrong match (unknown)</td><td>How often she mixes up two children</td></tr>
+<tr><td>γ</td><td>Promised smallest chance of a wrong match</td><td>At least 1/2 with “other pet”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is γ. Wrong matches water the effect down. If at least half of them are wrong, the true effect is at least twice the measured one. How much more, the data can’t say. The formula holds for a simple straight-line relation.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How likely is a wrong match?</h2>
+<p style="max-width:66ch;margin-bottom:18px">At least this often, if so many people look alike.</p>
+<div class="dbar"><span style="flex:0 0 9em">One person (no protection)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two people</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three people</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>67%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a guaranteed limit on the risk of being found out rules out one exact answer. Only a range is left, and it widens as the guarantee grows.</li>
+<li>Without a guarantee, a small group of people with rare values can be enough for an exact answer. These are the very people who are easiest to recognize.</li>
+<li>In a simple straight-line relation, one can still tell whether the effect is positive or negative.</li>
+<li>Without joining the sets at all, not even that is possible.</li>
+<li>In the Russian data, adding neighborhood facts changed a result on girls’ schooling. In one religious group, girls seemed to finish fewer years of school. With the neighborhood included, that difference was no longer clear.</li>
+<li>With an extra layer of protection in the data, some other results changed too. So privacy rules can affect what policy makers conclude.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Here, researchers get one joined data set and can’t check which matches are right.</li>
+<li>The results are about joining through rare values. Other methods may behave differently.</li>
+<li>The rebuilt neighborhoods are uncertain. The most common result is one correct match per neighborhood.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>We use the survey only to show how a missing detail can mislead. It’s no basis for judging any group of families.</li>
+<li>The paper is from before many newer ways of protecting data became common.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Data combination</dt><dd style="margin:0 0 18px">Joining data sets that hold different facts about the same people.</dd>
+<dt style="font-weight:600">Disclosure</dt><dd style="margin:0 0 18px">When private facts about one person become known.</dd>
+<dt style="font-weight:600">Anonymized</dt><dd style="margin:0 0 18px">With names and addresses removed.</dd>
+<dt style="font-weight:600">k-anonymity</dt><dd style="margin:0 0 18px">At least k people always look alike in the data.</dd>
+<dt style="font-weight:600">Quasi-identifier</dt><dd style="margin:0 0 18px">A detail that isn’t a name but can still give a person away.</dd>
+<dt style="font-weight:600">Point identification</dt><dd style="margin:0 0 18px">The data allow just one value.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data allow a range of values.</dd>
+<dt style="font-weight:600">Data curator</dt><dd style="margin:0 0 18px">The one who holds the data and decides what gets out.</dd>
+<dt style="font-weight:600">Survey panel</dt><dd style="margin:0 0 18px">A survey that asks the same people again and again.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Komarova, T., Nekipelov, D., &amp; Yakovlev, E. (2018). Identification, data combination, and the risk of disclosure. Quantitative Economics, 9(1), 395–440. https://doi.org/10.3982/qe568</div>
+<div class="cite" data-cite="bib">@article{komarova2018identification,
+  author  = {Komarova, Tatiana and Nekipelov, Denis and Yakovlev, Evgeny},
+  title   = {Identification, Data Combination, and the Risk of Disclosure},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {1},
+  pages   = {395--440},
+  doi     = {10.3982/qe568}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe568" style="overflow-wrap:anywhere">10.3982/qe568</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much can you say without giving away something else?</p><a href="../TA-0484/"><b>Private Private Information</b></a><p style="font-size:17px;margin-top:4px">The exact limit for sharing one fact and hiding another. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if people control their own data?</p><a href="../TA-0509/"><b>Voluntary Disclosure and Personalized Pricing</b></a><p style="font-size:17px;margin-top:4px">Personal prices and what buyers choose to show. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
