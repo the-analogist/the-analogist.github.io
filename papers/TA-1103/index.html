@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On uniform asymptotic risk of averaging GMM estimators | The Analogist</title>
+<meta name="description" content="Researchers often have a few clues they trust and many they aren’t sure of. Using all of them gives sharper results, but maybe wrong ones. This paper mixes the two answers. With enough data, the mix is hardly ever worse than the careful answer and often much better.">
+<meta property="og:title" content="On uniform asymptotic risk of averaging GMM estimators | The Analogist">
+<meta property="og:description" content="Researchers often have a few clues they trust and many they aren’t sure of. Using all of them gives sharper results, but maybe wrong ones. This paper mixes the two answers. With enough data, the mix is hardly ever worse than the careful answer and often much better.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, A careful guess or a sharp one that may be wrong?</p><h1>On uniform asymptotic risk of averaging GMM estimators</h1><p>Xu Cheng; Zhipeng Liao; Ruoyao Shi. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/07/01/On-uniform-asymptotic-risk-of-averaging-GMM-estimators" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1103</p></div></section>
+<section class="line1">In one line: researchers often have a few clues they trust and many they aren’t sure of. Using all of them gives sharper results, but maybe wrong ones. This paper mixes the two answers. With enough data, the mix is hardly ever worse than the careful answer and often much better.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The old map</h2>
+<p>How far is it round the lake? The walk has six parts, from bench to bench.</p>
+<p>Tammo has walked all of them and counted his steps. His numbers are honest, but they wobble. Sometimes he takes long steps, and once he had to run from a goose.</p>
+<p>Birte has her grandmother’s map. It’s precise down to the meter. But it’s sixty years old, and nobody knows if the path has been moved.</p>
+<p>“Let’s check,” says Birte. “If your steps fit the map, we take the map. If not, we take your steps.”</p>
+<p>“And if it’s off by just a bit?” asks Tammo. “Then we’ll say it fits, and we’ll be wrong all the way round.”</p>
+<p>They sit down on the third bench and find another way. For the whole walk, they look at how far map and steps are apart. If it’s little, they lean toward the map. The further apart they are, the more they lean toward the steps.</p>
+<p>It’s not a yes or a no. It’s more like a tap.</p>
+<p>On some parts, Tammo alone would have been closer. Over all six together, the mix is better.</p>
+<p>“The goose doesn’t count,” says Tammo.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tammo’s steps</td><td>The careful estimate: uses only clues one trusts, but varies a lot</td></tr>
+<tr><td>The old map</td><td>The bold estimate: uses all clues, precise but maybe wrong</td></tr>
+<tr><td>“Fits or doesn’t fit”</td><td>First testing, then choosing one of the two</td></tr>
+<tr><td>Off by just a bit</td><td>A small error that a test easily misses</td></tr>
+<tr><td>More like a tap</td><td>A weight that depends on the data</td></tr>
+<tr><td>All six parts together</td><td>The total error over several numbers</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo and Birte lean by feel. The paper gives a formula for the weight, which also counts how much each one wobbles. And the promise holds only for the total. For one single part of the walk, the mix can be worse.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To find a cause, economists need outside clues that have nothing to do with hidden reasons. Of some clues they’re sure, of others not. Many first test whether the doubtful ones fit, and then use all or only the safe ones. This goes wrong when the error is small but not zero.</p>
+<h3>What they did</h3><p>Xu Cheng, Zhipeng Liao and Ruoyao Shi propose a weighted average of the careful and the bold answer. The weight comes from the data. It’s large if both agree and goes toward zero if they’re far apart.</p>
+<h3>What they found</h3><p>They prove that in large samples the mix is never worse than the careful answer, whatever the size of the error, and is sometimes clearly better. In computer trials with 500 cases, its squared error is between 0.53 and 0.98 times the careful one’s. The usual testing method can reach 1.62 times.</p>
+<h3>Why it matters</h3><p>So one can use doubtful clues without risking much. But there’s no good way yet to give a margin of error for the mix.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proof looks at all possible sizes of the error at once. Many earlier proofs looked at one size at a time and missed the dangerous middle.</p>
+<p>It needs at least four numbers to be estimated together, in the simple case. This is related to a famous result by Charles Stein from 1956.</p>
+<p>The authors simulate a model with six unknown numbers and up to 1,000 cases, each time 10,000 times.</p>
+<p>They go through 51 sizes of the error and 127 directions.</p>
+<p>A third setup breaks the condition of the proof on purpose, to see what happens then.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">mixed answer = (1 − weight) × careful answer + weight × bold answer</p>
+<p style="max-width:66ch;margin-bottom:24px">θ̂ = (1 − ω) θ̂<sub>1</sub> + ω θ̂<sub>2</sub>, &nbsp; ω = V / (D + V)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̂<sub>1</sub></td><td>Careful answer</td><td>Tammo’s steps</td></tr>
+<tr><td>θ̂<sub>2</sub></td><td>Bold answer</td><td>The map</td></tr>
+<tr><td>V</td><td>How much variation the bold answer saves</td><td>How much Tammo wobbles more than the map</td></tr>
+<tr><td>D</td><td>Squared distance between the two answers</td><td>How far map and steps are apart</td></tr>
+<tr><td>ω</td><td>Weight on the bold answer</td><td>How far the tap is open</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We’ve written the weight in short form. If the two answers are the same, ω is 1. If D is three times V, ω is a quarter. The second example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large can the error get?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Largest squared error with 500 cases, compared with the careful answer (first setup).</p>
+<div class="dbar"><span style="flex:0 0 9em">Careful answer</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:62%"></i><span>1.00</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mix</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>0.98</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Test first, then choose</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.62</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in large samples, the mix is never worse than the careful answer in total error, and in some cases it’s clearly better.</li>
+<li>With 500 cases, the mix has 0.53 times the error in the best case and 0.98 times in the worst. In a second setup, the worst case is 1.01.</li>
+<li>Testing first can bring more, down to 0.34 times. But it can also go badly wrong, with up to 1.62 or 1.69 times.</li>
+<li>This danger doesn’t go away with more data. With 1,000 cases, the worst value is still 1.64.</li>
+<li>If the condition of the proof is broken, the mix can be worse than the careful answer, but only by about 1%. Testing first can be 42% worse.</li>
+<li>An older formula for the weight is also safe, but it brings less.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result holds for large samples. How large they must be isn’t known exactly.</li>
+<li>It’s about the total error of several numbers. For a single one, nothing is promised.</li>
+<li>How to give an honest margin of error for the mix is still open.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>One must have at least a few clues that are surely right. If those are wrong too, nothing helps.</li>
+<li>All comparisons come from artificial data. The paper has no example with real data.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Asymptotic</dt><dd style="margin:0 0 18px">What happens as the number of cases gets very large.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that points in one direction and doesn’t shrink with more data.</dd>
+<dt style="font-weight:600">GMM</dt><dd style="margin:0 0 18px">A method that picks numbers so that certain averages in the data fit.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">An outside clue that moves the cause and touches the result in no other way.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">The average of the squared misses. It counts bias and variation together.</dd>
+<dt style="font-weight:600">Pre-test</dt><dd style="margin:0 0 18px">Testing first and choosing the method afterward.</dd>
+<dt style="font-weight:600">Shrinkage</dt><dd style="margin:0 0 18px">Pulling an estimate toward a second value to make it steadier.</dd>
+<dt style="font-weight:600">Uniform</dt><dd style="margin:0 0 18px">Holds for all cases at once and not for each one separately.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cheng, X., Liao, Z., &amp; Shi, R. (2019). On uniform asymptotic risk of averaging GMM estimators. Quantitative Economics, 10(3), 931–979. https://doi.org/10.3982/qe711</div>
+<div class="cite" data-cite="bib">@article{cheng2019uniform,
+  author  = {Cheng, Xu and Liao, Zhipeng and Shi, Ruoyao},
+  title   = {On Uniform Asymptotic Risk of Averaging {GMM} Estimators},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {3},
+  pages   = {931--979},
+  doi     = {10.3982/qe711}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe711" style="overflow-wrap:anywhere">10.3982/qe711</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do two methods give two answers?</p><a href="../TA-0767/"><b>Empirical Decomposition of the IV–OLS Gap with Heterogeneous and Nonlinear Effects</b></a><p style="font-size:17px;margin-top:4px">Where the gap between them comes from. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much hangs on numbers copied from others?</p><a href="../TA-0791/"><b>Sensitivity to Calibrated Parameters</b></a><p style="font-size:17px;margin-top:4px">A quick check for large models. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
