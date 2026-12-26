@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference in nonparametric/semiparametric moment equality models with shape restrictions | The Analogist</title>
+<meta name="description" content="Theory often tells us something about the shape of a curve. Demand falls when the price rises. Big firms tend to value a forest more than small ones. This paper shows how to test such a rule, and how to use it. Answers that were too vague to be useful can become much sharper.">
+<meta property="og:title" content="Inference in nonparametric/semiparametric moment equality models with shape restrictions | The Analogist">
+<meta property="og:description" content="Theory often tells us something about the shape of a curve. Demand falls when the price rises. Big firms tend to value a forest more than small ones. This paper shows how to test such a rule, and how to use it. Answers that were too vague to be useful can become much sharper.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How much do we gain from knowing that a curve only goes up?</p><h1>Inference in nonparametric/semiparametric moment equality models with shape restrictions</h1><p>Yu Zhu. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/05/01/Inference-in-nonparametricsemiparametric-moment-equality-models-with-shape-restrictions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1225</p></div></section>
+<section class="line1">In one line: theory often tells us something about the shape of a curve. Demand falls when the price rises. Big firms tend to value a forest more than small ones. This paper shows how to test such a rule, and how to use it. Answers that were too vague to be useful can become much sharper.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rain barrel in bad light</h2>
+<p>Merle reads the water level in the rain barrel every evening. It’s dark behind the shed, and the numbers are faded.</p>
+<p>“Monday, between thirty and fifty centimeters,” she reads from her notes. “Tuesday, between twenty and sixty. Wednesday, between thirty-five and fifty-five.”</p>
+<p>“Tuesday is useless, then,” says Folkert.</p>
+<p>“Is it? It rained all week. And nobody has opened the tap.”</p>
+<p>“So the water only went up.”</p>
+<p>“Exactly. Then on Tuesday it was at least as high as on Monday. That’s thirty or more. And not higher than on Wednesday. That’s fifty-five at most.”</p>
+<p>Folkert looks at the note again. “You didn’t look more closely. You just thought about it.”</p>
+<p>On Thursday, Merle brings the lamp. The water stands between ten and twenty.</p>
+<p>“That can’t be,” says Folkert.</p>
+<p>“No,” says Merle. “It can’t, if the water only goes up. So one thing we believed is wrong.” They look at the tap. Below it stands a watering can, still dripping.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Water level over the week</td><td>The unknown curve</td></tr>
+<tr><td>Faded numbers in the dark</td><td>Data that allow several answers</td></tr>
+<tr><td>Rain, and nobody at the tap</td><td>The rule from theory about the shape</td></tr>
+<tr><td>Tuesday from thirty to fifty-five</td><td>A tighter range, thanks to the rule</td></tr>
+<tr><td>Thursday’s reading</td><td>Data that contradict the rule</td></tr>
+<tr><td>The watering can</td><td>Reason to give up the rule</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle compares three evenings in her head. In the paper, the curve has endlessly many points, and all of them hang together. The hard part is to say how large a contradiction may be by mere chance.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists would like to measure curves without guessing their form. But then the data often allow a whole range of answers. A rule about the shape can narrow it, for example that a curve never falls.</p>
+<h3>What they did</h3><p>Yu Zhu builds a test for such rules. It looks for the curve that obeys the rule and fits the data best. If even this one fits badly, the rule is probably wrong. If it holds, one can use it to get smaller ranges.</p>
+<h3>What they found</h3><p>The hard question is what counts as “badly”. That depends on how close the true curve is to the edge of what’s allowed, and nobody knows this. The paper solves it by drawing new samples from the data and pulling all steps toward zero a little. This makes the test careful, but not too careful. It works even if the data can’t pin down one single curve.</p>
+<h3>Why it matters</h3><p>In auctions for timber in US forests, one simple rule makes the range for the value of a forest much narrower.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The rule can be almost anything that leaves no gaps: if two curves obey it, so does every mix of the two.</p>
+<p>The theory shows that a correct rule is rejected too often only with small samples.</p>
+<p>In trials with invented data, 1,000 observations each, the test keeps to its limit of 10% in nearly all cases.</p>
+<p>The key assumption: the data say at least something clear about the curve. With very weak clues, the test isn’t valid.</p>
+<p>The timber data are 218 auctions of the US Forest Service, each with one large and one small bidder.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test value = smallest misfit among all curves that obey the rule</p>
+<p style="max-width:66ch;margin-bottom:24px">T<sub>n</sub>(R) = min { n · Q<sub>n</sub>(θ) : θ obeys rule R }</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>T<sub>n</sub>(R)</td><td>Test value for the rule</td><td>How badly the best rising line misses the notes</td></tr>
+<tr><td>θ</td><td>A possible curve</td><td>A possible level for each evening</td></tr>
+<tr><td>R</td><td>The rule</td><td>Water only goes up</td></tr>
+<tr><td>Q<sub>n</sub></td><td>Misfit between curve and data</td><td>Distance from the readings</td></tr>
+<tr><td>n</td><td>Number of observations</td><td>Number of evenings</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that decides is <i>T</i>. On the first three evenings it’s zero, since a rising line fits all three readings. With Thursday, no rising line fits, and <i>T</i> gets large. How large is too large is found by drawing new samples from the data many times.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a false rule caught?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Invented data, one wavy curve, 1,000 observations. In percent of the trials.</p>
+<div class="dbar"><span style="flex:0 0 9em">Most careful version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:64%"></i><span>64</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Simple version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81%"></i><span>81</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both combined</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>91</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the test keeps its promise about false alarms, even if the data allow several curves.</li>
+<li>Combining two ways of finding the limit is clearly better than either alone. Adding 29 more hardly helps.</li>
+<li>If a rule about bidders is used, the range for the value of timber gets much narrower.</li>
+<li>Only with this rule can one see that a common shortcut is wrong. It treats all bidders as alike and independent.</li>
+<li>If several curves are possible, the search is only about half as large as in an earlier method.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test doesn’t work if the data hold only very weak clues.</li>
+<li>The author couldn’t find a rule that sets the tuning number from the data. A fixed formula works well in the trials.</li>
+<li>Neither the new test nor the earlier one is always better at catching false rules.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In a few trials with another tuning number, false alarms rise to about 14%.</li>
+<li>The timber example leaves out everything known about each forest, such as its size. It shows how the method works and isn’t a study of the market.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shape restriction</dt><dd style="margin:0 0 18px">A rule about the form of a curve.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without guessing a formula first.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">When data allow a range of answers.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">A range that contains the truth with a set probability.</dd>
+<dt style="font-weight:600">Null hypothesis</dt><dd style="margin:0 0 18px">The claim that a test tries to refute.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data to see the role of chance.</dd>
+<dt style="font-weight:600">Critical value</dt><dd style="margin:0 0 18px">The limit above which a claim is rejected.</dd>
+<dt style="font-weight:600">Convex set</dt><dd style="margin:0 0 18px">A set that contains every mix of any two of its members.</dd>
+<dt style="font-weight:600">Ascending auction</dt><dd style="margin:0 0 18px">An auction in which bids go up until one bidder is left.</dd>
+<dt style="font-weight:600">Stochastic dominance</dt><dd style="margin:0 0 18px">When one group tends to have higher values at every level.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Zhu, Y. (2020). Inference in nonparametric/semiparametric moment equality models with shape restrictions. Quantitative Economics, 11(2), 609–636. https://doi.org/10.3982/qe1023</div>
+<div class="cite" data-cite="bib">@article{zhu2020inference,
+  author  = {Zhu, Yu},
+  title   = {Inference in Nonparametric/Semiparametric Moment Equality Models with Shape Restrictions},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {2},
+  pages   = {609--636},
+  doi     = {10.3982/qe1023}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1023" style="overflow-wrap:anywhere">10.3982/qe1023</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do timber auctions hide?</p><a href="../TA-1128/"><b>Ascending auctions with bidder asymmetries</b></a><p style="font-size:17px;margin-top:4px">The winner never says how high they would have gone. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some answers are missing?</p><a href="../TA-1067/"><b>Partial identification of spread parameters</b></a><p style="font-size:17px;margin-top:4px">Another case where a range is the honest answer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

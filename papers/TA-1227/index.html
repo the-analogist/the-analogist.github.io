@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinatorial approach to inference in partially identified incomplete structural models | The Analogist</title>
+<meta name="description" content="Many theories say what may happen but not what will. To test them, one would have to check a huge number of conditions. This paper turns the task into a simple picture: can everything flow from the causes to the outcomes without a jam? Computers answer that quickly.">
+<meta property="og:title" content="Combinatorial approach to inference in partially identified incomplete structural models | The Analogist">
+<meta property="og:description" content="Many theories say what may happen but not what will. To test them, one would have to check a huge number of conditions. This paper turns the task into a simple picture: can everything flow from the causes to the outcomes without a jam? Computers answer that quickly.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How can one test a theory that leaves some things open?</p><h1>Combinatorial approach to inference in partially identified incomplete structural models</h1><p>Marc Henry; Romuald Méango; Maurice Queyranne. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/07/01/Combinatorial-approach-to-inference-in-partially-identified-incomplete-structural-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1227</p></div></section>
+<section class="line1">In one line: many theories say what may happen but not what will. To test them, one would have to check a huge number of conditions. This paper turns the task into a simple picture: can everything flow from the causes to the outcomes without a jam? Computers answer that quickly.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Maize kernels on the counter</h2>
+<p>Hauke sells three kinds of ice cream. In the evening, he claims to know his customers.</p>
+<p>“Thirty of today’s fifty take lemon or mint. They don’t care which. The other twenty take lemon or strawberry.”</p>
+<p>“And what did you sell?” asks Gesine.</p>
+<p>“Ten lemon, twenty-two mint, eighteen strawberry.”</p>
+<p>“Does that fit?”</p>
+<p>Hauke starts to count. Mint alone, strawberry alone, mint and lemon together. “With ten kinds I’d be at it all night,” he groans.</p>
+<p>Gesine fetches a bag of maize. She puts thirty kernels on the left and twenty below, one for each customer. On the right, she sets out three cups. “Now push them over. But only where they’re willing to go.”</p>
+<p>Twenty-two go to mint, and eight to lemon. From the lower pile, eighteen go to strawberry, and two to lemon. No kernel is left over.</p>
+<p>“So I’m right.”</p>
+<p>“So you may be right,” says Gesine. “If you’d sold twenty-five strawberry, five would be stuck.”</p>
+<p>“But who chose what, and why?”</p>
+<p>“The maize doesn’t know. And you didn’t need to know it either.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Hauke’s claim about tastes</td><td>The theory, with one set of numbers</td></tr>
+<tr><td>“They don’t care which”</td><td>More than one outcome is possible</td></tr>
+<tr><td>What was sold</td><td>The data</td></tr>
+<tr><td>Counting every combination</td><td>Checking a huge number of conditions</td></tr>
+<tr><td>Pushing kernels into cups</td><td>Flow through a network</td></tr>
+<tr><td>Five kernels stuck</td><td>The theory doesn’t fit the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hauke sees all his customers. Researchers see only a sample, so a small jam may be chance. The second half of the paper is about how much of a jam to allow.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When people react to each other, a situation can end in several ways. The theory then doesn’t say which one happens. Many studies add a guess to fill the gap. That’s risky.</p>
+<h3>What they did</h3><p>Three researchers do without the guess. They ask for every possible set of numbers in the theory: is there any way at all to get from it to the data? They use a famous result about networks. The most that can flow through equals the narrowest place. So one needn’t check each condition alone. In a small game with seven outcomes, there would be 127.</p>
+<h3>What they found</h3><p>To allow for chance, they draw new samples from the data once, before the search begins. After that, each set of numbers takes only a quick check. In trials, the ranges found hold the truth at least as often as promised in most cases.</p>
+<h3>Why it matters</h3><p>As an example, they look at 1,212 American families and ask who cares for an old parent.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The outcome must be one of a limited number, such as four forms of care.</p>
+<p>The computing time for the samples grows only in line with their number.</p>
+<p>The trials use 5,000 samples each, with 100, 500 or 1,000 observations.</p>
+<p>The key assumption: people end up in an outcome in which no one would want to change their own choice. Which one of these it is stays open.</p>
+<p>The data on families come from a US survey of 1984. All parents have two children.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">probability of an outcome from group A ≤ probability that the theory allows an outcome from A</p>
+<p style="max-width:66ch;margin-bottom:24px">P(Y in A) ≤ Q(theory allows A),   for every group A</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>Outcome</td><td>Kind of ice cream</td></tr>
+<tr><td>A</td><td>A group of outcomes</td><td>For example strawberry alone</td></tr>
+<tr><td>P</td><td>Share in the data</td><td>What was sold</td></tr>
+<tr><td>Q</td><td>Share for which the theory allows it</td><td>Customers who would take it</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The word to look at is <i>every</i>. For strawberry alone: 18 of 50 were sold, and 20 of 50 would take it. That fits. With three kinds there are 7 such groups, with ten kinds 1,023. The flow picture checks them all at once. The numbers with ice cream are ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many conditions must hold?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of groups that would have to be checked one by one.</p>
+<div class="dbar"><span style="flex:0 0 9em">3 outcomes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">7 outcomes (game in the paper)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>127</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 outcomes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1,023</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a theory with several possible outcomes can be tested in full, without a guess about which one happens.</li>
+<li>With five unknown numbers, a normal laptop needs a few hours.</li>
+<li>In trials, the ranges cover the truth too rarely in only 12 of 72 cases. Most of these have just 100 observations.</li>
+<li>Parents prefer their own home to a nursing home, other things being equal.</li>
+<li>Several health problems make a nursing home more likely. A spouse at home makes it less likely.</li>
+<li>Children who live more than 30 minutes away are less likely to be the ones who care.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method is careful: its ranges are often larger than they need to be.</li>
+<li>With many unknown numbers, the search still takes very long. For 12 of them, the authors used a large computer.</li>
+<li>For data with values on a fine scale, part of the theory is missing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data on families are from 1984. Care has changed a great deal since then.</li>
+<li>The results on families are ranges, not single values. For some effects, only the direction is known.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Incomplete model</dt><dd style="margin:0 0 18px">A theory that allows several outcomes without choosing one.</dd>
+<dt style="font-weight:600">Multiple equilibria</dt><dd style="margin:0 0 18px">Several stable ways in which a situation can end.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody gains by changing their own choice alone.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">When data allow a range of answers.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All numbers that fit with the data.</dd>
+<dt style="font-weight:600">Confidence region</dt><dd style="margin:0 0 18px">A range that holds the truth with a set probability.</dd>
+<dt style="font-weight:600">Max-flow min-cut</dt><dd style="margin:0 0 18px">The rule that the largest flow equals the narrowest place.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data.</dd>
+<dt style="font-weight:600">Combinatorial</dt><dd style="margin:0 0 18px">About the number of possible combinations.</dd>
+<dt style="font-weight:600">Primary caregiver</dt><dd style="margin:0 0 18px">The person who helps most.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Henry, M., Méango, R., &amp; Queyranne, M. (2015). Combinatorial approach to inference in partially identified incomplete structural models. Quantitative Economics, 6(2), 499–529. https://doi.org/10.3982/qe377</div>
+<div class="cite" data-cite="bib">@article{henry2015combinatorial,
+  author  = {Henry, Marc and M{\'e}ango, Romuald and Queyranne, Maurice},
+  title   = {Combinatorial Approach to Inference in Partially Identified Incomplete Structural Models},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {2},
+  pages   = {499--529},
+  doi     = {10.3982/qe377}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe377" style="overflow-wrap:anywhere">10.3982/qe377</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does one find every way a game can end?</p><a href="../TA-1147/"><b>Finding all pure-strategy equilibria in games with continuous strategies</b></a><p style="font-size:17px;margin-top:4px">The step before this one. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who lives near an aging parent?</p><a href="../TA-1136/"><b>Do siblings free-ride in “being there” for parents?</b></a><p style="font-size:17px;margin-top:4px">The family question, studied in depth. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
