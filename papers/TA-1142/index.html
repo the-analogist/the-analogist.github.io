@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounds in auctions with unobserved heterogeneity | The Analogist</title>
+<meta name="description" content="Bidders know things that a researcher can’t see in the data. Ignoring this gives wrong answers. But this paper shows which way they’re wrong: for average profits and for the damage done by a lottery, the simple calculation always gives an upper limit.">
+<meta property="og:title" content="Bounds in auctions with unobserved heterogeneity | The Analogist">
+<meta property="og:description" content="Bidders know things that a researcher can’t see in the data. Ignoring this gives wrong answers. But this paper shows which way they’re wrong: for average profits and for the damage done by a lottery, the simple calculation always gives an upper limit.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What can the winning bid tell us?</p><h1>Bounds in auctions with unobserved heterogeneity</h1><p>Timothy B. Armstrong. <i>Quantitative Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2013/11/01/Bounds-in-auctions-with-unobserved-heterogeneity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1142</p></div></section>
+<section class="line1">In one line: bidders know things that a researcher can’t see in the data. Ignoring this gives wrong answers. But this paper shows which way they’re wrong: for average profits and for the damage done by a lottery, the simple calculation always gives an upper limit.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The mural book</h2>
+<p>The town has a mural painted on a wall every month. Three painters each hand in a price in a sealed envelope, and the lowest gets the job. Only the winning price goes into the book.</p>
+<p>Levke has inherited the book. The prices jump up and down. Low, high, very high, low.</p>
+<p>“These painters must be very different,” she says. “Some work cheaply, some are terribly expensive. So it’s good that we have the envelopes. If we drew lots, it would cost us a fortune.”</p>
+<p>Reimar, who has painted twenty of the walls, laughs. “Have you ever seen the wall behind the fire station? It crumbles. We all asked for a lot. The one at the school is as smooth as paper. We were all cheap.”</p>
+<p>“That isn’t in the book.”</p>
+<p>“No. But we knew.”</p>
+<p>So part of the jumping comes from the walls and not from the painters. How large a part? The book doesn’t say. Levke wants to throw her sums away.</p>
+<p>“Don’t,” says Reimar. “You thought we differ more than we do. So your loss from drawing lots is too high, never too low. Write ‘at most’ in front of it.”</p>
+<p>Levke picks up her pencil and adds two words.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Painters with sealed envelopes</td><td>Firms in an auction with sealed bids</td></tr>
+<tr><td>The lowest price wins</td><td>A contract for road works</td></tr>
+<tr><td>The book with winning prices only</td><td>Data on the winning bid alone</td></tr>
+<tr><td>The crumbling wall</td><td>What bidders see and the researcher doesn’t</td></tr>
+<tr><td>Levke’s first sum</td><td>The usual estimate that ignores this</td></tr>
+<tr><td>Drawing lots</td><td>Giving the contract to a random bidder</td></tr>
+<tr><td>“At most”</td><td>An upper bound</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story, Reimar simply says which way the error goes. The paper has to prove it. It also needs the painters to be alike before they look at the wall. If one of them always works more cheaply, the proof no longer holds.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers use bids to work out what a contract costs each firm. Usually they assume that they see everything that makes auctions differ. Often they don’t.</p>
+<h3>What they did</h3><p>Timothy B. Armstrong studies auctions with sealed bids in which only the winning bid may be known. The paper asks which results still hold when bidders know something hidden. It uses 215 auctions for road works in Michigan with three bidders each.</p>
+<h3>What they found</h3><p>For certain averages, the simple estimate is an upper limit. This covers bidders’ profits and the loss if a contract went to a random firm. In Michigan this loss is at most about 42% of the engineers’ estimate. A method that needs all bids and more assumptions gives about 13%.</p>
+<h3>Why it matters</h3><p>Even poor data can support an honest statement. But the limit may be far from the truth. More bids make it tighter.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model: bidders are alike beforehand, and their costs are drawn independently once the hidden facts are known.</p>
+<p>The hidden facts can take any form. That’s new compared with older methods.</p>
+<p>The proof shows that hidden differences between auctions make bidding look less competitive than it was.</p>
+<p>With only winning bids, no tighter limit is possible, because the data also fit a world without hidden facts.</p>
+<p>The paper also studies how precise the estimate is. With more than four bidders, it can improve slowly, since very weak bids are rarely seen.</p>
+<p>In the Michigan data all bids are known. So the limit can be compared with a method that uses all of them.</p>
+<p>The key assumption is that bidders are alike. The author notes that distance to the building site may break it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">loss from drawing lots = (winning bid + (number of bidders − 2) × average bid) / (number of bidders − 1) − lowest possible bid</p>
+<p style="max-width:66ch;margin-bottom:24px">E(C<sub>i</sub> − C<sub>(1)</sub>) = [E(B<sub>(1)</sub>) + (n − 2) · E(B<sub>i</sub>)] / (n − 1) − E(b(U))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>C<sub>i</sub></td><td>Cost of any one firm</td><td>What the wall costs one painter</td></tr>
+<tr><td>C<sub>(1)</sub></td><td>Cost of the cheapest firm</td><td>What it costs the cheapest one</td></tr>
+<tr><td>B<sub>(1)</sub></td><td>The winning bid</td><td>The price in the book</td></tr>
+<tr><td>B<sub>i</sub></td><td>An average bid</td><td>Any envelope</td></tr>
+<tr><td>n</td><td>Number of bidders</td><td>Three painters</td></tr>
+<tr><td>b(U)</td><td>Lowest possible bid given the hidden facts U</td><td>Lowest sensible price for this wall</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is the last one. Without U, we have to use the lowest bid over all auctions. It’s lower, so the loss comes out too large.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>More bids, tighter limit</h2>
+<p style="max-width:66ch;margin-bottom:18px">Estimated loss if a random firm got the contract, as a share of the engineers’ cost estimate. The first three are upper limits.</p>
+<div class="dbar"><span style="flex:0 0 9em">Only the winning bid</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>41.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The two lowest bids</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:54%"></i><span>22.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All three bids</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>17.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All bids, more assumptions</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:31%"></i><span>12.9%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: ignoring hidden differences makes average profits and the loss from a lottery look too large, never too small.</li>
+<li>With only the winning bid, the loss in Michigan is at most 41.7% of the engineers’ estimate. With sampling error included, it’s 43.1%.</li>
+<li>A firm’s expected profit from taking part is at most 16.1% of the estimate. The method with all bids gives 4.0%.</li>
+<li>About 60% of the differences in bids (in logs) come from things that differ between auctions.</li>
+<li>The same limit helps with the cost of preparing a bid, since firms only take part if it pays.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>All bidders have to be alike before they learn their costs. With one bid per auction, this can’t be tested.</li>
+<li>The limits hold for averages. They don’t describe the full spread of costs, and they can’t give the best minimum price.</li>
+<li>If a lottery drew in weaker firms, the loss could be larger than estimated.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A limit of 42% beside an estimate of 13% is wide. For many decisions, that isn’t enough.</li>
+<li>The auctions are mostly maintenance jobs from 2001 to 2004. Larger projects may differ.</li>
+<li>A lottery is mainly a yardstick here. Nobody in Michigan proposed one in this study.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">First-price auction</dt><dd style="margin:0 0 18px">Everyone bids once in secret. The best bid wins and is paid.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences that bidders see and the researcher doesn’t.</dd>
+<dt style="font-weight:600">Bound</dt><dd style="margin:0 0 18px">A limit that the true value can’t cross.</dd>
+<dt style="font-weight:600">Sharp bound</dt><dd style="margin:0 0 18px">The tightest limit the data allow.</dd>
+<dt style="font-weight:600">Private values</dt><dd style="margin:0 0 18px">Each bidder’s cost depends only on that bidder.</dd>
+<dt style="font-weight:600">Markup</dt><dd style="margin:0 0 18px">The gap between a bid and the bidder’s true cost.</dd>
+<dt style="font-weight:600">Procurement</dt><dd style="margin:0 0 18px">Buying by the state, for example road works.</dd>
+<dt style="font-weight:600">Efficiency loss</dt><dd style="margin:0 0 18px">Extra cost because the job doesn’t go to the cheapest firm.</dd>
+<dt style="font-weight:600">Order statistic</dt><dd style="margin:0 0 18px">A value picked by its rank, such as the lowest of three.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Armstrong, T. B. (2013). Bounds in auctions with unobserved heterogeneity. Quantitative Economics, 4(3), 377–415. https://doi.org/10.3982/qe167</div>
+<div class="cite" data-cite="bib">@article{armstrong2013bounds,
+  author  = {Armstrong, Timothy B.},
+  title   = {Bounds in Auctions with Unobserved Heterogeneity},
+  journal = {Quantitative Economics},
+  year    = {2013},
+  volume  = {4},
+  number  = {3},
+  pages   = {377--415},
+  doi     = {10.3982/qe167}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe167" style="overflow-wrap:anywhere">10.3982/qe167</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if bidders differ and prices rise step by step?</p><a href="../TA-1128/"><b>Ascending auctions with bidder asymmetries</b></a><p style="font-size:17px;margin-top:4px">Limits for auctions of timber. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are three or four auctions enough?</p><a href="../TA-0788/"><b>Inference in Auctions with Many Bidders Using Transaction Prices</b></a><p style="font-size:17px;margin-top:4px">If many people bid, final prices alone can do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
