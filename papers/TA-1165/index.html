@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian estimation of a dynamic stochastic general equilibrium model with asset prices | The Analogist</title>
+<meta name="description" content="Big models of the economy usually get the ups and downs right and the reward for owning shares wrong. This paper tells the model that it must get this reward right, and then looks at what breaks. In one model, hardly anything. In another, a lot.">
+<meta property="og:title" content="Bayesian estimation of a dynamic stochastic general equilibrium model with asset prices | The Analogist">
+<meta property="og:description" content="Big models of the economy usually get the ups and downs right and the reward for owning shares wrong. This paper tells the model that it must get this reward right, and then looks at what breaks. In one model, hardly anything. In another, a lot.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Can one model explain both the economy and the stock market?</p><h1>Bayesian estimation of a dynamic stochastic general equilibrium model with asset prices</h1><p>Martin Kliem; Harald Uhlig. <i>Quantitative Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2016/03/01/Bayesian-estimation-of-a-dynamic-stochastic-general-equilibrium-model-with-asset-prices" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1165</p></div></section>
+<section class="line1">In one line: big models of the economy usually get the ups and downs right and the reward for owning shares wrong. This paper tells the model that it must get this reward right, and then looks at what breaks. In one model, hardly anything. In another, a lot.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The juggler’s jacket</h2>
+<p>Merle sews a jacket for Onno, who juggles in the park. She takes 30 measurements. Shoulders, chest, collar, everything’s right.</p>
+<p>Onno puts it on and looks in the mirror. “Beautiful.” Then he tries to throw a ball. His arms go up just to his ribs.</p>
+<p>“That’s one point out of 31,” says Merle. “With all the others it fits perfectly.”</p>
+<p>“Yes, but it’s the one I need.”</p>
+<p>Merle sees that. If she simply counts all the points, the arms never win. So she makes a rule: the arms must go all the way up. Everything else should fit as well as it can under that rule.</p>
+<p>She undoes the seams and sews a wedge under each arm. The sleeves are a little wider now. Otherwise you can hardly see a difference. Onno throws five balls into the air.</p>
+<p>“And now the red one,” he says. It’s an old uniform jacket made of stiff cloth, with a high collar.</p>
+<p>Merle tries the same rule. No matter where she lets out a seam, something pulls. In the end the arms go up halfway. But the collar pokes his chin, and the back is all wrinkles.</p>
+<p>“I can’t get more out of it,” she says. “It isn’t the measurements. This jacket was made for standing still.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The 30 measurements</td><td>Many years of data on output, spending and work</td></tr>
+<tr><td>Lifting the arms</td><td>The reward for the risk of owning shares</td></tr>
+<tr><td>“The arms must go up”</td><td>A condition built in before the estimation</td></tr>
+<tr><td>The first jacket</td><td>A model with strong habits</td></tr>
+<tr><td>The red uniform</td><td>A well-known model used by central banks</td></tr>
+<tr><td>Halfway up</td><td>Only half of the observed reward is demanded</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A jacket is either comfortable or not. The model’s rule is softer: values close to the target count as very likely, others as unlikely. And there’s a number that shows how much the data dislike the result.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Shares earn more than safe savings. Models of the whole economy mostly fail to explain that. One reason: thousands of data points describe the ups and downs, but only a single number describes this reward. So it gets lost in the estimation.</p>
+<h3>What they did</h3><p>Martin Kliem and Harald Uhlig change the starting beliefs of the estimation, so that the reward comes out right. Everything else is still decided by the data. They use US data and two models.</p>
+<h3>What they found</h3><p>In the first model it works. The reward per unit of risk rises from 0.02 to 0.205, just as in the data. The rest fits almost as well as before, but people in the model have to dislike sudden changes in spending extremely strongly.</p>
+<h3>Why it matters</h3><p>In the second model, even half the reward costs a lot: among other things, the link between output and prices gets worse. The method is no cure-all. It finds the best version of a model and shows when there’s none.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A model like this has dozens of numbers that must be set. The authors start with beliefs about each of them, and the data then shift these beliefs.</p>
+<p>First they estimate the model as usual and see which reward for risk comes out.</p>
+<p>Then they reweight the starting beliefs, so that the reward ends up near the target.</p>
+<p>Settings that give the same reward keep their relative weight. Only the reward itself is pushed.</p>
+<p>The first model has habits in spending and free time. The data run from 1963 to 2008, by quarter.</p>
+<p>The second is the model by Smets and Wouters, long used in similar form at central banks.</p>
+<p>Finally, a comparison shows how plausible the pushed version is from the data’s point of view.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">reward per unit of risk = extra return on shares ÷ how much this return swings</p>
+<p style="max-width:66ch;margin-bottom:24px">ω = (R − R_f) / σ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ω</td><td>Reward per unit of risk, called the Sharpe ratio</td><td>How far the arms go up</td></tr>
+<tr><td>R − R_f</td><td>Extra return over safe savings</td><td>No match in the story</td></tr>
+<tr><td>σ</td><td>How much the return on shares swings</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is ω. In the US data it’s 0.205 per quarter. The authors calculate it from the model with a formula that holds approximately; this is the simple version.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much reward for risk does the first model give?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Sharpe ratio per quarter.</p>
+<div class="dbar"><span style="flex:0 0 9em">US data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.205</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Model with the condition</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.205</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Model as usual</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>0.020</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the condition, the first model matches both the reward for risk and the ups and downs of the economy.</li>
+<li>From the data’s point of view, the usual version is 6.6 times as plausible as the pushed one. The authors call this gap small.</li>
+<li>The price is an extreme dislike of short-term changes in spending. The number for it rises from 39 to 719.</li>
+<li>Investment then swings more in the long run, because people use it to keep their spending smooth.</li>
+<li>In the second model, the pushed version is practically impossible from the data’s point of view, although it had to reach only half the reward.</li>
+<li>When the second model also had to explain why long-term bonds pay more, it failed: less than 1 instead of 47 hundredths of a percentage point.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can’t save a model that lacks something basic.</li>
+<li>To avoid calculation problems, the target for the second model was lowered and set very tightly.</li>
+<li>Shares are assumed to have the same reward per unit of risk as all capital in the country.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data end before the worst of the 2008 crisis, when shares fell sharply.</li>
+<li>Few people behave as if they disliked change that much. The model fits, but that doesn’t make it a good picture of people.</li>
+<li>The condition rests on one estimate from the past. The true reward could be higher or lower.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy with planning people and chance events.</dd>
+<dt style="font-weight:600">Sharpe ratio</dt><dd style="margin:0 0 18px">Extra return divided by risk.</dd>
+<dt style="font-weight:600">Risk premium</dt><dd style="margin:0 0 18px">What investors earn on top for bearing risk.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one believes before seeing the data.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What one believes after seeing the data.</dd>
+<dt style="font-weight:600">Habit formation</dt><dd style="margin:0 0 18px">People compare their spending with what they or others are used to.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How strongly someone dislikes uncertainty.</dd>
+<dt style="font-weight:600">Business cycle</dt><dd style="margin:0 0 18px">The ups and downs of the economy.</dd>
+<dt style="font-weight:600">Term premium</dt><dd style="margin:0 0 18px">The extra return for lending long rather than short.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kliem, M., &amp; Uhlig, H. (2016). Bayesian estimation of a dynamic stochastic general equilibrium model with asset prices. Quantitative Economics, 7(1), 257–287. https://doi.org/10.3982/qe396</div>
+<div class="cite" data-cite="bib">@article{kliem2016bayesian,
+  author  = {Kliem, Martin and Uhlig, Harald},
+  title   = {{Bayesian} Estimation of a Dynamic Stochastic General Equilibrium Model with Asset Prices},
+  journal = {Quantitative Economics},
+  year    = {2016},
+  volume  = {7},
+  number  = {1},
+  pages   = {257--287},
+  doi     = {10.3982/qe396}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe396" style="overflow-wrap:anywhere">10.3982/qe396</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can shares’ high returns be explained without extreme fear?</p><a href="../TA-1148/"><b>Recursive utility using the stochastic maximum principle</b></a><p style="font-size:17px;margin-top:4px">A different answer to the same puzzle. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the data say little about a model’s numbers?</p><a href="../TA-1072/"><b>Frequentist inference in weakly identified dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">When starting beliefs do most of the work. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
