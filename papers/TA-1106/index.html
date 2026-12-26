@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of time and risk preferences in buy price auctions | The Analogist</title>
+<meta name="description" content="In some auctions one can pay a fixed price at once and skip the bidding. Who does that? People who don’t like risk or don’t like to wait. This paper shows that one can tell the two apart, just by seeing who clicks when prices and rules change.">
+<meta property="og:title" content="Identification of time and risk preferences in buy price auctions | The Analogist">
+<meta property="og:description" content="In some auctions one can pay a fixed price at once and skip the bidding. Who does that? People who don’t like risk or don’t like to wait. This paper shows that one can tell the two apart, just by seeing who clicks when prices and rules change.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What does the “buy now” button tell about buyers?</p><h1>Identification of time and risk preferences in buy price auctions</h1><p>Daniel Ackerberg; Keisuke Hirano; Quazi Shahriar. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/11/01/Identification-of-time-and-risk-preferences-in-buy-price-auctions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1106</p></div></section>
+<section class="line1">In one line: in some auctions one can pay a fixed price at once and skip the bidding. Who does that? People who don’t like risk or don’t like to wait. This paper shows that one can tell the two apart, just by seeing who clicks when prices and rules change.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twelve rocking chairs</h2>
+<p>Gesine has twelve rocking chairs, all alike, from a hotel that closed. Each Saturday she puts one on her stall. Next to it is a sign: “60 now. Or write down a bid, from 20 up. I’ll look at four o’clock.”</p>
+<p>The next Saturday the sign says 70. Then 60 again, but bids start at 30. Then she looks only on Sunday.</p>
+<p>“Can’t you make up your mind?” asks Enno from the stall with the lamps.</p>
+<p>“I’m reading,” says Gesine.</p>
+<p>“Reading what?”</p>
+<p>“People. If you take it now, you pay more than you may have to. So either you’re afraid that someone else gets it, or you can’t wait.”</p>
+<p>“And which is it?”</p>
+<p>Gesine points at the sign. “If I let bids start higher, bidding brings you less, but it’s also less of a gamble. How much more will people then pay to have it now? That tells me about the fear. What’s left over is the waiting.”</p>
+<p>A tall man sits down in the chair, rocks twice and gets out his wallet.</p>
+<p>“Fear?” whispers Enno.</p>
+<p>“One chair doesn’t tell you,” says Gesine. “I’ve got twelve.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The chair for 60</td><td>Buying at the fixed price, for sure and at once</td></tr>
+<tr><td>Writing down a bid</td><td>Joining the auction: maybe cheaper, maybe nothing</td></tr>
+<tr><td>Bids from 20 or from 30</td><td>The lowest bid the seller accepts</td></tr>
+<tr><td>Four o’clock or Sunday</td><td>How long the bidding lasts</td></tr>
+<tr><td>Changing the sign each week</td><td>Many auctions with different rules</td></tr>
+<tr><td>Fear and waiting</td><td>Dislike of risk, and impatience</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Twelve chairs would be far too few. The proof assumes an endless number of auctions with all kinds of prices. It also assumes that all buyers fear risk to the same degree and are equally impatient. They differ only in how much they want the chair.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Online shops and car sellers have used auctions with a “buy now” price. In theory, this can bring sellers more money if buyers are cautious or impatient. But are they, and how much? Normal auctions make this hard to see.</p>
+<h3>What they did</h3><p>Daniel Ackerberg, Keisuke Hirano and Quazi Shahriar build a model of such an auction. Buyers turn up at random moments. Each can pay the fixed price, start the bidding or wait. Then the authors ask what one could learn from watching many of these auctions.</p>
+<h3>What they found</h3><p>The answer is: everything in the model. One can work out how often buyers arrive, how much they value the item, how much they dislike risk and how impatient they are. No special formulas for these are needed. One needs only the time of the first action and whether it was “buy now”. Bids and final prices aren’t needed.</p>
+<h3>Why it matters</h3><p>The prices and rules must vary for reasons that have nothing to do with the buyers. A seller could arrange that with an experiment. The paper is pure theory and contains no data.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is a mathematical proof. The authors describe the best behavior of buyers and then work backward from behavior to wishes.</p>
+<p>First step: buyers act at once when they arrive. Those who want the item more than a certain limit take the fixed price.</p>
+<p>Second step: changes in the lowest bid show how many buyers arrive and what the item is worth to them.</p>
+<p>Third step: this limit moves when prices change, and that reveals the fear of risk.</p>
+<p>Each auction stands alone. The model leaves out buyers who could wait for the next similar item.</p>
+<p>The authors weaken their conditions one by one and adapt the proof to eBay and to an auction for used company cars.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">for the buyer at the limit: joy of buying now = patience × average joy of bidding</p>
+<p style="max-width:66ch;margin-bottom:24px">U(c − p) = δ(τ) · E[ U(c − price paid), or 0 if someone else wins ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c</td><td>Value of the item for the buyer who can’t decide</td><td>Someone who stands there and hesitates</td></tr>
+<tr><td>p</td><td>Fixed price</td><td>60</td></tr>
+<tr><td>U</td><td>Joy from a gain. The more it bends, the more one dislikes risk</td><td>Fear</td></tr>
+<tr><td>δ(τ)</td><td>How much a gain is still worth after waiting τ</td><td>Four o’clock or Sunday</td></tr>
+<tr><td>E[…]</td><td>Average over all that may happen in the bidding</td><td>The pile of bids</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We’ve shortened the right side. When p and the lowest bid change together so that c stays the same, δ drops out of the comparison. That’s how fear and impatience can be separated.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: all four unknown parts of the model can be worked out from who takes the fixed price and when. Prices and rules must vary enough.</li>
+<li>Buyers with a high value take the fixed price, the others bid. This holds, for example, whenever buyers don’t mind risk.</li>
+<li>If the fixed price rises, fewer take it. If the lowest bid rises or the bidding lasts longer, more do.</li>
+<li>If prices vary only a little, one still learns something, but only for a part of the range.</li>
+<li>If final prices are known too, one needs fewer long auctions in the data.</li>
+<li>The model can also be proved wrong. Some patterns in the data must not occur if it’s right.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>All buyers have the same fear of risk and the same impatience. Allowing for more kinds of difference would be very hard, the authors say.</li>
+<li>Prices must not depend on things that buyers see and researchers don’t.</li>
+<li>For many eBay markets it’s doubtful that auctions stand alone, because the same thing is often for sale several times.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows what one could learn, not what buyers are like. There are no numbers on real people.</li>
+<li>A proof with endless data says little about how many auctions one needs in practice.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">The sure amount that’s worth as much to someone as a gamble.</dd>
+<dt style="font-weight:600">Cutoff strategy</dt><dd style="margin:0 0 18px">Acting one way above a limit and another way below it.</dd>
+<dt style="font-weight:600">Discounting</dt><dd style="margin:0 0 18px">Counting something less because it comes later.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether data could in principle pin down the answer.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a certain formula.</dd>
+<dt style="font-weight:600">Poisson process</dt><dd style="margin:0 0 18px">Arrivals at random moments, like calls to a help desk.</dd>
+<dt style="font-weight:600">Reserve price</dt><dd style="margin:0 0 18px">The lowest bid the seller accepts.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">Preferring a sure thing to a gamble with the same average.</dd>
+<dt style="font-weight:600">Second-price auction</dt><dd style="margin:0 0 18px">The highest bidder wins and pays the second-highest bid.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ackerberg, D., Hirano, K., &amp; Shahriar, Q. (2017). Identification of time and risk preferences in buy price auctions. Quantitative Economics, 8(3), 809–849. https://doi.org/10.3982/qe469</div>
+<div class="cite" data-cite="bib">@article{ackerberg2017identification,
+  author  = {Ackerberg, Daniel and Hirano, Keisuke and Shahriar, Quazi},
+  title   = {Identification of Time and Risk Preferences in Buy Price Auctions},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {3},
+  pages   = {809--849},
+  doi     = {10.3982/qe469}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe469" style="overflow-wrap:anywhere">10.3982/qe469</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if taking part costs money?</p><a href="../TA-0694/"><b>Recurring Auctions with Costly Entry: Theory and Evidence</b></a><p style="font-size:17px;margin-top:4px">Why a second auction can help. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people turn down small good bets?</p><a href="../TA-0597/"><b>Background Risk and Small-Stakes Risk Aversion</b></a><p style="font-size:17px;margin-top:4px">What fear of small risks tells about people. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

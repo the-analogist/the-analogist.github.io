@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empirical welfare analysis for discrete choice | The Analogist</title>
+<meta name="description" content="A price goes up, or something is no longer on offer. How much money would people need to feel as well off as before? This paper shows that one can read it from how many choose what at which price. One needn’t know what goes on in their heads.">
+<meta property="og:title" content="Empirical welfare analysis for discrete choice | The Analogist">
+<meta property="og:description" content="A price goes up, or something is no longer on offer. How much money would people need to feel as well off as before? This paper shows that one can read it from how many choose what at which price. One needn’t know what goes on in their heads.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How much is a choice worth to people in money?</p><h1>Empirical welfare analysis for discrete choice: Some general results</h1><p>Debopam Bhattacharya. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/Empirical-welfare-analysis-for-discrete-choice-Some-general-results" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1107</p></div></section>
+<section class="line1">In one line: a price goes up, or something is no longer on offer. How much money would people need to feel as well off as before? This paper shows that one can read it from how many choose what at which price. One needn’t know what goes on in their heads.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>No more fries?</h2>
+<p>The snack bar at the outdoor pool sells fries, ice pops and pretzels. The new manager wants to take the fries off the menu. They smell.</p>
+<p>“How much would the children lose?” asks Rika, who has worked there for nine summers.</p>
+<p>They ask one. “A million,” says the child.</p>
+<p>So Rika gets out her old notebooks. The price of the fries has changed often. At two euros, half of the children bought them. At two fifty it was a third. At four euros, only the boy with the green goggles.</p>
+<p>“Everyone who still paid two fifty would lose at least fifty cents,” says Rika. “Otherwise they’d have gone over to the pretzels.”</p>
+<p>She goes up step by step, from price to price, and counts who’s still there. In the end she has a sum.</p>
+<p>“And what about how hungry they are?” asks the manager. “Whether they’re rich, whether they like salt?”</p>
+<p>“I don’t need that,” says Rika. “They’ve already counted it all in.”</p>
+<p>At the very top the notebook stops. Nobody ever tried five euros.</p>
+<p>“So it’s at least this much,” she says. The fries stay. The manager buys a fan.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Fries, ice pops, pretzels</td><td>Choices of which one takes only one</td></tr>
+<tr><td>Taking the fries off the menu</td><td>Removing an option, or making it dearer</td></tr>
+<tr><td>“A million”</td><td>Why asking people doesn’t help much</td></tr>
+<tr><td>The notebooks</td><td>Data on who chose what at which price</td></tr>
+<tr><td>Who still buys at a higher price</td><td>The share that would lose at least this much</td></tr>
+<tr><td>Where the notebook stops</td><td>Beyond the highest price seen, only a lower limit is possible</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Rika’s sum leaves out one thing. The question is how much money makes up for the loss, and with more money in their pocket, people choose differently. So the paper uses the choices of people with a bit more income. Rika would have to know who gets how much pocket money.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Studies often say how many more people do something after a subsidy, but rarely what it’s worth to them. For choices like which school or which bus, the usual formula makes strong assumptions. For example, an extra euro is worth the same to everyone, rich or poor.</p>
+<h3>What they did</h3><p>Debopam Bhattacharya derives formulas without such assumptions. They need only the share of people who choose each option at different prices and incomes. They also work when several prices change at once or an option disappears.</p>
+<h3>What they found</h3><p>As a test, the paper uses data on 1,182 people who went fishing in Southern California. Without private boats, an average person would lose about 536 dollars, measured at a monthly income of 4,000. The usual formula says 121. If several prices change at once, it’s 43 dollars against 19.</p>
+<h3>Why it matters</h3><p>This makes different programs comparable, such as a cheaper school and a cheaper medicine. If quality changes and not the price, the data give only a range.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The core is a proof. It uses only one assumption: more money is better.</p>
+<p>For each amount, the paper asks how many people would be satisfied with it. This share equals a share of choices at certain prices and incomes.</p>
+<p>For fishing, there are four options: beach, pier, private boat and charter boat. For each person, prices and income are known.</p>
+<p>The shares are estimated with flexible curves. The price is mostly what it costs to get there.</p>
+<p>It’s assumed that prices and income have nothing to do with how much someone likes fishing.</p>
+<p>If income is linked to taste, one of the two usual measures of loss can still be used for a price rise. That’s a new result of the paper.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average loss = add up, for each amount a, the share that would still choose the option if it cost a more and they had a more</p>
+<p style="max-width:66ch;margin-bottom:24px">E(CV) = ∫<sub>0</sub><sup>∞</sup> q(p + a, y + a) da</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>CV</td><td>Money that makes up for losing the option</td><td>What the children would lose</td></tr>
+<tr><td>q</td><td>Share that chooses this option</td><td>Children who buy fries</td></tr>
+<tr><td>p</td><td>Price today</td><td>Two euros</td></tr>
+<tr><td>y</td><td>Income</td><td>Pocket money</td></tr>
+<tr><td>a</td><td>Amount added, step by step</td><td>Going up from price to price</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This form is for the case that one option disappears and the other prices stay the same. For private boats it gives 536 dollars. The sum stops at the highest price in the data, so the true loss may be larger.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Average loss, in dollars</h2>
+<p style="max-width:66ch;margin-bottom:18px">New method and usual formula, at a monthly income of $4,000.</p>
+<div class="dbar"><span style="flex:0 0 9em">No private boats, new</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>$536</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No private boats, usual</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>$121</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No charter boats, new</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>$588</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No charter boats, usual</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>$280</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the full spread of losses and gains from price changes can be computed from choices alone, however different people are.</li>
+<li>If private boats were no longer allowed, the average loss would be about 536 dollars, with a range from 292 to 705. For charter boats, it’s about 588.</li>
+<li>The usual formula gives 121 and 280 dollars, so less than half.</li>
+<li>If beach and pier get 100 dollars cheaper and private boats 60 dollars dearer, people lose 43 dollars on average. Many use private boats.</li>
+<li>If far fewer fish bite at the beach, the average loss is at most about 7 dollars.</li>
+<li>If people can take several options at once, such as two TV packages, the data give only a range when several prices change.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It can’t be proved from the data that the new numbers are closer to the truth than the old ones. They rest on fewer assumptions.</li>
+<li>The fishing example is meant to show that the method works.</li>
+<li>Nobody moves or changes taste because of the new prices. That’s plausible only for moderate changes.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>For the example, the shares were estimated with a chosen type of curve. With other curves, the numbers change a bit.</li>
+<li>The losses are for one level of income and average catches. They aren’t a sum for all of California.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Compensating variation</dt><dd style="margin:0 0 18px">Money that makes someone as well off after a change as before.</dd>
+<dt style="font-weight:600">Deadweight loss</dt><dd style="margin:0 0 18px">What a tax or subsidy costs beyond what it brings to anyone.</dd>
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">Choosing one of a few options and not an amount.</dd>
+<dt style="font-weight:600">Endogeneity</dt><dd style="margin:0 0 18px">Something hidden drives both the cause and the result.</dd>
+<dt style="font-weight:600">Equivalent variation</dt><dd style="margin:0 0 18px">Money one would give up today to avoid the change.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">People differ, also in ways one can’t see.</dd>
+<dt style="font-weight:600">Income effect</dt><dd style="margin:0 0 18px">People choose differently when they have more money.</dd>
+<dt style="font-weight:600">Log-sum formula</dt><dd style="margin:0 0 18px">The usual shortcut. It assumes that a euro is worth the same to everyone.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bhattacharya, D. (2018). Empirical welfare analysis for discrete choice: Some general results. Quantitative Economics, 9(2), 571–615. https://doi.org/10.3982/qe931</div>
+<div class="cite" data-cite="bib">@article{bhattacharya2018empirical,
+  author  = {Bhattacharya, Debopam},
+  title   = {Empirical Welfare Analysis for Discrete Choice: Some General Results},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {571--615},
+  doi     = {10.3982/qe931}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe931" style="overflow-wrap:anywhere">10.3982/qe931</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What is a school voucher worth to families?</p><a href="../TA-0523/"><b>Estimating Welfare Effects in a Non-Parametric Choice Model: The Case of School Vouchers</b></a><p style="font-size:17px;margin-top:4px">A lottery in Washington, DC, gives a range. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who pays a tax on fat?</p><a href="../TA-1040/"><b>Income effects and the welfare consequences of tax in differentiated product oligopoly</b></a><p style="font-size:17px;margin-top:4px">British butter and margarine. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
