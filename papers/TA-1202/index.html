@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic regression discontinuity under treatment effect heterogeneity | The Analogist</title>
+<meta name="description" content="To see what a program does, researchers often compare those who just passed a cutoff with those who just missed it. But if the second group can try again, many catch up later. This paper shows how to find the effect of the first pass alone.">
+<meta property="og:title" content="Dynamic regression discontinuity under treatment effect heterogeneity | The Analogist">
+<meta property="og:description" content="To see what a program does, researchers often compare those who just passed a cutoff with those who just missed it. But if the second group can try again, many catch up later. This paper shows how to find the effect of the first pass alone.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What if those who just failed get a second chance?</p><h1>Dynamic regression discontinuity under treatment effect heterogeneity</h1><p>Yu-Chin Hsu; Shu Shen. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2024/11/01/Dynamic-Regression-Discontinuity-under-Treatment-Effect-Heterogeneity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1202</p></div></section>
+<section class="line1">In one line: to see what a program does, researchers often compare those who just passed a cutoff with those who just missed it. But if the second group can try again, many catch up later. This paper shows how to find the effect of the first pass alone.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Failed by one point</h2>
+<p>Onno and Levke took the driving test on the same day. Onno passed by one point. Levke failed by one point.</p>
+<p>Three years later Hauke wants to know what a license is worth. “You two are perfect,” he says. “You were equally good. Only one of you got it. So how many trips to the sea have you made?”</p>
+<p>“Nine,” says Onno.</p>
+<p>“Eight,” says Levke.</p>
+<p>Hauke writes it down. “One trip in three years. So a license does almost nothing.”</p>
+<p>Levke laughs. “I drove there myself, Hauke. I passed the spring after.”</p>
+<p>“But you failed.”</p>
+<p>“The first time.”</p>
+<p>Hauke crosses it out. What he wants to know is how many trips Levke would have made if she’d never got one. He can’t ask her that.</p>
+<p>“Find people who failed twice,” says Onno.</p>
+<p>“They’re different,” says Hauke. “Maybe they’ve gone off the sea.”</p>
+<p>“Then ask how things were for them before the second test. If they were traveling just like Levke back then, you can use them.”</p>
+<p>Hauke sharpens his pencil.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The driving test</td><td>A vote or exam with a cutoff</td></tr>
+<tr><td>One point above or below</td><td>Cases close to the cutoff</td></tr>
+<tr><td>Levke’s second test</td><td>A second try after a miss</td></tr>
+<tr><td>Nine trips against eight</td><td>The total effect</td></tr>
+<tr><td>Levke without a license</td><td>The direct effect needs this case</td></tr>
+<tr><td>How things were before the second test</td><td>Earlier outcomes that make groups comparable</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Levke wants the license for herself. In the paper’s example, voters decide whether a school district may borrow, and the district decides whether to ask them again.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Regression discontinuity compares cases just above and just below a cutoff. That works well for a single test. But many tests come back: elections, exams, local votes. Then some of those who missed catch up later, and the comparison mixes several effects.</p>
+<h3>What they did</h3><p>Yu-Chin Hsu and Shu Shen want the clean long-run effect of the first pass, with no later one. An earlier method assumed that later passes work like the first and that trying again has nothing to do with the gain. Their method drops both assumptions.</p>
+<h3>What they found</h3><p>They return to a well-known study of school bonds in California. Among districts that narrowly lost the vote, about 27% won one in the following year. The new method finds that three years after a win, spending on buildings is about $2,850 per pupil higher. The older approach gives about $2,380.</p>
+<h3>Why it matters</h3><p>The estimates are uncertain. For total spending the effect can’t be told apart from chance.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The total effect after a year is the direct effect of the first pass plus what later passes add.</p>
+<p>So one has to subtract the gain from second passes. That needs a good comparison among those who tried again.</p>
+<p>The key assumption: among cases near the first cutoff that try again, the second result says nothing about how they’d do without passing. This can be made to hold among cases with the same past.</p>
+<p>Whether someone tries again may depend on anything. That’s the main advance over the older method.</p>
+<p>For effects over several years, a second assumption is added: only the last round before matters, not older ones.</p>
+<p>Computation takes two steps. First comes the chance of passing the second time, then a weighted comparison at the first cutoff.</p>
+<p>How sure the numbers are is found by reweighting the data at random 1,000 times. Proofs and simulations are in the appendix, which we didn’t check.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">total effect after one year = direct effect of the first pass + gain from second passes among winners − gain from second passes among losers</p>
+<p style="max-width:66ch;margin-bottom:24px">E[θ̃<sub>1</sub>] = E[θ<sub>1</sub>] + E[θ<sub>0</sub> · D<sub>2</sub>(1)] − E[θ<sub>0</sub> · D<sub>2</sub>(0)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̃<sub>1</sub></td><td>Total effect after one year</td><td>Nine trips against eight</td></tr>
+<tr><td>θ<sub>1</sub></td><td>Direct effect: first pass, none later</td><td>Trips if Levke had never passed</td></tr>
+<tr><td>θ<sub>0</sub></td><td>Immediate gain from the second pass</td><td>What the later license brings</td></tr>
+<tr><td>D<sub>2</sub>(1), D<sub>2</sub>(0)</td><td>Second pass after a first pass or a first miss: 1 for yes, 0 for no</td><td>Levke passes in spring</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>D</i><sub>2</sub>(0). In California it’s 1 for about 27% of narrow losers in the next year. For narrow winners <i>D</i><sub>2</sub>(1) is 0. So the simple comparison is too small.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much more is spent on buildings?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Dollars per pupil after a narrow win, new method, with no later win.</p>
+<div class="dbar"><span style="flex:0 0 9em">In the same year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>361</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One year later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>405</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two years later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>1,245</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three years later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2,850</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the clean long-run effect can be found even if the decision to try again isn’t random.</li>
+<li>No district that narrowly won passed another bond in the next year. About 27% of narrow losers did.</li>
+<li>Spending on buildings rises more over time than the older approach suggests: $2,850 against $2,379 per pupil after three years.</li>
+<li>The uncertainty is large. The margin of error (one standard error) for the $2,850 is $882.</li>
+<li>For total spending, the new estimates are smaller than the old ones and can’t be told apart from zero.</li>
+<li>Making the groups comparable with last year’s spending gives a similar pattern: $3,176 after three years.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The key assumption can’t be tested directly. The appendix offers ranges for the case that it fails.</li>
+<li>The method needs enough cases that try again near the first cutoff.</li>
+<li>The choice of how many cases near the cutoff to use isn’t the best possible one in the main version.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only 282 votes can be used in the example, so single districts can matter a lot.</li>
+<li>The paper looks at spending. It doesn’t say whether pupils learned more.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing cases just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Cutoff</dt><dd style="margin:0 0 18px">The score or vote share needed to pass.</dd>
+<dt style="font-weight:600">Running variable</dt><dd style="margin:0 0 18px">The score that decides about passing.</dd>
+<dt style="font-weight:600">Direct effect</dt><dd style="margin:0 0 18px">The effect of the first pass if no other follows.</dd>
+<dt style="font-weight:600">Total effect</dt><dd style="margin:0 0 18px">The effect of the first pass including all that follows from it.</dd>
+<dt style="font-weight:600">Heterogeneity</dt><dd style="margin:0 0 18px">The effect differs from case to case.</dd>
+<dt style="font-weight:600">Endogenous</dt><dd style="margin:0 0 18px">Depending on things that also affect the result.</dd>
+<dt style="font-weight:600">Conditional independence</dt><dd style="margin:0 0 18px">Once certain facts are known, one thing says nothing about another.</dd>
+<dt style="font-weight:600">Propensity score</dt><dd style="margin:0 0 18px">The chance of getting a treatment, given what is known.</dd>
+<dt style="font-weight:600">School bond</dt><dd style="margin:0 0 18px">A loan for school buildings that voters must approve.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Reweighting one’s own data many times to see how large chance is.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hsu, Y.-C., &amp; Shen, S. (2024). Dynamic regression discontinuity under treatment effect heterogeneity. Quantitative Economics, 15(4), 1035–1064. https://doi.org/10.3982/qe2150</div>
+<div class="cite" data-cite="bib">@article{hsu2024dynamic,
+  author  = {Hsu, Yu-Chin and Shen, Shu},
+  title   = {Dynamic Regression Discontinuity under Treatment Effect Heterogeneity},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {4},
+  pages   = {1035--1064},
+  doi     = {10.3982/qe2150}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2150" style="overflow-wrap:anywhere">10.3982/qe2150</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one check this method against a real lottery?</p><a href="../TA-0984/"><b>When does regression discontinuity design work? Evidence from random election outcomes</b></a><p style="font-size:17px;margin-top:4px">Tied elections in Finland, settled by drawing lots. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How close to the cutoff should one look?</p><a href="../TA-1074/"><b>Simultaneous selection of optimal bandwidths for the sharp regression discontinuity estimator</b></a><p style="font-size:17px;margin-top:4px">Two distances instead of one. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
