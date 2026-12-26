@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonparametric identification of dynamic decision processes with discrete and continuous choices | The Analogist</title>
+<meta name="description" content="Many decisions come in two steps: whether to do something, and then how much. This paper shows when watching such choices is enough to learn what they are worth to the person who makes them.">
+<meta property="og:title" content="Nonparametric identification of dynamic decision processes with discrete and continuous choices | The Analogist">
+<meta property="og:description" content="Many decisions come in two steps: whether to do something, and then how much. This paper shows when watching such choices is enough to learn what they are worth to the person who makes them.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can we read someone’s reasons from what they do?</p><h1>Nonparametric identification of dynamic decision processes with discrete and continuous choices</h1><p>Jason R. Blevins. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="TA-1077/2014/11/01/Nonparametric-identification-of-dynamic-decision-processes-with-discrete-and-continuous-choices" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1077</p></div></section>
+<section class="line1">In one line: many decisions come in two steps: whether to do something, and then how much. This paper shows when watching such choices is enough to learn what they are worth to the person who makes them.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The potter across the street</h2>
+<p>Rika and Hauke watch the potter across the street. On some mornings smoke rises from his kiln, on others not. In the evening they count the bowls on his shelf.</p>
+<p>“I’d like to know what a bowl brings him,” says Rika. “Without asking.”</p>
+<p>“You can’t see his costs,” says Hauke. “He opens the wood sack only after he’s decided to fire. Sometimes it’s dry, sometimes damp.”</p>
+<p>“But the drier the wood, the more bowls he makes. That’s always so.” She lines up all firing days by the number of bowls. “The day with the most bowls had the driest wood. The second most, the second driest.”</p>
+<p>“And why did he fire on Monday? Nobody buys on Mondays.”</p>
+<p>“With every batch he gets quicker. He’s thinking of next month.”</p>
+<p>Hauke writes that down. Then he asks: “What would he earn if he made fifty bowls with damp wood?”</p>
+<p>Rika looks at the list. “He’s never done that.”</p>
+<p>“So we don’t know.”</p>
+<p>“Unless we know how damp wood adds to his costs,” she says. “So much more for each bowl. Then we can work it out.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Smoke or no smoke</td><td>The yes-or-no choice</td></tr>
+<tr><td>Number of bowls</td><td>The choice of how much</td></tr>
+<tr><td>Dry or damp wood</td><td>A hidden cost that shows up after the first choice</td></tr>
+<tr><td>Lining up the days</td><td>Matching the rank of the choice to the rank of the hidden cost</td></tr>
+<tr><td>“He’s thinking of next month”</td><td>Today’s choice changes what is possible later</td></tr>
+<tr><td>Fifty bowls with damp wood</td><td>A choice nobody would make, so the data say nothing</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Rika can only rank the wood from dry to damp. To put numbers on it, the paper needs to know how the hidden cost is spread, or needs an extra rule to find that out. It also needs very many days.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A firm decides whether to run a plant and then how much to make. A person decides whether to work and then for how many hours. Researchers watch such choices to learn what drives them. Usually they assume a formula. But how much comes from the data and how much from the formula?</p>
+<h3>What they did</h3><p>Jason Blevins asks what can be learned without one. In the model, a person thinks ahead. First comes a yes-or-no choice, then a hidden cost shows up, then the choice of how much.</p>
+<h3>What they found</h3><p>If a better hidden cost always leads to a higher amount, the ranks of the two match. That gives the rule behind the second choice. From the first choice, one learns how much each option is worth, with its future included. The two together give the gain in each period, at least for choices that people really make.</p>
+<h3>Why it matters</h3><p>For choices that nobody makes, one more fact is needed, for example how the cost enters. The paper then goes on to show how even the spread of the hidden factors can be found. This tells researchers which of their assumptions do the work.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper consists of proofs. It has no data and doesn’t estimate anything.</p>
+<p>Two examples run through it: a water utility that sets prices, and a firm that learns by producing.</p>
+<p>The key assumption is that a higher hidden factor always means a higher amount.</p>
+<p>Hidden factors may not carry over from one period to the next, apart from what the choices themselves change.</p>
+<p>How much people care about the future has to be known. For one option, the gain has to be known too.</p>
+<p>To find the spread of the hidden factors, there must be something for each option that changes only that option, varies smoothly and doesn’t last.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">amount chosen = the amount that has the same rank as the hidden cost</p>
+<p style="max-width:66ch;margin-bottom:24px">σ(d, s, h) = F<sub>C|d,s</sub><sup>−1</sup>( F<sub>η|d,s</sub>(h) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>σ</td><td>The rule for how much to choose</td><td>How many bowls he makes</td></tr>
+<tr><td>d</td><td>The yes-or-no choice</td><td>Firing or not</td></tr>
+<tr><td>s</td><td>What everyone can see</td><td>Weekday, stock on the shelf</td></tr>
+<tr><td>h</td><td>The hidden cost on this day</td><td>How dry the wood is</td></tr>
+<tr><td>F<sub>η</sub></td><td>Turns the hidden cost into a rank</td><td>Second driest</td></tr>
+<tr><td>F<sub>C</sub><sup>−1</sup></td><td>Turns a rank into an amount</td><td>Second most bowls</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The amounts come from the data. If the spread of the hidden cost is known too, the rule follows without any formula for the gain.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the gain in each period can be worked out without a formula, if the conditions hold. This is so for all choices that people would really make.</li>
+<li>It extends to all possible choices if the way the hidden cost enters is known. An example is a cost that is added for each unit.</li>
+<li>It also does if something changes the best amount and not the gain itself, such as the number of customers a utility serves.</li>
+<li>The spread of the hidden cost can be found if the best amount stays the same when, say, all prices and costs double.</li>
+<li>The spread of the hidden factors behind the yes-or-no choice can be found as well. The paper shows this for two options.</li>
+<li>This last result is new even for models with only yes-or-no choices.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can’t find how much people care about the future. It must be known.</li>
+<li>Estimating the model without a formula is often impossible in practice, because it needs too much data.</li>
+<li>The paper covers single decision makers and not games between several.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Hidden factors that last, such as skill, are ruled out unless they are found by another method first.</li>
+<li>A factor that touches only one option, varies smoothly and doesn’t last is hard to find in real data.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Continuous choice</dt><dd style="margin:0 0 18px">A choice of how much, with all amounts in between.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much a gain next year counts today.</dd>
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">A choice between a few options, such as yes or no.</dd>
+<dt style="font-weight:600">Dynamic model</dt><dd style="margin:0 0 18px">A model in which today’s choice changes tomorrow.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data could give one single answer at all.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a certain formula.</dd>
+<dt style="font-weight:600">Payoff function</dt><dd style="margin:0 0 18px">What a choice brings in one period.</dd>
+<dt style="font-weight:600">Policy function</dt><dd style="margin:0 0 18px">The rule that says what is chosen in each situation.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Blevins, J. R. (2014). Nonparametric identification of dynamic decision processes with discrete and continuous choices. Quantitative Economics, 5(3), 531–554. https://doi.org/10.3982/qe117</div>
+<div class="cite" data-cite="bib">@article{blevins2014nonparametric,
+  author  = {Blevins, Jason R.},
+  title   = {Nonparametric Identification of Dynamic Decision Processes with Discrete and Continuous Choices},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {3},
+  pages   = {531--554},
+  doi     = {10.3982/qe117}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe117" style="overflow-wrap:anywhere">10.3982/qe117</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which what-if questions can data answer?</p><a href="../TA-1045/"><b>Identification of counterfactuals in dynamic discrete choice models</b></a><p style="font-size:17px;margin-top:4px">Some answers don’t need the missing facts. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What would have happened to one person?</p><a href="../TA-1075/"><b>Counterfactual mapping and individual treatment effects in nonseparable models with binary endogeneity</b></a><p style="font-size:17px;margin-top:4px">Matching ranks once more. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

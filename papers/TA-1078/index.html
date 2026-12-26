@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complementarity and aggregate implications of assortative matching | The Analogist</title>
+<meta name="description" content="A school can’t always hire more good teachers, but it can send the ones it has to other classes. This paper shows how to work out from data whether such a swap would raise results on average.">
+<meta property="og:title" content="Complementarity and aggregate implications of assortative matching | The Analogist">
+<meta property="og:description" content="A school can’t always hire more good teachers, but it can send the ones it has to other classes. This paper shows how to work out from data whether such a swap would raise results on average.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Who should be paired with whom?</p><h1>Complementarity and aggregate implications of assortative matching: A nonparametric analysis</h1><p>Bryan S. Graham; Guido W. Imbens; Geert Ridder. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/03/01/Complementarity-and-aggregate-implications-of-assortative-matching-A-nonparametric-analysis" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1078</p></div></section>
+<section class="line1">In one line: a school can’t always hire more good teachers, but it can send the ones it has to other classes. This paper shows how to work out from data whether such a swap would raise results on average.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four singers, four pianists</h2>
+<p>For the summer concert there are four singers and four pianists. Tammo has drawn the pairs by lot. Waltraud, who runs the evening, looks at the list.</p>
+<p>“The best singer with the shyest pianist,” she says. “Shouldn’t the good ones play together?”</p>
+<p>“Then the last duet will be hard to sit through.”</p>
+<p>“And the first will be wonderful. What counts is the applause of the whole evening.”</p>
+<p>Tammo gets out his notes from the last few concerts. There, too, he drew the pairs by lot and wrote down how long people clapped. “A better pianist adds something to every singer,” he reads. “If it’s always the same amount, we can swap as we like. The evening stays the same.”</p>
+<p>“And is it?”</p>
+<p>He runs his finger down the page. “With weak singers, a good pianist adds ten seconds. With strong ones, thirty.”</p>
+<p>“Then put the good ones together.”</p>
+<p>“Yes. If it were the other way round, I’d mix them.” He starts to cross out names. “We don’t need one more pianist for that.”</p>
+<p>“But if singers had picked their own pianists,” says Waltraud, “would I trust your notes?”</p>
+<p>“Less,” says Tammo.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Singers and pianists</td><td>Two inputs, such as classes and teachers</td></tr>
+<tr><td>Seconds of applause</td><td>The result, such as test scores</td></tr>
+<tr><td>Only four pianists</td><td>The stock is fixed; it can only be moved</td></tr>
+<tr><td>Good with good</td><td>Positive assortative matching</td></tr>
+<tr><td>Ten seconds or thirty</td><td>Whether the two inputs strengthen each other</td></tr>
+<tr><td>Pairs drawn by lot</td><td>The condition that makes the notes trustworthy</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo compares two kinds of singers. The method covers inputs with every shade between weak and strong, and it needs data on nearly all combinations, even rare ones.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some things can’t be multiplied at once. A school district has a certain number of good teachers, and each stands in one classroom. It can still decide who teaches whom. Does it help to send the best teachers to the strongest classes, to the weakest, or nowhere new?</p>
+<h3>What they did</h3><p>Bryan Graham, Guido Imbens and Geert Ridder show how to answer this with data. First they estimate how the result depends on both inputs, without choosing a formula. Then they average over the new pairs.</p>
+<h3>What they found</h3><p>They cover four cases: best with best, best with weakest, pairs by lot and the pairs as they are. A whole path of mixtures lies in between. They also build a test for a small step: does a slight move toward best with best raise the average?</p>
+<h3>Why it matters</h3><p>If the two inputs just add up, every swap leaves the average as it was. So the answer depends on how they work together. In simulations with made-up data, the method works fairly well. The paper has no real application yet.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper gives formulas, proofs and a small simulation.</p>
+<p>It assumes that, among similar units, who got which input is as good as random. This holds with a lottery.</p>
+<p>An example shows that the assumption can hold even when both sides choose their partners. For that, the choice must rest on things that say nothing more about the result.</p>
+<p>The first step is a kernel regression with a repair for the edges, where data run out.</p>
+<p>The simulation uses 200 or 1,000 pairs and repeats everything 10,000 times.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average with best-to-best pairs = average of g(the W with the same rank as X, X)</p>
+<p style="max-width:66ch;margin-bottom:24px">β<sup>pam</sup> = E[ g( F<sub>W</sub><sup>−1</sup>( F<sub>X</sub>(X) ), X ) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β<sup>pam</sup></td><td>Average result if best goes with best</td><td>Applause of the new evening</td></tr>
+<tr><td>g(w, x)</td><td>Expected result for a pair</td><td>Seconds for a certain duet</td></tr>
+<tr><td>X</td><td>The input that stays in place</td><td>How good the singer is</td></tr>
+<tr><td>W</td><td>The input that is moved</td><td>How good the pianist is</td></tr>
+<tr><td>F<sub>X</sub>(X)</td><td>Rank of X among all</td><td>Third-best singer</td></tr>
+<tr><td>F<sub>W</sub><sup>−1</sup></td><td>Finds the W with that rank</td><td>Third-best pianist</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the simulated example, result = W + X + W · X plus chance. Best with best then gives 0.33 on average. This is the version without further traits.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Average result in the simulated example</h2>
+<p style="max-width:66ch;margin-bottom:18px">Same teachers, same classes, other pairs. Made-up units.</p>
+<div class="dbar"><span style="flex:0 0 9em">Pairs by lot</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Pairs that are already partly sorted</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>0.12</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best with best</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.33</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the effect of moving a fixed input can be estimated without choosing a formula, if the input was assigned as good as at random.</li>
+<li>If the inputs only add up, no swap changes the average. Gains for some are losses for others.</li>
+<li>For all mixtures in between, the estimates become precise at the usual speed as data grow. For the two extremes, best with best and best with weakest, they become precise more slowly.</li>
+<li>The test for a small step needs less from the data. If it differs from zero, the present pairs don’t give the highest average.</li>
+<li>In the simulations, the 95% range for best with best held the true value in 93% to 97% of cases. For the small step it was 97% to almost 100%.</li>
+<li>For the small step, the estimated uncertainty is now and then far too large. The typical one is fine.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method compares given rules. It doesn’t search for the best of all possible pairings.</li>
+<li>It needs data on all relevant combinations. Pairs that never occur can’t be judged.</li>
+<li>The authors have not yet applied it to a real problem.</li>
+<li>If the input was not assigned as good as at random, other methods are needed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A higher average can come with a wider gap between units. The paper looks at the average only.</li>
+<li>People may behave differently once everyone is reassigned, and past data wouldn’t show that.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Assortative matching</dt><dd style="margin:0 0 18px">Pairs sorted by rank: best with best, or best with weakest.</dd>
+<dt style="font-weight:600">Complementarity</dt><dd style="margin:0 0 18px">Each input is worth more when the other one is better.</dd>
+<dt style="font-weight:600">Exogeneity</dt><dd style="margin:0 0 18px">The input was assigned for reasons that have nothing to do with the hidden causes of the result.</dd>
+<dt style="font-weight:600">Kernel regression</dt><dd style="margin:0 0 18px">An average over nearby data points that needs no formula.</dd>
+<dt style="font-weight:600">Marginal distribution</dt><dd style="margin:0 0 18px">How one input is spread, whatever it is paired with.</dd>
+<dt style="font-weight:600">Pairwise stability</dt><dd style="margin:0 0 18px">No two people would rather leave their partners for each other.</dd>
+<dt style="font-weight:600">Production function</dt><dd style="margin:0 0 18px">How inputs turn into a result.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Trying a method on made-up data with a known answer.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Graham, B. S., Imbens, G. W., &amp; Ridder, G. (2014). Complementarity and aggregate implications of assortative matching: A nonparametric analysis. Quantitative Economics, 5(1), 29–66. https://doi.org/10.3982/qe45</div>
+<div class="cite" data-cite="bib">@article{graham2014complementarity,
+  author  = {Graham, Bryan S. and Imbens, Guido W. and Ridder, Geert},
+  title   = {Complementarity and Aggregate Implications of Assortative Matching: A Nonparametric Analysis},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {1},
+  pages   = {29--66},
+  doi     = {10.3982/qe45}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe45" style="overflow-wrap:anywhere">10.3982/qe45</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can test scores tell which teachers are good?</p><a href="../TA-1044/"><b>Assessing Rothstein’s critique of teacher value-added models</b></a><p style="font-size:17px;margin-top:4px">Before moving teachers, one must measure them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do classmates change how hard students work?</p><a href="../TA-0058/"><b>How Does Peer Pressure Affect Educational Investments?</b></a><p style="font-size:17px;margin-top:4px">Who sits with whom matters in other ways too. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which what-if questions can data answer?</p><a href="../TA-1045/"><b>Identification of counterfactuals in dynamic discrete choice models</b></a><p style="font-size:17px;margin-top:4px">More on answers without a formula. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
