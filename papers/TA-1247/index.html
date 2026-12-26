@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification through sparsity in factor models | The Analogist</title>
+<meta name="description" content="A few hidden causes often move hundreds of prices or shares at once. The usual method finds them, but mixes them all up. This paper unmixes them with one simple idea: look for the version in which each cause leaves most things alone.">
+<meta property="og:title" content="Identification through sparsity in factor models | The Analogist">
+<meta property="og:description" content="A few hidden causes often move hundreds of prices or shares at once. The usual method finds them, but mixes them all up. This paper unmixes them with one simple idea: look for the version in which each cause leaves most things alone.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How do you put a name to the hidden causes behind a lot of data?</p><h1>Identification through sparsity in factor models: The ℓ1-rotation criterion</h1><p>Simon Freyaldenhoven. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/05/01/Identification-Through-Sparsity-in-Factor-Models-The-%E2%84%931-Rotation-Criterion" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1247</p></div></section>
+<section class="line1">In one line: a few hidden causes often move hundreds of prices or shares at once. The usual method finds them, but mixes them all up. This paper unmixes them with one simple idea: look for the version in which each cause leaves most things alone.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Why are the lights on so late?</h2>
+<p>Across the street stands a building with forty windows. For three weeks, Juna has been writing down who still has a light on at eleven.</p>
+<p>“There are two reasons,” she says. “I just can’t tell what they are.” She has drawn two pictures. In both, nearly every window is a bit colored in, some more, some less.</p>
+<p>Her grandfather puts on his glasses. “And if both happen on the same evening?”</p>
+<p>“Then you add them up. It comes out right.”</p>
+<p>“But do you know anyone who makes forty windows stay up a bit longer?”</p>
+<p>Juna doesn’t. So she tries something. She takes away part of the second picture from the first, then a bit more. All at once most windows are blank. Only nine are left.</p>
+<p>“Those are the ones with the blue scarves on the balcony,” says her grandfather. “Football.”</p>
+<p>She does the same with the other picture. Six windows are left, all on the left side.</p>
+<p>“That’s where the nurses live,” she says. “Late shift.”</p>
+<p>Both explanations fit her notes equally well, the old one and the new one. But only the new one has names.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Forty windows</td><td>Hundreds of shares or economic figures</td></tr>
+<tr><td>Two reasons</td><td>Hidden factors</td></tr>
+<tr><td>Every window a bit colored in</td><td>The usual result, in which causes are mixed</td></tr>
+<tr><td>Taking away part of the other picture</td><td>Rotation</td></tr>
+<tr><td>Most windows blank</td><td>Sparsity: a cause touches only some things</td></tr>
+<tr><td>Football and late shift</td><td>Factors that can be named</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Juna tries it out by eye. With eight causes, a computer has to search. And some causes really do touch everything, such as a power cut. The method can’t single those out.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Hundreds of share prices or economic figures often move together because a few hidden causes, called factors, drive them. A standard method finds them as a group. But it can’t say which is which. Endless mixtures fit the data equally well.</p>
+<h3>What they did</h3><p>Still, many researchers describe their factors as if they had a meaning. Freyaldenhoven shows when that is allowed. Many causes touch only a part of the data: an oil price shock, a crisis in one country. If you mix two such causes, the mixture touches more things than each one alone. So the version with the most zeros is the true one.</p>
+<h3>What they found</h3><p>Counting zeros directly is too hard for a computer. The paper adds up the absolute sizes of the effects instead and looks for the lowest sum. It proves that this leads to the same goal. In tests, it works better than well-known older ways.</p>
+<h3>Why it matters</h3><p>In a set of shares from five regions, the method finds factors for the US, the UK, the Middle East, and oil and mining. Nobody told it where the shares come from.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The standard method, principal components, finds the space in which the factors lie. The new method starts from there and turns the axes.</p>
+<p>It picks the turn with the smallest sum of absolute effects. Then it chooses, among the best candidates, those with the most tiny values.</p>
+<p>Proofs show that this finds the true effects as data grow, even if the zeros aren’t exact.</p>
+<p>Tests use made-up data with known factors, 500 to 2,000 times per case.</p>
+<p>The first real data set has 272 shares from Germany, the UK, the US, France and the Middle East, daily from 2011 to 2015. The second has 166 US economic figures, quarterly from 1967 to 2019.</p>
+<p>The key assumption: a cause leaves enough things alone, and no two causes look too much alike. A quick count of small effects shows whether that is plausible.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choose the turn that makes the sum of all absolute effects as small as possible</p>
+<p style="max-width:66ch;margin-bottom:24px">min<sub>R</sub> Σ<sub>i,k</sub> | (Λ<sub>0</sub> R)<sub>ik</sub> |</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Λ<sub>0</sub></td><td>Mixed effects from the usual method</td><td>Juna’s first two pictures</td></tr>
+<tr><td>R</td><td>The turn that unmixes them</td><td>Taking away part of the other picture</td></tr>
+<tr><td>i</td><td>One share or economic figure</td><td>One window</td></tr>
+<tr><td>k</td><td>One factor</td><td>One reason to stay up</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the sum. Two causes that each touch five windows give two short lists. Mixed together, both lists have ten entries, and the sum goes up. The length of each list of effects is held fixed, so nothing can shrink to zero.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How close does each method come to the true effects?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Made-up data, two factors, each touching 120 of 207 series. 1 is a perfect match.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>0.78</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>0.99</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if a cause touches only part of the data, its effects can be singled out. One looks for the version with the smallest sum.</li>
+<li>In the tests, the match with the truth rose from 0.78 to 0.99.</li>
+<li>With four factors, the three that touch only some series were found almost perfectly. The one that touches all of them wasn’t.</li>
+<li>The check for such partial causes works in nearly all tests once more than a quarter of the effects are zero.</li>
+<li>In the share data, seven of eight factors have a clear place: single countries, groups of countries, or oil and mining.</li>
+<li>In the US data, clear factors belong to prices, interest rates, household wealth with share prices, and pay with company profits. The other four stay unclear.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Causes that touch everything can’t be singled out.</li>
+<li>It isn’t always clear which of the found factors can be trusted. For now there are only rules of thumb.</li>
+<li>The method tells what a cause affects, but not how strong it was on a given day.</li>
+<li>The search may miss the best turn, because a computer can’t try them all.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The names come from a person who looks at the result. The method finds groups, but it doesn’t explain them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Factor model</dt><dd style="margin:0 0 18px">A model in which a few hidden causes move many figures.</dd>
+<dt style="font-weight:600">Loading</dt><dd style="margin:0 0 18px">How strongly a cause affects one figure.</dd>
+<dt style="font-weight:600">Rotation</dt><dd style="margin:0 0 18px">Mixing the factors anew without changing how well they fit.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">Most entries are zero.</dd>
+<dt style="font-weight:600">Local factor</dt><dd style="margin:0 0 18px">A cause that touches only part of the data.</dd>
+<dt style="font-weight:600">Principal components</dt><dd style="margin:0 0 18px">The standard way to find common movements.</dd>
+<dt style="font-weight:600">ℓ1-norm</dt><dd style="margin:0 0 18px">The sum of absolute values.</dd>
+<dt style="font-weight:600">ℓ0-norm</dt><dd style="margin:0 0 18px">The number of entries that aren’t zero.</dd>
+<dt style="font-weight:600">Varimax</dt><dd style="margin:0 0 18px">A popular older way to make factors easier to read.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Freyaldenhoven, S. (2026). Identification through sparsity in factor models: The ℓ1-rotation criterion. Quantitative Economics, 17(2), 461–496. https://doi.org/10.3982/qe2369</div>
+<div class="cite" data-cite="bib">@article{freyaldenhoven2026identification,
+  author  = {Freyaldenhoven, Simon},
+  title   = {Identification through Sparsity in Factor Models: The $\ell_1$-Rotation Criterion},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {2},
+  pages   = {461--496},
+  doi     = {10.3982/qe2369}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2369" style="overflow-wrap:anywhere">10.3982/qe2369</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a hidden cause moves only the extremes?</p><a href="../TA-0376/"><b>Quantile Factor Models</b></a><p style="font-size:17px;margin-top:4px">Another way to look for hidden causes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if data can’t tell two causes apart?</p><a href="../TA-1099/"><b>Estimation and inference with a (nearly) singular Jacobian</b></a><p style="font-size:17px;margin-top:4px">When only the sum of two things is clear. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
