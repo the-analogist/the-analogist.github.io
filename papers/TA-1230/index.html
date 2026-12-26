@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information theoretic approach to high-dimensional multiplicative models | The Analogist</title>
+<meta name="description" content="Many questions come down to finding hidden weights that make averages come out right. Often a great many weights would do. This paper picks those that differ least from “all count the same”. It also works with hundreds of conditions, for example the prices of 300 share portfolios.">
+<meta property="og:title" content="Information theoretic approach to high-dimensional multiplicative models | The Analogist">
+<meta property="og:description" content="Many questions come down to finding hidden weights that make averages come out right. Often a great many weights would do. This paper picks those that differ least from “all count the same”. It also works with hundreds of conditions, for example the prices of 300 share portfolios.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Which hidden weights fit everything we know?</p><h1>Information theoretic approach to high-dimensional multiplicative models: Stochastic discount factor and treatment effect</h1><p>Chen Qiu; Taisuke Otsu. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/01/01/Information-theoretic-approach-to-highdimensional-multiplicative-models-Stochastic-discount-factor-and-treatment-effect" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1230</p></div></section>
+<section class="line1">In one line: many questions come down to finding hidden weights that make averages come out right. Often a great many weights would do. This paper picks those that differ least from “all count the same”. It also works with hundreds of conditions, for example the prices of 300 share portfolios.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Bread rolls for the summer camp</h2>
+<p>Forty children are coming to camp. On the reply cards, their parents were to write how many rolls each child eats. Only ten cards have come back.</p>
+<p>“On average 2.4 rolls,” Tammo adds up. “So 96.”</p>
+<p>Almut leafs through the cards. “Eight are from little ones and two from big ones. But half the children are big.”</p>
+<p>“And the big ones eat four each,” says Tammo. “We’ll run out.”</p>
+<p>“Then the cards have to count differently. Each big one two and a half times, each little one only a bit more than half.”</p>
+<p>Tammo does the sum again. Now it’s three rolls per child, 120 in all.</p>
+<p>“You could also count just one of the little ones’ cards,” he says, “and that one five times. That’s half and half too.”</p>
+<p>“True. But why throw seven cards away? Change as little as you have to.”</p>
+<p>Tammo likes the idea so much that he keeps going. “We also know how many have a bicycle, how many wear glasses, how many have a dog.”</p>
+<p>“With ten cards?” Almut laughs. “Then you’ll be bending the cards until nothing’s left of them. Let it be a little off for the dogs.”</p>
+<p>She crosses out the dogs and starts on the shopping list.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>How much each card counts</td><td>The hidden weights</td></tr>
+<tr><td>“Half the children are big”</td><td>A condition the weights must meet</td></tr>
+<tr><td>“Change as little as you have to”</td><td>Smallest distance from equal weights</td></tr>
+<tr><td>Counting one card five times</td><td>Other weights that would fit as well</td></tr>
+<tr><td>Bicycles, glasses, dogs</td><td>More conditions than the data can carry</td></tr>
+<tr><td>“Let it be a little off”</td><td>The penalty that allows small misses</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Almut wants the right number of rolls. With shares, the weights themselves are the prize: they show in which months an extra dollar is worth most to investors.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Two questions from different fields have the same form. What does an investor value in good and bad times? And how can we fill in missing answers in a survey? In both cases, one looks for weights that make certain averages come out right. But the data allow many such weights.</p>
+<h3>What they did</h3><p>Two researchers choose the weights closest to equal ones. “Close” is measured with a distance from information theory. If there are more conditions than the data can carry, a penalty allows small misses and drops most conditions.</p>
+<h3>What they found</h3><p>They prove that the method finds the right weights as data grow. For missing answers, it reaches the best precision possible. Then they test it on US shares from 1963 to 2010. The weights learned from past years explain the returns of 25 portfolios in later months better than a well-known model with three factors.</p>
+<h3>Why it matters</h3><p>With 300 portfolios, the penalty matters most. Without enough of it, the method fails almost completely. With the best one, it explains far more than the three factors.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Weights are learned from 30 years of monthly returns and tested on the next 12 months. Then the window moves on.</p>
+<p>Three distances are compared. One of them always gives positive weights.</p>
+<p>The penalty is the so-called lasso. It sets many numbers exactly to zero.</p>
+<p>The key assumption: the weights depend on a simple sum of the known quantities. The penalty works if few of them matter.</p>
+<p>After a penalty, estimates are slightly off. The authors give two repairs: a correction, or a second estimate with only the chosen conditions.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choose the weights nearest to equal ones, so that the weighted average of each known quantity comes out right</p>
+<p style="max-width:66ch;margin-bottom:24px">min D(ω)   so that   E[ω(X) g(X)] = r</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ω(X)</td><td>The hidden weights</td><td>How much a card counts</td></tr>
+<tr><td>g(X)</td><td>Known quantities</td><td>Is the child big or little?</td></tr>
+<tr><td>r</td><td>The value each average must have</td><td>One half</td></tr>
+<tr><td>D</td><td>Distance from equal weights</td><td>How much the cards are bent</td></tr>
+<tr><td>E</td><td>Average</td><td>Average over all cards</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, a card from a big child counts 2.5 and a card from a little one 0.625. Then two big cards weigh 5, and eight little ones also 5. That meets the condition. With shares, r is 1 for each portfolio: a dollar’s price today must equal its weighted value tomorrow. The numbers with rolls are ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How well are later returns explained?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Adjusted R² for US share portfolios outside the training years. 1 would be perfect.</p>
+<div class="dbar"><span style="flex:0 0 9em">25 portfolios: new method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>0.844</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">25 portfolios: three factors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>0.714</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">300 portfolios: new method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>0.919</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">300 portfolios: three factors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:30%"></i><span>0.301</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: weights nearest to equal ones can be found reliably, even with more conditions than the data can normally carry.</li>
+<li>For 25 portfolios, the weights explain 84% of the differences in later returns. Three known factors explain 71%.</li>
+<li>For 300 portfolios, one distance reaches 0.919 and the other 0.658. The three factors reach 0.301.</li>
+<li>With too small a penalty, the 300 portfolios give only 0.032 and 0.126.</li>
+<li>The best penalty keeps very few portfolios: 18 and 5 on average.</li>
+<li>The new weights have little to do with known factors. These explain only about a tenth of them.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With very many conditions, the proofs hold only for independent data. Share returns are not fully independent.</li>
+<li>Which distance is best can’t be said in general. One did better with few portfolios, another with many.</li>
+<li>One of the distances can give negative weights, which make no sense as prices.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The best penalty is the one that did best on the test years. Someone in 1970 couldn’t have known it.</li>
+<li>The data end in 2010.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Stochastic discount factor</dt><dd style="margin:0 0 18px">Weights that say how much a dollar is worth in each situation. They price all shares.</dd>
+<dt style="font-weight:600">Treatment effect</dt><dd style="margin:0 0 18px">What a measure changes for people who get it.</dd>
+<dt style="font-weight:600">Missing data</dt><dd style="margin:0 0 18px">Answers that are absent, often not by chance.</dd>
+<dt style="font-weight:600">Information distance</dt><dd style="margin:0 0 18px">A measure of how far weights are from another set of weights.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that shrinks numbers and sets many to zero.</dd>
+<dt style="font-weight:600">High-dimensional</dt><dd style="margin:0 0 18px">With more unknowns than the data can normally carry.</dd>
+<dt style="font-weight:600">Out of sample</dt><dd style="margin:0 0 18px">Tested on data that weren’t used for learning.</dd>
+<dt style="font-weight:600">Portfolio</dt><dd style="margin:0 0 18px">A bundle of shares.</dd>
+<dt style="font-weight:600">Three-factor model</dt><dd style="margin:0 0 18px">A model that explains returns by the market, firm size and book value.</dd>
+<dt style="font-weight:600">Adjusted R²</dt><dd style="margin:0 0 18px">The share of differences explained, less a deduction for complexity.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Qiu, C., &amp; Otsu, T. (2022). Information theoretic approach to high-dimensional multiplicative models: Stochastic discount factor and treatment effect. Quantitative Economics, 13(1), 63–94. https://doi.org/10.3982/qe1603</div>
+<div class="cite" data-cite="bib">@article{qiu2022information,
+  author  = {Qiu, Chen and Otsu, Taisuke},
+  title   = {Information Theoretic Approach to High-Dimensional Multiplicative Models: Stochastic Discount Factor and Treatment Effect},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {1},
+  pages   = {63--94},
+  doi     = {10.3982/qe1603}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1603" style="overflow-wrap:anywhere">10.3982/qe1603</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does patience explain the high return on shares?</p><a href="../TA-1171/"><b>Valuation risk revalued</b></a><p style="font-size:17px;margin-top:4px">About the same weights on today and tomorrow, from theory. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do shares of small firms earn more?</p><a href="../TA-0797/"><b>Characteristic-Sorted Portfolios: Estimation and Inference</b></a><p style="font-size:17px;margin-top:4px">How the portfolios used here are built, and how many one needs. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

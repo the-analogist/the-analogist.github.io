@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete-time dynamic principal–agent models | The Analogist</title>
+<meta name="description" content="Contracts that run for years are hard to compute, because everything that happened before counts. This paper proves that one number is enough to sum up the past, and shows how to find the best contract by computer. One known result changes once people may walk away.">
+<meta property="og:title" content="Discrete-time dynamic principal–agent models | The Analogist">
+<meta property="og:description" content="Contracts that run for years are hard to compute, because everything that happened before counts. This paper proves that one number is enough to sum up the past, and shows how to find the best contract by computer. One known result changes once people may walk away.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you pay someone fairly over years if you can’t see their effort?</p><h1>Discrete-time dynamic principal–agent models: Contraction mapping theorem and computational treatment</h1><p>Philipp Renner; Karl Schmedders. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/11/01/Discretetime-dynamic-principalagent-models-Contraction-mapping-theorem-and-computational-treatment" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1232</p></div></section>
+<section class="line1">In one line: contracts that run for years are hard to compute, because everything that happened before counts. This paper proves that one number is enough to sum up the past, and shows how to find the best contract by computer. One known result changes once people may walk away.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The lid of the old teapot</h2>
+<p>Aunt Hedda’s teapot has lost its lid. Every Sunday, Jannes is to look for a matching one at flea markets. She pays him for it. When he finds it, he’ll get a bonus and the search is over.</p>
+<p>“How do I know that you’re really looking?” she asks.</p>
+<p>“You don’t.”</p>
+<p>So Hedda makes a rule. After each Sunday without a lid, his pay falls a little, and the bonus too. For this she keeps a thick notebook: which market, what weather, how much paid.</p>
+<p>After ten weeks, her neighbor Frauke looks over her shoulder. “What do you need all that for?”</p>
+<p>“To know what he gets next Sunday.”</p>
+<p>“For that, one number’s enough. How much can he still expect from you in all? Write that on a slip. Next Sunday, cross it out and write the new one.”</p>
+<p>Hedda shuts the notebook, relieved. “And if he never finds it, the number goes down to zero one day.”</p>
+<p>“You think he’ll wait for that?” asks Frauke. “As soon as he’s better off at home on the sofa, he’ll stay there.”</p>
+<p>Hedda thinks about it. Then she draws a line on the slip. “I can’t go below this.”</p>
+<p>“And when you get there?”</p>
+<p>“Then he gets the same every Sunday, until the lid turns up.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Aunt Hedda</td><td>The principal, such as an unemployment insurance</td></tr>
+<tr><td>Jannes’s search, which she can’t see</td><td>Hidden effort of the agent</td></tr>
+<tr><td>The thick notebook</td><td>The whole history of the contract</td></tr>
+<tr><td>The number on the slip</td><td>The promised utility, which sums up the past</td></tr>
+<tr><td>Pay falls each week without a lid</td><td>Benefits that fall over time</td></tr>
+<tr><td>The line on the slip</td><td>The agent may leave at any time</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hedda finds her rule by feel. The authors compute the best possible one, for every number that could be on the slip. And there, someone who finds a job later pays back part of the wage.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An employer or an insurance often can’t see how hard someone tries. Pay then has to depend on results. If the relation lasts for years, the best pay today depends on everything that came before. That seems impossible to compute.</p>
+<h3>What they did</h3><p>A well-known paper from 1987 showed that one number can replace the whole past: what the other side can still expect. Two researchers put this idea on firm ground. They drop a condition that isn’t needed. They prove that there is exactly one solution for the principal’s gain, and that repeated calculation always leads to it. They also show that two claims in the old paper don’t hold up.</p>
+<h3>What they found</h3><p>Then they solve known examples by computer, among them unemployment insurance. If the unemployed person is bound to the contract, benefits fall until they reach zero after 46 periods. If the person can leave, benefits soon stay constant.</p>
+<h3>Why it matters</h3><p>So a small change in the assumptions changes the advice. The method works for several workers too, as an example with two shows.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Time runs in steps, and all choices lie within fixed limits. This is what the proof needs.</p>
+<p>A guess for the solution is improved again and again. Each step brings it closer, whatever the first guess was.</p>
+<p>In each step, a problem within a problem must be solved: the principal plans, and the agent responds. For suitable functions, this can be rewritten as one ordinary problem.</p>
+<p>The usual shortcut looks only at the slope of the agent’s benefit. It can miss the true solution, so the authors avoid it.</p>
+<p>The key assumption: the agent has no hidden savings and can’t borrow. The principal controls what the agent consumes.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of the contract = largest expected (profit today + discounted value of the contract tomorrow)</p>
+<p style="max-width:66ch;margin-bottom:24px">V(w) = max E[ v(y − c) + β V(w′) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w</td><td>What the agent can still expect in all</td><td>The number on the slip</td></tr>
+<tr><td>V(w)</td><td>What the contract is worth to the principal</td><td>What Hedda still gets out of it</td></tr>
+<tr><td>y</td><td>The result, which can be seen</td><td>Lid or no lid</td></tr>
+<tr><td>c</td><td>Pay in this period</td><td>Money for this Sunday</td></tr>
+<tr><td>w′</td><td>New promise, depending on the result</td><td>The next number on the slip</td></tr>
+<tr><td>β</td><td>How much tomorrow counts compared with today</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The core is that V appears on both sides. The value of today’s promise depends on that of tomorrow’s. Because β is below 1, errors shrink in every round. With 0.8, an error of 1 is at most 0.8 after one round and about 0.1 after ten (our arithmetic). We left out the condition that the agent chooses their own best effort.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What an unemployed person gets once benefits are constant</h2>
+<p style="max-width:66ch;margin-bottom:18px">Consumption while unemployed if the person may leave the contract, by how strongly they dislike risk. A wage is 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">Dislikes risk a little (0.5)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>0.41</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">More (2)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.52</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Strongly (4)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.43</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Very strongly (6)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>0.29</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the best long-term contract with hidden effort has a single value for the principal, and repeated calculation finds it.</li>
+<li>If nobody can leave the contract, benefits fall with each period without a job. After 46 periods, they are zero.</li>
+<li>The longer someone was unemployed, the larger the tax they pay after finding a job.</li>
+<li>If the person can leave at any time, benefits stay at 41% of the wage in the base case. The tax after finding a job is 2.7%.</li>
+<li>The principal’s value doesn’t always fall when more is promised. If the promise is very low, the agent hardly tries, and the principal loses too.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Hidden savings and hidden loans are left out. For these, no reliable method exists yet.</li>
+<li>The authors couldn’t give a full counterexample to one of the old claims. They only show that its proof has a gap.</li>
+<li>With two agents, the results jump a little because the calculation is only approximate.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The unemployment example uses simple textbook numbers. It isn’t advice for a real country.</li>
+<li>The length of a period isn’t tied to the calendar here, so 46 periods aren’t 46 weeks.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Principal</dt><dd style="margin:0 0 18px">The one who gives the task and pays.</dd>
+<dt style="font-weight:600">Agent</dt><dd style="margin:0 0 18px">The one who carries out the task.</dd>
+<dt style="font-weight:600">Moral hazard</dt><dd style="margin:0 0 18px">The danger that someone tries less because nobody sees it.</dd>
+<dt style="font-weight:600">Promised utility</dt><dd style="margin:0 0 18px">What the agent can still expect from the contract in all.</dd>
+<dt style="font-weight:600">Dynamic programming</dt><dd style="margin:0 0 18px">Solving a long problem step by step.</dd>
+<dt style="font-weight:600">Contraction mapping</dt><dd style="margin:0 0 18px">A calculation that brings any two guesses closer together each time.</dd>
+<dt style="font-weight:600">Value function</dt><dd style="margin:0 0 18px">What a situation is worth if one acts in the best way from then on.</dd>
+<dt style="font-weight:600">First-order approach</dt><dd style="margin:0 0 18px">A shortcut that looks only at the slope of a function.</dd>
+<dt style="font-weight:600">Incentive compatibility</dt><dd style="margin:0 0 18px">When it’s in the agent’s own interest to do what the contract intends.</dd>
+<dt style="font-weight:600">Outside option</dt><dd style="margin:0 0 18px">What someone gets if they leave.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Renner, P., &amp; Schmedders, K. (2020). Discrete-time dynamic principal–agent models: Contraction mapping theorem and computational treatment. Quantitative Economics, 11(4), 1215–1251. https://doi.org/10.3982/qe960</div>
+<div class="cite" data-cite="bib">@article{renner2020discrete,
+  author  = {Renner, Philipp and Schmedders, Karl},
+  title   = {Discrete-Time Dynamic Principal--Agent Models: Contraction Mapping Theorem and Computational Treatment},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {4},
+  pages   = {1215--1251},
+  doi     = {10.3982/qe960}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe960" style="overflow-wrap:anywhere">10.3982/qe960</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do programs help after six months without a job?</p><a href="../TA-1168/"><b>Policy discontinuity and duration outcomes</b></a><p style="font-size:17px;margin-top:4px">From the theory to a clean comparison with data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one plan ahead when there are surprises?</p><a href="../TA-1211/"><b>A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems</b></a><p style="font-size:17px;margin-top:4px">Another way to solve long problems step by step. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
