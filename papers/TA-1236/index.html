@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting with shadow rate VARs | The Analogist</title>
+<meta name="description" content="When interest rates are near zero, they stop moving, though the economy may still be getting worse. This paper estimates where the rate would be if it could go lower. With this hidden rate, forecasts of the US central bank’s rate miss by about half as much.">
+<meta property="og:title" content="Forecasting with shadow rate VARs | The Analogist">
+<meta property="og:description" content="When interest rates are near zero, they stop moving, though the economy may still be getting worse. This paper estimates where the rate would be if it could go lower. With this hidden rate, forecasts of the US central bank’s rate miss by about half as much.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, How can one forecast an interest rate that’s stuck at the bottom?</p><h1>Forecasting with shadow rate VARs</h1><p>Andrea Carriero; Todd E. Clark; Massimiliano Marcellino; Elmar Mertens. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/07/01/Forecasting-with-shadow-rate-VARs" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1236</p></div></section>
+<section class="line1">In one line: when interest rates are near zero, they stop moving, though the economy may still be getting worse. This paper estimates where the rate would be if it could go lower. With this hidden rate, forecasts of the US central bank’s rate miss by about half as much.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The thermometer that ends at zero</h2>
+<p>In the shed hangs an old thermometer. Its scale starts at zero, and there’s nothing below. For nine days, it has shown zero.</p>
+<p>“When can we plant the pansies?” asks Folkert.</p>
+<p>Jorinde has her notebook ready. “It’s been at zero all week. So it’s stable. It’ll be two or three degrees soon.”</p>
+<p>Folkert goes outside and stamps on the puddle. On Monday, the ice cracked. Today it holds.</p>
+<p>“It isn’t stable at all,” he says. “The thermometer just can’t go any lower. Judging by the ice, it’s ten below.”</p>
+<p>“So?”</p>
+<p>“If it warms up by two degrees tomorrow, what will it show?”</p>
+<p>Jorinde does the sum. “Eight below. So still zero.”</p>
+<p>“And the day after?”</p>
+<p>“Zero.” She starts to laugh. “It’ll show zero for days, although it’s getting warmer all the time.”</p>
+<p>“Until it’s really above zero. Then it moves again.”</p>
+<p>From now on, Jorinde writes down two numbers: what the thermometer shows, and what it should show. For that, she asks the puddle, the pump and the window. The pansies wait another week.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>What the thermometer shows</td><td>The interest rate one can see</td></tr>
+<tr><td>The end of the scale at zero</td><td>The lower bound for interest rates</td></tr>
+<tr><td>The real temperature</td><td>The hidden rate, called the shadow rate</td></tr>
+<tr><td>Puddle, pump and window</td><td>Jobs, prices, output and other data</td></tr>
+<tr><td>“It’s stable, so soon two degrees”</td><td>A forecast that ignores the bound</td></tr>
+<tr><td>Two numbers in the notebook</td><td>A model with both rates</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Outside it’s really ten below, and the plants feel it. The hidden interest rate exists only in the model. Nobody pays it, and nobody can check it with a better thermometer.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Central banks can hardly push interest rates below zero. In the United States, the rate was stuck near the bottom from late 2008 to late 2015, and again from 2020 to 2022. Common forecasting models don’t know this. They predict rates that can’t exist, or learn the wrong things from years without movement.</p>
+<h3>What they did</h3><p>Four researchers add a hidden rate. Above the bound, it’s the same as the visible one. At the bound, it may be lower. The model works it out from 15 to 20 series, such as jobs, prices and shares.</p>
+<h3>What they found</h3><p>They test this with forecasts for 2010 to 2017. For the central bank’s rate, the average miss is 40% to 60% of the old one. Rates for up to ten years also get better. For jobs, prices and output, the best new model does about as well as the old one.</p>
+<h3>Why it matters</h3><p>According to this model, the hidden rate fell to just below −2% around 2011 to 2013, and to −3.4% in August 2020.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The base is a common model in which each series depends on the past of all the others.</p>
+<p>Data are monthly, from 1959 to 2022. Each forecast uses only data up to its own date.</p>
+<p>Three versions differ in where the hidden rate may matter. The best one uses the visible rate for the economy and the hidden rate for interest rates.</p>
+<p>The key assumption: the bound is known and lies at 0.25%. With 0.125%, the results are similar.</p>
+<p>A simulation draws many possible paths for the hidden rate and throws away all that rise above the bound.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">visible rate = the larger of hidden rate and lower bound</p>
+<p style="max-width:66ch;margin-bottom:24px">i<sub>t</sub> = max(ELB, s<sub>t</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>i<sub>t</sub></td><td>Interest rate one can see in month t</td><td>What the thermometer shows</td></tr>
+<tr><td>s<sub>t</sub></td><td>Hidden rate</td><td>The real temperature</td></tr>
+<tr><td>ELB</td><td>Lower bound (0.25%)</td><td>The end of the scale</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the gap between s and ELB. If s is −2% and rises by 1 point, i stays at 0.25%. Only after more than 2 points does it move. So a deep hidden rate means a long wait. The example is ours.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How large is the miss compared with the old model?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average forecast miss of the best new model with several interest rates. 1 means as large as the old one.</p>
+<div class="dbar"><span style="flex:0 0 9em">Central bank rate, 6 months ahead</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>0.40</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Central bank rate, 24 months ahead</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>0.60</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10-year bonds, 24 months ahead</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>0.83</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Unemployment, 24 months ahead</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>0.86</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Consumer prices, 24 months ahead</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.08</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a hidden rate makes interest rate forecasts much better and leaves other forecasts about as good.</li>
+<li>For the central bank’s rate, the miss falls to between 40% and 60% of the old one.</li>
+<li>For 10-year bonds, it falls to between 83% and 94%.</li>
+<li>Leaving short rates out, as some do, is worse for most series.</li>
+<li>Letting the hidden rate act on everything makes two-year forecasts worse, when several interest rates are in the model.</li>
+<li>In September 2020, the hidden rate delayed the expected rise clearly. The old model expected it too early.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The hidden rate depends on the model. One version puts its low point in 2009 and 2010, another in 2011 to 2013.</li>
+<li>The model describes patterns. It doesn’t say what a decision by the central bank causes.</li>
+<li>The data are those known in 2022, with later corrections. Forecasters at the time had rougher ones.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test covers one country and mainly one long spell at the bound.</li>
+<li>Inflation forecasts got slightly worse for two years ahead, not better.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shadow rate</dt><dd style="margin:0 0 18px">The interest rate the model expects if there were no lower bound.</dd>
+<dt style="font-weight:600">Effective lower bound</dt><dd style="margin:0 0 18px">The level below which a central bank hardly goes.</dd>
+<dt style="font-weight:600">Federal funds rate</dt><dd style="margin:0 0 18px">The main interest rate of the US central bank.</dd>
+<dt style="font-weight:600">VAR</dt><dd style="margin:0 0 18px">A model in which several series explain each other through their past.</dd>
+<dt style="font-weight:600">Censored data</dt><dd style="margin:0 0 18px">Values that aren’t shown beyond a limit.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">Starting from a first guess and correcting it with data.</dd>
+<dt style="font-weight:600">Stochastic volatility</dt><dd style="margin:0 0 18px">Swings that are larger at some times than at others.</dd>
+<dt style="font-weight:600">Mean absolute error</dt><dd style="margin:0 0 18px">How far a forecast is off on average.</dd>
+<dt style="font-weight:600">Term structure</dt><dd style="margin:0 0 18px">Interest rates for different lengths of time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Carriero, A., Clark, T. E., Marcellino, M., &amp; Mertens, E. (2025). Forecasting with shadow rate VARs. Quantitative Economics, 16(3), 795–822. https://doi.org/10.3982/qe2547</div>
+<div class="cite" data-cite="bib">@article{carriero2025forecasting,
+  author  = {Carriero, Andrea and Clark, Todd E. and Marcellino, Massimiliano and Mertens, Elmar},
+  title   = {Forecasting with Shadow Rate VARs},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {3},
+  pages   = {795--822},
+  doi     = {10.3982/qe2547}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2547" style="overflow-wrap:anywhere">10.3982/qe2547</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can one learn from a rate stuck near zero?</p><a href="../TA-0332/"><b>Identification at the Zero Lower Bound</b></a><p style="font-size:17px;margin-top:4px">The same years, used to measure what interest rates do. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do shares react to interest rates?</p><a href="../TA-1190/"><b>Monetary policy and long-term interest rates</b></a><p style="font-size:17px;margin-top:4px">The central bank’s rate and the stock market. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

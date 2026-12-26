@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring quality for use in incentive schemes | The Analogist</title>
+<meta name="description" content="Many schools rate teachers by how much their pupils learn. If a class is small, the rating is pulled toward the average, because it’s less certain. That sounds careful. But in Los Angeles the best and the weakest reading teachers have the smallest classes, so this step hides exactly those one is looking for.">
+<meta property="og:title" content="Measuring quality for use in incentive schemes | The Analogist">
+<meta property="og:description" content="Many schools rate teachers by how much their pupils learn. If a class is small, the rating is pulled toward the average, because it’s less certain. That sounds careful. But in Los Angeles the best and the weakest reading teachers have the smallest classes, so this step hides exactly those one is looking for.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education; Labor</a>, Which measure finds the best teachers?</p><h1>Measuring quality for use in incentive schemes: The case of “shrinkage” estimators</h1><p>Nirav Mehta. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/11/01/Measuring-quality-for-use-in-incentive-schemes-The-case-of-shrinkage-estimators" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1233</p></div></section>
+<section class="line1">In one line: many schools rate teachers by how much their pupils learn. If a class is small, the rating is pulled toward the average, because it’s less certain. That sounds careful. But in Los Angeles the best and the weakest reading teachers have the smallest classes, so this step hides exactly those one is looking for.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who runs in the relay race?</h2>
+<p>The club needs a fast runner for the relay race. Reimar has written down everybody’s practice times. The average is 14.0 seconds.</p>
+<p>“Wiebke has 13.0,” says Alma. “She’s the one.”</p>
+<p>“But she’s run only twice. It could have been the wind.” Reimar pulls out his calculator. “With so few runs, I move the time closer to the average. For Wiebke, I get 13.7. Thore has run ten times, on average in 13.3. I hardly touch that one. He gets 13.5. So Thore runs.”</p>
+<p>Alma thinks it over. “Why has Wiebke run only twice?”</p>
+<p>“She plays handball too. All the fast ones do. They hardly ever have time.”</p>
+<p>“And who else is rarely here?”</p>
+<p>“The slowest ones,” Reimar admits. “They don’t enjoy it.”</p>
+<p>“Then your calculator pulls the fastest and the slowest into the middle, and those are the ones we want to tell apart.”</p>
+<p>Reimar looks at his list. “What if everybody had run five times?”</p>
+<p>“Then everybody moves by the same share, and the order stays as it was. You could save yourself the work.”</p>
+<p>Reimar crosses out 13.7 and writes 13.0 again.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Practice times</td><td>Gains in the test scores of a teacher’s pupils</td></tr>
+<tr><td>Number of runs</td><td>Number of pupils in the class</td></tr>
+<tr><td>Moving a time closer to the average</td><td>The shrinkage estimator</td></tr>
+<tr><td>Fast and slow runners who are rarely there</td><td>Best and weakest teachers with small classes</td></tr>
+<tr><td>Choosing one runner</td><td>Giving a bonus or letting a teacher go</td></tr>
+<tr><td>“The order stays as it was”</td><td>With equal classes, both measures do the same job</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Reimar knows why the fast ones are rarely there. The study doesn’t know why the best and the weakest teachers have small classes. It shows only that they do, and what follows.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Test scores say something about a teacher, but chance plays a part too. In small classes, it plays a larger one. So researchers and schools often pull such ratings toward the average. On average, this gives the smallest errors. It’s called shrinkage.</p>
+<h3>What they did</h3><p>The author asks a different question. What does someone need who has to decide? The paper looks at three cases: finding teachers above or below a line, letting weak teachers go, and paying for effort. In all three, the answer depends on one thing: how class size and quality go together.</p>
+<h3>What they found</h3><p>If all classes are the same size, both measures are equally good. If the best and the weakest have the smallest classes, the simple average is better. If they have the largest, shrinkage is.</p>
+<h3>Why it matters</h3><p>Data on more than 30,000 teachers in Los Angeles show the second pattern for reading. There, shrinkage would lead to 9.5% more wrong decisions when one looks for the weakest 1%. For math, the pattern is hardly there.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A teacher’s quality is measured by how much the pupils’ scores rise in a year, given their background.</p>
+<p>The author works out the best rule for each measure. So each gets its best chance.</p>
+<p>Small classes land at the extremes by chance alone. The author removes this effect with simulated data.</p>
+<p>The key assumption: quality and chance both follow a bell curve, and the score gains really show what teachers do.</p>
+<p>The data cover grades 3 to 5. Los Angeles had no such bonus scheme at the time, so nobody had a reason to change classes because of it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">adjusted rating = weight × class average, where the weight grows with class size</p>
+<p style="max-width:66ch;margin-bottom:24px">θ̂ = λ(n) × ȳ,   with λ(n) = σ<sub>θ</sub>² / (σ<sub>θ</sub>² + σ<sub>ε</sub>² / n)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ̂</td><td>Adjusted rating, measured from the average</td><td>The time after Reimar’s correction</td></tr>
+<tr><td>ȳ</td><td>Average gain in the class</td><td>Average practice time</td></tr>
+<tr><td>n</td><td>Number of pupils</td><td>Number of runs</td></tr>
+<tr><td>λ</td><td>Weight between 0 and 1</td><td>How much of the time counts</td></tr>
+<tr><td>σ<sub>θ</sub>²</td><td>How much teachers differ (0.046)</td><td>How much runners differ</td></tr>
+<tr><td>σ<sub>ε</sub>²</td><td>How much single results vary (0.953)</td><td>Wind and luck</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the ratio of the two last lines: chance is about 20 times as large. With 22.5 pupils, λ is about 0.52. Only half of a rating counts. With 10 pupils it’s about 0.33 (our calculation).</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many more wrong decisions does shrinkage cause?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Extra mistakes compared with the simple average, in percent. Reading, Los Angeles.</p>
+<div class="dbar"><span style="flex:0 0 9em">Finding the weakest 1%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Finding the best 1%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:77%"></i><span>7.3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: which measure is better depends on how class size and quality go together. Smaller statistical error alone doesn’t decide it.</li>
+<li>In reading, the weakest and the best teachers in Los Angeles have the smallest classes.</li>
+<li>If one looks for the weakest 1%, shrinkage makes almost 800 more mistakes among 30,000 teachers. For the best 1%, it’s about 600.</li>
+<li>Near the middle of the scale, the two measures do almost equally well.</li>
+<li>If teachers are paid for effort, results would be 1.75% higher with the simple average.</li>
+<li>If weak teachers are replaced, the gain is only 0.5% to 0.8%.</li>
+<li>Almost 90% of the bonus schemes in the review that use such ratings use shrinkage.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results on money and effort are rough. Some numbers come from other studies, among them one from India.</li>
+<li>Other school districts may show another pattern. They’d need their own data.</li>
+<li>If one could also use class size directly, that would be at least as good. But then schools might change classes to get better ratings.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Even with the better measure, about 28% of decisions at the edges would be wrong. That’s a lot when jobs depend on it.</li>
+<li>Whether test scores are a good measure of teaching at all is a separate question. The paper takes it as given.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shrinkage estimator</dt><dd style="margin:0 0 18px">A measure that pulls uncertain values toward the average.</dd>
+<dt style="font-weight:600">Empirical Bayes</dt><dd style="margin:0 0 18px">The most common way to do this.</dd>
+<dt style="font-weight:600">Value-added</dt><dd style="margin:0 0 18px">How much a teacher adds to what pupils learn.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">Here: the simple average per teacher, without shrinkage.</dd>
+<dt style="font-weight:600">Mean squared error</dt><dd style="margin:0 0 18px">A measure of how far estimates are off on average.</dd>
+<dt style="font-weight:600">Type I and type II error</dt><dd style="margin:0 0 18px">Two ways to be wrong: a false alarm and a miss.</dd>
+<dt style="font-weight:600">Adverse selection</dt><dd style="margin:0 0 18px">When one can’t see who is good.</dd>
+<dt style="font-weight:600">Moral hazard</dt><dd style="margin:0 0 18px">When one can’t see who makes an effort.</dd>
+<dt style="font-weight:600">Incentive scheme</dt><dd style="margin:0 0 18px">Pay or rules that depend on results.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mehta, N. (2019). Measuring quality for use in incentive schemes: The case of “shrinkage” estimators. Quantitative Economics, 10(4), 1537–1577. https://doi.org/10.3982/qe950</div>
+<div class="cite" data-cite="bib">@article{mehta2019measuring,
+  author  = {Mehta, Nirav},
+  title   = {Measuring Quality for Use in Incentive Schemes: The Case of ``Shrinkage'' Estimators},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1537--1577},
+  doi     = {10.3982/qe950}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe950" style="overflow-wrap:anywhere">10.3982/qe950</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can teacher ratings be trusted at all?</p><a href="../TA-1044/"><b>Assessing Rothstein’s critique of teacher value-added models</b></a><p style="font-size:17px;margin-top:4px">A look at a famous test of such ratings. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if teachers swapped classes?</p><a href="../TA-1078/"><b>Complementarity and aggregate implications of assortative matching: A nonparametric analysis</b></a><p style="font-size:17px;margin-top:4px">Better results without hiring anyone. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
