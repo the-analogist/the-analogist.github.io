@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantifying noise in survey expectations | The Analogist</title>
+<meta name="description" content="A forecast can be wrong in two ways. Someone may always lean to one side, or may be all over the place. This paper finds a way to measure the second kind, and it’s about as large as the first.">
+<meta property="og:title" content="Quantifying noise in survey expectations | The Analogist">
+<meta property="og:description" content="A forecast can be wrong in two ways. Someone may always lean to one side, or may be all over the place. This paper finds a way to measure the second kind, and it’s about as large as the first.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral; Macroeconomics</a>, Are forecasters biased, or just unsteady?</p><h1>Quantifying noise in survey expectations</h1><p>Artūras Juodis; Simas Kučinskas. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/05/01/Quantifying-Noise-in-Survey-Expectations" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1084</p></div></section>
+<section class="line1">In one line: a forecast can be wrong in two ways. Someone may always lean to one side, or may be all over the place. This paper finds a way to measure the second kind, and it’s about as large as the first.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A toe in the lake</h2>
+<p>Every morning, four of them stand on the jetty, dip a toe in and guess how warm the lake is. Then Birte lowers the thermometer.</p>
+<p>Birte has kept all the guesses since June. “Folkert is always two degrees too high,” she says.</p>
+<p>“I like the lake,” says Folkert.</p>
+<p>“And Enno is right on average. But look: three too high, two too low, four too high.”</p>
+<p>Enno thinks about it. “It depends on how I slept.”</p>
+<p>“So who’s the worse guesser?” asks Rika.</p>
+<p>“On a single day, they can be equally bad,” says Birte. “Only for different reasons. With Folkert I subtract two and I’m done. With Enno I can’t do anything.”</p>
+<p>“But maybe Enno sees something we don’t. The wind, say.”</p>
+<p>“I’ve checked that. When the wind turns, all of you change your guess, some more and some less. I’ve taken that out. What’s left with Enno goes with nothing.”</p>
+<p>Rika takes the notebook. “And if we take the average of all four?”</p>
+<p>“Then Enno’s nights cancel out against yours,” says Birte. “Folkert’s two degrees only get smaller.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Guessing the lake</td><td>Forecasting inflation</td></tr>
+<tr><td>Folkert’s two degrees</td><td>Bias: an error in one direction</td></tr>
+<tr><td>Enno’s bad nights</td><td>Noise: errors without a pattern</td></tr>
+<tr><td>The wind turns</td><td>News that reaches everyone</td></tr>
+<tr><td>Some more and some less</td><td>People react to the same news in different ways</td></tr>
+<tr><td>The average of all four</td><td>The consensus forecast</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte knows the true temperature right away. The method can measure noise even without it, because it only compares the guesses. In the paper, bias can also mean reacting too much or too little to news.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Prices, wages and savings depend on what people expect. Their forecasts are often wrong. Researchers have looked mostly at errors with a direction, such as always being too hopeful. Errors without a pattern got little attention.</p>
+<h3>What they did</h3><p>Artūras Juodis and Simas Kučinskas measure this noise. If many people forecast the same thing over many years, one can see how each of them usually reacts to news. What’s left over is noise.</p>
+<h3>What they found</h3><p>They apply this to professional forecasts of US inflation since 1968. Noise makes up about 10% to 30% of the squared error. For short horizons it’s about as large as bias. The same people tend to be noisy at all horizons, so it looks like a personal trait.</p>
+<h3>Why it matters</h3><p>This also helps explain why the average of many forecasts beats most single ones: 20% to 60% of that advantage comes from noise canceling out. So it pays to ask several people independently and take the average. And researchers who use such surveys should know how much of the answers is chance.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data come from the Survey of Professional Forecasters in the United States, second quarter of 1968 to second quarter of 2019.</p>
+<p>Only people with at least 20 forecasts count, and only dates with at least 20 people. About 6,000 forecasts remain for each horizon.</p>
+<p>A factor model finds the few common forces behind all forecasts. Each person may react to them in a different way.</p>
+<p>What the model can’t explain is noise. Where there is a choice, the authors take the lower estimate.</p>
+<p>As a check, noise should not predict real inflation, and for almost everyone it doesn’t.</p>
+<p>Dropping extreme values or using other samples changes little.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">forecast = own usual level + own reaction × common news + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">F<sub>i,t</sub> = b<sub>i,0</sub> + λ<sub>i</sub>′ f<sub>t</sub> + ν<sub>i,t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>F<sub>i,t</sub></td><td>Forecast of person i at time t</td><td>One guess on one morning</td></tr>
+<tr><td>b<sub>i,0</sub></td><td>The constant part of the bias</td><td>Folkert’s two degrees</td></tr>
+<tr><td>f<sub>t</sub></td><td>News that all receive</td><td>The wind</td></tr>
+<tr><td>λ<sub>i</sub></td><td>How strongly this person reacts</td><td>Some more, some less</td></tr>
+<tr><td>ν<sub>i,t</sub></td><td>Noise: what’s left</td><td>How Enno slept</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The noise typically has a size of 0.60 to 1.10 percentage points of inflation. A person’s forecasts vary by about 1.70 in all.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What the squared error is made of</h2>
+<p style="max-width:66ch;margin-bottom:18px">Forecasts one quarter ahead, single forecasters.</p>
+<div class="dbar"><span style="flex:0 0 9em">Bias</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>31.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Noise</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>34.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nobody could have known</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>34.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: noise accounts for roughly 10% to 30% of the squared forecast error. At short horizons it’s about as important as bias.</li>
+<li>For three and four quarters ahead, noise is smaller (12% and 17%) and bias much larger (57% and 53%).</li>
+<li>About a quarter of the ups and downs in one person’s forecasts is noise.</li>
+<li>One to three common forces are enough to describe how forecasts move together.</li>
+<li>Averaging helps in part because noise cancels out. This explains 62% of the gain one quarter ahead and slightly over 20% three quarters ahead.</li>
+<li>A popular model says that people see the news through a blur. It predicts less noise than there is, unless about half of the noise comes from flawed answers in the survey.</li>
+<li>An earlier finding says that single forecasters overreact to news. Flawed answers could explain it only if nearly all noise were of this kind. The authors find that unlikely.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method can’t tell real wavering from mistakes in filling out the survey.</li>
+<li>Moods that all share count as common news and not as noise. With a wider definition, noise would be larger.</li>
+<li>If the factor model is wrong, noise could be over- or underestimated.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The forecasters are professionals. Ordinary people may be noisier.</li>
+<li>The study covers one variable in one country.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that leans in one direction or follows a pattern.</dd>
+<dt style="font-weight:600">Consensus forecast</dt><dd style="margin:0 0 18px">The average of all forecasts.</dd>
+<dt style="font-weight:600">Factor model</dt><dd style="margin:0 0 18px">A model in which a few common forces move many series.</dd>
+<dt style="font-weight:600">Mean-squared error</dt><dd style="margin:0 0 18px">The average of the squared errors. Large misses count more.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The recorded answer isn’t what the person really thinks.</dd>
+<dt style="font-weight:600">Noise</dt><dd style="margin:0 0 18px">Errors that follow no pattern and differ from person to person.</dd>
+<dt style="font-weight:600">Nowcast</dt><dd style="margin:0 0 18px">A forecast for the quarter that is still running.</dd>
+<dt style="font-weight:600">Wisdom of the crowd</dt><dd style="margin:0 0 18px">The average guess of many is often better than most single guesses.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Juodis, A., &amp; Kučinskas, S. (2023). Quantifying noise in survey expectations. Quantitative Economics, 14(2), 609–650. https://doi.org/10.3982/qe1633</div>
+<div class="cite" data-cite="bib">@article{juodis2023quantifying,
+  author  = {Juodis, Art{\=u}ras and Ku{\v{c}}inskas, Simas},
+  title   = {Quantifying Noise in Survey Expectations},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {2},
+  pages   = {609--650},
+  doi     = {10.3982/qe1633}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1633" style="overflow-wrap:anywhere">10.3982/qe1633</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do forecasters use what they know?</p><a href="../TA-0776/"><b>Testing Forecast Rationality for Measures of Central Tendency</b></a><p style="font-size:17px;margin-top:4px">More tests of what forecasts tell us. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do forecasts of inflation move so slowly?</p><a href="../TA-1038/"><b>Inflation and professional forecast dynamics: An evaluation of stickiness, persistence, and volatility</b></a><p style="font-size:17px;margin-top:4px">Another look at the same kind of survey. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
