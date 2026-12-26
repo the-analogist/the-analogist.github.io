@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The extended perturbation method | The Analogist</title>
+<meta name="description" content="A common shortcut for solving models of the economy works well in calm times and can blow up far from them. This paper splits the task in two. It computes the path without surprises almost exactly and uses the shortcut only for the effect of risk. That stays stable.">
+<meta property="og:title" content="The extended perturbation method | The Analogist">
+<meta property="og:description" content="A common shortcut for solving models of the economy works well in calm times and can blow up far from them. This paper splits the task in two. It computes the path without surprises almost exactly and uses the shortcut only for the effect of risk. That stays stable.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Why do some computer models of the economy explode?</p><h1>The extended perturbation method: With applications to the New Keynesian model and the zero lower bound</h1><p>Martin M. Andreasen; Anders F. Kronborg. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/07/01/The-extended-perturbation-method-With-applications-to-the-New-Keynesian-model-and-the-zero-lower-bound" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1181</p></div></section>
+<section class="line1">In one line: a common shortcut for solving models of the economy works well in calm times and can blow up far from them. This paper splits the task in two. It computes the path without surprises almost exactly and uses the shortcut only for the effect of risk. That stays stable.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The paper boat and the bank</h2>
+<p>Enno and Rika are standing on the bridge over the mill stream. They set a paper boat on the water and want to guess where it will be a hundred meters on.</p>
+<p>Enno watches the first two meters very closely. Then he writes a formula. For the next few meters, it’s perfect.</p>
+<p>But further on, his formula says the boat will leave the stream, cross the meadow and speed up.</p>
+<p>“I need more terms,” says Enno. He adds two. Now the boat flies even further.</p>
+<p>Rika laughs. “You’ve forgotten the bank. It keeps the boat in the water. You can’t see that from the bridge.”</p>
+<p>So she tries something else. On a still day, she walks along with the boat and notes its place at each step. “That’s where it goes if nothing happens.”</p>
+<p>“But there’s nearly always wind,” says Enno.</p>
+<p>“For the wind, we’ll take your formula. It’s only a small correction.”</p>
+<p>On Sunday they test it. Rika’s path plus Enno’s bit of wind comes very close to the real boat. It takes longer than Enno’s way, though, because she has to walk.</p>
+<p>“Close to the bridge we can use mine,” Enno suggests. “And you’ll only walk where the stream bends.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bridge</td><td>The calm, normal state of the economy</td></tr>
+<tr><td>Enno’s formula</td><td>The usual shortcut, called perturbation</td></tr>
+<tr><td>The boat in the meadow</td><td>A model whose numbers explode</td></tr>
+<tr><td>The bank</td><td>The highest inflation the model allows</td></tr>
+<tr><td>Rika’s walk on a still day</td><td>The exact path without surprises</td></tr>
+<tr><td>The bit of wind</td><td>A correction for risk</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there’s a real boat to compare with. In the paper, the true answer isn’t known. The authors check how far the model’s own equations are violated.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Central banks and researchers use models with many equations and random shocks. These can’t be solved exactly. A quick method finds the answer near a calm state and extends it with a curve. Far away, that curve can go badly wrong.</p>
+<h3>What they did</h3><p>Martin M. Andreasen and Anders F. Kronborg keep the quick method for risk only. The rest is computed step by step, as if no more shocks came. They test this on a well-known model with prices that change slowly.</p>
+<h3>What they found</h3><p>Their method is more accurate at almost every level of detail. It stays stable where the usual one explodes. The reason is a limit on inflation in the model, which the usual method doesn’t see.</p>
+<h3>Why it matters</h3><p>The new method is slower, but fast enough for many uses. The authors also use it for a model in which interest rates can’t fall below zero.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A model’s answer is split into two parts: what happens without risk, and what risk adds.</p>
+<p>The first part comes from a method of 1983 that computes the path back to normal period by period.</p>
+<p>The second part comes from the usual method, up to fifth order.</p>
+<p>The authors measure errors on a grid of 625 points and on 5,000 simulated quarters.</p>
+<p>They also give a test that shows whether a solution can explode, and where.</p>
+<p>The key assumption: without new shocks, the model returns to a single calm state.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">highest inflation = share of firms that keep their old price, raised to the power 1 ÷ (1 − η)</p>
+<p style="max-width:66ch;margin-bottom:24px">π<sub>max</sub> = α<sup>1/(1−η)</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>π<sub>max</sub></td><td>The largest possible rise in prices in one quarter</td><td>The bank</td></tr>
+<tr><td>α</td><td>Share of firms that can’t change their price this quarter</td><td>No match in the story</td></tr>
+<tr><td>η</td><td>How easily buyers switch to a cheaper product</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With the paper’s values <i>α</i> = 0.75 and <i>η</i> = 6, we get about 1.059. So prices can’t rise by more than about 6% in a quarter. If new prices get too high, buyers go to firms that still have the old ones.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to simulate 2,000 quarters</h2>
+<p style="max-width:66ch;margin-bottom:18px">Seconds on a normal desktop computer, fifth order.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method, only basic savings</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>227 s</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, with all shortcuts</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>12 s</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.4 s</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: computing the path without risk step by step makes the solution more accurate and keeps it from exploding.</li>
+<li>On the grid without a trend in prices, the new method’s simplest version beats the usual method’s most detailed one.</li>
+<li>In long simulations, more detail makes the usual method worse. Its typical error grows from about 0.001 to more than 1.</li>
+<li>The usual method can start a spiral: high inflation spreads prices apart, and this raises inflation again. The limit on inflation stops this.</li>
+<li>The new method is still much slower. With shortcuts, the time falls from 227 to 12 seconds.</li>
+<li>A new rule for interest rates keeps them above zero without a sharp bend. It fits US data slightly better than common rules.</li>
+<li>In one simulation, rates stay below half a percent for 61 quarters in a row.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Beyond second order, stability isn’t guaranteed. It must be tested, and the authors offer a repair.</li>
+<li>Models with several calm states are left out.</li>
+<li>For some ways of fitting a model to data, the method is still too slow.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Accuracy is shown in one kind of model. Others may behave better or worse.</li>
+<li>The rule for interest rates has two calm states. The authors look only at the one away from zero.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy with random shocks over time.</dd>
+<dt style="font-weight:600">Perturbation</dt><dd style="margin:0 0 18px">Solving a model near a calm state and extending the answer with a curve.</dd>
+<dt style="font-weight:600">Order of approximation</dt><dd style="margin:0 0 18px">How many terms the curve has. More terms allow more bends.</dd>
+<dt style="font-weight:600">Extended path</dt><dd style="margin:0 0 18px">Computing the way back to normal step by step, as if no new shocks came.</dd>
+<dt style="font-weight:600">Certainty equivalence</dt><dd style="margin:0 0 18px">Acting as if the future were known.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">The calm state to which the economy returns.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The point at which interest rates can hardly go lower.</dd>
+<dt style="font-weight:600">Taylor rule</dt><dd style="margin:0 0 18px">A rule of thumb for how central banks set interest rates.</dd>
+<dt style="font-weight:600">Calvo pricing</dt><dd style="margin:0 0 18px">A model in which only some firms, picked by chance, can change their price.</dd>
+<dt style="font-weight:600">Euler equation error</dt><dd style="margin:0 0 18px">How far a solution is from meeting the model’s own conditions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andreasen, M. M., &amp; Kronborg, A. F. (2022). The extended perturbation method: With applications to the New Keynesian model and the zero lower bound. Quantitative Economics, 13(3), 1171–1202. https://doi.org/10.3982/qe1102</div>
+<div class="cite" data-cite="bib">@article{andreasen2022extended,
+  author  = {Andreasen, Martin M. and Kronborg, Anders F.},
+  title   = {The Extended Perturbation Method: With Applications to the {New Keynesian} Model and the Zero Lower Bound},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {3},
+  pages   = {1171--1202},
+  doi     = {10.3982/qe1102}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1102" style="overflow-wrap:anywhere">10.3982/qe1102</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you solve a model with rare disasters?</p><a href="../TA-1014/"><b>Solution methods for models with rare disasters</b></a><p style="font-size:17px;margin-top:4px">Three methods in a race. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it enough to plan as if nothing unexpected will happen?</p><a href="../TA-1154/"><b>A nonlinear certainty equivalent approximation method for dynamic stochastic problems</b></a><p style="font-size:17px;margin-top:4px">The same trick for models of many countries. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
