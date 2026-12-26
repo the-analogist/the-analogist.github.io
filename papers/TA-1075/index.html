@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterfactual mapping and individual treatment effects in nonseparable models with binary endogeneity | The Analogist</title>
+<meta name="description" content="Each person gets a treatment or doesn’t, so we never see the other outcome. If people keep their rank with and without it, the missing outcome can still be worked out for every single person.">
+<meta property="og:title" content="Counterfactual mapping and individual treatment effects in nonseparable models with binary endogeneity | The Analogist">
+<meta property="og:description" content="Each person gets a treatment or doesn’t, so we never see the other outcome. If people keep their rank with and without it, the missing outcome can still be worked out for every single person.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can we know what would have happened to one person?</p><h1>Counterfactual mapping and individual treatment effects in nonseparable models with binary endogeneity</h1><p>Quang Vuong; Haiqing Xu. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="TA-1075/2017/07/01/Counterfactual-mapping-and-individual-treatment-effects-in-nonseparable-models-with-binary-endogeneity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1075</p></div></section>
+<section class="line1">In one line: each person gets a treatment or doesn’t, so we never see the other outcome. If people keep their rank with and without it, the missing outcome can still be worked out for every single person.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The two ovens</h2>
+<p>Gesine bakes in two ovens, one of stone and one of steel. Lively doughs go into the stone oven, tired ones into the steel oven. Some could go either way.</p>
+<p>Onno has a stone loaf in his hand, 13 centimeters high. “How high would it be from the other oven?”</p>
+<p>“I can’t bake it twice,” says Gesine.</p>
+<p>Merle, who sweeps the floor, looks up. “What about the either-way loaves?”</p>
+<p>When the wind comes from the east, the stone oven smokes. Then those loaves go into the steel oven. On all other days they go into stone. The wind knows nothing about dough.</p>
+<p>So Merle writes down only their heights. From stone: 10, 13 and 19. From steel: 8, 12 and 13. She sets the two lists side by side, smallest first.</p>
+<p>“The dough that rises best in one oven rises best in the other,” she says. “So the middle one belongs with the middle one.”</p>
+<p>Onno finds his number. “Thirteen. Then it would have been twelve.”</p>
+<p>“All that smoke for one centimeter,” says Gesine.</p>
+<p>“For this one,” says Merle. “For the biggest it’s six.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Stone oven or steel oven</td><td>With or without the treatment</td></tr>
+<tr><td>Height of the loaf</td><td>The outcome, such as earnings</td></tr>
+<tr><td>How lively the dough is</td><td>What drives the outcome but isn’t in the data</td></tr>
+<tr><td>East wind</td><td>The instrument: it shifts the choice and nothing else</td></tr>
+<tr><td>Either-way loaves</td><td>People whose choice follows the instrument</td></tr>
+<tr><td>The two lists side by side</td><td>The map from each outcome to its missing twin</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gesine can point to her either-way loaves. In real data nobody can. Their outcomes come out by comparing the groups with and without the push. The paper also needs many people, not three, and the heights here are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does finishing school raise earnings? For each person we see only one of two lives. Most methods therefore give an average, often only for part of the people. But the effect can differ from person to person.</p>
+<h3>What they did</h3><p>Quang Vuong and Haiqing Xu ask when the effect can be found for each person. They use an instrument, something that pushes some people toward the treatment and has no other effect. It may have only two values. Then they add one more assumption: whoever ranks higher with the treatment also ranks higher without it.</p>
+<h3>What they found</h3><p>For the people who follow the push, the data show the spread of outcomes with and without treatment. Match the two by rank and you get a map. Because ranks are kept, this map holds for everyone else too. It gives each person’s missing outcome, and so the whole spread of effects.</p>
+<h3>Why it matters</h3><p>With that, a researcher can see who gains, who loses and by how much. The authors also show versions without a rule for who takes the treatment, and for outcomes such as yes or no.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper is a set of proofs. It has no data and no estimates.</p>
+<p>The outcome depends on the treatment, on known traits and on one hidden trait. How they combine is left open.</p>
+<p>The key assumption is that a higher hidden trait always means a higher outcome, with and without treatment. This is called rank preservation.</p>
+<p>The people who follow the push must cover the same range of outcomes as everyone else. This can be checked in the data.</p>
+<p>Without a rule for who takes the treatment, a weaker condition on the data is enough.</p>
+<p>For outcomes with many equal values, such as zero or yes and no, the instrument or the known traits have to vary more.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome with treatment = the outcome that has the same rank among the people who follow the push</p>
+<p style="max-width:66ch;margin-bottom:24px">φ(y) = Q<sub>Y1|C</sub>( F<sub>Y0|C</sub>(y) )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>φ(y)</td><td>The missing outcome that belongs to y</td><td>Twelve for thirteen</td></tr>
+<tr><td>Y1, Y0</td><td>Outcome with and without treatment</td><td>Height from each oven</td></tr>
+<tr><td>C</td><td>People whose choice follows the instrument</td><td>Either-way loaves</td></tr>
+<tr><td>F</td><td>Turns an outcome into a rank</td><td>“The middle one”</td></tr>
+<tr><td>Q</td><td>Turns a rank back into an outcome</td><td>Reading the other list</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Known traits are left out here. The effect for a treated person is the real outcome minus the matching outcome without treatment. In our story it is 13 − 12 = 1 for Onno’s loaf and 19 − 13 = 6 for the biggest.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with a two-valued instrument and kept ranks, the effect can be worked out for every person.</li>
+<li>The full spread of effects follows, and with it the average for everyone and the average for the treated.</li>
+<li>If the known traits are unrelated to the hidden one, the full link between treatment and outcome can be found as well.</li>
+<li>The rule for who takes the treatment can be dropped if a weaker condition holds. The condition is weaker than the one used in earlier work.</li>
+<li>The idea extends to outcomes that are cut off or are only yes or no, if the instrument or the traits vary enough.</li>
+<li>If the effect is the same for everyone with the same traits, the known average for the people who follow the push is already the average for all.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If the people who follow the push don’t cover the whole range of outcomes, the effect can’t be found for all. An online supplement gives ranges for that case.</li>
+<li>For cut-off or yes-and-no outcomes, stronger assumptions are needed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Kept ranks is a strong assumption. A person who is best in one job may be middling in another, and then the map gives the wrong twin.</li>
+<li>Schooling and auctions are only examples. The paper doesn’t estimate anything for them.</li>
+<li>The paper says when an answer exists. How exact it is in a real sample is covered in later work.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Compliers</dt><dd style="margin:0 0 18px">People who take the treatment when pushed and not otherwise.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would have happened in the other case.</dd>
+<dt style="font-weight:600">Endogeneity</dt><dd style="margin:0 0 18px">People who choose the treatment differ in ways we can’t see.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data could give one single answer at all.</dd>
+<dt style="font-weight:600">Individual treatment effect</dt><dd style="margin:0 0 18px">What the treatment changes for one person.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that shifts the treatment but not the outcome directly.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">The value at a given rank, such as the middle one.</dd>
+<dt style="font-weight:600">Rank preservation</dt><dd style="margin:0 0 18px">People keep their order with and without treatment.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Vuong, Q., &amp; Xu, H. (2017). Counterfactual mapping and individual treatment effects in nonseparable models with binary endogeneity. Quantitative Economics, 8(2), 589–610. https://doi.org/10.3982/qe579</div>
+<div class="cite" data-cite="bib">@article{vuong2017counterfactual,
+  author  = {Vuong, Quang and Xu, Haiqing},
+  title   = {Counterfactual Mapping and Individual Treatment Effects in Nonseparable Models with Binary Endogeneity},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {2},
+  pages   = {589--610},
+  doi     = {10.3982/qe579}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe579" style="overflow-wrap:anywhere">10.3982/qe579</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains most, and who least?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">Sorting people by the size of the effect. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some follow the push only halfway?</p><a href="../TA-0787/"><b>Instrument-Based Estimation of Full Treatment Effects with Partial Compliers</b></a><p style="font-size:17px;margin-top:4px">More on people who react to an instrument. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

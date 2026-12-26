@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simultaneous selection of optimal bandwidths for the sharp regression discontinuity estimator | The Analogist</title>
+<meta name="description" content="When a rule has a cutoff, researchers compare cases just above and just below. Most use the same distance on both sides. Choosing the two distances together gives a more exact answer.">
+<meta property="og:title" content="Simultaneous selection of optimal bandwidths for the sharp regression discontinuity estimator | The Analogist">
+<meta property="og:description" content="When a rule has a cutoff, researchers compare cases just above and just below. Most use the same distance on both sides. Choosing the two distances together gives a more exact answer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How far from the cutoff should we look?</p><h1>Simultaneous selection of optimal bandwidths for the sharp regression discontinuity estimator</h1><p>Yoichi Arai; Hidehiko Ichimura. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="TA-1074/2018/03/01/Simultaneous-selection-of-optimal-bandwidths-for-the-sharp-regression-discontinuity-estimator" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1074</p></div></section>
+<section class="line1">In one line: when a rule has a cutoff, researchers compare cases just above and just below. Most use the same distance on both sides. Choosing the two distances together gives a more exact answer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Snow along the fence</h2>
+<p>The wind has piled snow against the fence. Hauke wants to know how much deeper it is on one side, right at the boards. But brambles grow there, and nobody gets close.</p>
+<p>Birte pushes a stick into the snow at every step and draws a dot for each depth. Then she lays a ruler along the dots and lets the line run on to the fence.</p>
+<p>“Twenty dots on each side?” asks Hauke.</p>
+<p>“On the left, yes. The snow is even there. With so many dots one rabbit hole does no harm.”</p>
+<p>On the right the snow curves up steeply near the fence. With twenty dots, the line ends far too low.</p>
+<p>“Then five on each side.”</p>
+<p>“On the left that’s too few. The rabbit hole is number three.” Birte takes twenty on the left and seven on the right.</p>
+<p>There is a second fence behind the barn. There the snow curves up on both sides. Someone has cut the brambles, so they can check. Both of her lines end ten centimeters too low.</p>
+<p>“Both wrong,” says Hauke.</p>
+<p>“Equally wrong,” says Birte. “We only want the difference.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The fence</td><td>The cutoff in a rule, such as a poverty rate</td></tr>
+<tr><td>Left and right of it</td><td>Cases without and with the treatment</td></tr>
+<tr><td>Difference in depth at the fence</td><td>The effect of the treatment</td></tr>
+<tr><td>Number of dots on a side</td><td>The bandwidth: how far to look</td></tr>
+<tr><td>Rabbit hole</td><td>Chance swings in the data</td></tr>
+<tr><td>Both lines equally too low</td><td>Errors on the two sides that cancel</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte can see how the snow curves. Researchers have to estimate the curve from the same data. At most real cutoffs nobody can check the answer afterwards. The snow depths are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Suppose the 300 poorest counties get help with an application and the next one doesn’t. Then comparing counties near that line shows what the help did. But how near? Far away there’s more data, close by the comparison is cleaner.</p>
+<h3>What they did</h3><p>Common rules choose one distance for both sides. Yoichi Arai and Hidehiko Ichimura choose two at once. Doing that directly fails. If the outcome curves the same way on both sides, the errors can cancel, and the usual formula then asks for ever wider windows. They add a second part to the formula that stops this.</p>
+<h3>What they found</h3><p>In theory the new rule is never worse in large samples, and sometimes the error shrinks faster. In computer tests with 2,000 cases it had the smallest error by far where the two sides curve differently but in the same direction. Elsewhere it lost little.</p>
+<h3>Why it matters</h3><p>The tests also question a habit. Many papers repeat the result with half and with double the distance to show that it is solid. That mostly makes the estimate much worse, so a different answer proves little.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The effect is the gap between two straight lines, each fitted to the cases on its own side.</p>
+<p>The new formula adds up the squared first error from curvature, the squared second error and the part due to chance.</p>
+<p>The key assumption is that outcomes change smoothly near the cutoff.</p>
+<p>Four made-up worlds, two of them based on a study of the US program Head Start, were each run 10,000 times with 500 and 2,000 cases.</p>
+<p>The authors also give ranges that allow for the leftover error, and a version for rules with a kink and no jump.</p>
+<p>As an example they return to Head Start and its effects on spending and child deaths.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">error to minimize = (first curve error)² + (second curve error)² + chance error</p>
+<p style="max-width:66ch;margin-bottom:24px">{(b<sub>1</sub>/2)[m″<sub>1</sub>h<sub>1</sub>² − m″<sub>0</sub>h<sub>0</sub>²]}² + {b<sub>2,1</sub>h<sub>1</sub>³ − b<sub>2,0</sub>h<sub>0</sub>³}² + (v/nf){σ<sub>1</sub>²/h<sub>1</sub> + σ<sub>0</sub>²/h<sub>0</sub>}</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>h<sub>1</sub>, h<sub>0</sub></td><td>How far to look on each side</td><td>Seven dots and twenty dots</td></tr>
+<tr><td>m″<sub>1</sub>, m″<sub>0</sub></td><td>How strongly the outcome curves on each side</td><td>The snow bending upward</td></tr>
+<tr><td>b<sub>1</sub>, b<sub>2</sub>, v</td><td>Known numbers from the method</td><td>No match in the story</td></tr>
+<tr><td>σ²</td><td>Chance swings</td><td>Rabbit holes</td></tr>
+<tr><td>n, f</td><td>Number of cases, and how many lie near the cutoff</td><td>How many steps fit in</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The minus sign in the first part is the key. If both sides curve the same way, that part can be zero although neither line is right. The second part then keeps the distances from growing without end.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Typical error in the fourth test world</h2>
+<p style="max-width:66ch;margin-bottom:18px">Root mean squared error with 2,000 cases. Source: Table 1, Design 4.</p>
+<div class="dbar"><span style="flex:0 0 9em">One distance (older rule)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.070</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two distances, chosen apart</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81%"></i><span>0.057</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One distance (newer rule)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>0.039</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two distances, chosen together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:49%"></i><span>0.034</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in large samples the error of the new rule is at most as large as that of the older rules. If both sides curve the same way but not equally, it shrinks faster.</li>
+<li>In the fourth world with 2,000 cases, its error is 0.034. The newer single rule has 0.039, the older one 0.070.</li>
+<li>In the second world with 500 cases, the errors are 0.076, 0.085 and 0.148.</li>
+<li>Where the older rules should do well, the new one stays close: 0.053 against a best of 0.050 in the third world with 500 cases.</li>
+<li>Doubling the distance in the second world with 2,000 cases raises the error from 0.042 to 0.083.</li>
+<li>The proposed 95% ranges held the true value in 95.1% to 97.0% of the runs. Simple ranges held it in as few as 66%.</li>
+<li>For Head Start, all three rules find fewer deaths among children aged five to nine: a drop of 2.285, 2.359 or 3.017, all clearly different from zero. For spending and for Black children alone, none of the results is clear.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The Head Start example can’t show which rule is right, because nobody knows the true effect.</li>
+<li>The proposed ranges tend to be a little too wide.</li>
+<li>The poverty rate is measured by county, which doesn’t fully fit the assumed way of sampling.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The gains depend on estimating curvature well. That is hard with few cases.</li>
+<li>The test worlds are built from two earlier studies. Other data may look different.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bandwidth</dt><dd style="margin:0 0 18px">How far from the cutoff cases are still used.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">An error that points the same way every time.</dd>
+<dt style="font-weight:600">Curvature</dt><dd style="margin:0 0 18px">How strongly a line bends.</dd>
+<dt style="font-weight:600">Local linear regression</dt><dd style="margin:0 0 18px">A straight line fitted only to nearby cases.</dd>
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">Comparing cases just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Regression kink</dt><dd style="margin:0 0 18px">The same idea when a rule changes its slope and has no jump.</dd>
+<dt style="font-weight:600">Robustness check</dt><dd style="margin:0 0 18px">Repeating an analysis in a different way to see if the result holds.</dd>
+<dt style="font-weight:600">Root mean squared error</dt><dd style="margin:0 0 18px">The typical size of the error, from bias and chance together.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arai, Y., &amp; Ichimura, H. (2018). Simultaneous selection of optimal bandwidths for the sharp regression discontinuity estimator. Quantitative Economics, 9(1), 441–482. https://doi.org/10.3982/qe590</div>
+<div class="cite" data-cite="bib">@article{arai2018simultaneous,
+  author  = {Arai, Yoichi and Ichimura, Hidehiko},
+  title   = {Simultaneous Selection of Optimal Bandwidths for the Sharp Regression Discontinuity Estimator},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {1},
+  pages   = {441--482},
+  doi     = {10.3982/qe590}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe590" style="overflow-wrap:anywhere">10.3982/qe590</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do readers see a jump that isn’t there?</p><a href="../TA-0299/"><b>Visual Inference and Graphical Representation in Regression Discontinuity Designs</b></a><p style="font-size:17px;margin-top:4px">How to draw the graph at a cutoff. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does the method find the truth?</p><a href="../TA-0984/"><b>When does regression discontinuity design work? Evidence from random election outcomes</b></a><p style="font-size:17px;margin-top:4px">Cutoff results compared with lotteries. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequentist inference in weakly identified dynamic stochastic general equilibrium models | The Analogist</title>
+<meta name="description" content="Large models of the economy have numbers that data hardly pin down. Then the result mostly repeats what the researcher believed before. Two new methods give ranges that stay honest.">
+<meta property="og:title" content="Frequentist inference in weakly identified dynamic stochastic general equilibrium models | The Analogist">
+<meta property="og:description" content="Large models of the economy have numbers that data hardly pin down. Then the result mostly repeats what the researcher believed before. Two new methods give ranges that stay honest.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, What if the data barely answer the question?</p><h1>Frequentist inference in weakly identified dynamic stochastic general equilibrium models</h1><p>Pablo Guerron-Quintana; Atsushi Inoue; Lutz Kilian. <i>Quantitative Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="TA-1072/2013/07/01/Frequentist-inference-in-weakly-identified-dynamic-stochastic-general-equilibrium-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1072</p></div></section>
+<section class="line1">In one line: large models of the economy have numbers that data hardly pin down. Then the result mostly repeats what the researcher believed before. Two new methods give ranges that stay honest.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The cold tea</h2>
+<p>Grandpa has gone for a walk. His tea is still on the kitchen table. When did he leave?</p>
+<p>“Half past two, give or take ten minutes,” says Tammo. “He always leaves then.” Only after that does he put a finger to the cup. It’s cold. “See? Half past two.”</p>
+<p>“What if he left at noon?” asks Levke.</p>
+<p>“Then it would be cold too.”</p>
+<p>Levke writes down every quarter of an hour since breakfast. For each one she asks the same thing: could tea from that time feel like this now?</p>
+<p>It’s half past three. Tea from quarter past three would burn your finger. She crosses it out. Tea from three would still be warm. She crosses that out too.</p>
+<p>Half past two can stay. So can one o’clock, and noon.</p>
+<p>“That’s a lot of times,” says Tammo. “Mine was shorter.”</p>
+<p>“Yours didn’t come from the cup.” Levke puts down the pencil. “But all of mine are before three. And the cake was still here at three.”</p>
+<p>Tammo looks at the empty plate. “So it wasn’t Grandpa.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The cold cup</td><td>Data that say little about a number</td></tr>
+<tr><td>Tammo’s “He always leaves then”</td><td>The prior: what the researcher believed before</td></tr>
+<tr><td>Half past two before and after</td><td>A result that repeats the prior</td></tr>
+<tr><td>Crossing out times</td><td>Testing each value against the data</td></tr>
+<tr><td>The times that stay</td><td>The new, honest range</td></tr>
+<tr><td>“Before three”</td><td>What the data can say after all</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tammo has one number to guess. The models have many at once, and a value stays only if it can fit together with the others. The paper’s ranges also allow for chance, while Levke is certain about each time she crosses out.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Central banks use large models of the economy. Some numbers inside them, such as how rarely firms change prices, hardly show in the data. Researchers then use prior beliefs to get a result. But the data can’t correct those beliefs, however long the series is.</p>
+<h3>What they did</h3><p>Pablo Guerron-Quintana, Atsushi Inoue and Lutz Kilian offer two ways out. Both go through possible values and keep those that the data can’t reject. The first compares how well the data fit with and without a value. It needs no prior. The second uses the output of existing programs.</p>
+<h3>What they found</h3><p>In a computer test, usual 90% ranges sometimes held the true value in only 8% of the cases. The new ranges for single numbers held it in at least 94%.</p>
+<h3>Why it matters</h3><p>With US data from 1982 to 2005, the first method says that prices stay fixed for at least 2.2 quarters. That fits studies of single prices, which find about 2.3. The usual range had started at 2.6 and would have ruled this out.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is written in two forms: one with the numbers of interest, and one with only what the data can show directly.</p>
+<p>The key assumption is that the second form is well pinned down by the data. The numbers of interest needn’t be.</p>
+<p>For each set of values, the authors compare the fit of the two forms. Values that fit much worse are dropped.</p>
+<p>The range for a single number runs from its lowest to its highest value among all sets that remain.</p>
+<p>The methods were tested on 1,000 made-up data sets with 96 and 188 quarters.</p>
+<p>The US example uses growth, hours worked, the labor share, inflation and the interest rate.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">keep a value if the fit with it is not much worse than the best fit</p>
+<p style="max-width:66ch;margin-bottom:24px">2 [ ℓ(γ̂) − ℓ(γ̃(θ<sub>0</sub>)) ] ≤ χ²<sub>r</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ<sub>0</sub></td><td>The value being tested</td><td>One time on Levke’s list</td></tr>
+<tr><td>ℓ</td><td>How well something fits the data</td><td>Does it match the cup?</td></tr>
+<tr><td>γ̂</td><td>The best fit without any limits</td><td>The cup as it is</td></tr>
+<tr><td>γ̃(θ<sub>0</sub>)</td><td>The best fit if θ<sub>0</sub> were true</td><td>Tea from that time</td></tr>
+<tr><td>χ²<sub>r</sub></td><td>The line beyond which a value is dropped</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Time marks are left out here. If the data say little, the left side stays small for many values, and the range gets wide on its own. Nobody has to decide beforehand whether the data are weak.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often a 90% range holds the true value</h2>
+<p style="max-width:66ch;margin-bottom:18px">For how easily buyers switch between goods, with a prior that is off center and 188 quarters. Source: Table 3.</p>
+<div class="dbar"><span style="flex:0 0 9em">Comparing fits (no prior)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>97.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual range from the result</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>14.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: both methods give ranges that are right in large samples, whether the data say much or little.</li>
+<li>In the small test model, joint 90% ranges from the first method held the truth in 87.3% (96 quarters) and 90.8% (188 quarters) of the cases.</li>
+<li>In the second model it was 86% and 87%.</li>
+<li>The second method is more careful than needed with some priors. With others it fell to 79% in the larger test.</li>
+<li>Usual ranges can look good only because the prior happened to sit on the true value. With an off-center prior they fell as low as 14.5%.</li>
+<li>In the US, the chance that a firm keeps its price in a quarter lies between 0.543 and 0.854. For wages it’s between 0.017 and 0.470.</li>
+<li>So prices are stickier than wages in all versions, most clearly without a prior.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The first method has to be worked out anew for each model.</li>
+<li>If the directly visible form is itself poorly pinned down, the methods don’t hold. How often that happens is open.</li>
+<li>The second method still depends on the prior in small samples.</li>
+<li>The methods give ranges and no single best value.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Taking the lowest and highest value from many sets makes the ranges for single numbers wide.</li>
+<li>The wage and price ranges without a prior don’t overlap, but they were built one at a time and not as a test of the difference.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian estimation</dt><dd style="margin:0 0 18px">Combining a prior belief with data.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that should hold the true value in, say, 90% of cases.</dd>
+<dt style="font-weight:600">Coverage</dt><dd style="margin:0 0 18px">How often a range really holds the true value.</dd>
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy in which people plan ahead and shocks hit.</dd>
+<dt style="font-weight:600">Likelihood ratio</dt><dd style="margin:0 0 18px">A comparison of how well two versions fit the data.</dd>
+<dt style="font-weight:600">Price rigidity</dt><dd style="margin:0 0 18px">Firms change their prices only now and then.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What is assumed about a number before looking at the data.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">Very different values fit the data almost equally well.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Guerron-Quintana, P., Inoue, A., &amp; Kilian, L. (2013). Frequentist inference in weakly identified dynamic stochastic general equilibrium models. Quantitative Economics, 4(2), 197–229. https://doi.org/10.3982/qe306</div>
+<div class="cite" data-cite="bib">@article{guerronquintana2013frequentist,
+  author  = {Guerron-Quintana, Pablo and Inoue, Atsushi and Kilian, Lutz},
+  title   = {Frequentist Inference in Weakly Identified Dynamic Stochastic General Equilibrium Models},
+  journal = {Quantitative Economics},
+  year    = {2013},
+  volume  = {4},
+  number  = {2},
+  pages   = {197--229},
+  doi     = {10.3982/qe306}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe306" style="overflow-wrap:anywhere">10.3982/qe306</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which guesses in a model matter most?</p><a href="../TA-1066/"><b>Uncertainty quantification and global sensitivity analysis for economic models</b></a><p style="font-size:17px;margin-top:4px">Testing how results depend on the inputs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a model has many right answers?</p><a href="../TA-1065/"><b>A generalized approach to indeterminacy in linear rational expectations models</b></a><p style="font-size:17px;margin-top:4px">Searching for a whole set of values. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
