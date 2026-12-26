@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification of daily oil price shocks and their uncertainties via conditional heteroskedasticity | The Analogist</title>
+<meta name="description" content="Oil prices jump for different reasons: news about the economy, fear of shortages later, or too little oil right now. This method tells them apart day by day, because each has its own restless times. In early 2020, worry about the economy came first. Weeks later, it was all about oil itself.">
+<meta property="og:title" content="Identification of daily oil price shocks and their uncertainties via conditional heteroskedasticity | The Analogist">
+<meta property="og:description" content="Oil prices jump for different reasons: news about the economy, fear of shortages later, or too little oil right now. This method tells them apart day by day, because each has its own restless times. In early 2020, worry about the economy came first. Weeks later, it was all about oil itself.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Energy" style="color:var(--mute)">Energy; Macroeconomics</a>, Why is the oil price so hard to predict on a given day?</p><h1>Identification of daily oil price shocks and their uncertainties via conditional heteroskedasticity</h1><p>Shu Wang. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/11/01/Identification-of-Daily-Oil-Price-Shocks-and-their-Uncertainties-via-Conditional-Heteroskedasticity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1275</p></div></section>
+<section class="line1">In one line: oil prices jump for different reasons: news about the economy, fear of shortages later, or too little oil right now. This method tells them apart day by day, because each has its own restless times. In early 2020, worry about the economy came first. Weeks later, it was all about oil itself.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The glasses rattle again. Is it the train, the drums or the washing machine?</h2>
+<p>In Malin’s kitchen, things rattle. The glasses on the shelf, the lamp above the table, the mirror in the hall. Some days nothing stirs. On others, nobody can sleep.</p>
+<p>“It’s the train,” says Malin.</p>
+<p>“Always?” asks Bogdan. There is also Leif upstairs, who plays the drums. And the old washing machine next door.</p>
+<p>They can’t switch anything off. But Bogdan notices that each of the three has restless weeks. So he writes down what shakes, and how hard.</p>
+<p>In weeks with many trains, the mirror goes wild, and the rest hums along. Before Leif’s concerts, the lamp and glasses shake together. When the neighbors have guests, the machine runs all day. Then it’s nearly only the glasses.</p>
+<p>“So we can tell who it is,” says Malin, “without going to look.”</p>
+<p>On Sunday, Bogdan puts a cup on the shelf. “Will it still be there tomorrow?”</p>
+<p>“That depends,” says Malin. “Last week I’d have worried about the trains. Now they have eight guests next door. I’d worry about the washing machine.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The glasses on the shelf</td><td>The price of oil right now</td></tr>
+<tr><td>The lamp above the table</td><td>The price for oil in four months</td></tr>
+<tr><td>The mirror in the hall</td><td>US share prices</td></tr>
+<tr><td>The train</td><td>News about the whole economy</td></tr>
+<tr><td>Leif’s drums</td><td>News about shortages to come</td></tr>
+<tr><td>The washing machine</td><td>Too little oil at this moment</td></tr>
+<tr><td>Restless weeks</td><td>Times when one kind of news is very uncertain</td></tr>
+<tr><td>What to worry about tomorrow</td><td>Which risk makes the forecast hard today</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In a kitchen, one can go and look who it is. In a market, the causes stay hidden, and their names come from the author’s reasoning. Also, a drum can’t steady a mirror, while fear of an oil shortage pushes share prices down.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Oil prices matter for almost everybody. To know what a price jump means, one must know its cause. But data on output and stocks come monthly at best, while prices move every day.</p>
+<h3>What they did</h3><p>Wang uses 9,056 days of data, from 1988 to 2024: the oil price now, the price for later, and US share prices. Calm and restless days come in clusters, and these clusters differ by cause. This is enough to separate three kinds of news.</p>
+<h3>What they found</h3><p>News about the economy moves shares most. News about later shortages moves both oil prices almost equally. A shortage right now moves mainly today’s price. The mix changes fast. Usually, about 12% of the uncertainty in the oil price comes from the economy. In late February 2020, it was about 44%. On April 2, a shortage or glut right now made up 90.6%.</p>
+<h3>Why it matters</h3><p>So there isn’t one “oil uncertainty”. Which risk counts depends on the day.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each price is a mix of three hidden causes. In calm and restless times the mix differs, and this makes it possible to work out the parts.</p>
+<p>The model lets unrest in one cause spill over to another.</p>
+<p>It would fail if two causes always grew restless in step. Tests in an appendix check this.</p>
+<p>The names of the causes come from theory. For instance, the cause that shakes share prices most is taken to be news about the economy.</p>
+<p>With made-up data, the method finds the right answer when there are enough days, even if unrest follows other rules than assumed.</p>
+<p>With 800 days, single estimates can be far off. The oil data have more than ten times as many.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">uncertainty from one cause ÷ uncertainty from all causes = its share on that day</p>
+<p style="max-width:66ch;margin-bottom:24px">share<sub>j,t</sub> = b<sub>j</sub>² · σ<sub>j,t</sub> / Σ<sub>k</sub> b<sub>k</sub>² · σ<sub>k,t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b<sub>j</sub></td><td>How strongly cause j moves the oil price</td><td>How hard the machine shakes the glasses</td></tr>
+<tr><td>σ<sub>j,t</sub></td><td>How restless cause j is expected to be tomorrow</td><td>Eight guests next door</td></tr>
+<tr><td>Σ<sub>k</sub></td><td>Sum over the three causes</td><td>Train, drums and machine</td></tr>
+<tr><td>share<sub>j,t</sub></td><td>Part of the uncertainty due to cause j</td><td>What to worry about tomorrow</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This form is for a forecast one day ahead, in our own shorter notation. The number that matters is how the share of the economy went from 12% to 44% within weeks, while b stayed the same.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does each kind of news do on the first day?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Rise of today’s oil price in percent, after news of typical size.</p>
+<div class="dbar"><span style="flex:0 0 9em">Good news about the economy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:42%"></i><span>0.82</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Fear of shortages later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Too little oil right now</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:81%"></i><span>1.57</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: three kinds of news move oil prices, and the most important one changes from episode to episode.</li>
+<li>Fear of later shortages lifts the price now by 1.94% and the price for later by 1.83%. Share prices fall by about 0.5%.</li>
+<li>A shortage right now lifts today’s price by 1.57%, but the later price by only 0.21%.</li>
+<li>Good news about the economy lifts share prices by 2.08% and also both oil prices.</li>
+<li>When the economy gets more uncertain, oil and shares move more in step. When oil itself gets more uncertain, they move less in step.</li>
+<li>After Iraq invaded Kuwait in 1990, fear of shortages drove the price. After sanctions, oil available right now made up 91% of the uncertainty.</li>
+<li>In 2022, on days of US rate decisions, the economy made up about a third of it.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>How the causes act on prices is assumed to stay the same for 36 years.</li>
+<li>Output and stocks are not in the daily data. So the method can’t say whether demand or supply was behind a cause.</li>
+<li>The names of the causes rest on theory. A different reading is possible.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Linking a jump to an event on the same day is a story that fits, not a proof.</li>
+<li>The method explains what made forecasts hard. It doesn’t promise better forecasts.</li>
+<li>Some rules about which unrest can spill over are set in advance, not found in the data.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">News or an event that nobody expected.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly prices swing.</dd>
+<dt style="font-weight:600">GARCH</dt><dd style="margin:0 0 18px">A model in which restless days tend to follow restless days.</dd>
+<dt style="font-weight:600">Conditional heteroskedasticity</dt><dd style="margin:0 0 18px">Swings that are larger at some times than at others.</dd>
+<dt style="font-weight:600">Structural VAR</dt><dd style="margin:0 0 18px">A model that explains several series by hidden causes.</dd>
+<dt style="font-weight:600">Spot price</dt><dd style="margin:0 0 18px">The price for delivery now.</dd>
+<dt style="font-weight:600">Futures price</dt><dd style="margin:0 0 18px">The price agreed today for delivery later.</dd>
+<dt style="font-weight:600">Forecast error variance</dt><dd style="margin:0 0 18px">A measure of how wrong a forecast can be.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">What happens over time after one shock.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Wang, S. (2026). Identification of daily oil price shocks and their uncertainties via conditional heteroskedasticity. Quantitative Economics, 17(4), 1203–1250. https://doi.org/10.3982/qe3028</div>
+<div class="cite" data-cite="bib">@article{wang2026identification,
+  author  = {Wang, Shu},
+  title   = {Identification of Daily Oil Price Shocks and Their Uncertainties via Conditional Heteroskedasticity},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {4},
+  pages   = {1203--1250},
+  doi     = {10.3982/qe3028}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe3028" style="overflow-wrap:anywhere">10.3982/qe3028</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it supply or demand that moves the oil price?</p><a href="../TA-1050/"><b>The importance of supply and demand for oil prices: Evidence from non-Gaussianity</b></a><p style="font-size:17px;margin-top:4px">Rare, violent swings help decide. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can oil producers react within a month?</p><a href="../TA-1271/"><b>The price responsiveness of shale producers: Evidence from micro data</b></a><p style="font-size:17px;margin-top:4px">Shale wells can, old wells can’t. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

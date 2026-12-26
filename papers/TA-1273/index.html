@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satisficing, aggregation, and quasilinear utility | The Analogist</title>
+<meta name="description" content="In a US grocery data set, not one of 494 households shops exactly as a simple textbook model says. Put together, they fit it perfectly. One household’s odd choices cancel out another’s. So a model can be wrong for each person and still be useful for all of them together.">
+<meta property="og:title" content="Satisficing, aggregation, and quasilinear utility | The Analogist">
+<meta property="og:description" content="In a US grocery data set, not one of 494 households shops exactly as a simple textbook model says. Put together, they fit it perfectly. One household’s odd choices cancel out another’s. So a model can be wrong for each person and still be useful for all of them together.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral; Microeconomics</a>, Can a crowd look perfectly sensible when nobody in it is?</p><h1>Satisficing, aggregation, and quasilinear utility</h1><p>Roy Allen; John Rehbeck. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/05/01/Satisficing-Aggregation-and-Quasilinear-Utility" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1273</p></div></section>
+<section class="line1">In one line: in a US grocery data set, not one of 494 households shops exactly as a simple textbook model says. Put together, they fit it perfectly. One household’s odd choices cancel out another’s. So a model can be wrong for each person and still be useful for all of them together.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Each kid at the ice cream truck buys a bit oddly. The list of sales doesn’t.</h2>
+<p>Femke drives the ice cream truck. The price of a scoop changes from week to week, and Femke writes down who buys what.</p>
+<p>“Look at Oskar,” says Femke in the evening. “Last week a scoop cost less, and Oskar bought one. This week it’s more expensive, and Oskar has three.”</p>
+<p>Jytte leans over the list. “Birthday money?”</p>
+<p>“Maybe. Or Oskar didn’t look at the sign. And here, Pippa: three when it was cheap, none now. That’s a lot, for a few cents.”</p>
+<p>They go through the whole street. There’s something with each kid. One buys too much, one too little, and none of them behaves as Femke would expect from the sign.</p>
+<p>“Then you can’t plan anything,” says Jytte.</p>
+<p>“Wait.” Femke adds up the weeks. When the price went up, a few scoops fewer were sold. When it went down, a few more. Week after week, without one exception.</p>
+<p>“So the street knows what it’s doing,” says Jytte.</p>
+<p>“The street, yes,” says Femke and looks at Oskar, who is trying to carry three scoops home. “Just don’t ask me about Oskar.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Femke’s list</td><td>Two years of purchases from four stores</td></tr>
+<tr><td>Oskar buys more when it costs more</td><td>A choice that the simple model can’t explain</td></tr>
+<tr><td>How far off a kid is</td><td>The smallest slip in dollars that makes the choices fit</td></tr>
+<tr><td>Something with each kid</td><td>All 494 households miss the model</td></tr>
+<tr><td>The sum for the whole street</td><td>Average purchases of all households</td></tr>
+<tr><td>Fewer scoops at a higher price, every week</td><td>The average fits the model exactly</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Femke looks at one thing and one price. The paper has 375 goods and tests many price changes at once. That sums fit so well is also no law. It was so in these data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A popular model says that people buy a thing as long as it’s worth more to them than it costs. In it, an extra dollar is always worth the same. Real people don’t do this exactly. Often they’re happy with “good enough”.</p>
+<h3>What they did</h3><p>Allen and Rehbeck measure how far choices are from the model, in dollars. They prove that this distance can’t be larger for the average of a group than the average distance of its members. Then they use grocery purchases of 494 US households from 1991 to 1993.</p>
+<h3>What they found</h3><p>No household fits exactly. On average, one must allow a slip of about $32 in four weeks, with spending of about $214. For the average of all households, the slip is zero.</p>
+<h3>Why it matters</h3><p>If one wants to know how total sales react to a price, one should therefore use the totals. Adding up forecasts for single households gives limits that are about ten times wider.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors allow each person to miss the best choice by a fixed number of dollars. They don’t say why: habit, haste or a passing mood.</p>
+<p>Then they look for the smallest number that makes all choices fit. This is a standard computer problem.</p>
+<p>The proof uses one fact: this number, seen as a function of purchases, is curved like a bowl. So the average can’t do worse than its parts.</p>
+<p>It assumes that all face the same prices, and that tastes don’t shift with the prices.</p>
+<p>A test takes chance into account, because 494 households are only a sample.</p>
+<p>Purchases are added up over four weeks, so that stocks at home matter less.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of what I chose − its cost ≥ value of anything else − its cost − allowed slip</p>
+<p style="max-width:66ch;margin-bottom:24px">u(x<sub>t</sub>) − p<sub>t</sub> · x<sub>t</sub> ≥ u(x) − p<sub>t</sub> · x − ε</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>t</sub></td><td>What was bought in period t</td><td>Oskar’s scoops this week</td></tr>
+<tr><td>p<sub>t</sub></td><td>Prices in period t</td><td>The sign on the truck</td></tr>
+<tr><td>u(x)</td><td>What a basket is worth, in dollars</td><td>How much Oskar likes ice cream</td></tr>
+<tr><td>ε</td><td>Allowed slip in dollars</td><td>How odd the choice may be</td></tr>
+<tr><td>x</td><td>Any other basket</td><td>Buying one or none</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The smallest ε that fits is the measure. With ε = 0, the model holds exactly. The number that matters is $31.96 for the average household, and $0 for the average of all households.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much slip must one allow?</h2>
+<p style="max-width:66ch;margin-bottom:18px">In dollars per four weeks. The households spent $213.75 on average.</p>
+<div class="dbar"><span style="flex:0 0 9em">Average household</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>31.96</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Middle household</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89%"></i><span>28.59</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Closest household</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>5.73</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All households together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: no household fits the simple model exactly, but the average of all households does.</li>
+<li>Half of the households need a slip of more than $28.59 in four weeks. The closest one needs $5.73, the farthest $156.42.</li>
+<li>With chance taken into account, the slip for the whole group could be up to $3.78. That is still less than for the closest household.</li>
+<li>A proof shows that the slip never gets larger when one averages.</li>
+<li>For the best-selling product, limits from household data are about ten times wider than limits from the totals.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The data can’t tell why households miss the model. It could be “good enough” choices, changing moods or errors in the records.</li>
+<li>Over longer times, changes in income could matter more, and the model might fit less well.</li>
+<li>Household data still have a use: they show how much people differ.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>One data set, food and painkillers only, in one US city more than 30 years ago.</li>
+<li>The limits for sales only say how much could be sold at most. The lower limit is zero.</li>
+<li>A group that fits well doesn’t prove that a policy is good for each person in it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Satisficing</dt><dd style="margin:0 0 18px">Taking what is good enough instead of looking for the best.</dd>
+<dt style="font-weight:600">Quasilinear utility</dt><dd style="margin:0 0 18px">A model in which an extra dollar is always worth the same.</dd>
+<dt style="font-weight:600">Aggregation</dt><dd style="margin:0 0 18px">Putting many people’s choices together.</dd>
+<dt style="font-weight:600">Representative agent</dt><dd style="margin:0 0 18px">One made-up person who stands for a whole group.</dd>
+<dt style="font-weight:600">Law of demand</dt><dd style="margin:0 0 18px">If the price rises, less is bought.</dd>
+<dt style="font-weight:600">Jensen’s inequality</dt><dd style="margin:0 0 18px">For bowl-shaped functions, the value at the average is never above the average of the values.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would happen at a price nobody has seen yet.</dd>
+<dt style="font-weight:600">Scanner data</dt><dd style="margin:0 0 18px">Purchases recorded at the store checkout.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Allen, R., &amp; Rehbeck, J. (2026). Satisficing, aggregation, and quasilinear utility. Quantitative Economics, 17(2), 431–460. https://doi.org/10.3982/qe2025</div>
+<div class="cite" data-cite="bib">@article{allen2026satisficing,
+  author  = {Allen, Roy and Rehbeck, John},
+  title   = {Satisficing, Aggregation, and Quasilinear Utility},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {2},
+  pages   = {431--460},
+  doi     = {10.3982/qe2025}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2025" style="overflow-wrap:anywhere">10.3982/qe2025</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can watching choices teach us?</p><a href="../TA-1077/"><b>Nonparametric identification of dynamic decision processes with discrete and continuous choices</b></a><p style="font-size:17px;margin-top:4px">Whether to do something, and then how much. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do we find out what a choice is worth?</p><a href="../TA-1107/"><b>Empirical welfare analysis for discrete choice: Some general results</b></a><p style="font-size:17px;margin-top:4px">A method that gets by with few guesses. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

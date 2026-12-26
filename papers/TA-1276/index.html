@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A discrete choice model for partially ordered alternatives | The Analogist</title>
+<meta name="description" content="Many brands sell a basic and a better version of the same thing. Common models put all of them in one heap. This one keeps apart two questions: which brand, and how good? In British data on razor blades, people who like the better blade of one brand also like the better one of the other.">
+<meta property="og:title" content="A discrete choice model for partially ordered alternatives | The Analogist">
+<meta property="og:description" content="Many brands sell a basic and a better version of the same thing. Common models put all of them in one heap. This one keeps apart two questions: which brand, and how good? In British data on razor blades, people who like the better blade of one brand also like the better one of the other.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do we study choices between brands that each sell a plain and a better version?</p><h1>A discrete choice model for partially ordered alternatives</h1><p>Eleni Aristodemou; Adam M. Rosen. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/07/01/A-discrete-choice-model-for-partially-ordered-alternatives" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1276</p></div></section>
+<section class="line1">In one line: many brands sell a basic and a better version of the same thing. Common models put all of them in one heap. This one keeps apart two questions: which brand, and how good? In British data on razor blades, people who like the better blade of one brand also like the better one of the other.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Hot chocolate with cream costs more now. Where do people go?</h2>
+<p>There are two carts in front of the train station, a red one and a blue one. Both sell hot chocolate: plain, or with cream and cinnamon.</p>
+<p>Rosalind runs the red cart. One morning, Rosalind raises the price of the one with cream. “Where will people go?” asks Timo.</p>
+<p>“Everywhere,” says Rosalind’s cousin, who is good with numbers. “A few to our plain one, a few to blue plain, a few to blue with cream, a few to the tea machine. In equal parts, depending on how popular each is.”</p>
+<p>Timo watches. It isn’t like that at all. People who had cream want cream. Most stay. Some take the plain one from Rosalind. And some walk over to the blue cart, and there, too, they point at the cream.</p>
+<p>Hardly anybody goes to the tea machine. That’s for people who’d thought about a plain one at most.</p>
+<p>“There are two things going on,” says Timo. “Red or blue is taste. Nobody can say which is better. But everybody agrees that with cream is more than without.”</p>
+<p>“And how much more it’s worth,” says Rosalind, “that depends on the person. Not on the cart.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The red and the blue cart</td><td>Two brands, Gillette and Wilkinson Sword</td></tr>
+<tr><td>Plain or with cream</td><td>Two or three blades</td></tr>
+<tr><td>The tea machine</td><td>A disposable razor</td></tr>
+<tr><td>Red or blue is taste</td><td>Brands have no fixed order</td></tr>
+<tr><td>With cream is more than without</td><td>Quality has an order that all agree on</td></tr>
+<tr><td>The cousin’s equal parts</td><td>What the common model says by design</td></tr>
+<tr><td>Cream here, cream there</td><td>Liking quality goes with a person, across brands</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Anyone can switch carts at once. A razor blade fits only its own handle, and many people already own one. The data don’t show who does.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Phones, flights, cars: many brands sell a plain and a better version. A buyer picks a brand and a level. Common models of choice treat these options as if they had no order at all.</p>
+<h3>What they did</h3><p>Aristodemou and Rosen build a model with both parts. Within a brand, more taste for quality leads to a higher level. Between brands, there is no order. They work out what data can reveal about such choices, and give formulas for two brands with two levels each.</p>
+<h3>What they found</h3><p>They try it on 4,842 purchases of women’s razor blades in Great Britain in 2004 and 2005. Taste for quality turns out to be almost the same across brands: the correlation is close to 1. Reactions to prices differ widely between households.</p>
+<h3>Why it matters</h3><p>This matters for anyone who studies competition. The common model says that a price rise sends buyers to all other products at the same rate. Here, some products are close rivals and others hardly compete.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each buyer picks what gives the most benefit. One hidden taste per brand tells how much quality is worth to that person.</p>
+<p>The proofs show which values of the model fit the data. Sometimes that is one value, sometimes a whole range.</p>
+<p>With normally distributed tastes, the chance of each choice has a direct formula. This saves a lot of computing time.</p>
+<p>Prices of products that a buyer didn’t take aren’t recorded. The authors estimate them from other purchases by month, store and pack size.</p>
+<p>Prices are assumed to be unrelated to hidden taste. For a cheap item like razor blades, few people will choose the store by it.</p>
+<p>Error ranges are computed in two ways. One of them may still work when the data allow several answers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">benefit = level × (traits of the buyer + hidden taste for the brand’s quality) − cost of that level</p>
+<p style="max-width:66ch;margin-bottom:24px">u(b, y) = y · (x β<sub>b</sub> + V<sub>b</sub>) − α<sub>by</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b</td><td>Brand</td><td>Red or blue cart</td></tr>
+<tr><td>y</td><td>Level: 1 for basic, 2 for better, 0 for neither</td><td>Plain, with cream, or tea</td></tr>
+<tr><td>x</td><td>Traits such as age</td><td>What one can see about a customer</td></tr>
+<tr><td>V<sub>b</sub></td><td>Hidden taste for quality in brand b</td><td>How much cream is worth to them</td></tr>
+<tr><td>α<sub>by</sub></td><td>Hurdle for this product, which depends on its price</td><td>The price on the board</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the correlation between the two hidden tastes V. It is close to 1. Someone who wants three blades from one brand would want three from the other.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which razor blades were bought?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share in percent among the 1,973 purchases of blades.</p>
+<div class="dbar"><span style="flex:0 0 9em">Gillette, three blades</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>55.45</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Gillette, two blades</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>17.74</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Wilkinson Sword, three blades</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>17.59</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Wilkinson Sword, two blades</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:17%"></i><span>9.22</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a model can keep brand and quality apart and still be computed directly. In the razor data, taste for quality is nearly the same across brands.</li>
+<li>If the price of Wilkinson’s better blade rises by 1%, the chance of buying it falls by about 3.9% on average. For Gillette’s better blade, it’s about 0.7%.</li>
+<li>For Wilkinson’s basic blade, the average is huge, about 65%. But for more than half of the households it’s zero. Averages can mislead here.</li>
+<li>Most Gillette buyers react more to the price of Gillette’s other blade than to Wilkinson’s prices.</li>
+<li>Disposable razors gain a little when basic blades get more expensive, and nothing when better blades do.</li>
+<li>Buyers between 31 and 50 are less drawn to these blades than younger ones.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has no memory. Which handle someone owns isn’t known, though it matters a lot.</li>
+<li>The data don’t show what was on the shelf. A product may have been sold out.</li>
+<li>Very small chances make some price reactions unreliable.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With another way to fill in missing prices, a higher Gillette price seems to raise its appeal slightly. This suggests that prices are measured roughly.</li>
+<li>The correlation is at the edge of what is possible. There, the usual error ranges may be wrong.</li>
+<li>The formulas are for two brands with two levels. More brands need more computing.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">Picking one of a few options.</dd>
+<dt style="font-weight:600">Horizontal differentiation</dt><dd style="margin:0 0 18px">Differences of taste, such as brand or color.</dd>
+<dt style="font-weight:600">Vertical differentiation</dt><dd style="margin:0 0 18px">Differences in quality on which all agree.</dd>
+<dt style="font-weight:600">Outside option</dt><dd style="margin:0 0 18px">Buying none of the products studied.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent something changes if a price rises by 1%.</dd>
+<dt style="font-weight:600">Cross-price elasticity</dt><dd style="margin:0 0 18px">How one product’s sales react to another product’s price.</dd>
+<dt style="font-weight:600">Probit</dt><dd style="margin:0 0 18px">A model of choices with normally distributed hidden taste.</dd>
+<dt style="font-weight:600">Identified set</dt><dd style="margin:0 0 18px">All values that fit the data equally well.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the values that make the data most probable.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Aristodemou, E., &amp; Rosen, A. M. (2022). A discrete choice model for partially ordered alternatives. Quantitative Economics, 13(3), 863–906. https://doi.org/10.3982/qe1497</div>
+<div class="cite" data-cite="bib">@article{aristodemou2022discrete,
+  author  = {Aristodemou, Eleni and Rosen, Adam M.},
+  title   = {A Discrete Choice Model for Partially Ordered Alternatives},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {3},
+  pages   = {863--906},
+  doi     = {10.3982/qe1497}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1497" style="overflow-wrap:anywhere">10.3982/qe1497</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we learn about choices with fewer guesses?</p><a href="../TA-1126/"><b>Inference on semiparametric multinomial response models</b></a><p style="font-size:17px;margin-top:4px">Compare two situations that look almost the same. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Didn’t they like it, or didn’t they think of it?</p><a href="../TA-0571/"><b>Peer Effects in Consideration and Preferences</b></a><p style="font-size:17px;margin-top:4px">Two tea chains choose their cities. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
