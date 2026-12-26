@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk aversion in share auctions | The Analogist</title>
+<meta name="description" content="Switzerland sells the right to import good beef cheaply. From the bids, one can work out what this right is worth. But small butchers bid high because they fear getting nothing. Whoever ignores this thinks they earn twice as much as they do.">
+<meta property="og:title" content="Risk aversion in share auctions | The Analogist">
+<meta property="og:description" content="Switzerland sells the right to import good beef cheaply. From the bids, one can work out what this right is worth. But small butchers bid high because they fear getting nothing. Whoever ignores this thinks they earn twice as much as they do.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=International" style="color:var(--mute)">International; Microeconomics</a>, How much do butchers really earn on imported steak?</p><h1>Risk aversion in share auctions: Estimating import rents from TRQs in Switzerland</h1><p>Samuel Häfner. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/05/01/Risk-Aversion-in-Share-Auctions-Estimating-Import-Rents-from-TRQs-in-Switzerland" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1215</p></div></section>
+<section class="line1">In one line: switzerland sells the right to import good beef cheaply. From the bids, one can work out what this right is worth. But small butchers bid high because they fear getting nothing. Whoever ignores this thinks they earn twice as much as they do.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ninety jars of honey</h2>
+<p>Once a year, the beekeepers’ club sells ninety jars of honey by letter. Everyone writes down how many jars they’d like and what they’d pay for each. The highest offers are served first, and all pay what they wrote.</p>
+<p>Reimar opens the letters. Gesine from the big café offers 8 euros. Folkert, who runs a small stall for honey cake, also offers 8 euros.</p>
+<p>“Then the honey is worth the same to both,” says Reimar. “People always write less than it’s worth to them. I’d say 13 euros.”</p>
+<p>Merle shakes her head. “For Gesine, maybe. If she gets no honey, she’ll bake something with apples. She can afford to try a low price.”</p>
+<p>“And Folkert?”</p>
+<p>“He can close the stall if he goes home empty-handed. He doesn’t dare to go low. I think honey is worth 9 euros to him, and he has written nearly all of it.”</p>
+<p>Reimar looks at the two letters again. The same number, twice.</p>
+<p>“So I can’t tell what they earn from the price alone,” he says. “I’d have to know who’s afraid.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Jars of honey</td><td>Rights to import beef at a low tariff</td></tr>
+<tr><td>Letters with prices</td><td>Bids in the auction</td></tr>
+<tr><td>Gesine</td><td>A large supermarket chain</td></tr>
+<tr><td>Folkert</td><td>A small family butcher</td></tr>
+<tr><td>Fear of going home empty-handed</td><td>Dislike of risk</td></tr>
+<tr><td>Value minus price</td><td>Profit on each kilogram</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle knows Folkert and Gesine. The author knows only the bids. So he has to work out from the pattern of bids how much each group fears risk. The euro amounts in the story are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many countries let in only a certain amount of food at a low tariff. Whoever may import earns well. Switzerland auctions these rights for beef so that the gain goes to the public. But does it?</p>
+<h3>What they did</h3><p>Samuel Häfner studies 39 auctions from 2008 to 2010 with 123 bidders, from village butchers to supermarket chains. The usual method assumes that bidders don’t mind risk. The author allows for bidders who do, and lets the data decide how much.</p>
+<h3>What they found</h3><p>If one ignores risk, more than half of the bids don’t fit good bidding. With it, only about 21% don’t. Small butchers fear risk most. After paying, importers earn at most 3.83 francs per kilogram on average, not 7.93.</p>
+<h3>Why it matters</h3><p>The auctions therefore do their job better than thought. Between 72% and 94% of the gain ends up with the state. Those who study other auctions should also ask whether small bidders are afraid.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>In these auctions, each bidder names up to five pairs of price and amount. The best offers win, and each winner pays the price they named.</p>
+<p>From past bids, the author works out how likely it is to win at each price.</p>
+<p>If someone bids well, their bid shows what a kilogram is worth to them. How much they fear risk changes the answer.</p>
+<p>For each level of fear, the author counts bids that can’t be explained by any profit at all. The level with the fewest such bids is chosen.</p>
+<p>The key assumption: all bidders in one of three size groups fear risk equally. And they know how others tend to bid.</p>
+<p>The profit can’t be pinned down exactly, only between a lower and an upper limit. A new step makes this range narrower.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">safe amount that feels as good as a gamble = −(1 ÷ fear of risk) × logarithm of the average pain of both outcomes</p>
+<p style="max-width:66ch;margin-bottom:24px">CE = −(1 ÷ ρ) · ln( ½ · e<sup>−ρx</sup> + ½ · e<sup>−ρy</sup> )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>CE</td><td>Safe amount that is worth as much as the gamble</td><td>What Folkert would take to avoid the letter game</td></tr>
+<tr><td>ρ</td><td>Fear of risk</td><td>How afraid someone is</td></tr>
+<tr><td>x</td><td>Gain if things go badly</td><td>Going home empty-handed</td></tr>
+<tr><td>y</td><td>Gain if things go well</td><td>Getting the honey</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>ρ</i>. Take a coin toss between 2,000 and 4,000 francs, worth 3,000 on average. In the paper, a small butcher (<i>ρ</i> = 0.0067) would swap it for a safe 2,103 francs. A large chain (<i>ρ</i> = 0.0003) would want 2,852.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What importers keep per kilogram</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average profit after paying for the right, in Swiss francs (limits of the range).</p>
+<div class="dbar"><span style="flex:0 0 9em">Upper, risk ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7.93</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Upper, risk included</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:48%"></i><span>3.83</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lower, risk ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>1.82</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lower, risk included</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>0.80</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if one ignores the fear of risk, profits after payment look about twice as high as they are.</li>
+<li>Small bidders fear risk more than large ones. The author points out that the owners’ living often depends on the shop.</li>
+<li>Before payment, the right to import is worth 9.72 to 12.75 francs per kilogram. That’s 16% to 21% of the shop price of sirloin steak.</li>
+<li>Small butchers earn about as much per kilogram as large chains.</li>
+<li>Bids that don’t fit are about equally rare for small and large bidders. So the small ones don’t bid worse, just more carefully.</li>
+<li>Very few bids go against the idea that each further kilogram brings a little less profit.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Only one form of risk fear is studied, in which wealth plays no role.</li>
+<li>Whether another kind of auction would bring in more can’t be answered.</li>
+<li>No formal test is made of how strong the fear of risk is.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Other mistakes in bidding could look like fear of risk. The author says so too.</li>
+<li>The data end in 2010 and cover one kind of meat in one country.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Tariff</dt><dd style="margin:0 0 18px">A tax on imports.</dd>
+<dt style="font-weight:600">Tariff-rate quota</dt><dd style="margin:0 0 18px">A rule that lets in a set amount at a low tariff and the rest at a high one.</dd>
+<dt style="font-weight:600">Import rent</dt><dd style="margin:0 0 18px">The extra profit from being allowed to import.</dd>
+<dt style="font-weight:600">Share auction</dt><dd style="margin:0 0 18px">An auction in which a large amount is split among many bidders.</dd>
+<dt style="font-weight:600">Discriminatory pricing</dt><dd style="margin:0 0 18px">Here: each winner pays the price they bid.</dd>
+<dt style="font-weight:600">Bid shading</dt><dd style="margin:0 0 18px">Bidding less than something is worth to you.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">Dislike of uncertain outcomes.</dd>
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">The safe amount that feels as good as a gamble.</dd>
+<dt style="font-weight:600">Best response</dt><dd style="margin:0 0 18px">The best choice given what others do.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">A lower and an upper limit for an unknown number.</dd>
+<dt style="font-weight:600">Marginal profit</dt><dd style="margin:0 0 18px">The profit on one more unit.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Häfner, S. (2023). Risk aversion in share auctions: Estimating import rents from TRQs in Switzerland. Quantitative Economics, 14(2), 419–470. https://doi.org/10.3982/qe1907</div>
+<div class="cite" data-cite="bib">@article{hafner2023risk,
+  author  = {H{\"a}fner, Samuel},
+  title   = {Risk Aversion in Share Auctions: Estimating Import Rents from {TRQs} in {Switzerland}},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {2},
+  pages   = {419--470},
+  doi     = {10.3982/qe1907}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1907" style="overflow-wrap:anywhere">10.3982/qe1907</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do some people buy at once and not bid?</p><a href="../TA-1106/"><b>Identification of time and risk preferences in buy price auctions</b></a><p style="font-size:17px;margin-top:4px">Fear of risk or lack of patience, told apart by data. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which minimum price should a seller set?</p><a href="../TA-1159/"><b>Flexible Bayesian analysis of first price auctions using a simulated likelihood</b></a><p style="font-size:17px;margin-top:4px">Hidden values worked out from sealed bids. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
