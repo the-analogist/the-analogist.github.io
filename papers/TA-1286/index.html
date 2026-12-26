@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference for subvectors and other functions of partially identified parameters in moment inequality models | The Analogist</title>
+<meta name="description" content="Some models only say: these numbers fit, those don’t. If one cares about just one of the numbers, the usual way gives a range that’s wider than it has to be. An obvious shortcut is far too strict and throws out right answers. This paper shows a way that’s both safe and sharper.">
+<meta property="og:title" content="Inference for subvectors and other functions of partially identified parameters in moment inequality models | The Analogist">
+<meta property="og:description" content="Some models only say: these numbers fit, those don’t. If one cares about just one of the numbers, the usual way gives a range that’s wider than it has to be. An obvious shortcut is far too strict and throws out right answers. This paper shows a way that’s both safe and sharper.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How sure can we be about one number if several are unknown?</p><h1>Inference for subvectors and other functions of partially identified parameters in moment inequality models</h1><p>Federico A. Bugni; Ivan A. Canay; Xiaoxia Shi. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/03/01/Inference-for-subvectors-and-other-functions-of-partially-identified-parameters-in-moment-inequality-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1286</p></div></section>
+<section class="line1">In one line: some models only say: these numbers fit, those don’t. If one cares about just one of the numbers, the usual way gives a range that’s wider than it has to be. An obvious shortcut is far too strict and throws out right answers. This paper shows a way that’s both safe and sharper.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three numbers on Grandma’s recipe card are smeared. We only want to know one of them: the sugar.</h2>
+<p>Juice has run over Grandma’s recipe card. The amounts of flour, sugar and butter are smeared. “I only need the sugar,” says Nuria. “The rest I’ll do by feel.”</p>
+<p>What they still have are hints. Sugar and flour together filled the blue bowl. There was more flour than butter. All of it roughly, because Grandma’s scale wobbled.</p>
+<p>“Could it be 200 grams of sugar?” asks Nuria.</p>
+<p>Per looks for some amount of flour and butter that goes with it. It nearly fits. One hint is off by a little.</p>
+<p>“Is that a lot or a little?” asks Nuria.</p>
+<p>“Depends on the wobble. Let’s try it out.” Per lets the scale wobble a hundred times and looks how far off a right guess gets. Each time Per may choose the flour freely again. The misses are tiny every time.</p>
+<p>“Then 200 is wrong,” says Nuria.</p>
+<p>Per stops. “No. I was cheating. In my trials I took three sacks of flour if that helped. Three sacks never fit in any bowl.”</p>
+<p>So Per does it over, only with flour amounts that go with the hints. Now the misses are bigger, and 200 grams stays on the list.</p>
+<p>“And the butter?” asks Nuria.</p>
+<p>“You didn’t want to know about the butter.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Sugar</td><td>The one number of interest</td></tr>
+<tr><td>Flour and butter</td><td>The other unknown numbers in the model</td></tr>
+<tr><td>The hints on the card</td><td>Inequalities that the numbers must meet on average</td></tr>
+<tr><td>The wobbling scale</td><td>Chance in the sample</td></tr>
+<tr><td>Three sacks of flour</td><td>Values far from anything the data allow</td></tr>
+<tr><td>Trials only with fitting amounts</td><td>The new test keeps the other numbers close to what’s possible</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Per uses one repair: leave out what doesn’t fit. The paper has a second one: far-off amounts are allowed but cost penalty points. It uses whichever repair gives the smaller miss in each trial. That makes the test sharper.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some data don’t pin down a model’s numbers. They only give conditions, such as “at least this much”. Then many answers fit. Methods for saying which sets of numbers fit all at once are well known. But most readers want to know about one number only.</p>
+<h3>What they did</h3><p>Until now, one often worked out the range for all numbers together and read off one of them. That’s safe, but the range gets too wide. And with five unknown numbers it takes a lot of computing.</p>
+<h3>What they found</h3><p>Bugni, Canay and Shi test each value of the one number directly. The others may be chosen as they fit best. The hard part is to know what miss is still normal. The simple way fails: in one example it rejects right values in 31% of cases instead of 10%.</p>
+<h3>Why it matters</h3><p>Their two repairs keep the error rate at the promised level. The new range always lies inside the old one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each value of interest, one looks for the other numbers that break the conditions least. How far they’re still broken is the test statistic.</p>
+<p>By redrawing the data many times, one sees how large this gets by chance.</p>
+<p>The first repair allows only other numbers that nearly fit the real data. The second allows all, but punishes broken conditions.</p>
+<p>In each redraw the smaller of the two counts. The limit comes from these.</p>
+<p>The key assumption: conditions get broken more and more, the farther one moves from the right values. If this fails, the test can reject too often.</p>
+<p>A trial run uses a game in which two firms decide whether to enter a market.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test statistic = the smallest total miss one can reach by choosing the other numbers well</p>
+<p style="max-width:66ch;margin-bottom:24px">T(λ) = min over all θ with λ(θ) = λ of Q(θ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>λ</td><td>The one number we ask about</td><td>Grams of sugar</td></tr>
+<tr><td>θ</td><td>All unknown numbers together</td><td>Sugar, flour and butter</td></tr>
+<tr><td>Q(θ)</td><td>How badly the conditions are broken</td><td>How far off the hints are</td></tr>
+<tr><td>T(λ)</td><td>The smallest miss for this value</td><td>The best that can be made of 200 grams</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the limit for T. If it’s set too low, right values get thrown out. In the paper’s example it should be 1.64, and the shortcut gives 0.23.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often does a test reject a right value?</h2>
+<p style="max-width:66ch;margin-bottom:18px">In percent, in the paper’s small example. Promised was 10.</p>
+<div class="dbar"><span style="flex:0 0 9em">Simple shortcut</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>31</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:32%"></i><span>10</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new test keeps its promised error rate in a wide class of cases, for large samples.</li>
+<li>The simple shortcut rejects right values 31% of the time instead of 10%.</li>
+<li>The new range always lies inside the one from the old way of reading off, and it’s quicker to compute.</li>
+<li>In the trial run, it caught values that were too low more often than a rival method did: by 27 points on average and 39 at most.</li>
+<li>For values that were too high, the rival was better: by 5 points on average and 17 at most.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test works for simple questions, such as one single number. With twisted combinations it isn’t proven.</li>
+<li>If the conditions depend on other traits in endless ways, the method doesn’t cover it.</li>
+<li>The old way of reading off needs fewer assumptions. If they fail, it may still be safe.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The trial run is a single one, with 1,000 observations and made-up data. There’s no real example.</li>
+<li>One must choose a tuning number. The authors use a recommendation from earlier work.</li>
+<li>Whether the smaller range matters in practice depends on the case.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data allow a range of answers instead of a single one.</dd>
+<dt style="font-weight:600">Moment inequality</dt><dd style="margin:0 0 18px">A condition that must hold on average, such as “at least”.</dd>
+<dt style="font-weight:600">Subvector</dt><dd style="margin:0 0 18px">A part of the unknown numbers, often just one.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values that a test doesn’t throw out.</dd>
+<dt style="font-weight:600">Projection</dt><dd style="margin:0 0 18px">Working out the range for all numbers and then reading off one.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing again and again from the data to see what chance does.</dd>
+<dt style="font-weight:600">Subsampling</dt><dd style="margin:0 0 18px">A related way that uses small parts of the data.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test finds out that something is wrong.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bugni, F. A., Canay, I. A., &amp; Shi, X. (2017). Inference for subvectors and other functions of partially identified parameters in moment inequality models. Quantitative Economics, 8(1), 1–38. https://doi.org/10.3982/qe490</div>
+<div class="cite" data-cite="bib">@article{bugni2017inference,
+  author  = {Bugni, Federico A. and Canay, Ivan A. and Shi, Xiaoxia},
+  title   = {Inference for Subvectors and Other Functions of Partially Identified Parameters in Moment Inequality Models},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {1},
+  pages   = {1--38},
+  doi     = {10.3982/qe490}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe490" style="overflow-wrap:anywhere">10.3982/qe490</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can we be about a range?</p><a href="../TA-0992/"><b>Bayesian inference in a class of partially identified models</b></a><p style="font-size:17px;margin-top:4px">No guessing where inside it the truth lies. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How wide should the safety margin be?</p><a href="../TA-1157/"><b>Inference on sets in finance</b></a><p style="font-size:17px;margin-top:4px">It depends on the place along the edge. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
