@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic programming in economics on a quantum annealer | The Analogist</title>
+<meta name="description" content="Models of the economy soon become too big for ordinary computers. A special kind of quantum computer searches all possibilities at once. This paper shows how to make it solve a small, well-known model. It takes 0.065 seconds and comes within 2% to 5% of the exact answer.">
+<meta property="og:title" content="Dynamic programming in economics on a quantum annealer | The Analogist">
+<meta property="og:description" content="Models of the economy soon become too big for ordinary computers. A special kind of quantum computer searches all possibilities at once. This paper shows how to make it solve a small, well-known model. It takes 0.065 seconds and comes within 2% to 5% of the exact answer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Can a quantum computer solve a model of the economy?</p><h1>Dynamic programming in economics on a quantum annealer</h1><p>Jesús Fernández-Villaverde; Isaiah Hull. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/01/01/Dynamic-Programming-in-Economics-on-a-Quantum-Annealer" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1223</p></div></section>
+<section class="line1">In one line: models of the economy soon become too big for ordinary computers. A special kind of quantum computer searches all possibilities at once. This paper shows how to make it solve a small, well-known model. It takes 0.065 seconds and comes within 2% to 5% of the exact answer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Where the puddle stands</h2>
+<p>Onno wants to dig a pond at the lowest point of the garden. He crawls across the lawn with a spirit level and a notebook. After an hour he’s reached the apple tree.</p>
+<p>“How many spots have you got?” asks Birte.</p>
+<p>“Forty. A thousand to go. And if we rent the meadow too, it’ll take all summer.”</p>
+<p>Birte turns on the hose. She lets the water run over the whole lawn at once and waits.</p>
+<p>“There,” she says after a minute. “The puddle stands by the shed.”</p>
+<p>“It could be just a little dip.”</p>
+<p>“It could. The water sometimes gets stuck.” She waits until the grass has dried, and does it again, and a third time. Twice the water stands by the shed, once by the fence. She measures both. The shed is lower.</p>
+<p>“But how deep is it at the apple tree?” asks Onno. “I’ve got that here.”</p>
+<p>“The puddle won’t tell you,” says Birte. “It only shows where it stands. And for the meadow, we’d need a longer hose. But it wouldn’t take longer.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Garden</td><td>All possible answers</td></tr>
+<tr><td>Height of the ground</td><td>Size of the error</td></tr>
+<tr><td>Lowest point</td><td>Best answer</td></tr>
+<tr><td>Spirit level, spot by spot</td><td>An ordinary computer</td></tr>
+<tr><td>Water over the whole lawn at once</td><td>The quantum computer</td></tr>
+<tr><td>A little dip</td><td>A wrong answer that looks good nearby</td></tr>
+<tr><td>Trying it several times</td><td>200 runs, of which the best count</td></tr>
+<tr><td>A longer hose</td><td>A larger machine</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Water flows downhill, but it can’t pass through a mound. The quantum machine may do just that, and so escape from a dip. And the paper looks for two things in turn, a rule for saving and the value of wealth, while Birte looks for only one.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models ask how much to save today if tomorrow is uncertain. The number of cases to check grows explosively with every added detail. Economists call this the curse of dimensionality.</p>
+<h3>What they did</h3><p>Jesús Fernández-Villaverde and Isaiah Hull use a quantum annealer. This machine turns a task into hills and valleys of energy and settles at the lowest point. It can’t repeat steps, and it returns very little information. So they describe the answer by just three numbers and build the repetition into a single run.</p>
+<h3>What they found</h3><p>They solve a textbook model of ups and downs in the economy. The best version needs 0.065 seconds. A usual program took 0.73 seconds in an earlier study and about 0.26 on a new computer. The three numbers are off by 3.0%, 1.7% and 4.5% on average.</p>
+<h3>Why it matters</h3><p>The model is small, and ordinary methods still give more exact answers. But the time per run doesn’t grow with the size of the task. Only the machine’s size sets a limit.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The machine has 5,616 quantum bits. It can only handle switches that are on or off, and pairs of them.</p>
+<p>So the authors rewrite the model until only such pairs are left. Logarithms are replaced by simple curves.</p>
+<p>First, they run everything on an ordinary computer. Then half of it goes to the quantum machine, and in the end all of it.</p>
+<p>In the last version, two groups of bits take turns within one run. One finds the rule for saving, the other the value of wealth.</p>
+<p>Each program was run 50 times, because the results vary by chance.</p>
+<p>The key assumption: the shape of the answer is known beforehand. In this model it is, since an exact solution exists.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">energy = sum of the pull on each switch + sum of the pull between pairs of switches</p>
+<p style="max-width:66ch;margin-bottom:24px">H(s) = Σ h<sub>i</sub> s<sub>i</sub> + Σ J<sub>ij</sub> s<sub>i</sub> s<sub>j</sub>,     s<sub>i</sub> = −1 or +1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>H</td><td>Energy, which stands for the error</td><td>Height of the ground</td></tr>
+<tr><td>s</td><td>Switches</td><td>A spot in the garden</td></tr>
+<tr><td>h</td><td>Pull on a single switch</td><td>Slope of the lawn</td></tr>
+<tr><td>J</td><td>Pull between two switches</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to look at is <i>H</i>. Take the example from the paper, with two switches, <i>h</i> = 0.5 and −0.3, and <i>J</i> = −0.8. If both are at −1, <i>H</i> is −1.0. If both are at +1, it’s −0.6. The first is the lowest of all four cases, so the machine should end there.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to solve the same model</h2>
+<p style="max-width:66ch;margin-bottom:18px">Seconds. The quantum time leaves out preparation and later processing.</p>
+<div class="dbar"><span style="flex:0 0 9em">Quantum and ordinary, mixed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.76</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual program, earlier study</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>0.73</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual program, new PC</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>0.26</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only quantum, last version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>0.065</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a quantum annealer can find the rule for saving and the value of wealth in a real economic model.</li>
+<li>The mixed version spends only 3% of its time in the quantum machine. Handing over between the two computers takes the rest.</li>
+<li>A version with only 0.022 seconds is even faster but less exact. Its errors are 6% to 15%.</li>
+<li>After a bad shock, consumption in the quantum solution runs almost exactly like in the true one.</li>
+<li>The usual way of picking the best run fails here. A new measure of error works far better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There’s no proof that a quantum annealer is faster in principle.</li>
+<li>Machines of today are too small for larger models.</li>
+<li>Ordinary methods are more exact. The quantum answer may be best as a starting point for them.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Against a new PC, the gain in speed is about four times, not ten.</li>
+<li>The model has a known solution, which helped in choosing the form of the answer. For models without one, the approach still has to be tested.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantum annealer</dt><dd style="margin:0 0 18px">A machine that finds low points by using quantum physics.</dd>
+<dt style="font-weight:600">Qubit</dt><dd style="margin:0 0 18px">A quantum bit, which can be a mix of 0 and 1.</dd>
+<dt style="font-weight:600">Superposition</dt><dd style="margin:0 0 18px">Being in many states at once.</dd>
+<dt style="font-weight:600">Tunneling</dt><dd style="margin:0 0 18px">Passing through a barrier and not over it.</dd>
+<dt style="font-weight:600">Dynamic programming</dt><dd style="margin:0 0 18px">Solving a problem over time step by step.</dd>
+<dt style="font-weight:600">Value function</dt><dd style="margin:0 0 18px">What a situation is worth if one always chooses well.</dd>
+<dt style="font-weight:600">Policy function</dt><dd style="margin:0 0 18px">A rule that gives the best choice for each situation.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">Work that explodes with each added detail.</dd>
+<dt style="font-weight:600">Local minimum</dt><dd style="margin:0 0 18px">A dip that’s lower than its surroundings but not the lowest.</dd>
+<dt style="font-weight:600">Real business cycle model</dt><dd style="margin:0 0 18px">A simple model of ups and downs in the economy.</dd>
+<dt style="font-weight:600">Warm start</dt><dd style="margin:0 0 18px">Beginning a calculation near the answer.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fernández-Villaverde, J., &amp; Hull, I. (2026). Dynamic programming in economics on a quantum annealer. Quantitative Economics, 17(1), 1–37. https://doi.org/10.3982/qe2555</div>
+<div class="cite" data-cite="bib">@article{fernandez2026dynamic,
+  author  = {Fern{\'a}ndez-Villaverde, Jes{\'u}s and Hull, Isaiah},
+  title   = {Dynamic Programming in Economics on a Quantum Annealer},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {1},
+  pages   = {1--37},
+  doi     = {10.3982/qe2555}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2555" style="overflow-wrap:anywhere">10.3982/qe2555</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can an ordinary computer search faster?</p><a href="../TA-1220/"><b>A divide and conquer algorithm for exploiting policy function monotonicity</b></a><p style="font-size:17px;margin-top:4px">A clever order saves most of the work. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if one plans as if nothing would go wrong?</p><a href="../TA-1211/"><b>A simple but powerful simulated certainty equivalent approximation method for dynamic stochastic problems</b></a><p style="font-size:17px;margin-top:4px">Another way around too many cases. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
