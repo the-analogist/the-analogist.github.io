@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification testing in random coefficient models | The Analogist</title>
+<meta name="description" content="Many models say: the rule is the same for everyone, but the numbers in it differ from person to person. How do you check such a rule if you see each person only once? This paper looks at the whole spread of the data, because the average alone can hide a wrong rule.">
+<meta property="og:title" content="Specification testing in random coefficient models | The Analogist">
+<meta property="og:description" content="Many models say: the rule is the same for everyone, but the numbers in it differ from person to person. How do you check such a rule if you see each person only once? This paper looks at the whole spread of the data, because the average alone can hide a wrong rule.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What if everyone follows a rule, but each person has their own numbers?</p><h1>Specification testing in random coefficient models</h1><p>Christoph Breunig; Stefan Hoderlein. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/11/01/Specification-testing-in-random-coefficient-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1169</p></div></section>
+<section class="line1">In one line: many models say: the rule is the same for everyone, but the numbers in it differ from person to person. How do you check such a rule if you see each person only once? This paper looks at the whole spread of the data, because the average alone can hide a wrong rule.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How thirsty are runners?</h2>
+<p>After the charity run, Birte hands out glasses of juice. She wants to know how many she’ll need next year.</p>
+<p>“It’s simple,” says Folkert. “Everybody drinks some just for being here, plus a fixed amount for each lap. The numbers are different for each person. Rika drinks little per lap, you drink a lot. But the rule holds for all.”</p>
+<p>Birte has written it all down: laps and glasses. She works out the averages. After 5 laps two glasses, after 10 laps three, after 15 laps four. “A straight line,” she says. “You’re right.”</p>
+<p>Rika looks over her shoulder at the long list. “Look at how different people are, though. After 5 laps everyone drank about two. After 10 laps it was anything from one to five. And after 15 laps everyone drank about four.”</p>
+<p>“So?”</p>
+<p>“If everyone had their own straight line, the lines would move apart after lap 10. They can’t have spread out and then all meet again.”</p>
+<p>Folkert takes a pencil and tries it. He draws lines, steep ones and flat ones. Close together, then wide apart, then close together again: with straight lines he can’t do it.</p>
+<p>“Then some people’s lines must bend,” he says at last.</p>
+<p>“That’s allowed,” says Rika. “But then it’s a different rule.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The laps</td><td>Total spending of a household (the known quantity)</td></tr>
+<tr><td>The glasses of juice</td><td>Share of spending that goes on food</td></tr>
+<tr><td>Everyone’s own numbers</td><td>Random coefficients: numbers that differ by person</td></tr>
+<tr><td>Birte’s averages</td><td>Tests that look only at the average</td></tr>
+<tr><td>Rika’s look at the whole list</td><td>The new test, which uses the full distribution</td></tr>
+<tr><td>Lines that bend</td><td>A model with a squared term</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story you can see the mistake with a pencil. In real data the differences are small and noisy. The test therefore has to calculate whether chance alone could explain them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People react differently to the same thing. Many models allow for this by giving everyone their own numbers in a shared rule. But the shared rule can be wrong, and then all conclusions are at risk.</p>
+<h3>What they did</h3><p>Christoph Breunig and Stefan Hoderlein build a test for such rules. It compares two pictures of the data: one that comes straight from the data and one that the rule can produce at best. If they’re too far apart, the rule is rejected.</p>
+<h3>What they found</h3><p>A second version checks whether a number really differs between people or is the same for everyone. The authors apply both to 543 British households and their spending on food.</p>
+<h3>Why it matters</h3><p>The straight-line rule is rejected. A rule with a bend isn’t, and the bend may be the same for all households. That’s useful, because models with fewer numbers that vary are far easier to estimate.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>For each level of the known quantity, the test describes the whole distribution of outcomes, using a tool called the characteristic function.</p>
+<p>First this is estimated freely, without the rule. Then the distribution of personal numbers is sought that comes closest under the rule.</p>
+<p>The test number is the average squared gap between the two pictures.</p>
+<p>The authors prove how large this gap may be by chance in large samples.</p>
+<p>Key assumption: people’s personal numbers have nothing to do with the known quantity, here total spending. A second run relaxes this, using income from work.</p>
+<p>The rule needn’t give one clear answer about the personal numbers. The test still works then, but it misses some mistakes.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = own starting number + own slope × x + own bend × x²</p>
+<p style="max-width:66ch;margin-bottom:24px">Y = B₀ + B₁·X + B₂·X²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The outcome (food share)</td><td>Glasses of juice</td></tr>
+<tr><td>X</td><td>The known quantity (log of total spending)</td><td>Laps</td></tr>
+<tr><td>B₀</td><td>Personal starting number</td><td>What someone drinks just for being there</td></tr>
+<tr><td>B₁</td><td>Personal slope</td><td>Extra juice per lap</td></tr>
+<tr><td>B₂</td><td>Personal bend</td><td>How a line curves</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The question is about B₂. If it’s zero for all, the rule is a straight line. If it’s the same for all, only the bend is shared. The full model also includes two numbers for the type of household, which we leave out.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How likely is such a gap if the rule is true?</h2>
+<p style="max-width:66ch;margin-bottom:18px">p-values for the British households. Below 5% the authors reject the rule.</p>
+<div class="dbar"><span style="flex:0 0 9em">Straight line</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>1.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bend, same for all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>5.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Bend, different for each</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7.3%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new test checks rules with personal numbers by using the whole distribution. With enough data, it finds mistakes that show up there.</li>
+<li>For food spending, a straight line for each household doesn’t fit (p-value 1.4%).</li>
+<li>A rule with a bend can’t be rejected, whether the bend is shared (5.7%) or personal (7.3%). It’s close, though.</li>
+<li>If total spending may depend on hidden traits, the picture stays the same: 3.2% for the straight line, 10% and 13.9% for the others.</li>
+<li>In trials on the computer with 500 people, the test usually found wrong rules. How often depended a lot on its settings.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result depends on how finely the two pictures are drawn. The authors give a rule for choosing this.</li>
+<li>In some trials the test rejected true rules too often, about 10% instead of 5% of the time.</li>
+<li>In the second run, the uncertainty from an earlier step isn’t included.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Not being rejected isn’t the same as being right. With 543 households, smaller mistakes can go unnoticed.</li>
+<li>The households are all two adults with an office job in the family. Others may spend differently.</li>
+<li>With a limit of 10% instead of 5%, all three rules would have been rejected in the first run.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Random coefficient</dt><dd style="margin:0 0 18px">A number in a model that differs from person to person.</dd>
+<dt style="font-weight:600">Specification test</dt><dd style="margin:0 0 18px">A check of whether a model has the right form.</dd>
+<dt style="font-weight:600">Null hypothesis</dt><dd style="margin:0 0 18px">The claim that a test tries to refute.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How likely such a large gap would be if the claim were true.</dd>
+<dt style="font-weight:600">Characteristic function</dt><dd style="margin:0 0 18px">A formula that describes a whole distribution.</dd>
+<dt style="font-weight:600">Degenerate</dt><dd style="margin:0 0 18px">Here: the number is the same for everyone.</dd>
+<dt style="font-weight:600">Sieve estimator</dt><dd style="margin:0 0 18px">A method that builds an unknown curve from simple pieces.</dd>
+<dt style="font-weight:600">Engel curve</dt><dd style="margin:0 0 18px">How spending on something changes with total spending.</dd>
+<dt style="font-weight:600">Budget share</dt><dd style="margin:0 0 18px">The part of total spending that goes on one thing.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Breunig, C., &amp; Hoderlein, S. (2018). Specification testing in random coefficient models. Quantitative Economics, 9(3), 1371–1417. https://doi.org/10.3982/qe757</div>
+<div class="cite" data-cite="bib">@article{breunig2018specification,
+  author  = {Breunig, Christoph and Hoderlein, Stefan},
+  title   = {Specification Testing in Random Coefficient Models},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {3},
+  pages   = {1371--1417},
+  doi     = {10.3982/qe757}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe757" style="overflow-wrap:anywhere">10.3982/qe757</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can a few years of data say about each person?</p><a href="../TA-0566/"><b>Identification and Estimation of Dynamic Random Coefficient Models</b></a><p style="font-size:17px;margin-top:4px">Another model in which the numbers differ by person. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you draw a demand curve without a fixed formula?</p><a href="../TA-0986/"><b>Measuring the price responsiveness of gasoline demand: Economic shape restrictions and nonparametric demand estimation</b></a><p style="font-size:17px;margin-top:4px">A free curve with one rule from theory. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial identification of the distribution of treatment effects with an application to the Knowledge is Power Program (KIPP) | The Analogist</title>
+<meta name="description" content="Even a perfect experiment can’t show how many people a program harms, because nobody is seen both with and without it. This paper adds one mild assumption and gets a useful upper limit. At one charter school, at most a third of the students would have done better in math elsewhere.">
+<meta property="og:title" content="Partial identification of the distribution of treatment effects with an application to the Knowledge is Power Program (KIPP) | The Analogist">
+<meta property="og:description" content="Even a perfect experiment can’t show how many people a program harms, because nobody is seen both with and without it. This paper adds one mild assumption and gets a useful upper limit. At one charter school, at most a third of the students would have done better in math elsewhere.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, A program helps on average. But how many people does it harm?</p><h1>Partial identification of the distribution of treatment effects with an application to the Knowledge is Power Program (KIPP)</h1><p>Brigham R. Frandsen; Lars J. Lefgren. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/01/01/Partial-identification-of-the-distribution-of-treatment-effects-with-an-application-to-the-Knowledge-is-Power-Program-KIPP" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1170</p></div></section>
+<section class="line1">In one line: even a perfect experiment can’t show how many people a program harms, because nobody is seen both with and without it. This paper adds one mild assumption and gets a useful upper limit. At one charter school, at most a third of the students would have done better in math elsewhere.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ten throws across the lake</h2>
+<p>Merle wants to know if her new way of skipping stones is any good. Ten children draw lots. Five throw as they always have. Five learn the new throw.</p>
+<p>The old way gives 2, 4, 6, 8 and 10 bounces. The new way gives 5, 7, 9, 11 and 13.</p>
+<p>“Three more on average,” says Merle. “Wonderful.”</p>
+<p>Onno isn’t happy. “And how many of us would get worse with it?”</p>
+<p>“Nobody. Each number is three higher.”</p>
+<p>“That’s not something you can know,” says Levke. “You never saw any child do both. Perhaps the child with 10 would manage only 9 the new way. The one with 8 gets 7, and the one with 6 gets 5. Then three out of five would do worse, and the numbers would still be the same.”</p>
+<p>They look at the water. “But that would mean that the best throwers become the worst,” says Onno. “That’s strange. If you’re good at it, you have a feel for stones. You’ll have that with the new throw, too.”</p>
+<p>“Not always,” says Merle.</p>
+<p>“No, but more likely than others.”</p>
+<p>Levke does the sums again with this rule. It takes her a while. “Then it’s one or two out of five at the very most,” she says. “And the ones with 2 and 4 can’t lose at all.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The old and the new throw</td><td>Ordinary school and charter school</td></tr>
+<tr><td>Drawing lots</td><td>The lottery for places</td></tr>
+<tr><td>No child did both</td><td>Nobody is seen in both schools</td></tr>
+<tr><td>“Three out of five”</td><td>Upper limit without an assumption</td></tr>
+<tr><td>“More likely than others”</td><td>The new assumption: good in one, more likely good in the other</td></tr>
+<tr><td>“One or two at the most”</td><td>The new, lower upper limit</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The numbers in the story are ours. With only ten children, chance would play a large part. And Levke’s limit is the most that is possible, not the most likely number.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Reports about programs usually give an average effect. Parents want to know something else: could it harm my child? An experiment can’t answer that, because each child is seen in one school only.</p>
+<h3>What they did</h3><p>Brigham R. Frandsen and Lars J. Lefgren show how to narrow the answer. They assume that those who do better in one school also tend to do better in the other. They test part of this assumption and apply it to 176 applicants for a charter school in Lynn, Massachusetts.</p>
+<h3>What they found</h3><p>Places were drawn by lot. Attending raised math scores by 0.67 standard deviations. At most 33% of the students could have been harmed. Without the assumption, the limit would have been 49%.</p>
+<h3>Why it matters</h3><p>Students who’d have done poorly in an ordinary school gained most surely. For the best, the answer stays open. The method works for other lotteries and experiments, above all if earlier test scores are known.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The school belongs to the KIPP network, with a longer day and strict rules. It had more applicants than places.</p>
+<p>117 applicants were admitted and 59 weren’t. Before the lottery, both groups had the same math scores.</p>
+<p>The lottery works as a tool: it changes who attends, but nothing else.</p>
+<p>For each score without the school, the authors work out the worst and best result with it that the assumption still allows.</p>
+<p>Earlier test scores and background make the range narrower.</p>
+<p>Check: scores predicted for both schools move almost in step (correlation 0.947). That suggests, but doesn’t prove, that the assumption holds.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">most that can be harmed at score y = share of low scorers with the program ÷ share of low scorers without it</p>
+<p style="max-width:66ch;margin-bottom:24px">P(harmed | y) ≤ F₁(y) / F₀(y)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y</td><td>The score without the program</td><td>Bounces with the old throw</td></tr>
+<tr><td>F₁(y)</td><td>Share with a score of at most y in the program</td><td>Share of new throws with at most y bounces</td></tr>
+<tr><td>F₀(y)</td><td>Share with a score of at most y without it</td><td>Share of old throws with at most y bounces</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Try it with y = 10: three of five new throws had fewer than 10 bounces, and all five old ones had at most 10. So the chance is at most 60%. For y = 4 it’s zero. This is the simple version, for a program that raises scores overall.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many students could have been harmed at most?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Upper limit for the share with lower math scores.</p>
+<div class="dbar"><span style="flex:0 0 9em">No assumption</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>68%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No assumption, with background data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>49%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New assumption</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:69%"></i><span>47%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New assumption, with background data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:49%"></i><span>33%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one mild assumption makes the range for the share of people harmed much narrower.</li>
+<li>At the charter school, between 7% and 33% were harmed. With the statistical error included, it was at most 41%.</li>
+<li>Among students who’d have been in the lowest tenth without the school, at most 13% were harmed.</li>
+<li>Among those near the top (90th percentile), up to 59% could have been harmed. Here the range is too wide for an answer.</li>
+<li>On average, the weakest students gained between 1 and 2.5 standard deviations.</li>
+<li>The ranges are narrowest when a program has a large average effect and when earlier results are known.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The assumption fails if traits that help in one place do harm in the other.</li>
+<li>Only strong violations can be found by the test.</li>
+<li>The most precise version takes too much computing time when background data are used.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The authors chose the year with the largest average effect. Other years would give wider ranges.</li>
+<li>The text speaks of math in grade 6, the tables of grade 7. We couldn’t tell which is right.</li>
+<li>Only math was studied. A child might gain there and lose something else.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Treatment effect</dt><dd style="margin:0 0 18px">What a program changes for one person.</dd>
+<dt style="font-weight:600">Potential outcome</dt><dd style="margin:0 0 18px">What would happen with or without the program.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">The data give a range instead of one number.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">The lower and upper end of such a range.</dd>
+<dt style="font-weight:600">Stochastically increasing</dt><dd style="margin:0 0 18px">Whoever’s better in one situation has better chances in the other, too.</dd>
+<dt style="font-weight:600">Charter school</dt><dd style="margin:0 0 18px">A US school that is paid for by the state but runs itself.</dd>
+<dt style="font-weight:600">Instrumental variable</dt><dd style="margin:0 0 18px">Something like a lottery that changes only who takes part.</dd>
+<dt style="font-weight:600">Compliers</dt><dd style="margin:0 0 18px">People who take part because they were drawn.</dd>
+<dt style="font-weight:600">Standard deviation</dt><dd style="margin:0 0 18px">A measure of how far values typically lie from the average.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Frandsen, B. R., &amp; Lefgren, L. J. (2021). Partial identification of the distribution of treatment effects with an application to the Knowledge is Power Program (KIPP). Quantitative Economics, 12(1), 143–171. https://doi.org/10.3982/qe1273</div>
+<div class="cite" data-cite="bib">@article{frandsen2021partial,
+  author  = {Frandsen, Brigham R. and Lefgren, Lars J.},
+  title   = {Partial Identification of the Distribution of Treatment Effects with an Application to the {Knowledge is Power Program} ({KIPP})},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {1},
+  pages   = {143--171},
+  doi     = {10.3982/qe1273}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1273" style="overflow-wrap:anywhere">10.3982/qe1273</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What is a school voucher worth to a family?</p><a href="../TA-0523/"><b>Estimating Welfare Effects in a Non-Parametric Choice Model: The Case of School Vouchers</b></a><p style="font-size:17px;margin-top:4px">Another school lottery that gives a range. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a lottery only nudges people?</p><a href="../TA-1111/"><b>Semiparametric efficiency in nonlinear LATE models</b></a><p style="font-size:17px;margin-top:4px">How exact such an answer can be. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
