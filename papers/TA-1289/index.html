@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is distance dying at last? Falling home bias in fixed-effects models of patent citations | The Analogist</title>
+<meta name="description" content="Inventors pick up ideas from their own country sooner than ideas from abroad. But part of this lead isn’t real: some patents simply get noticed faster by everyone. If you allow for that, the lead shows up in only 31% of the tests, not 60%. And it shrank after 1990.">
+<meta property="og:title" content="Is distance dying at last? Falling home bias in fixed-effects models of patent citations | The Analogist">
+<meta property="og:description" content="Inventors pick up ideas from their own country sooner than ideas from abroad. But part of this lead isn’t real: some patents simply get noticed faster by everyone. If you allow for that, the lead shows up in only 31% of the tests, not 60%. And it shrank after 1990.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=International" style="color:var(--mute)">International</a>, Do new ideas still get stuck at the border?</p><h1>Is distance dying at last? Falling home bias in fixed-effects models of patent citations</h1><p>Rachel Griffith; Sokbae Lee; John Van Reenen. <i>Quantitative Economics</i>, 2011.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2011/07/01/Is-distance-dying-at-last-Falling-home-bias-in-fixed-effects-models-of-patent-citations" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1289</p></div></section>
+<section class="line1">In one line: inventors pick up ideas from their own country sooner than ideas from abroad. But part of this lead isn’t real: some patents simply get noticed faster by everyone. If you allow for that, the lead shows up in only 31% of the tests, not 60%. And it shrank after 1990.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A snowman with a colander for a hat stands on Linden Street. Which street copies it first?</h2>
+<p>A snowman stands on Linden Street with a colander for a hat. An hour later there’s another one like it, also on Linden Street.</p>
+<p>“We’re faster at copying our own,” says Lotte. “Over on Mill Street, on the other side of the brook, they take forever.”</p>
+<p>Farid has been keeping a list since December. For every new snowman idea, it says when the first copy stood, and where. “The colander got copied in an hour,” he says. “The one with the scarf took a week. If more colanders come from here, we look fast. But it’s the colander.”</p>
+<p>“So what do we do?”</p>
+<p>“We stay with one snowman. Its first copy and its second one. Which street was first?”</p>
+<p>They go through the list, one snowman at a time. Linden Street is still first more often with its own ideas, but much less often than Lotte thought.</p>
+<p>Then Farid draws a line across the page. “That’s when they built the footbridge.”</p>
+<p>Below the line, Mill Street is first about as often as Linden Street. Except with snow castles. Those are still copied next door first.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A new snowman idea</td><td>A patent</td></tr>
+<tr><td>A copy</td><td>A later patent that cites it</td></tr>
+<tr><td>Linden Street and Mill Street</td><td>The inventor’s own country and other countries</td></tr>
+<tr><td>The colander that everyone copies</td><td>A patent that is noticed fast everywhere</td></tr>
+<tr><td>First and second copy of one snowman</td><td>First and second citation of the same patent</td></tr>
+<tr><td>The footbridge</td><td>Cheaper calls and travel after 1990</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the footbridge is clearly the reason. The paper only sees that the lead shrank. It thinks cheaper communication explains it, but doesn’t test that.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If you read a patent from your own country sooner than one from abroad, ideas have a home bias. Governments like to support clusters of firms because they believe in this. But how strong is it, and has the internet age weakened it?</p>
+<h3>What they did</h3><p>The authors measure how many days pass until a US patent is first cited. The inventors live all over the world. The data cover over 2.1 million cited patents from 1975 to 1999, seven regions and six fields of technology.</p>
+<h3>What they found</h3><p>Some patents are noticed faster by everyone, and no data show why. So the authors compare two citations of the same patent. Then most of the apparent home bias goes away: it shows in 31% of 252 tests, not in 60%.</p>
+<h3>Why it matters</h3><p>It also became rarer: 30% of tests before 1990, 22% after. In medicine and in computers there was no drop. There, being close still seems to count.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The clock starts with the patent and stops when another patent cites it.</p>
+<p>The model compares the first with the second citation. Everything that is special about the cited patent cancels out.</p>
+<p>Many patents hadn’t been cited twice by the end of the data. The authors correct for this, since otherwise only the fast ones would count.</p>
+<p>The key assumption: the first citation doesn’t set off the second. Patents take a long time to be granted and published, which supports this.</p>
+<p>The results also hold with the second and third citation, with other cutoff years, and without citations by the same owner.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that the citer from home comes first = speed of the home citer ÷ (speed of the home citer + speed of the citer from abroad)</p>
+<p style="max-width:66ch;margin-bottom:24px">P = e<sup>βX₁</sup> ÷ (e<sup>βX₁</sup> + e<sup>βX₂</sup>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P</td><td>Chance that citer 1 comes before citer 2</td><td>Chance that Linden Street copies first</td></tr>
+<tr><td>X₁, X₂</td><td>What is known about each citer: country, same owner, same field</td><td>Which street the copy stands on</td></tr>
+<tr><td>β</td><td>How much each of these speeds a citer up</td><td>How much faster one street is</td></tr>
+<tr><td>e<sup>βX</sup></td><td>The speed that follows from it</td><td>How fast a street copies</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our form is shortened. The quality of the patent doesn’t appear anymore, because it speeds up both citers equally. By our own calculation, someone who is 15% faster comes first in about 54% of cases. Without any lead it would be 50%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often tests find a home bias</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of tests that find slower citing from abroad (5% level). First two bars: all years. Last two: with the correction.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>60%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Same patent compared</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:52%"></i><span>31%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Before 1990</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>30%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">1990 to 1999</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>22%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the usual method, 150 of 252 tests find a home bias. When citations of the same patent are compared, only 77 do.</li>
+<li>With the usual method the drop over time looks large, from 48% to 28% of tests. With the better method it goes from 30% to 22%.</li>
+<li>In raw numbers, a German patent from 1975 to 1989 was first cited by a German after 1,383 days, and by an American after 1,901.</li>
+<li>US chemical patents are cited later from abroad: French inventors are 15% slower, British ones 10% and Japanese ones 6%.</li>
+<li>In computers and communications the number of tests with home bias went from 13 to 15. In mechanical engineering it fell from 15 to 8.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The paper describes a pattern. It doesn’t show which cause made ideas travel faster.</li>
+<li>Only patents with at least two citations tell the method anything directly.</li>
+<li>It looks at the first citations. Later ones may behave differently, because by then everyone knows the idea.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A share of tests isn’t a size. It says how often a gap is found, not how big it is.</li>
+<li>All patents were filed in the United States. Ideas that nobody patents there are missing.</li>
+<li>The data end in 1999, before video calls and today’s search engines.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Patent</dt><dd style="margin:0 0 18px">The right to be the only one who uses an invention for some years.</dd>
+<dt style="font-weight:600">Citation</dt><dd style="margin:0 0 18px">A note in a patent that names an earlier one it builds on.</dd>
+<dt style="font-weight:600">Home bias</dt><dd style="margin:0 0 18px">Ideas from one’s own country are picked up sooner.</dd>
+<dt style="font-weight:600">Fixed effect</dt><dd style="margin:0 0 18px">Everything that stays the same about one thing, such as the quality of a patent.</dd>
+<dt style="font-weight:600">Censoring</dt><dd style="margin:0 0 18px">The data end before the event has happened.</dd>
+<dt style="font-weight:600">Knowledge spillover</dt><dd style="margin:0 0 18px">Others learn from an invention without paying for it.</dd>
+<dt style="font-weight:600">Cluster</dt><dd style="margin:0 0 18px">Many firms of one kind close together, such as in Silicon Valley.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Griffith, R., Lee, S., &amp; Van Reenen, J. (2011). Is distance dying at last? Falling home bias in fixed-effects models of patent citations. Quantitative Economics, 2(2), 211–249. https://doi.org/10.3982/qe59</div>
+<div class="cite" data-cite="bib">@article{griffith2011distance,
+  author  = {Griffith, Rachel and Lee, Sokbae and Van Reenen, John},
+  title   = {Is Distance Dying at Last? {Falling} Home Bias in Fixed-Effects Models of Patent Citations},
+  journal = {Quantitative Economics},
+  year    = {2011},
+  volume  = {2},
+  number  = {2},
+  pages   = {211--249},
+  doi     = {10.3982/qe59}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe59" style="overflow-wrap:anywhere">10.3982/qe59</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains from a patent?</p><a href="../TA-0057/"><b>Who Profits from Patents? Rent-Sharing at Innovative Firms</b></a><p style="font-size:17px;margin-top:4px">Pay in small firms after a valuable patent. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do new financial products spread?</p><a href="../TA-1175/"><b>The development and spread of financial innovations</b></a><p style="font-size:17px;margin-top:4px">Another look at how new things get around. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
