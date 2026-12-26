@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantile treatment effects in difference in differences models with panel data | The Analogist</title>
+<meta name="description" content="On average, a higher minimum wage in 11 US states hardly changed unemployment in early 2007. But the average hides two sides. Among counties, the lowest unemployment rates became lower and the high ones became higher. The paper shows how to see this with a common method and one more year of data.">
+<meta property="og:title" content="Quantile treatment effects in difference in differences models with panel data | The Analogist">
+<meta property="og:description" content="On average, a higher minimum wage in 11 US states hardly changed unemployment in early 2007. But the average hides two sides. Among counties, the lowest unemployment rates became lower and the high ones became higher. The paper shows how to see this with a common method and one more year of data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor; Microeconomics</a>, What does an average effect of a policy hide?</p><h1>Quantile treatment effects in difference in differences models with panel data</h1><p>Brantly Callaway; Tong Li. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/11/01/Quantile-treatment-effects-in-difference-in-differences-models-with-panel-data" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1282</p></div></section>
+<section class="line1">In one line: on average, a higher minimum wage in 11 US states hardly changed unemployment in early 2007. But the average hides two sides. Among counties, the lowest unemployment rates became lower and the high ones became higher. The paper shows how to see this with a common method and one more year of data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The new tires made the club no faster on average. The fast ones got faster, the slow ones slower.</h2>
+<p>The riders from Upper Lake have put wide tires on their bikes this summer. The ones from Lower Lake haven’t. On Sunday Mirko adds up the times from the big bike ride.</p>
+<p>“On average, the tires did nothing,” says Mirko.</p>
+<p>“For me they did,” says Tilda, who has never been so far ahead. Behind Tilda, Benno groans. For Benno the way had never been so long.</p>
+<p>So Mirko wants to know: how would each place in the row have done on the old tires? Lower Lake can help. There everyone rode as always, and their times changed a bit since last year: some better, some worse.</p>
+<p>“But whom do I give which change?” asks Mirko. “Do the fast ones get the good ones?”</p>
+<p>Tilda pulls out the list from the year before. “Look how it was with us back then. The fast ones hardly changed. The slow ones gained the most.”</p>
+<p>“And if it had stayed that way …” Mirko hands out the changes by the old pattern and gets a second row of times: the ride without the new tires. Then Mirko puts the two rows side by side.</p>
+<p>“Front faster, back slower,” says Mirko.</p>
+<p>“And in the middle of it an average,” says Benno, “that doesn’t know any of us.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Upper Lake with new tires</td><td>Counties in states that raised the minimum wage</td></tr>
+<tr><td>Lower Lake on old tires</td><td>Counties in states that didn’t</td></tr>
+<tr><td>Times in the bike ride</td><td>Unemployment rates of counties</td></tr>
+<tr><td>Changes in Lower Lake</td><td>What would have changed anyway</td></tr>
+<tr><td>Who got which change the year before</td><td>The link between starting level and change, taken from the past</td></tr>
+<tr><td>Front faster, back slower</td><td>Lower rates at the bottom, higher ones at the top</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Mirko can follow Tilda and Benno by name. The paper compares places in the row, not single counties. Only if counties keep their places does it say who gained and who lost.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To judge a policy, one often compares the change in places with it to the change in places without it. This gives an average effect. But two policies with the same average can be very different for the weakest.</p>
+<h3>What they did</h3><p>Callaway and Li extend the method to the whole range, from the lowest to the highest values. What’s missing for that is who would have changed how much without the policy. They take this pattern from the year before. So they need three points in time instead of two.</p>
+<h3>What they found</h3><p>They apply it to the US minimum wage. On average, unemployment rose by 0.12 percentage points. At the lower end, the rate was 0.44 points lower than it would have been. In the middle it was 0.31 points higher, and near the top 0.36.</p>
+<h3>Why it matters</h3><p>An average near zero can thus hide winners and losers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>11 states raised their minimum wage by early 2007, to $6.41 on average. 20 states stayed at the national $5.15 until summer.</p>
+<p>The result is the unemployment rate of each county in February 2007.</p>
+<p>First assumption: without the policy, the whole range of changes would have been the same in both groups. An equal average isn’t enough.</p>
+<p>Second assumption, new here: the link between a county’s starting level and its change stays the same over time.</p>
+<p>This link can be watched in earlier years. From 2001 to 2006 it hardly moved, and a test finds no difference (p = 0.524).</p>
+<p>Two other methods give similar pictures. So does taking region, income and population into account.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect at one place in the row = value there with the policy − value there without the policy</p>
+<p style="max-width:66ch;margin-bottom:24px">QTT(τ) = F<sup>−1</sup><sub>with</sub>(τ) − F<sup>−1</sup><sub>without</sub>(τ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>Place in the row, from 0 (lowest) to 1 (highest)</td><td>Front, middle or back</td></tr>
+<tr><td>F<sup>−1</sup><sub>with</sub>(τ)</td><td>Value at this place, as observed</td><td>The time on wide tires</td></tr>
+<tr><td>F<sup>−1</sup><sub>without</sub>(τ)</td><td>Value at this place without the policy, worked out</td><td>The second row Mirko writes</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Both values are for places that had the policy. The number that matters is how the effect moves along the row: −0.44 at τ = 0.1, but +0.36 at τ = 0.9.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How did the minimum wage change unemployment?</h2>
+<p style="max-width:66ch;margin-bottom:18px">In percentage points, by place in the row of counties. The lowest tenth went down, all others up.</p>
+<div class="dbar"><span style="flex:0 0 9em">Low rates (10%), down</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>−0.44</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Average, up</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>+0.12</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Middle, up</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>+0.31</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">High rates (90%), up</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>+0.36</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the small average effect of 0.12 percentage points hides opposite effects at the two ends.</li>
+<li>At the 10% mark, unemployment was 0.44 points lower than without the policy (p below 0.001).</li>
+<li>In the middle it was 0.31 points higher (p below 0.001), and at the 90% mark 0.36 points (p = 0.029).</li>
+<li>With region, income and population taken into account, the numbers stay close: 0.45 lower and 0.32 higher. The average is then no longer clearly different from zero.</li>
+<li>Without the new assumption, one can only give a range. It’s so wide that it says nothing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The two assumptions can’t be proven. One can only check if they held in earlier years.</li>
+<li>To say that counties with low unemployment gained, one must also assume that counties kept their places.</li>
+<li>The method needs data on the same places at three points in time.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only one month in one year is looked at. Effects that come later aren’t in there.</li>
+<li>States that raise their minimum wage may differ in ways that region, income and population don’t catch.</li>
+<li>All 11 states count the same, although their increases were of different size.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A place in a sorted row. The median is the one in the middle.</dd>
+<dt style="font-weight:600">Treatment effect</dt><dd style="margin:0 0 18px">What a policy changes compared with a world without it.</dd>
+<dt style="font-weight:600">Difference in differences</dt><dd style="margin:0 0 18px">Comparing the change in one group with the change in another.</dd>
+<dt style="font-weight:600">Copula</dt><dd style="margin:0 0 18px">A description of how two things go together, apart from how each is spread.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data that follow the same people or places over time.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would have happened otherwise.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing again and again from the data to see how exact a result is.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Callaway, B., &amp; Li, T. (2019). Quantile treatment effects in difference in differences models with panel data. Quantitative Economics, 10(4), 1579–1618. https://doi.org/10.3982/qe935</div>
+<div class="cite" data-cite="bib">@article{callaway2019quantile,
+  author  = {Callaway, Brantly and Li, Tong},
+  title   = {Quantile Treatment Effects in Difference in Differences Models with Panel Data},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1579--1618},
+  doi     = {10.3982/qe935}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe935" style="overflow-wrap:anywhere">10.3982/qe935</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can we show the whole range of effects?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">All effects in a line, from smallest to largest. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When is it fair to compare changes?</p><a href="../TA-0340/"><b>When Is Parallel Trends Sensitive to Functional Form?</b></a><p style="font-size:17px;margin-top:4px">It depends on dollars or percent. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
