@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A divide and conquer algorithm for exploiting policy function monotonicity | The Analogist</title>
+<meta name="description" content="Many economic models are solved by trying every option for every situation. That takes ages. But often a simple order holds: whoever has more also saves more. If one starts at both ends and then always goes to the middle, almost all options drop out.">
+<meta property="og:title" content="A divide and conquer algorithm for exploiting policy function monotonicity | The Analogist">
+<meta property="og:description" content="Many economic models are solved by trying every option for every situation. That takes ages. But often a simple order holds: whoever has more also saves more. If one starts at both ends and then always goes to the middle, almost all options drop out.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can a computer search a long list without looking at everything?</p><h1>A divide and conquer algorithm for exploiting policy function monotonicity</h1><p>Grey Gordon; Shi Qiu. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/A-divide-and-conquer-algorithm-for-exploiting-policy-function-monotonicity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1220</p></div></section>
+<section class="line1">In one line: many economic models are solved by trying every option for every situation. That takes ages. But often a simple order holds: whoever has more also saves more. If one starts at both ends and then always goes to the middle, almost all options drop out.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Poles for the whole group</h2>
+<p>A hundred children are going on a hike, and each needs a hiking pole. A hundred poles lean against the wall, sorted by length.</p>
+<p>Tammo takes the first child and lets it try all the poles, from the shortest to the longest. Then comes the second child.</p>
+<p>“We’ll still be here tonight,” says Gesine.</p>
+<p>“I could start each child where the last one stopped,” says Tammo. “They’re lined up by height. A taller one never needs a shorter pole.”</p>
+<p>“That saves half at best. The small ones still go through nearly the whole wall.” She points to both ends of the line. “Let the smallest try first, and then the tallest. Then the one in the middle. That child’s pole must be somewhere between the two.”</p>
+<p>“And then?”</p>
+<p>“The middle of each half. And again. After a few rounds, everyone has only two or three poles to try.”</p>
+<p>Tammo counts in his head. The first three children take long, he thinks, and the other ninety-seven go like the wind.</p>
+<p>Half an hour later they’re on their way.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Children in line</td><td>Situations, such as how much one owns</td></tr>
+<tr><td>Poles on the wall</td><td>Options, such as how much to save</td></tr>
+<tr><td>Trying a pole</td><td>One calculation by the computer</td></tr>
+<tr><td>A taller child never needs a shorter pole</td><td>The best option rises with the situation</td></tr>
+<tr><td>Start where the last one stopped</td><td>The usual shortcut</td></tr>
+<tr><td>Smallest, tallest, then the middle</td><td>The new method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">For the children, height alone decides. In some models the best option doesn’t rise neatly. Then the authors first sort the situations and options, so that an order appears. This works only for some models.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many models, a household or a government has to choose among hundreds of amounts. If the choice has jumps, such as whether to stop paying a debt, fast methods from textbooks often fail. So the computer tries everything.</p>
+<h3>What they did</h3><p>Grey Gordon and Shi Qiu use an old fact in a new order. If the best choice never falls when wealth rises, two known answers fence in all those between them. They start at both ends and keep halving.</p>
+<h3>What they found</h3><p>With 500 options, the search in a well-known model of government debt is 21 times as fast as with the usual shortcut. With 2,500 options, it’s 95 times as fast. The authors also prove how many tries are needed at most.</p>
+<h3>Why it matters</h3><p>That makes finer models affordable. In the time that the shortcut needs for 250 options, the new method handles 2,500. The answers are exactly the same.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method is tested in two well-known models. One is about a government that may stop paying its debts, the other about ups and downs in the economy.</p>
+<p>All methods find the same answer. So only the time and the number of tries count.</p>
+<p>The key condition: the best choice must never fall as the situation improves. The paper gives two rules for checking this.</p>
+<p>If the gain from a choice first rises and then falls, one can also halve the search among the options.</p>
+<p>If the choice rises with two things at once, such as wealth and income, the search gets even shorter.</p>
+<p>If there’s no such order, sorting can sometimes create one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">most tries needed = number of situations × (how often it can be halved + 5)</p>
+<p style="max-width:66ch;margin-bottom:24px">tries ≤ n · log<sub>2</sub>(n) + 5n     instead of     n²</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>n</td><td>Number of situations, and of options</td><td>100 children, 100 poles</td></tr>
+<tr><td>log<sub>2</sub>(n)</td><td>How often n can be halved until 1 is left</td><td>How often the line is split</td></tr>
+<tr><td>n²</td><td>Every option for every situation</td><td>Each child tries each pole</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is log<sub>2</sub>(<i>n</i>), because it hardly grows. For 1,000 situations it’s about 10. So at most about 15,000 tries are needed, not a million. We use the short form of the formula from the paper.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to solve the model of ups and downs</h2>
+<p style="max-width:66ch;margin-bottom:18px">Seconds with 500 options, without using the shape of the gain.</p>
+<div class="dbar"><span style="flex:0 0 9em">Try everything</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>29.51</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual shortcut</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:45%"></i><span>13.29</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Start at the ends, then halve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>0.85</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new order makes the search many times faster, and the advantage grows with the number of options.</li>
+<li>The usual shortcut is only about twice as fast as trying everything, however many options there are.</li>
+<li>In the debt model, the new method is 5 times as fast as the shortcut with 100 options and 40 times with 1,000.</li>
+<li>If the gain has a single peak, an old and simple method is the fastest: 3 tries per situation. The new one, combined with halving, needs 3.7.</li>
+<li>Using the order in two things at once brings this down to 2.2 tries. Even if one knew the answer, one would need 1.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method works only where the best choice has an order, or where sorting creates one.</li>
+<li>For smooth models with a single peak, other methods are usually faster and more exact.</li>
+<li>For two things at once, the best limit is proven only for certain models.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The times come from one kind of computer and one programming language. The number of tries is the safer comparison.</li>
+<li>Our example with poles leaves out that the computer must repeat the whole search many times.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">A fixed list of steps for a calculation.</dd>
+<dt style="font-weight:600">Policy function</dt><dd style="margin:0 0 18px">A rule that gives the best choice for each situation.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Never falling, or never rising.</dd>
+<dt style="font-weight:600">Grid search</dt><dd style="margin:0 0 18px">Trying out all points on a fixed list.</dd>
+<dt style="font-weight:600">Brute force</dt><dd style="margin:0 0 18px">Trying everything.</dd>
+<dt style="font-weight:600">Divide and conquer</dt><dd style="margin:0 0 18px">Splitting a task into halves again and again.</dd>
+<dt style="font-weight:600">Concave</dt><dd style="margin:0 0 18px">Rising ever more slowly, or with a single peak.</dd>
+<dt style="font-weight:600">Value function</dt><dd style="margin:0 0 18px">What a situation is worth if one always chooses well.</dd>
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">A choice between separate options.</dd>
+<dt style="font-weight:600">Worst case</dt><dd style="margin:0 0 18px">The most work that can ever be needed.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gordon, G., &amp; Qiu, S. (2018). A divide and conquer algorithm for exploiting policy function monotonicity. Quantitative Economics, 9(2), 521–540. https://doi.org/10.3982/qe640</div>
+<div class="cite" data-cite="bib">@article{gordon2018divide,
+  author  = {Gordon, Grey and Qiu, Shi},
+  title   = {A Divide and Conquer Algorithm for Exploiting Policy Function Monotonicity},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {521--540},
+  doi     = {10.3982/qe640}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe640" style="overflow-wrap:anywhere">10.3982/qe640</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can averages be worked out just once?</p><a href="../TA-1101/"><b>How to solve dynamic stochastic models computing expectations just once</b></a><p style="font-size:17px;margin-top:4px">Another way to save a computer a lot of work. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do governments borrow into a crisis?</p><a href="../TA-1218/"><b>Borrowing into debt crises</b></a><p style="font-size:17px;margin-top:4px">A newer model of the same kind. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

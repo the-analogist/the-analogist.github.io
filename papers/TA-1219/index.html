@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeling time varying risk of natural resource assets | The Analogist</title>
+<meta name="description" content="A city can take water from dams, from collected rain or from the sea. Dams are cheap but depend on the weather. This paper treats the three like an investor’s mix of shares. For Melbourne, climate change makes the best mix 7% to 44% more expensive.">
+<meta property="og:title" content="Modeling time varying risk of natural resource assets | The Analogist">
+<meta property="og:description" content="A city can take water from dams, from collected rain or from the sea. Dams are cheap but depend on the weather. This paper treats the three like an investor’s mix of shares. For Melbourne, climate change makes the best mix 7% to 44% more expensive.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Environment" style="color:var(--mute)">Environment</a>, Where should a city get its water when the weather becomes less reliable?</p><h1>Modeling time varying risk of natural resource assets: Implications of climate change</h1><p>Anke D. Leroux; Vance L. Martin; Kathryn A. St. John. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/01/01/Modeling-time-varying-risk-of-natural-resource-assets-Implications-of-climate-change" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1219</p></div></section>
+<section class="line1">In one line: a city can take water from dams, from collected rain or from the sea. Dams are cheap but depend on the weather. This paper treats the three like an investor’s mix of shares. For Melbourne, climate change makes the best mix 7% to 44% more expensive.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Hens, ducks and the shop</h2>
+<p>Hauke bakes for a small café. The eggs come from the hens behind the house. If they’re lazy, there are the neighbor’s ducks. And there’s the shop, which always has eggs, at a proud price.</p>
+<p>“I’ve worked it out,” Hauke says. “Over the year the hens lay enough for nearly everything, and the ducks do the rest. I never need the shop.”</p>
+<p>“And the week before Easter?” asks Birte.</p>
+<p>“That was an exception.”</p>
+<p>She opens the egg book. “Here, two weeks with nothing. Here, nearly nothing. And look when the ducks stop laying. Often in the very same weeks.”</p>
+<p>Hauke reads. On average his sum is right. But nobody bakes with an average.</p>
+<p>“So I shouldn’t have one plan for the year,” he says slowly, “but a new one each week. When the hens get nervous, I ask next door sooner. And if both get nervous, I go to the shop.”</p>
+<p>“And if summers get hotter?”</p>
+<p>Hauke looks at the price list from the shop. “Then the cakes will cost more.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Hens</td><td>Dams, called reservoirs</td></tr>
+<tr><td>Ducks next door</td><td>Collected rain and storm water</td></tr>
+<tr><td>Shop</td><td>A plant that turns seawater into drinking water</td></tr>
+<tr><td>Nervous hens</td><td>A month with uncertain inflow</td></tr>
+<tr><td>Hens and ducks stopping together</td><td>Dams and rain falling short together</td></tr>
+<tr><td>Hotter summers</td><td>Climate change</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hauke can go to the shop when he runs out. A seawater plant takes years to build and costs money even while it stands still. The paper adds these fixed costs to the price of each source.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Melbourne lives mostly on water from dams. During a drought from 1997 to 2009, the dams fell to 30% of capacity, and the city decided to build a plant for seawater. How often does it need it?</p>
+<h3>What they did</h3><p>Anke Leroux, Vance Martin and Kathryn St. John use monthly data from 1925 to 2010. They measure how the uncertainty of each source changes from month to month, and how often both sources fail together. From this they work out the best mix for each month.</p>
+<h3>What they found</h3><p>On average, 87% should come from dams, 8% from rain and 5% from the sea. But the sea is needed only in about one year in eight. If one assumes that risk never changes, the sea seems useless. With climate change, the yearly cost rises from 1.67 billion to as much as 2.40 billion dollars.</p>
+<h3>Why it matters</h3><p>Whoever plans with averages overlooks the very years for which such a plant is built.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method comes from finance. There, uncertainty has quiet and stormy phases, and one follows from the other.</p>
+<p>For rain, daily readings are available. They show faster than monthly ones when things become unsettled.</p>
+<p>The model gives, for each month, the expected flow, its uncertainty and how closely dams and rain move together.</p>
+<p>A second model then picks the mix that is best for a careful manager, given costs and risk.</p>
+<p>The key assumption: the past shocks, or the climate models, show what the future may bring.</p>
+<p>The future is drawn in two ways: 100,000 random futures made from past extremes, and forecasts from up to 42 climate models until 2030.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">uncertainty this month = base + part of last month’s surprise + part of last month’s uncertainty + part of the daily swings</p>
+<p style="max-width:66ch;margin-bottom:24px">h<sub>t</sub> = α<sub>0</sub> + 0.150·u²<sub>t−1</sub> + 0.381·h<sub>t−1</sub> + 0.014·log RV<sub>t−1</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>h</td><td>Uncertainty of the collected rain</td><td>How nervous the ducks are</td></tr>
+<tr><td>u</td><td>Surprise last month</td><td>Far fewer eggs than expected</td></tr>
+<tr><td>RV</td><td>Swings of the daily rainfall within the month</td><td>Ups and downs from day to day</td></tr>
+<tr><td>α<sub>0</sub></td><td>Base level, 0.053</td><td>Usual moodiness</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The numbers to look at are 0.150 and 0.381. Together they say how long unrest lasts. After about 2 months, half of it is gone. For the dams, it takes nearly 3 months.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What Melbourne’s water costs</h2>
+<p style="max-width:66ch;margin-bottom:18px">Yearly cost of the best mix, in billions of dollars.</p>
+<div class="dbar"><span style="flex:0 0 9em">Past climate</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>1.67</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Drought years repeat</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>1.93</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Climate models, scenario 3</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>2.21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Strongest extremes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>2.40</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with climate change, the best water mix costs 7% to 44% more per year over the next 20 years.</li>
+<li>In the strongest case, the dams’ share falls from 87% to 66%. The share of seawater rises from 5% to 22%, and it’s used almost every other year.</li>
+<li>In the 13 drought years, seawater would have been worthwhile in only three. In 2006, though, it would have supplied 63%.</li>
+<li>Collected rain is steadier than the inflow to the dams and helps in most years.</li>
+<li>If risk is taken as constant, the costs hardly rise above 1.46 billion, and the danger stays hidden.</li>
+<li>Worse climate scenarios don’t always lead to higher costs before 2030.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The seawater plant didn’t exist in the years studied. So the best mix can’t be compared with a real one.</li>
+<li>Climate models are less certain for a single city than for the whole Earth.</li>
+<li>The manager’s dislike of risk is assumed to stay the same.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The mix is one “adjusted for costs” and not a share of liters. We say “share” for short.</li>
+<li>The text speaks of 12 drought years, but its table marks 1997 to 2009, which makes 13. We use the table.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Reservoir</dt><dd style="margin:0 0 18px">A lake behind a dam that stores water.</dd>
+<dt style="font-weight:600">Rainwater harvesting</dt><dd style="margin:0 0 18px">Collecting rain and storm water in the city.</dd>
+<dt style="font-weight:600">Desalination</dt><dd style="margin:0 0 18px">Removing salt from seawater.</dd>
+<dt style="font-weight:600">Portfolio</dt><dd style="margin:0 0 18px">A mix of several sources or investments.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly something swings.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two things move together.</dd>
+<dt style="font-weight:600">GARCH model</dt><dd style="margin:0 0 18px">A model in which unrest follows unrest.</dd>
+<dt style="font-weight:600">Realized variance</dt><dd style="margin:0 0 18px">Unrest measured from finer data, here daily.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing many random samples from past data.</dd>
+<dt style="font-weight:600">Hedging</dt><dd style="margin:0 0 18px">Reducing one risk with the help of another source.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">Dislike of uncertain outcomes.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Leroux, A. D., Martin, V. L., &amp; St. John, K. A. (2022). Modeling time varying risk of natural resource assets: Implications of climate change. Quantitative Economics, 13(1), 225–257. https://doi.org/10.3982/qe1597</div>
+<div class="cite" data-cite="bib">@article{leroux2022modeling,
+  author  = {Leroux, Anke D. and Martin, Vance L. and {St. John}, Kathryn A.},
+  title   = {Modeling Time Varying Risk of Natural Resource Assets: Implications of Climate Change},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {1},
+  pages   = {225--257},
+  doi     = {10.3982/qe1597}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1597" style="overflow-wrap:anywhere">10.3982/qe1597</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How should one plan if the harm from climate change is unknown?</p><a href="../TA-1098/"><b>Robust dynamic energy use and climate change</b></a><p style="font-size:17px;margin-top:4px">Careful planning for the worst case. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do farmers do about the fear of drought?</p><a href="../TA-0145/"><b>Barriers to Household Risk Management: Evidence from India</b></a><p style="font-size:17px;margin-top:4px">Rainfall insurance in India. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
