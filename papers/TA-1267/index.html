@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming FPGAs for economics | The Analogist</title>
+<meta name="description" content="Some chips can be rewired by a program. The authors wire one for a well-known model of rich and poor households. The job drops from 8 hours to 7 minutes, at a fifth of the cost. The chip itself is slow. What makes it fast is that the work is arranged like an assembly line.">
+<meta property="og:title" content="Programming FPGAs for economics | The Analogist">
+<meta property="og:description" content="Some chips can be rewired by a program. The authors wire one for a well-known model of rich and poor households. The job drops from 8 hours to 7 minutes, at a fifth of the cost. The chip itself is slow. What makes it fast is that the work is arranged like an assembly line.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Can a chip that is rewired for one model beat a fast computer?</p><h1>Programming FPGAs for economics: An introduction to electrical engineering economics</h1><p>Bhagath Cheela; André DeHon; Jesús Fernández-Villaverde; Alessandro Peri. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/01/01/Programming-FPGAs-for-Economics-An-Introduction-to-Electrical-Engineering-Economics" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1267</p></div></section>
+<section class="line1">In one line: some chips can be rewired by a program. The authors wire one for a well-known model of rich and poor households. The job drops from 8 hours to 7 minutes, at a fifth of the cost. The chip itself is slow. What makes it fast is that the work is arranged like an assembly line.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Cosmo has the fastest hands in the club. The slow ones still finish first.</h2>
+<p>The sports club must send out a thousand calendars. Fold, insert, seal, stamp. Cosmo has the fastest hands in the club and does it alone, one envelope after the other.</p>
+<p>“That’ll take all night,” says Ludmila. “We’ll help.”</p>
+<p>The helpers are slow. At first, each envelope passes from hand to hand, and the next one starts only when the last is done. It’s far worse than Cosmo alone.</p>
+<p>“See?” says Cosmo.</p>
+<p>Ludmila puts them in a row. One folds, one inserts, one seals, one stamps. As soon as an envelope moves on, the next one starts. Now nobody waits, and they pass Cosmo easily.</p>
+<p>Then Ludmila looks at the long table. Half of it is empty. “A second row fits here. And more next to it.”</p>
+<p>When that table is full, they set up two more.</p>
+<p>Cosmo stops and looks around. No one there is quicker than an hour ago.</p>
+<p>“And if we send jam jars next year?” asks Cosmo.</p>
+<p>“Then we have to put the tables another way,” says Ludmila. “That costs an evening. For ten letters, I’d ask you.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Cosmo’s fast hands</td><td>One core of a normal processor</td></tr>
+<tr><td>The slow helpers</td><td>The programmable chip with its slower clock</td></tr>
+<tr><td>Each envelope waits for the last</td><td>Wiring without any arrangement</td></tr>
+<tr><td>The row with four steps</td><td>A pipeline, like an assembly line</td></tr>
+<tr><td>More rows at the same table</td><td>Parallel work within one model</td></tr>
+<tr><td>Two more tables</td><td>Three models at once on one chip</td></tr>
+<tr><td>Moving the tables for jam jars</td><td>The chip must be rewired for a new problem</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Helpers get tired and talk. A chip does neither. And setting up tables takes minutes, while wiring a chip takes a programmer who has learned how.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Models with many different households are important but slow to solve. To fit such a model to data, one must solve it again and again. Normal processors have stopped getting much faster, so researchers look for other machines.</p>
+<h3>What they did</h3><p>Cheela, DeHon, Fernández-Villaverde and Peri use a chip whose inner wiring can be set by a program. They write in a common programming language and add hints for the wiring. Anyone can rent such chips online. Their test case is a classic model with 10,000 households and 1,100 periods.</p>
+<h3>What they found</h3><p>One chip does the work of about 69 processor cores. Solving the model 1,200 times takes 7 minutes instead of 8 hours. It costs about 20% as much and uses about 6% of the energy.</p>
+<h3>Why it matters</h3><p>The gain comes from the arrangement of the work. With the same chip and no arrangement, the job takes about five times as long as on a normal core.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is by Krusell and Smith. Households face good and bad times and save for them, and each must guess how the whole economy will move.</p>
+<p>The authors compare their chip with 1, 8 and 48 processor cores that run the same method.</p>
+<p>They switch on the improvements one by one, to see what each brings.</p>
+<p>For sums of many numbers, they use a simpler way of storing them. The results stay the same up to the seventh decimal place or better.</p>
+<p>They repeat the test with finer versions of the model. The chip gains 28 to 34 times there with one copy of the design.</p>
+<p>The core of the program needed 75 extra lines, or about 5%.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">gain = time on one processor core ÷ time on the chip</p>
+<p style="max-width:66ch;margin-bottom:24px">S = T<sub>core</sub> / T<sub>chip</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>S</td><td>How many times faster</td><td>How far the rows are ahead of Cosmo</td></tr>
+<tr><td>T<sub>core</sub></td><td>Time on one core</td><td>Cosmo alone</td></tr>
+<tr><td>T<sub>chip</sub></td><td>Time on the wired chip</td><td>The rows of helpers</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With one copy of the design, a model takes 23.71 seconds on the core and 0.84 on the chip. That is about 28 times faster. The number that matters is 68.54, the gain with three models at once. The paper shows it as a table, and the formula is our short form.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What makes the chip fast?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Times as fast as one processor core. Each step includes the ones before.</p>
+<div class="dbar"><span style="flex:0 0 9em">Wired, but not arranged</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With an assembly line</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>6.94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With parallel lines</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:41%"></i><span>28.38</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Three models at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>68.54</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one chip is 68.5 times as fast as one processor core.</li>
+<li>It is still 1.5 times as fast as a machine with 48 cores. Eight chips together beat those 48 cores by almost 12 times.</li>
+<li>It costs about 20% of what the processor costs. For a very large number of runs, the authors put it at 159 dollars instead of 784.</li>
+<li>It uses about 6% of the energy.</li>
+<li>Without arrangement, the chip reaches only 0.21 of the speed of the core. Its clock is much slower.</li>
+<li>The assembly line brings it to 6.9 times, parallel lines to 28.4, and three copies to 68.5.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Programmers have to learn how the chip works and where its limits are.</li>
+<li>A chip made only for such models would be much faster still, but would cost tens to hundreds of millions of dollars to develop.</li>
+<li>Learning methods with neural networks haven’t been tried here.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test uses one model. Others may be harder to split into steps.</li>
+<li>The time needed to write and test the wiring isn’t part of the comparison.</li>
+<li>Rental prices and chips change, so the costs hold for the time of the study.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">FPGA</dt><dd style="margin:0 0 18px">A chip whose inner wiring can be set by a program after it is made.</dd>
+<dt style="font-weight:600">Core</dt><dd style="margin:0 0 18px">One worker inside a normal processor.</dd>
+<dt style="font-weight:600">Pipeline</dt><dd style="margin:0 0 18px">Work split into steps, so that many items are in progress at once.</dd>
+<dt style="font-weight:600">Parallel computing</dt><dd style="margin:0 0 18px">Several calculations at the same time.</dd>
+<dt style="font-weight:600">Heterogeneous agent model</dt><dd style="margin:0 0 18px">A model with many households that differ, for example in wealth.</dd>
+<dt style="font-weight:600">Clock rate</dt><dd style="margin:0 0 18px">How many steps a chip takes per second.</dd>
+<dt style="font-weight:600">Fixed-point number</dt><dd style="margin:0 0 18px">A number with a set count of digits before and after the point.</dd>
+<dt style="font-weight:600">Compiler</dt><dd style="margin:0 0 18px">A program that turns written code into instructions for a machine.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cheela, B., DeHon, A., Fernández-Villaverde, J., &amp; Peri, A. (2025). Programming FPGAs for economics: An introduction to electrical engineering economics. Quantitative Economics, 16(1), 49–87. https://doi.org/10.3982/qe2344</div>
+<div class="cite" data-cite="bib">@article{cheela2025programming,
+  author  = {Cheela, Bhagath and DeHon, Andr{\'e} and Fern{\'a}ndez-Villaverde, Jes{\'u}s and Peri, Alessandro},
+  title   = {Programming {FPGAs} for Economics: An Introduction to Electrical Engineering Economics},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {1},
+  pages   = {49--87},
+  doi     = {10.3982/qe2344}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2344" style="overflow-wrap:anywhere">10.3982/qe2344</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a quantum computer solve such models?</p><a href="../TA-1223/"><b>Dynamic programming in economics on a quantum annealer</b></a><p style="font-size:17px;margin-top:4px">It works for a small one, in a fraction of a second. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer learn what matters about wealth?</p><a href="../TA-0933/"><b>DeepHAM: A Global Solution Method for Heterogeneous Agent Models with Aggregate Shocks</b></a><p style="font-size:17px;margin-top:4px">It finds the one number about everyone’s wealth worth knowing. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

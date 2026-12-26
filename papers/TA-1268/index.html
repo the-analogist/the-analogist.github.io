@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding regressions with observations collected at high frequency over long span | The Analogist</title>
+<meta name="description" content="With quarterly data, two US interest rates seem to move one for one. With daily data for the same years, the usual test says clearly that they don’t. Nothing about the world has changed. Daily numbers repeat each other, and the test takes each one as fresh proof. The right setting repairs it.">
+<meta property="og:title" content="Understanding regressions with observations collected at high frequency over long span | The Analogist">
+<meta property="og:description" content="With quarterly data, two US interest rates seem to move one for one. With daily data for the same years, the usual test says clearly that they don’t. Nothing about the world has changed. Daily numbers repeat each other, and the test takes each one as fresh proof. The right setting repairs it.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Why do daily data seem to prove what quarterly data don’t?</p><h1>Understanding regressions with observations collected at high frequency over long span</h1><p>Yoosoon Chang; Ye Lu; Joon Y. Park. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/05/01/Understanding-Regressions-with-Observations-Collected-at-High-Frequency-over-Long-Span" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1268</p></div></section>
+<section class="line1">In one line: with quarterly data, two US interest rates seem to move one for one. With daily data for the same years, the usual test says clearly that they don’t. Nothing about the world has changed. Daily numbers repeat each other, and the test takes each one as fresh proof. The right setting repairs it.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Lothar looked at the station clock a million and a half times. Was that a good idea?</h2>
+<p>The station clock drifts. For a few weeks it’s a bit fast, then for a few weeks a bit slow. “On average, it’s right,” says the stationmaster.</p>
+<p>Lothar wants to test that. For three years, Lothar compares the clock with the exact time on the first of each month. Sometimes it’s fast, sometimes slow. The average is off by a few seconds, but that may be chance.</p>
+<p>Then Lothar gets a camera that checks every minute, for the same three years. A million and a half looks. The average is off by the same few seconds.</p>
+<p>“With so many looks, that can’t be chance,” says Lothar. “The clock is wrong.”</p>
+<p>Runa isn’t convinced. “How long does one drift last?”</p>
+<p>“A few weeks.”</p>
+<p>“So in three years, you’ve seen perhaps fifty drifts. Your camera filmed each of them thousands of times.”</p>
+<p>“But I did tell the program that one look resembles the next.”</p>
+<p>“For how many looks back?”</p>
+<p>“Twenty.”</p>
+<p>“That’s twenty minutes,” says Runa. “Tell it in weeks.”</p>
+<p>Lothar does. Now the program says the same as the monthly notes: no proof against the clock.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The station clock and the exact time</td><td>A long and a short interest rate</td></tr>
+<tr><td>“On average, it’s right”</td><td>The claim that they move one for one</td></tr>
+<tr><td>A look on the first of the month</td><td>Data taken at a low frequency</td></tr>
+<tr><td>The camera, every minute</td><td>Data taken at a high frequency</td></tr>
+<tr><td>A drift that lasts for weeks</td><td>A gap between the rates that lasts</td></tr>
+<tr><td>Twenty looks back</td><td>A window that ignores how close the data are</td></tr>
+<tr><td>“Tell it in weeks”</td><td>A window that fits calendar time</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A clock can be checked against the exact time. For interest rates, nobody knows the true relation. And the claim about the clock was simple, while the paper tests a line with two numbers.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>More and more data come daily or even by the second. Researchers often use monthly data all the same, without saying why. The authors show that this choice can decide the result.</p>
+<h3>What they did</h3><p>Chang, Lu and Park think of prices and rates as moving all the time. Data are snapshots of them. The authors work out what happens to common tests when the snapshots get closer and the years add up.</p>
+<h3>What they found</h3><p>The usual test grows without limit. In the end it rejects every claim, true or false. Even tests made for echoing data can fail in this way. They work only if their window is set in calendar time, not in numbers of snapshots.</p>
+<h3>Why it matters</h3><p>For US interest rates before 2001, the right tests accept a one-for-one link with quarterly, monthly and daily data. After 2000, all tests reject it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is proof. It covers calm series and series that wander but stay together.</p>
+<p>The link must be between levels, such as rates or prices. For returns, other rules apply.</p>
+<p>Four pairs of series show the problem, among them US and British exchange rates and share prices.</p>
+<p>The main example uses 10-year and 3-month US government rates from 1962 to 2019. It is split at the end of 2000, because long rates later stopped following short ones.</p>
+<p>Two ways of setting the window pass the test: one by Andrews, and a simple rule in calendar time. The popular one by Newey and West doesn’t.</p>
+<p>The authors also check this with 3,000 simulated histories for each case.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">long rate = fixed gap + slope × short rate + rest</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>t</sub> = α + βX<sub>t</sub> + U<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>t</sub></td><td>10-year interest rate</td><td>The station clock</td></tr>
+<tr><td>X<sub>t</sub></td><td>3-month interest rate</td><td>The exact time</td></tr>
+<tr><td>α</td><td>Average gap</td><td>The average error of the clock</td></tr>
+<tr><td>β</td><td>Slope; 1 means one for one</td><td>The clock runs at the right speed</td></tr>
+<tr><td>U<sub>t</sub></td><td>What is left, and lasts</td><td>A drift</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The claim is β = 1. The number that matters is the test value, which should stay below about 3.84 for a 5% test. For 1962 to 2000, the usual test gives 10.5 with quarterly data and 1,174 with daily data. The Andrews version gives 1.3 and 2.3.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Same years, same claim, other data</h2>
+<p style="max-width:66ch;margin-bottom:18px">Test value for a one-for-one link with daily data, 1962 to 2000. Quarterly values: 10.5, 4.5, 1.6 and 1.3.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1174.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Window by a rule in numbers of data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>162.3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Window by Newey and West</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>21.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Window by Andrews</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>2.3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the usual test must reject any claim, even a true one, if the data come close enough together.</li>
+<li>For US rates from 1962 to 2000, its value rises from 10.5 with quarterly to 39.8 with monthly and 1,174 with daily data.</li>
+<li>The popular Newey and West setting accepts the link with quarterly data and rejects it with daily data.</li>
+<li>The two right settings accept it each time. Their chance values run from 9% to 25%.</li>
+<li>After 2000, every test rejects the link. The long rate no longer followed the short one step by step.</li>
+<li>A gap between long and short rates exists in both periods.</li>
+<li>With the right setting, daily data help: results wobble less from one day’s change in timing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The tests still reject true claims somewhat too often if the data echo strongly. So the authors count only results at the 1% level.</li>
+<li>The model assumes a constant average gap between the rates, which isn’t quite realistic.</li>
+<li>For share prices, one of the right settings also fails with daily data, probably because of many jumps.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>That the test accepts a link doesn’t prove it. It only means the data don’t speak against it.</li>
+<li>We read the proofs only for their results.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Sampling frequency</dt><dd style="margin:0 0 18px">How often data are taken: daily, monthly, quarterly.</dd>
+<dt style="font-weight:600">Regression</dt><dd style="margin:0 0 18px">Fitting a line through data.</dd>
+<dt style="font-weight:600">Wald test</dt><dd style="margin:0 0 18px">A test of whether numbers in a regression fit a claim.</dd>
+<dt style="font-weight:600">Spurious result</dt><dd style="margin:0 0 18px">A finding that comes from the method, not from the world.</dd>
+<dt style="font-weight:600">Serial correlation</dt><dd style="margin:0 0 18px">One value resembles the last.</dd>
+<dt style="font-weight:600">Bandwidth</dt><dd style="margin:0 0 18px">How far back a test looks for echoes.</dd>
+<dt style="font-weight:600">Term premium</dt><dd style="margin:0 0 18px">Extra interest for lending for a longer time.</dd>
+<dt style="font-weight:600">Cointegration</dt><dd style="margin:0 0 18px">Two series wander, but stay together.</dd>
+<dt style="font-weight:600">p-value</dt><dd style="margin:0 0 18px">How often chance alone would give such a result.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chang, Y., Lu, Y., &amp; Park, J. Y. (2025). Understanding regressions with observations collected at high frequency over long span. Quantitative Economics, 16(2), 405–457. https://doi.org/10.3982/qe2055</div>
+<div class="cite" data-cite="bib">@article{chang2025understanding,
+  author  = {Chang, Yoosoon and Lu, Ye and Park, Joon Y.},
+  title   = {Understanding Regressions with Observations Collected at High Frequency over Long Span},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {2},
+  pages   = {405--457},
+  doi     = {10.3982/qe2055}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2055" style="overflow-wrap:anywhere">10.3982/qe2055</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How sure can we be of an average that echoes?</p><a href="../TA-1266/"><b>Optimal HAR inference</b></a><p style="font-size:17px;margin-top:4px">More pieces of data and a slightly wider margin. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does one piece of news do?</p><a href="../TA-0957/"><b>Permutation-based tests for discontinuities in event studies</b></a><p style="font-size:17px;margin-top:4px">A simple shuffling test compares minutes before and after. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
