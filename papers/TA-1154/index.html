@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nonlinear certainty equivalent approximation method for dynamic stochastic problems | The Analogist</title>
+<meta name="description" content="Models of many countries under uncertainty can take far too long to solve. This method pretends that nothing unexpected will happen, solves that easier case from many starting points and joins the answers. A model of 200 countries took eight minutes.">
+<meta property="og:title" content="A nonlinear certainty equivalent approximation method for dynamic stochastic problems | The Analogist">
+<meta property="og:description" content="Models of many countries under uncertainty can take far too long to solve. This method pretends that nothing unexpected will happen, solves that easier case from many starting points and joins the answers. A model of 200 countries took eight minutes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How do you solve a model that’s too big?</p><h1>A nonlinear certainty equivalent approximation method for dynamic stochastic problems</h1><p>Yongyang Cai; Kenneth Judd; Jevgenijs Steinbuks. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/03/01/A-nonlinear-certainty-equivalent-approximation-method-for-dynamic-stochastic-problems" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1154</p></div></section>
+<section class="line1">In one line: models of many countries under uncertainty can take far too long to solve. This method pretends that nothing unexpected will happen, solves that easier case from many starting points and joins the answers. A model of 200 countries took eight minutes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Stakes in the corn maze</h2>
+<p>Rika’s corn maze opens on Saturday. On Thursday, she notices that nobody will find the way out.</p>
+<p>“Just give everyone one rule,” says Tammo. “Near the exit, it’s always straight ahead.”</p>
+<p>“Near the exit, yes,” says Rika. “But in the back corner, straight ahead ends in corn.”</p>
+<p>The trouble is that people don’t walk the way they plan. Children run past and push them into a side path. To plan for every push, Rika would need until winter.</p>
+<p>So she leaves out the pushes. She calls twenty neighbors and sets each of them down in a different spot. “Pretend you’re alone in here,” she says. “Find the best way out. Then put a stake where you started, with your first step on it.”</p>
+<p>All twenty walk at the same time. After an hour, there are stakes everywhere: left, right, left.</p>
+<p>On Saturday, Tammo gets lost. He looks at the two nearest stakes and goes left. A child shoves him around a corner. He looks at the stakes there and goes on.</p>
+<p>“It works, although nobody planned for the child,” he says at the exit.</p>
+<p>“Except by the pond,” says Rika. “There I’d keep farther from the edge, because of the pushing. The stakes don’t know that.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The maze</td><td>A model of the economy over time</td></tr>
+<tr><td>The pushes</td><td>Unexpected events, or shocks</td></tr>
+<tr><td>Pretending to be alone</td><td>Replacing the shocks with their average</td></tr>
+<tr><td>Twenty neighbors in different spots</td><td>Many starting points, computed at the same time</td></tr>
+<tr><td>The stakes</td><td>The best first step from each point</td></tr>
+<tr><td>Looking at the nearest stakes</td><td>Filling in the points between</td></tr>
+<tr><td>Tammo’s one rule</td><td>The usual straight-line shortcut</td></tr>
+<tr><td>Keeping away from the pond</td><td>Caution because of risk, which is missing here</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the maze, two nearby spots can have quite different ways out. In the paper’s models, the best step changes gradually from point to point. That’s why the gaps between the points can be filled in well.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many economic models ask what’s best today when tomorrow is uncertain. With several countries, the computing time explodes. A common shortcut replaces the model with straight lines around its calm state. Far away from there, it goes wrong.</p>
+<h3>What they did</h3><p>Yongyang Cai, Kenneth Judd and Jevgenijs Steinbuks keep one idea of the shortcut: ignore uncertainty when planning. But they keep the curves. The problem is solved exactly from many starting points, and the answers are joined.</p>
+<h3>What they found</h3><p>In a model with two unequal countries, the largest error is 0.0014. The straight-line method has an error of 0.51. A model with 200 countries, and 400 quantities to track, is solved in eight minutes on a supercomputer, with an error of 0.018. The method also copes with limits that only bind at times.</p>
+<h3>Why it matters</h3><p>Large models come within reach, including those with firm limits. But if risk itself changes what people do, as with a choice of stocks, the method isn’t suitable.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Step one: random events are replaced by their average. An endless future is cut off after a certain number of periods.</p>
+<p>Step two: this easier problem is solved for many starting points. Each one can run on its own processor.</p>
+<p>Step three: a smooth curve is laid through the answers. It then gives a decision for every point.</p>
+<p>When the method is used, the shocks come back. After each surprise, the next decision is read off the curve.</p>
+<p>The authors check the result against the model’s true conditions, and look for the largest error.</p>
+<p>They test three models: many countries, food and clean energy with a cap on pollution, and an interest rate that can’t fall below zero.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">decision today = the best first step from where we are now, if every surprise from here on were just average</p>
+<p style="max-width:66ch;margin-bottom:24px">a<sub>t</sub> ≈ P(x<sub>t</sub>), with ε = 0 in the future</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>a<sub>t</sub></td><td>Decision today, such as how much to invest</td><td>The next step</td></tr>
+<tr><td>x<sub>t</sub></td><td>Where the economy is now</td><td>Where Tammo is standing</td></tr>
+<tr><td>P</td><td>The curve through all solved points</td><td>All the stakes together</td></tr>
+<tr><td>ε</td><td>Unexpected events</td><td>The pushes</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is ε. It’s set to zero while planning, but not in real life. So the answer is the same whether surprises are small or large. The line is our short form of the method.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long does a big model take?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Minutes on a supercomputer, with the coarser grid and 20 periods.</p>
+<div class="dbar"><span style="flex:0 0 9em">200 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">100 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>2.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">50 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>0.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">20 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>0.2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 countries</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>0.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: planning without surprises, but with the true curves, is up to about 100 times more accurate than the straight-line method in models with several countries.</li>
+<li>In the model with two unequal countries, the errors are 0.0014 against 0.51. A shortcut with simple curves reaches 0.21.</li>
+<li>A finer grid gives about one more correct digit. For 50 countries, the time then rises from 0.8 to 8.3 minutes.</li>
+<li>Food and clean energy: the method follows the true solution closely, even where pollution hits its cap after 40 years.</li>
+<li>Interest rates near zero: the largest error is 0.0018, compared with 0.011 for straight lines.</li>
+<li>If there are no surprises at all, the method is accurate to about five digits in the two-country model.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It doesn’t suit problems where risk changes the best decision, such as choosing stocks and bonds.</li>
+<li>Because uncertainty is ignored, there’s a limit to how accurate it can get.</li>
+<li>The error can be checked, and it should be.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The large models ran on a supercomputer with up to 20,201 processors. On a laptop, it would take much longer.</li>
+<li>The 100-fold gain is for one kind of model. With interest rates near zero, it’s about six times.</li>
+<li>A small error in the equations doesn’t mean that the model describes the world well.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Certainty equivalent</dt><dd style="margin:0 0 18px">Planning as if the uncertain future were known.</dd>
+<dt style="font-weight:600">Log-linearization</dt><dd style="margin:0 0 18px">Replacing curves with straight lines near a calm point.</dd>
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">The calm point where nothing changes anymore.</dd>
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">Something that describes the present, such as capital.</dd>
+<dt style="font-weight:600">Occasionally binding constraint</dt><dd style="margin:0 0 18px">A limit that only matters at certain times.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The idea that an interest rate can’t fall below zero.</dd>
+<dt style="font-weight:600">Parallel computing</dt><dd style="margin:0 0 18px">Many processors work on parts at the same time.</dd>
+<dt style="font-weight:600">Sparse grid</dt><dd style="margin:0 0 18px">A clever choice of few points in many dimensions.</dd>
+<dt style="font-weight:600">Euler equation</dt><dd style="margin:0 0 18px">A condition that the best decision over time must meet.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cai, Y., Judd, K., &amp; Steinbuks, J. (2017). A nonlinear certainty equivalent approximation method for dynamic stochastic problems. Quantitative Economics, 8(1), 117–147. https://doi.org/10.3982/qe533</div>
+<div class="cite" data-cite="bib">@article{cai2017nonlinear,
+  author  = {Cai, Yongyang and Judd, Kenneth and Steinbuks, Jevgenijs},
+  title   = {A Nonlinear Certainty Equivalent Approximation Method for Dynamic Stochastic Problems},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {1},
+  pages   = {117--147},
+  doi     = {10.3982/qe533}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe533" style="overflow-wrap:anywhere">10.3982/qe533</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a straight-line shortcut hide?</p><a href="../TA-1002/"><b>Solving the Diamond–Mortensen–Pissarides model accurately</b></a><p style="font-size:17px;margin-top:4px">An example with unemployment. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a model be solved only where it matters?</p><a href="../TA-0998/"><b>Numerically stable and accurate stochastic simulation approaches for solving dynamic economic models</b></a><p style="font-size:17px;margin-top:4px">Another way to handle large models. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

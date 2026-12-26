@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonparametric probability bounds for Nash equilibrium actions in a simultaneous discrete game | The Analogist</title>
+<meta name="description" content="Some outcomes hardly ever appear in data. Perhaps they wouldn’t be stable. Or perhaps they’d be stable, but something else always happens instead. This paper shows how to tell the two apart, and tries it on Home Depot and Lowe’s in 951 US markets.">
+<meta property="og:title" content="Nonparametric probability bounds for Nash equilibrium actions in a simultaneous discrete game | The Analogist">
+<meta property="og:description" content="Some outcomes hardly ever appear in data. Perhaps they wouldn’t be stable. Or perhaps they’d be stable, but something else always happens instead. This paper shows how to tell the two apart, and tries it on Home Depot and Lowe’s in 951 US markets.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Impossible, or just never chosen?</p><h1>Nonparametric probability bounds for Nash equilibrium actions in a simultaneous discrete game</h1><p>Andres Aradillas-Lopez. <i>Quantitative Economics</i>, 2011.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2011/07/01/Nonparametric-probability-bounds-for-Nash-equilibrium-actions-in-a-simultaneous-discrete-game" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1152</p></div></section>
+<section class="line1">In one line: some outcomes hardly ever appear in data. Perhaps they wouldn’t be stable. Or perhaps they’d be stable, but something else always happens instead. This paper shows how to tell the two apart, and tries it on Home Depot and Lowe’s in 951 US markets.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The dark evenings</h2>
+<p>Gesine and Reimar share a courtyard. On summer Fridays, each of them may hang up string lights. The more lights one hangs, the less the other feels like fetching a ladder.</p>
+<p>Levke lives above them and keeps a list: Gesine two, Reimar none. One each. Both none.</p>
+<p>“It’s hardly ever dark,” she says to Gesine. “Do you two dislike the dark?”</p>
+<p>“I’m fine with it,” says Gesine. “It just doesn’t turn out that way.”</p>
+<p>Levke can’t look into their heads. But she has the list.</p>
+<p>On some Fridays, it was dark. On those evenings, dark must have suited both of them. So that’s the least.</p>
+<p>On other Fridays, Gesine had hung two strings although Reimar had none. On those evenings, dark didn’t suit her. Levke crosses them out.</p>
+<p>Some evenings remain. Reimar had one string and Gesine had none. Would he have left his in the box if she had promised none? No, he hung his for exactly that case. Cross it out.</p>
+<p>“And when both of you had one?” asks Levke. “If you light up despite the other’s lights, you’d surely do it without them.”</p>
+<p>Gesine laughs. “You’re finding out a lot from a list.”</p>
+<p>“Only from what I know about ladders,” says Levke.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Gesine and Reimar</td><td>Two rival firms</td></tr>
+<tr><td>Number of light strings</td><td>Number of stores in a market</td></tr>
+<tr><td>Less desire to fetch the ladder</td><td>More rival stores lower the gain from one’s own</td></tr>
+<tr><td>A dark evening</td><td>No firm enters</td></tr>
+<tr><td>Dark evenings on the list</td><td>Lower limit: it was stable at least this often</td></tr>
+<tr><td>Crossed-out evenings</td><td>Cases where the outcome can’t have been stable</td></tr>
+<tr><td>What Levke knows about ladders</td><td>The assumed direction of the rivalry</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Gesine and Reimar make up their minds. In the paper, firms may also leave a choice to chance. Then fewer cases can be crossed out, and the range gets much wider. The paper also never needs to know why two markets differ.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When firms react to each other, a market can have more than one stable outcome. If the data never show a certain outcome, there are two possible reasons: it’s never stable, or it’s stable but never picked.</p>
+<h3>What they did</h3><p>Andres Aradillas-Lopez works out limits for both. How often could an outcome be stable at most, and at least? And if it’s stable, how often is it chosen at least? No formula for profits is needed.</p>
+<h3>What they found</h3><p>The author looks at how many stores Home Depot and Lowe’s had in 951 US markets in 2008. If both can enter, they nearly always do: at least 89% of the time, if firms don’t choose by chance. Markets where only one firm has two to four stores are rare. That may be because such outcomes are seldom picked, since they could often be stable.</p>
+<h3>Why it matters</h3><p>Researchers often assume a rule for how one of several outcomes is picked. Here they can see how far the data go without such a rule. The price is wide ranges.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Two or more rivals choose a whole number at the same time, such as a number of stores.</p>
+<p>Each extra store of one’s own brings less than the one before. Each store of the rival makes one’s own less attractive.</p>
+<p>The firms are assumed to play a Nash equilibrium: nobody wants to change their choice alone.</p>
+<p>From the observed choices, the author works out which other outcomes can’t have been stable in the same market.</p>
+<p>This gives a lower and an upper limit, with 95% confidence intervals.</p>
+<p>The limits can be worked out for certain kinds of markets, by income, population or distance to the head offices.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">smallest chance that an outcome is chosen when it’s stable = how often it’s seen ÷ how often it could be stable at most</p>
+<p style="max-width:66ch;margin-bottom:24px">Q<sub>low</sub>(y) = Pr(y) / P<sub>up</sub>(y)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y</td><td>One outcome, such as “no store at all”</td><td>A dark evening</td></tr>
+<tr><td>Pr(y)</td><td>How often it’s seen</td><td>Dark evenings on the list</td></tr>
+<tr><td>P<sub>up</sub>(y)</td><td>How often it could be stable at most</td><td>All evenings that aren’t crossed out</td></tr>
+<tr><td>Q<sub>low</sub>(y)</td><td>Smallest chance that it’s chosen when stable</td><td>How readily the two leave it dark</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is P<sub>up</sub>. If an outcome is rare but P<sub>up</sub> is large, it may be stable often and still be passed over. If P<sub>up</sub> is small too, it’s rare because it’s rarely stable.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who had stores in the 951 markets?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of markets in 2008.</p>
+<div class="dbar"><span style="flex:0 0 9em">Both firms</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>363</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No firm</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:72%"></i><span>263</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only Lowe’s</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:55%"></i><span>201</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only Home Depot</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>124</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: rare outcomes can be rare for different reasons, and the data can sometimes tell which one it is.</li>
+<li>No store at all: this could be stable in between 25.6% and 76.5% of markets. If it’s stable, it’s chosen at least 34.6% of the time.</li>
+<li>Within 300 miles of the head offices, that lower limit falls to about 20%. Between 800 and 1,300 miles, it’s 58%.</li>
+<li>Both firms enter: if that’s stable, it’s chosen at least 89% of the time. In large, wealthy markets, it’s 96%. Here, firms are assumed not to choose by chance.</li>
+<li>Both firms with two to four stores: only 6.6% of markets. This seems to be stable rarely, but then it’s often chosen.</li>
+<li>Only one firm with two to four stores: 3.5% of markets. It could be stable in up to 71% of small markets and 88% of large ones. It may simply be passed over.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The direction of the rivalry has to be known beforehand. The data can’t test it.</li>
+<li>All firms are assumed to know each other’s profits, and to play a Nash equilibrium.</li>
+<li>The method doesn’t fit if profits don’t fall off with each further store.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Many ranges are wide. “Up to 88%” doesn’t mean that it’s 88%.</li>
+<li>Each market counts as separate. But chains supply neighboring towns from the same warehouse.</li>
+<li>The data show one year. How the stores came about over time isn’t looked at.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">A situation in which nobody gains by changing their choice alone.</dd>
+<dt style="font-weight:600">Multiple equilibria</dt><dd style="margin:0 0 18px">More than one stable outcome for the same case.</dd>
+<dt style="font-weight:600">Equilibrium selection</dt><dd style="margin:0 0 18px">Which of several stable outcomes really happens.</dd>
+<dt style="font-weight:600">Mixed strategy</dt><dd style="margin:0 0 18px">Leaving one’s choice partly to chance.</dd>
+<dt style="font-weight:600">Pure strategy</dt><dd style="margin:0 0 18px">A definite choice, without chance.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without a fixed formula for how things are related.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">A lower and an upper limit instead of one number.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that shows how uncertain an estimate is.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Aradillas-Lopez, A. (2011). Nonparametric probability bounds for Nash equilibrium actions in a simultaneous discrete game. Quantitative Economics, 2(2), 135–171. https://doi.org/10.3982/qe74</div>
+<div class="cite" data-cite="bib">@article{aradillaslopez2011nonparametric,
+  author  = {Aradillas-Lopez, Andres},
+  title   = {Nonparametric Probability Bounds for {Nash} Equilibrium Actions in a Simultaneous Discrete Game},
+  journal = {Quantitative Economics},
+  year    = {2011},
+  volume  = {2},
+  number  = {2},
+  pages   = {135--171},
+  doi     = {10.3982/qe74}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe74" style="overflow-wrap:anywhere">10.3982/qe74</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which pharmacy chain is the closest rival?</p><a href="../TA-1060/"><b>Estimation of games with ordered actions: An application to chain-store entry</b></a><p style="font-size:17px;margin-top:4px">It also counts stores instead of just yes or no. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Two endings, or a hidden difference between towns?</p><a href="../TA-1071/"><b>Identification of games of incomplete information with multiple equilibria and unobserved heterogeneity</b></a><p style="font-size:17px;margin-top:4px">A related puzzle about games. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
