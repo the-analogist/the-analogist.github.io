@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concave-monotone treatment response and monotone treatment selection | The Analogist</title>
+<meta name="description" content="People with a college degree earn more. But is it the college, or would they have earned more anyway? Often nobody can say exactly. This paper shows that two simple beliefs are enough to say how much it can be at most.">
+<meta property="og:title" content="Concave-monotone treatment response and monotone treatment selection | The Analogist">
+<meta property="og:description" content="People with a college degree earn more. But is it the college, or would they have earned more anyway? Often nobody can say exactly. This paper shows that two simple beliefs are enough to say how much it can be at most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education; Labor</a>, How much can a year of college add to pay?</p><h1>Concave-monotone treatment response and monotone treatment selection: With an application to the returns to schooling</h1><p>Tsunao Okumura; Emiko Usui. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/03/01/Concave-monotone-treatment-response-and-monotone-treatment-selection-With-an-application-to-the-returns-to-schooling" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1123</p></div></section>
+<section class="line1">In one line: people with a college degree earn more. But is it the college, or would they have earned more anyway? Often nobody can say exactly. This paper shows that two simple beliefs are enough to say how much it can be at most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How much came from the last four twists?</h2>
+<p>After swimming, Folkert and Rika wring out their towels over a bucket. Folkert twists his 16 times and gets 8 cups of water. Rika stops after 8 twists, with 5 cups.</p>
+<p>“The last four twists were worth it,” says Folkert.</p>
+<p>“How much did they bring?” asks Rika.</p>
+<p>He didn’t look. The water is in the bucket, and that’s that.</p>
+<p>“Well, not 8 cups,” says Rika. “Let’s see. You kept going because your towel was wetter than mine. So after 8 twists, you had at least my 5 cups. That leaves 3 for all the rest.”</p>
+<p>“So the last four brought at most 3.”</p>
+<p>“Less,” says Rika. “Did it ever get easier? The first twist pours, the last one drips. Each brings less than the one before. So the second half of these 3 cups can’t be bigger than the first half.”</p>
+<p>Folkert counts on his fingers. “One and a half cups. At most.”</p>
+<p>“And at least?”</p>
+<p>“Nothing,” says Rika. “We can’t rule that out.”</p>
+<p>Folkert hangs up the towel. A cup and a half, he thinks, is still more than he expected from a question he couldn’t answer.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Twists</td><td>Years of schooling</td></tr>
+<tr><td>Cups of water</td><td>Pay, measured as a logarithm</td></tr>
+<tr><td>Folkert’s wetter towel</td><td>People who stay in school longer may earn more anyway</td></tr>
+<tr><td>Rika’s 5 cups after 8 twists</td><td>Pay of people with less schooling</td></tr>
+<tr><td>The first twist pours, the last one drips</td><td>Each further year adds no more than the one before</td></tr>
+<tr><td>One and a half cups at most</td><td>The upper limit for the effect of schooling</td></tr>
+<tr><td>“Nothing, we can’t rule that out”</td><td>The lower limit, which is always zero</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With towels it’s plain that each twist brings less. With school it’s an assumption. If the final year brings a diploma and with it a jump in pay, the rule may fail. And two towels are not 1,280 people.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How much does schooling raise pay? Graduates may be more able from the start. So a simple comparison can say too much. Usual fixes need strong assumptions, for example that each year adds the same percentage for everyone.</p>
+<h3>What they did</h3><p>Tsunao Okumura and Emiko Usui assume less. First, more schooling never lowers pay, and each step adds no more than the last. Second, people who stay in school longer would, on average, also earn at least as much at any level of schooling.</p>
+<h3>What they found</h3><p>With both, they work out the highest effect that fits the data. For 1,280 US men, a year of college adds at most about 12 to 13% to pay. With only one of the two assumptions, the limit is higher.</p>
+<h3>Why it matters</h3><p>The method can’t say what the effect is. It says what it can’t be. A few earlier estimates lie above this limit.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data come from a long-running US survey, the wave of 2000. The authors use white men who worked full time for an employer, like an earlier study did.</p>
+<p>They sort them into five groups, from no high school diploma to more than four years of college.</p>
+<p>They prove mathematically how the two assumptions together narrow down the possible effects, and that no one can narrow them further without assuming more.</p>
+<p>In small samples, such limits come out too narrow. So the authors correct for it in three ways, with similar results.</p>
+<p>The data fit both assumptions on one point: average pay rises with each group.</p>
+<p>They also extend the method to the whole spread of pay, not to averages alone.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">yearly return to college ≤ (highest pay after 16 years − lowest pay after 12 years) / 4</p>
+<p style="max-width:66ch;margin-bottom:24px">Δ = ( E[ y(16) ] − E[ y(12) ] ) / 4 ≤ 0.115 to 0.129</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Δ</td><td>Average gain in pay per year of college</td><td>Cups per twist</td></tr>
+<tr><td>y(16)</td><td>A person’s log pay with 16 years of schooling</td><td>Water after all twists</td></tr>
+<tr><td>y(12)</td><td>The same person’s log pay with 12 years</td><td>Water before the last four</td></tr>
+<tr><td>E[ ]</td><td>Average over all people</td><td>No match in the story</td></tr>
+<tr><td>≤</td><td>At most</td><td>“At most,” says Folkert</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The formula is shortened. The two values can’t both be seen for the same person. A plain comparison of the groups gives (3.251 − 2.727) / 4 = 0.131, which is above the limit.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much can a year of college add at most?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Upper limit for the yearly gain in log pay, before corrections for small samples. A value of 0.1 is about 10%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Only “each step adds less”</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.608</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only “stayers earn more anyway”</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>0.138</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>0.115</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with both assumptions, a year of college adds at most 0.115 to 0.129 to log pay, so about 12 to 13%.</li>
+<li>With each assumption alone, the limit is 0.608 or 0.138. Neither would rule out any of the usual estimates.</li>
+<li>The new limits are 14 to 28% as large as those from the first assumption alone.</li>
+<li>Compared with the older pair of assumptions, they’re mostly 39 to 80% as large.</li>
+<li>Simple comparisons in the same data give 0.131. That’s above the new limit and so probably too high.</li>
+<li>Earlier US estimates range from 0.052 to 0.132. Most of that range fits.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A diploma may bring an extra jump in pay. Then the rule that each step adds no more than the last would not hold.</li>
+<li>Some people may leave school early because their talents pay off elsewhere. Then the second assumption may fail.</li>
+<li>Mistakes in the years of schooling people report aren’t dealt with.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With the usual margin of error, the limit rises to about 0.14. Then the simple comparison isn’t ruled out anymore.</li>
+<li>The sample is only white men who worked full time in 2000. For others the limits could be different.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ability bias</dt><dd style="margin:0 0 18px">The error that comes from more able people staying in school longer.</dd>
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">The mean effect of something over all people.</dd>
+<dt style="font-weight:600">Bound</dt><dd style="margin:0 0 18px">A limit above or below which a value can’t lie.</dd>
+<dt style="font-weight:600">Concave</dt><dd style="margin:0 0 18px">Rising ever more slowly.</dd>
+<dt style="font-weight:600">Log wage</dt><dd style="margin:0 0 18px">The logarithm of pay. Small differences in it are roughly percent.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Never going down, or never going up.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Finding a range when the exact value can’t be known.</dd>
+<dt style="font-weight:600">Returns to schooling</dt><dd style="margin:0 0 18px">How much more one earns through a further year of school.</dd>
+<dt style="font-weight:600">Sheepskin effect</dt><dd style="margin:0 0 18px">An extra jump in pay from the diploma itself.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Okumura, T., &amp; Usui, E. (2014). Concave-monotone treatment response and monotone treatment selection: With an application to the returns to schooling. Quantitative Economics, 5(1), 175–194. https://doi.org/10.3982/qe268</div>
+<div class="cite" data-cite="bib">@article{okumura2014concave,
+  author  = {Okumura, Tsunao and Usui, Emiko},
+  title   = {Concave-Monotone Treatment Response and Monotone Treatment Selection: With an Application to the Returns to Schooling},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {1},
+  pages   = {175--194},
+  doi     = {10.3982/qe268}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe268" style="overflow-wrap:anywhere">10.3982/qe268</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does school pay for everyone?</p><a href="../TA-0444/"><b>Returns to Education: The Causal Effects of Education on Earnings, Health, and Smoking</b></a><p style="font-size:17px;margin-top:4px">For some much more than for others. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains most from college?</p><a href="../TA-0173/"><b>Estimating Marginal Returns to Education</b></a><p style="font-size:17px;margin-top:4px">Another way to look at the same question. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
