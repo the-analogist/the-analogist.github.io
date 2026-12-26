@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum distance estimators for dynamic games | The Analogist</title>
+<meta name="description" content="Firms don’t tell anyone their costs. But they act, day after day, with an eye on their rivals. This paper shows how to work back from the actions to the costs. It compares the whole pattern of what firms do with what a model says. A popular shortcut can miss the answer, even with endless data.">
+<meta property="og:title" content="Minimum distance estimators for dynamic games | The Analogist">
+<meta property="og:description" content="Firms don’t tell anyone their costs. But they act, day after day, with an eye on their rivals. This paper shows how to work back from the actions to the costs. It compares the whole pattern of what firms do with what a model says. A popular shortcut can miss the answer, even with endless data.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can you tell what rivals want by watching them?</p><h1>Minimum distance estimators for dynamic games</h1><p>Sorawoot Srisuma. <i>Quantitative Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2013/11/01/Minimum-distance-estimators-for-dynamic-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1135</p></div></section>
+<section class="line1">In one line: firms don’t tell anyone their costs. But they act, day after day, with an eye on their rivals. This paper shows how to work back from the actions to the costs. It compares the whole pattern of what firms do with what a model says. A popular shortcut can miss the answer, even with endless data.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The first row at the campsite</h2>
+<p>At the campsite by the lake, only two lawn chairs fit in the first row. Every morning, two men carry theirs down. One comes at six, the other at half past. On cloudy days, both sleep longer.</p>
+<p>Gesine and Tammo watch this from their tent.</p>
+<p>“How much is sleep worth to them?” asks Gesine. “And how much the view?”</p>
+<p>“Ask them.”</p>
+<p>“They’d never say. But we can work it out.”</p>
+<p>She’s been writing down the times for three weeks, always with the weather. So she knows what each of them expects from the other. Now she makes a guess: sleep is worth twice as much as the view. If that were so, when would a man get up who knows the habits of the other? She works it out for sunny and cloudy days and draws the times as a curve. It doesn’t fit. She tries another guess.</p>
+<p>Tammo has a shorter way. “Just check that coming a quarter of an hour earlier wouldn’t have been better for them.”</p>
+<p>“That’s true for this guess,” says Gesine. “But for that one, too. And for that one.”</p>
+<p>She goes on until her curve and the real times lie on top of each other.</p>
+<p>“Sleep and view count the same for them,” she says.</p>
+<p>At six, a chair clatters down the path.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two men</td><td>Two firms that compete over time</td></tr>
+<tr><td>The time they come</td><td>What a firm does, such as its price or amount</td></tr>
+<tr><td>Sunny or cloudy</td><td>The state of the market, which everyone can see</td></tr>
+<tr><td>How tired each one is that day</td><td>Private information of each firm</td></tr>
+<tr><td>Three weeks of notes</td><td>The data, which show what each expects of the other</td></tr>
+<tr><td>The curve that must fit</td><td>The distribution of actions</td></tr>
+<tr><td>Tammo’s shortcut</td><td>The method that only checks a few chosen alternatives</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The men only think of today. In the paper, firms also plan ahead, as an action today may change the market tomorrow.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers want to know the costs and aims of firms, for example to judge a merger. Firms look ahead and watch each other. Solving such a game in full is hard, as it can have several outcomes.</p>
+<h3>What they did</h3><p>Sorawoot Srisuma works in two steps. First, the data show what firms do in each situation. Then he asks what each firm would do best, given that, for many guesses of its costs. The guess whose pattern of actions is closest to the data wins.</p>
+<h3>What they found</h3><p>The method works for yes-or-no choices, for amounts and for mixtures. A popular method compares real choices only with some alternatives. The paper shows that this can leave the answer open if the alternatives are badly chosen. In a test, the new method was far more precise.</p>
+<h3>Why it matters</h3><p>For readers of such studies, this means asking which alternatives were tried.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first step reads two things from the data: how firms act in each situation, and how the market changes afterwards.</p>
+<p>The second step uses a helper model. Each firm makes its best choice against what the others really did.</p>
+<p>This avoids solving the whole game, and also the trouble with several outcomes.</p>
+<p>The key assumption: a firm’s action rises with its private information, and that information is independent between firms and over time.</p>
+<p>All data must come from the same outcome of the game.</p>
+<p>The paper also proves that such games have an outcome of this kind.</p>
+<p>It’s tested on made-up data: one firm that sets prices, and two firms that choose amounts.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">best guess = the one with the smallest total gap between the real pattern of actions and the pattern the model gives</p>
+<p style="max-width:66ch;margin-bottom:24px">θ̂ = arg min<sub>θ</sub> Σ<sub>i,x</sub> ∫ ( F̂<sub>i</sub>(a|x) − F̃<sub>i,θ</sub>(a|x) )² dμ(a)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The unknown numbers, such as costs</td><td>The worth of sleep and view</td></tr>
+<tr><td>F̂<sub>i</sub>(a|x)</td><td>How often firm i really acts at or below a in situation x</td><td>The times in the notebook</td></tr>
+<tr><td>F̃<sub>i,θ</sub>(a|x)</td><td>The same, but worked out for the guess θ</td><td>Gesine’s curve</td></tr>
+<tr><td>x</td><td>The situation</td><td>Sunny or cloudy</td></tr>
+<tr><td>μ</td><td>How much each action counts in the sum</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the test with two firms, the true cost number is 0.2. With 1,000 observations, the new method typically misses it by about 0.004. The formula is written in our own shortened form.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the cost number?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Standard deviation of the result in the test with two firms and 1,000 observations. The true value is 0.2.</p>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>0.004</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Shortcut, alternatives by a factor</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:35%"></i><span>0.064</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Shortcut, alternatives by a fixed step</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.183</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: comparing the whole pattern of actions finds the true numbers, for many kinds of choices.</li>
+<li>The shortcut can fail. If the alternatives only shift every action by the same step, the cost number in the example can’t be found, even with endless data.</li>
+<li>In the test, more data moved that shortcut further from the truth. Its median error grew from 0.042 to 0.094.</li>
+<li>With alternatives that multiply every action by a factor, the shortcut works, but it’s still less precise.</li>
+<li>For the other number, how strongly amounts press the price, all methods do well.</li>
+<li>With one firm and 100 observations, the results are already right on average for one number. For the other, they’re about 0.1 too high.</li>
+<li>More alternatives don’t always help the shortcut.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The method isn’t the most precise one possible. A better one is left for later work.</li>
+<li>With few data, the first step can push the results to one side.</li>
+<li>Hidden differences between markets aren’t covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There’s no example with real firms. How well the method works with messy data remains open.</li>
+<li>In the test with two firms, planning ahead doesn’t really matter. So this comparison is about simple games.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic game</dt><dd style="margin:0 0 18px">A situation in which several players act again and again and watch each other.</dd>
+<dt style="font-weight:600">Private information</dt><dd style="margin:0 0 18px">Something only the player itself knows.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody wants to change their own plan.</dd>
+<dt style="font-weight:600">Distribution function</dt><dd style="margin:0 0 18px">For each value, the share of cases at or below it.</dd>
+<dt style="font-weight:600">Two-step estimator</dt><dd style="margin:0 0 18px">A method that first describes behavior and then finds the reasons for it.</dd>
+<dt style="font-weight:600">Cournot game</dt><dd style="margin:0 0 18px">A game in which firms choose amounts, and the price follows.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data can single out one answer.</dd>
+<dt style="font-weight:600">Monte Carlo test</dt><dd style="margin:0 0 18px">A trial of a method on many made-up data sets.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much tomorrow counts compared with today.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Srisuma, S. (2013). Minimum distance estimators for dynamic games. Quantitative Economics, 4(3), 549–583. https://doi.org/10.3982/qe266</div>
+<div class="cite" data-cite="bib">@article{srisuma2013minimum,
+  author  = {Srisuma, Sorawoot},
+  title   = {Minimum Distance Estimators for Dynamic Games},
+  journal = {Quantitative Economics},
+  year    = {2013},
+  volume  = {4},
+  number  = {3},
+  pages   = {549--583},
+  doi     = {10.3982/qe266}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe266" style="overflow-wrap:anywhere">10.3982/qe266</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How patient are firms?</p><a href="../TA-1125/"><b>Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models</b></a><p style="font-size:17px;margin-top:4px">What they do can show how much next year counts for them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if there are many rivals?</p><a href="../TA-1001/"><b>Avoiding the curse of dimensionality in dynamic stochastic games</b></a><p style="font-size:17px;margin-top:4px">Letting time flow makes such games far easier to solve. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

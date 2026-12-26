@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating nonseparable models with mismeasured endogenous variables | The Analogist</title>
+<meta name="description" content="Many studies find that family income does little for children’s test scores. But people report their income with errors, and such errors make a real link look weak. This paper uses two reports of the same family’s income to correct for that. The effect of income then comes out several times larger.">
+<meta property="og:title" content="Estimating nonseparable models with mismeasured endogenous variables | The Analogist">
+<meta property="og:description" content="Many studies find that family income does little for children’s test scores. But people report their income with errors, and such errors make a real link look weak. This paper uses two reports of the same family’s income to correct for that. The effect of income then comes out several times larger.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Education" style="color:var(--mute)">Education</a>, Does more family income help children at school?</p><h1>Estimating nonseparable models with mismeasured endogenous variables</h1><p>Suyong Song; Susanne M. Schennach; Halbert White. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/11/01/Estimating-nonseparable-models-with-mismeasured-endogenous-variables" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1134</p></div></section>
+<section class="line1">In one line: many studies find that family income does little for children’s test scores. But people report their income with errors, and such errors make a real link look weak. This paper uses two reports of the same family’s income to correct for that. The effect of income then comes out several times larger.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two egg timers and a flat cake</h2>
+<p>The school baking club wants to know whether a longer time in the oven makes a sponge cake rise higher. For weeks Rika has written down minutes and centimeters. She sees almost nothing.</p>
+<p>“So the time doesn’t matter,” she says.</p>
+<p>Onno picks up the egg timer. “This thing? Yesterday it rang after eight minutes when I’d set it to ten. The day before, after twelve.”</p>
+<p>So some of the “long” cakes were short ones, and some of the “short” ones were long. All mixed up, they look alike.</p>
+<p>There’s no better timer in the kitchen. But there’s a second bad one, shaped like a chicken. It’s always slow, and it makes its own mistakes.</p>
+<p>“Two bad ones are better than one,” says Onno. “If both say long, it was probably long.”</p>
+<p>From now on they start both. And Rika thinks of something else. Those who have baked for years leave their cakes in longer, and they also beat the eggs better. So she compares only cakes by people with the same experience.</p>
+<p>After a month they draw the curve again. Now it goes up clearly, most steeply for the cakes that hardly saw the oven.</p>
+<p>“Same oven, same cakes,” says Rika.</p>
+<p>“But two timers,” says Onno, and winds up the chicken.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Minutes in the oven</td><td>True family income, which nobody sees exactly</td></tr>
+<tr><td>Height of the cake</td><td>Test scores in math and reading</td></tr>
+<tr><td>The first egg timer</td><td>Income reported for 1998</td></tr>
+<tr><td>The chicken</td><td>Income reported for 2000</td></tr>
+<tr><td>The chicken is always slow</td><td>The second report may be off in one direction</td></tr>
+<tr><td>Experience in baking</td><td>The mother’s score in an ability test</td></tr>
+<tr><td>The curve that’s steepest at the start</td><td>Effects that are largest in the poorest families</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A cake that stays in too long will burn. In the paper, more income never hurts. And the two timers ran for the same cake, while the two income reports are from different years.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Would extra money for poor families help their children learn? Earlier studies mostly found small effects. But reported income contains errors. And parents’ abilities may drive both income and test scores.</p>
+<h3>What they did</h3><p>Suyong Song, Susanne Schennach and Halbert White build a method that handles both at once. It uses two noisy reports of income and compares families in which the mothers have the same ability score. It assumes no fixed shape for the effect.</p>
+<h3>What they found</h3><p>For US children, the effect of income is positive everywhere and mostly much larger than without the correction. For poor families, a rise in income of 1% goes with math scores about 2.2% of a standard deviation higher. For reading, it’s 1.9%.</p>
+<h3>Why it matters</h3><p>If this is right, money given to poor families could do more for their children than thought. The study also warns that errors in data can hide a strong link.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>With two noisy reports of the same thing, the method works out how the true values are spread. It needs no guess about their shape.</p>
+<p>The errors in the second report must be unrelated to true income. Those in the first must be zero on average.</p>
+<p>The key assumption: among mothers with the same ability score, income is unrelated to all hidden causes of the test scores.</p>
+<p>The effect may differ from family to family, and it may change with income and ability.</p>
+<p>In tests with made-up data, the new method gets better with more data. A method that ignores the errors stays wrong.</p>
+<p>The real data link mothers and children in a US long-term survey: 1,544 cases for math and 1,274 for reading.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">effect of income = how much the average score changes when true income changes a little, for mothers with the same ability score</p>
+<p style="max-width:66ch;margin-bottom:24px">β(x, w) = ∂E[ Y | X = x, W = w ] / ∂x, &nbsp; X<sub>1</sub> = X + error<sub>1</sub>, &nbsp; X<sub>2</sub> = X + error<sub>2</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β(x, w)</td><td>The effect at income x and ability score w</td><td>How steep the curve is</td></tr>
+<tr><td>Y</td><td>The child’s test score</td><td>Height of the cake</td></tr>
+<tr><td>X</td><td>True income, never seen</td><td>True minutes in the oven</td></tr>
+<tr><td>X<sub>1</sub>, X<sub>2</sub></td><td>Income reported for 1998 and for 2000</td><td>The two timers</td></tr>
+<tr><td>W</td><td>The mother’s ability score</td><td>Experience in baking</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Income far below average, ability a little below average: the math effect is 3.81 with the correction. Without it, it’s −0.47. All variables are scaled to have a standard deviation of 1. The formula is shortened.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does income do for math scores?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Effect for families with income a bit below average and mothers with an ability score a bit below average (both −0.2).</p>
+<div class="dbar"><span style="flex:0 0 9em">With correction for errors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.48</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Errors ignored</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>0.18</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: once errors in reported income are corrected, the effect of income on test scores is much larger, in math and in reading.</li>
+<li>For poor families, a rise in income of 1% goes with math scores 2.2% of a standard deviation higher, and reading scores 1.9% higher.</li>
+<li>The effect is largest in the poorest families. It gets smaller up to average income and rises again a little above that.</li>
+<li>For average families, too, the gap is wide. In reading the effect is 1.33 with the correction and 0.22 without.</li>
+<li>The effect also depends on the mother’s ability score. A method that treats the two as separate would miss that.</li>
+<li>Ignoring the errors even gives a wrong picture of who gains most: it suggests the richer families.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Only the mother’s ability score is held fixed. The father’s abilities, the place and the parents’ schooling aren’t in the data used.</li>
+<li>The paper doesn’t test its main assumption, that nothing else links income and scores.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The corrected effects are very large. If one more standard deviation of income really raised scores by more than one standard deviation, that would be unusual. A look at other data would help.</li>
+<li>The two reports are two years apart. A real change in income between them may count as an error.</li>
+<li>At the lowest incomes, the comparison method jumps wildly, so single gaps there shouldn’t be taken too seriously.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The gap between a reported and a true value.</dd>
+<dt style="font-weight:600">Attenuation bias</dt><dd style="margin:0 0 18px">Random errors in a cause make its effect look smaller.</dd>
+<dt style="font-weight:600">Endogenous variable</dt><dd style="margin:0 0 18px">A cause that is tied to hidden reasons for the outcome.</dd>
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">Something held fixed to make a fair comparison.</dd>
+<dt style="font-weight:600">Nonseparable model</dt><dd style="margin:0 0 18px">A model in which hidden and visible causes may act together in any way.</dd>
+<dt style="font-weight:600">Standard deviation</dt><dd style="margin:0 0 18px">A measure of how far values typically lie from the average.</dd>
+<dt style="font-weight:600">Marginal effect</dt><dd style="margin:0 0 18px">The change in the outcome for a small change in the cause.</dd>
+<dt style="font-weight:600">Diminishing returns</dt><dd style="margin:0 0 18px">Each further step helps less than the one before.</dd>
+<dt style="font-weight:600">Bandwidth</dt><dd style="margin:0 0 18px">How wide the neighborhood is that a method averages over.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Song, S., Schennach, S. M., &amp; White, H. (2015). Estimating nonseparable models with mismeasured endogenous variables. Quantitative Economics, 6(3), 749–794. https://doi.org/10.3982/qe275</div>
+<div class="cite" data-cite="bib">@article{song2015estimating,
+  author  = {Song, Suyong and Schennach, Susanne M. and White, Halbert},
+  title   = {Estimating Nonseparable Models with Mismeasured Endogenous Variables},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {3},
+  pages   = {749--794},
+  doi     = {10.3982/qe275}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe275" style="overflow-wrap:anywhere">10.3982/qe275</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if people don’t report their income at all?</p><a href="../TA-1043/"><b>Sensitivity to missing data assumptions: Theory and an evaluation of the U.S. wage structure</b></a><p style="font-size:17px;margin-top:4px">A quarter of the wages in the US census are missing. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who else helps children learn?</p><a href="../TA-1053/"><b>Does the rotten child spoil his companion? Spatial peer effects among children in rural India</b></a><p style="font-size:17px;margin-top:4px">In Indian villages, the children next door may do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
