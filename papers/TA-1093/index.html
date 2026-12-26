@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring mobility | The Analogist</title>
+<meta name="description" content="Two people can look at the same society and disagree about how much it’s moving. One looks at incomes, the other at places in the ranking. A good measure has to say first which of the two it means. Some common measures miss clear changes.">
+<meta property="og:title" content="Measuring mobility | The Analogist">
+<meta property="og:description" content="Two people can look at the same society and disagree about how much it’s moving. One looks at incomes, the other at places in the ranking. A good measure has to say first which of the two it means. Some common measures miss clear changes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do you measure whether people move up or down?</p><h1>Measuring mobility</h1><p>Frank A. Cowell; Emmanuel Flachaire. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/Measuring-mobility" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1093</p></div></section>
+<section class="line1">In one line: two people can look at the same society and disagree about how much it’s moving. One looks at incomes, the other at places in the ranking. A good measure has to say first which of the two it means. Some common measures miss clear changes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Beanstalks by the fence</h2>
+<p>Three beanstalks climb the poles by the fence. In June, Rika’s reaches to her knee, Merle’s to her hip and Tammo’s to his chest.</p>
+<p>In August all of them are more than twice as tall. Tammo’s is still in front, Rika’s is still last.</p>
+<p>“Nothing has changed,” Rika writes to her grandmother.</p>
+<p>“Everything has changed,” Merle writes on the same postcard.</p>
+<p>The next year Enno wants to settle it with a method. He holds a stick so that it follows the tips of the plants as well as it can, once in June and once in August. If the stick has the same slant both times, nothing has happened.</p>
+<p>This time Rika’s and Tammo’s beans hardly grow at all. Merle’s in the middle shoots up past both of them.</p>
+<p>Enno holds up his stick. “Same slant as in June,” he says. “So nothing has happened.”</p>
+<p>Merle stands in front of her beanstalk and looks up.</p>
+<p>“What about this one?”</p>
+<p>“That’s in the middle,” says Enno. “It lifts the stick, but it doesn’t tilt it.”</p>
+<p>“Then ask each plant,” says Merle. “Where were you, where are you now? And before you start, tell me what counts, the height or the place in the row.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The height of a beanstalk</td><td>A person’s income</td></tr>
+<tr><td>The place in the row</td><td>A person’s rank among all incomes</td></tr>
+<tr><td>Rika’s and Merle’s lines on the postcard</td><td>Rank mobility and income mobility</td></tr>
+<tr><td>Enno’s stick</td><td>The usual measure based on a straight line</td></tr>
+<tr><td>Merle’s beanstalk in the middle</td><td>A big change that this measure doesn’t see</td></tr>
+<tr><td>“Ask each plant”</td><td>The new measure, which adds up all changes</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Enno compares two slants. The usual measure draws one line, with the old income on one axis and the new one on the other. The mistake is the same: what happens in the middle doesn’t tilt the line. And with many people, a case as neat as this is rare.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Can a poor person become rich, and a rich one poor? To answer this, one needs a number for mobility. There are many, and they often contradict each other.</p>
+<h3>What they did</h3><p>Frank Cowell and Emmanuel Flachaire take the question apart. First one decides what a person’s position is, for example income or rank. Then one adds up how each person’s position has changed. They write down a few simple demands, such as: if anyone moves, the number must be above zero. From these they derive a whole family of measures.</p>
+<h3>What they found</h3><p>Two very common measures fail this demand. They can show zero although one person’s income has clearly risen. The new ones don’t. In data from China, the choice of position decides the story: between 1989 and 2011, movement in ranks went down, while movement in incomes went up.</p>
+<h3>Why it matters</h3><p>Whoever reads that mobility is low should ask what was measured. A low value of the usual measure doesn’t prove that little has moved. The authors also show how to work out the margin of error, which matters when two countries or periods are compared.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors start from basic rules, called axioms, and prove which formulas obey them.</p>
+<p>One setting of the formula decides what counts more: moves up, moves down, or both alike.</p>
+<p>The result can be split exactly into upward moves, downward moves and a part between the two groups.</p>
+<p>With 10,000 computer-made samples per case they test how often the margins of error are right.</p>
+<p>For the example they use household data from the China Health and Nutrition Survey, with about 2,840 observations for 1989–2000 and 2,600 for 2000–2011.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">mobility = average over all people of (new position) × log of (new position ÷ old position), each measured against its average</p>
+<p style="max-width:66ch;margin-bottom:24px">M<sub>0</sub> = (1/n) Σ (v<sub>i</sub>/μ<sub>v</sub>) log[ (v<sub>i</sub>/μ<sub>v</sub>) / (u<sub>i</sub>/μ<sub>u</sub>) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u<sub>i</sub></td><td>Position of person i before</td><td>The plant in June</td></tr>
+<tr><td>v<sub>i</sub></td><td>Position of person i after</td><td>The plant in August</td></tr>
+<tr><td>μ<sub>u</sub>, μ<sub>v</sub></td><td>Average position before and after</td><td>Average height in June and in August</td></tr>
+<tr><td>n</td><td>Number of people</td><td>Three beanstalks</td></tr>
+<tr><td>M<sub>0</sub></td><td>Mobility, zero if all keep their share</td><td>What Merle asks for</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The paper’s example has three people. The middle one overtakes both, the others stay where they are. The usual measure gives 0. M₀ gives 0.271. This is one member of the family; the sign inside the logarithm is turned around here.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>China: ranks and incomes tell different stories</h2>
+<p style="max-width:66ch;margin-bottom:18px">Mobility with equal weight on moves up and down.</p>
+<div class="dbar"><span style="flex:0 0 9em">Ranks, 1989–2000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:66%"></i><span>0.340</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Ranks, 2000–2011</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>0.308</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Incomes, 1989–2000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:87%"></i><span>0.449</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Incomes, 2000–2011</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.515</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: position and change can be separated. For each idea of position there’s a matching family of measures that obeys the same rules.</li>
+<li>The measures 1 − β (from a straight-line fit) and 1 − r (from a correlation) can be zero although incomes have clearly changed.</li>
+<li>In China, mobility in ranks fell from 0.340 to 0.308, while mobility in incomes rose from 0.449 to 0.515.</li>
+<li>The rise comes from moves upward (from 0.225 to 0.291). Moves downward didn’t change clearly.</li>
+<li>If one looks only at five income groups, the fall in rank mobility (from 0.197 to 0.176) is within the margin of error.</li>
+<li>The usual margin of error is too narrow in small samples. With 100 people it missed the true value in at least 10% of cases instead of 5%.</li>
+<li>A method that draws new samples from the data (the bootstrap) does better.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Which idea of position is right, and whether moves up or down count more, is a value judgment. No formula can decide it.</li>
+<li>For ranks, the margins of error work only for a certain range of the setting, and poorly when mobility is very high in small samples.</li>
+<li>The China example doesn’t separate city and countryside, which the authors think would be important.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper describes how much people moved. It doesn’t explain why.</li>
+<li>Survey incomes contain mistakes. They look like movement, and the measures count them as such.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A basic rule one agrees on before calculating.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing many new samples from one’s own data to see how much a result varies.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that contains the true value in, say, 95% of cases.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">How closely two things follow a straight line together.</dd>
+<dt style="font-weight:600">Income mobility</dt><dd style="margin:0 0 18px">How much people’s incomes change over time.</dd>
+<dt style="font-weight:600">Intergenerational elasticity (β)</dt><dd style="margin:0 0 18px">How strongly children’s incomes follow those of their parents.</dd>
+<dt style="font-weight:600">Normalization</dt><dd style="margin:0 0 18px">Adjusting a number so that, for example, the currency doesn’t matter.</dd>
+<dt style="font-weight:600">Rank mobility</dt><dd style="margin:0 0 18px">How much people’s places in the ranking change.</dd>
+<dt style="font-weight:600">Transition matrix</dt><dd style="margin:0 0 18px">A table showing how many people move from which group to which.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Cowell, F. A., &amp; Flachaire, E. (2018). Measuring mobility. Quantitative Economics, 9(2), 865–901. https://doi.org/10.3982/qe512</div>
+<div class="cite" data-cite="bib">@article{cowell2018measuring,
+  author  = {Cowell, Frank A. and Flachaire, Emmanuel},
+  title   = {Measuring Mobility},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {865--901},
+  doi     = {10.3982/qe512}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe512" style="overflow-wrap:anywhere">10.3982/qe512</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do Black and white Americans move up at different rates?</p><a href="../TA-0989/"><b>A nonparametric analysis of black–white differences in intergenerational income mobility in the United States</b></a><p style="font-size:17px;margin-top:4px">Mobility across generations in practice. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do sons so often take up their father’s job?</p><a href="../TA-1048/"><b>Like father, like son: Occupational choice, intergenerational persistence and misallocation</b></a><p style="font-size:17px;margin-top:4px">Mobility measured by occupation. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
