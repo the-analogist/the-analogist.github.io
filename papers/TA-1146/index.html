@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing identifying assumptions in fuzzy regression discontinuity designs | The Analogist</title>
+<meta name="description" content="Many studies compare people just above and just below a cutoff. The usual check counts how many people stand on each side. This paper shows that the count can mislead both ways, and offers a check that also looks at what happened to them.">
+<meta property="og:title" content="Testing identifying assumptions in fuzzy regression discontinuity designs | The Analogist">
+<meta property="og:description" content="Many studies compare people just above and just below a cutoff. The usual check counts how many people stand on each side. This paper shows that the count can mislead both ways, and offers a check that also looks at what happened to them.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Can we check whether a cutoff study is fair?</p><h1>Testing identifying assumptions in fuzzy regression discontinuity designs</h1><p>Yoichi Arai; Yu-Chin Hsu; Toru Kitagawa; Ismael Mourifié; Yuanyuan Wan. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/01/01/Testing-identifying-assumptions-in-fuzzy-regression-discontinuity-designs" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1146</p></div></section>
+<section class="line1">In one line: many studies compare people just above and just below a cutoff. The usual check counts how many people stand on each side. This paper shows that the count can mislead both ways, and offers a check that also looks at what happened to them.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The two-kilometer line</h2>
+<p>Children who live more than two kilometers from school get a free pass for the school bus. Not all of them use it. Hauke wants to know whether the bus makes them arrive earlier. So he compares children just inside the line with children just outside it.</p>
+<p>“Is that fair?” asks Birte. “Maybe some families have moved the line a bit.”</p>
+<p>Hauke counts. There are just as many children right outside as right inside. “All fine,” he says.</p>
+<p>Birte isn’t convinced. She takes the list of those who still walk, and sorts them by time of arrival.</p>
+<p>“Think,” she says. “Outside the line, the pass turns some walkers into riders. It never turns a rider into a walker. So at every time of arrival, there should be fewer walkers outside than inside. Or as many. Never more.”</p>
+<p>She runs her finger down the list. At 7:50 there are fifteen walkers from inside. From outside, there are twenty-six.</p>
+<p>“Those eleven can’t come from the pass,” says Birte. “Something else is different out there.”</p>
+<p>They cycle out to have a look. Right behind the line, there’s a bakery. That’s where the walkers stop.</p>
+<p>“Your count was right,” says Birte. “It just didn’t ask the right question.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two-kilometer line</td><td>The cutoff</td></tr>
+<tr><td>The free pass</td><td>The right to take part in a program</td></tr>
+<tr><td>Not all of them use it</td><td>A “fuzzy” cutoff: the chance rises but doesn’t reach 100%</td></tr>
+<tr><td>Hauke’s head count</td><td>The usual check: is the number of people smooth at the cutoff?</td></tr>
+<tr><td>Walkers sorted by arrival</td><td>Untreated people sorted by outcome</td></tr>
+<tr><td>Never more walkers outside than inside</td><td>The new test’s condition</td></tr>
+<tr><td>The bakery</td><td>A hidden difference right at the cutoff</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte can go and find the bakery. The test only says that something is wrong, not what. And if it finds nothing, that’s no proof that all is well.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a rule has a cutoff, people just above and just below should be alike. Then differences between them come from the rule. But is this true? The usual check looks at whether people bunch on one side.</p>
+<h3>What they did</h3><p>Yoichi Arai, Yu-Chin Hsu, Toru Kitagawa, Ismael Mourifié and Yuanyuan Wan derive what must hold in the data if the study is valid. Their condition uses outcomes and who took part. They turn it into a test and try it on two known studies.</p>
+<h3>What they found</h3><p>For class sizes in Israel, the usual check raised an alarm, since schools bunch just above the cutoff. The new test finds no problem. For health insurance in Colombia, the usual check was calm. The new test finds a problem for 3 of 33 outcomes, all about family spending.</p>
+<h3>Why it matters</h3><p>The two checks answer different questions. The authors advise using both, whatever the first one says. Passing the test isn’t proof, though.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A valid study needs two things. Hidden traits must be smooth at the cutoff, and crossing it must never push anyone out of the program.</p>
+<p>If both hold, then in every range of outcomes the share of participants can only rise at the cutoff. The share of others can only fall.</p>
+<p>The authors prove that no other condition on these data could reveal more.</p>
+<p>The test looks at many ranges of outcomes and takes the worst violation.</p>
+<p>A computer method, the bootstrap, says how large a violation can be by chance.</p>
+<p>Simulations check that false alarms stay near 5%.</p>
+<p>A large jump in participation makes the test weak. With a jump to 100% it can never raise an alarm.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">in every range of outcomes: share of participants just above the cutoff − share just below ≥ 0; for the others, the reverse</p>
+<p style="max-width:66ch;margin-bottom:24px">P(Y ∈ B, D = 1 | r<sub>0</sub>+) − P(Y ∈ B, D = 1 | r<sub>0</sub>−) ≥ 0;   P(Y ∈ B, D = 0 | r<sub>0</sub>−) − P(Y ∈ B, D = 0 | r<sub>0</sub>+) ≥ 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>The outcome</td><td>Time of arrival</td></tr>
+<tr><td>B</td><td>A range of outcomes</td><td>Around 7:50</td></tr>
+<tr><td>D</td><td>1 for participants, 0 for others</td><td>Rider or walker</td></tr>
+<tr><td>r<sub>0</sub>+, r<sub>0</sub>−</td><td>Just above and just below the cutoff</td><td>Just outside and just inside the line</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is the sign. A single clear minus in any range is enough to doubt the study.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The more people, the sharper the test</h2>
+<p style="max-width:66ch;margin-bottom:18px">How often the test found a real problem in one simulated case, by number of people.</p>
+<div class="dbar"><span style="flex:0 0 9em">1,000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>21.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2,000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>43.9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4,000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>75.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">8,000</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:96%"></i><span>96.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new condition uses all that outcomes and participation can reveal about whether a cutoff study is valid.</li>
+<li>Class sizes in Israel: no sign of a problem for any test score or any of the three cutoffs, although schools bunch at the cutoff.</li>
+<li>This fits the idea that school boards, not ambitious parents, moved the numbers.</li>
+<li>Insurance in Colombia: a clear problem for spending on education, on food, and in total. The other 30 outcomes show none.</li>
+<li>In food spending, one range stands out: 45 of 669 families without insurance on one side, but only 31 of 1,502 on the other.</li>
+<li>The usual check would have led to the opposite view in both cases.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A study can pass the test and still be invalid.</li>
+<li>With large jumps in participation, as in the Israeli schools (0.3 to 0.7), the test may miss problems.</li>
+<li>The test says that something is wrong but not what. For Colombia, the authors can only name possible reasons.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With 1,000 people, the test found a real problem only about one time in five in this example. Small studies learn little from it.</li>
+<li>With 33 outcomes, some alarms come by chance. The authors correct for this, and the result stays.</li>
+<li>We didn’t check the results in the online appendix.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regression discontinuity</dt><dd style="margin:0 0 18px">A study that compares people just above and just below a cutoff.</dd>
+<dt style="font-weight:600">Fuzzy design</dt><dd style="margin:0 0 18px">A cutoff that raises the chance of taking part, but not from 0 to 100%.</dd>
+<dt style="font-weight:600">Running variable</dt><dd style="margin:0 0 18px">The number that is compared with the cutoff, such as distance or age.</dd>
+<dt style="font-weight:600">Compliers</dt><dd style="margin:0 0 18px">People who take part only because they’re past the cutoff.</dd>
+<dt style="font-weight:600">Monotonicity</dt><dd style="margin:0 0 18px">The assumption that crossing the cutoff never keeps anyone from taking part.</dd>
+<dt style="font-weight:600">Manipulation</dt><dd style="margin:0 0 18px">Shifting one’s own number to land on the better side.</dd>
+<dt style="font-weight:600">Density test</dt><dd style="margin:0 0 18px">A check whether people bunch on one side.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from the data to see how much results vary.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">The chance that a test finds a real problem.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arai, Y., Hsu, Y.-C., Kitagawa, T., Mourifié, I., &amp; Wan, Y. (2022). Testing identifying assumptions in fuzzy regression discontinuity designs. Quantitative Economics, 13(1), 1–28. https://doi.org/10.3982/qe1367</div>
+<div class="cite" data-cite="bib">@article{arai2022testing,
+  author  = {Arai, Yoichi and Hsu, Yu-Chin and Kitagawa, Toru and Mourifi\'e, Ismael and Wan, Yuanyuan},
+  title   = {Testing Identifying Assumptions in Fuzzy Regression Discontinuity Designs},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {1},
+  pages   = {1--28},
+  doi     = {10.3982/qe1367}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1367" style="overflow-wrap:anywhere">10.3982/qe1367</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if some people were pushed over the cutoff?</p><a href="../TA-1011/"><b>Bounds on treatment effects in regression discontinuity designs with a manipulated running variable</b></a><p style="font-size:17px;margin-top:4px">Then a best and a worst case can still be given. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do cutoff studies give the right answer?</p><a href="../TA-0984/"><b>When does regression discontinuity design work? Evidence from random election outcomes</b></a><p style="font-size:17px;margin-top:4px">Lotteries in Finnish elections offer a check. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

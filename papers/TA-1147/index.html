@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding all pure-strategy equilibria in games with continuous strategies | The Analogist</title>
+<meta name="description" content="When firms compete, a model may end in more than one way. Most computer methods find one ending and stop. This paper shows a method that finds them all, by starting from a simple problem with known answers and slowly turning it into the hard one.">
+<meta property="og:title" content="Finding all pure-strategy equilibria in games with continuous strategies | The Analogist">
+<meta property="og:description" content="When firms compete, a model may end in more than one way. Most computer methods find one ending and stop. This paper shows a method that finds them all, by starting from a simple problem with known answers and slowly turning it into the hard one.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, How do you know there isn’t a second answer?</p><h1>Finding all pure-strategy equilibria in games with continuous strategies</h1><p>Kenneth L. Judd; Philipp Renner; Karl Schmedders. <i>Quantitative Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2012/07/01/Finding-all-pure-strategy-equilibria-in-games-with-continuous-strategies" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1147</p></div></section>
+<section class="line1">In one line: when firms compete, a model may end in more than one way. Most computer methods find one ending and stop. This paper shows a method that finds them all, by starting from a simple problem with known answers and slowly turning it into the hard one.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Marbles in the bedsheet</h2>
+<p>Levke and Onno have hung a bedsheet between four chairs. It’s full of folds and hollows. They want to know how many hollows it has. But it’s dark in the attic, and the flashlight is broken.</p>
+<p>Onno rolls in a marble. It clacks softly and stays put. “There’s one,” he says. “Done.”</p>
+<p>“There’s one,” says Levke. “That doesn’t mean it’s the only one.”</p>
+<p>Onno rolls three more. They all end up in the same place. He’s satisfied. Levke isn’t.</p>
+<p>She pulls the sheet tight and pushes her fingers up from below, so that it has exactly eight hollows in neat rows. She knows this pattern by heart. In each hollow she puts a marble.</p>
+<p>“Now let go,” she says. “But slowly. Very slowly.”</p>
+<p>Bit by bit, the sheet returns to its old folds. The marbles move along with their hollows. Two run together. Five drop over the edge and roll away across the floor.</p>
+<p>Then all is quiet. Levke feels her way over the cloth. One marble lies on the left and two are far over on the right.</p>
+<p>“Two hollows,” she says. “You’d only found the left one.”</p>
+<p>Onno says nothing. He’d already told everyone there was one.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bedsheet with its folds</td><td>The equations of a model</td></tr>
+<tr><td>A hollow</td><td>A solution of the equations</td></tr>
+<tr><td>Onno’s single marble</td><td>Common methods that find one solution</td></tr>
+<tr><td>Eight neat hollows</td><td>A simple system whose solutions are known</td></tr>
+<tr><td>Letting go very slowly</td><td>The homotopy: turning the simple system into the hard one</td></tr>
+<tr><td>Marbles over the edge</td><td>Paths that run off to infinity</td></tr>
+<tr><td>Two hollows in the end</td><td>All outcomes of the game</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With real cloth, a new hollow could form where no marble is. In the mathematics this can’t happen, because the equations are solved with complex numbers. There, the number of solutions is under control all the way.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Game models are used to predict prices or judge policies. If a game has several possible endings and we know only one, the forecast may be wrong. Economists have known about this for a long time but often set it aside.</p>
+<h3>What they did</h3><p>Kenneth L. Judd, Philipp Renner and Karl Schmedders show how to use methods from algebra that find every solution. They work if the equations are polynomials, or can be rewritten as such. The paper runs through three examples of firms in competition.</p>
+<h3>What they found</h3><p>In a price game with two firms, the computer follows 600 paths. It finds 62 solutions, of which 9 make sense as prices. Only 2 survive all checks: one firm sells cheaply to the masses, the other serves its regular customers at a high price. In two dynamic games, only one sensible outcome turns up.</p>
+<h3>Why it matters</h3><p>For small models, uniqueness can now be checked instead of assumed. Large models are still out of reach.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first-order conditions of all firms are written as polynomial equations.</p>
+<p>A simple system with as many solutions as the hard one can have at most is the starting point.</p>
+<p>The computer changes the simple system step by step into the hard one and follows each solution.</p>
+<p>A random complex number is mixed in. So paths almost surely never cross or break off.</p>
+<p>Solutions with negative or complex values are dropped, since prices can’t be like that.</p>
+<p>The rest are checked: is each firm really doing its best, given the other’s price?</p>
+<p>Each path can be followed on its own. So many computers can share the work.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">mixed system = (share of the hard system) + (remaining share of the simple system, turned by a random angle)</p>
+<p style="max-width:66ch;margin-bottom:24px">H(t, z) = t · F(z) + (1 − t) · e<sup>iγ</sup> · G(z),   t from 0 to 1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>F(z)</td><td>The hard system we want to solve</td><td>The sheet with its real folds</td></tr>
+<tr><td>G(z)</td><td>A simple system with known solutions</td><td>Eight neat hollows</td></tr>
+<tr><td>t</td><td>How far the change has come</td><td>How far they’ve let go</td></tr>
+<tr><td>e<sup>iγ</sup></td><td>A random turn that avoids trouble on the way</td><td>No match in the story</td></tr>
+<tr><td>z</td><td>The unknowns, such as prices</td><td>Where a marble lies</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is the count of starting points. For the price game it’s 6 × 10 × 10 = 600. This is the most solutions there could be, so none can be missed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>From 600 paths to 2 outcomes</h2>
+<p style="max-width:66ch;margin-bottom:18px">Price game with two firms and 2,700 price-sensitive customers.</p>
+<div class="dbar"><span style="flex:0 0 9em">Paths followed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>600</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Solutions found</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>62</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without complex numbers</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>18</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With positive prices</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Real outcomes of the game</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for small games, the method finds every outcome in pure strategies, so nobody has to guess whether there are more.</li>
+<li>In the price game, the two outcomes mirror each other. One price is about 2.17, the other about 25.16.</li>
+<li>Two solutions with equal prices look right at first. But each firm would earn more by switching, for example 607 instead of 505.</li>
+<li>The number of outcomes changes with the size of the market: one for small markets, two for medium ones and one for large ones. In between, there are ranges with none.</li>
+<li>In a game in which firms learn by producing, there’s only one outcome in every case tried.</li>
+<li>In a game with investment and three cost levels per firm, the computation took over a week on one processor.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The equations must be polynomials. Powers such as π can’t be handled.</li>
+<li>The number of paths grows extremely fast with the number of firms and states. Models with thousands of equations are far out of reach.</li>
+<li>Outcomes in which firms choose by chance (mixed strategies) aren’t covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The computing times are from 2012. Today’s machines are faster, but the growth in the number of paths remains.</li>
+<li>Knowing all outcomes doesn’t say which one will occur.</li>
+<li>The examples are small teaching models, not real industries.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which nobody wants to change their choice alone.</dd>
+<dt style="font-weight:600">Pure strategy</dt><dd style="margin:0 0 18px">A fixed choice, without chance.</dd>
+<dt style="font-weight:600">Polynomial</dt><dd style="margin:0 0 18px">A sum of whole-number powers, such as 3x² + 2x.</dd>
+<dt style="font-weight:600">Homotopy</dt><dd style="margin:0 0 18px">A smooth change of one problem into another.</dd>
+<dt style="font-weight:600">Complex number</dt><dd style="margin:0 0 18px">A number with an extra part that uses the root of −1.</dd>
+<dt style="font-weight:600">First-order condition</dt><dd style="margin:0 0 18px">The rule that at the best point, a small change brings nothing.</dd>
+<dt style="font-weight:600">Bezout number</dt><dd style="margin:0 0 18px">The largest possible number of separate solutions of a polynomial system.</dd>
+<dt style="font-weight:600">Bertrand game</dt><dd style="margin:0 0 18px">A game in which firms compete through prices.</dd>
+<dt style="font-weight:600">Markov-perfect equilibrium</dt><dd style="margin:0 0 18px">An outcome of a dynamic game in which choices depend only on the current state.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Judd, K. L., Renner, P., &amp; Schmedders, K. (2012). Finding all pure-strategy equilibria in games with continuous strategies. Quantitative Economics, 3(2), 289–331. https://doi.org/10.3982/qe165</div>
+<div class="cite" data-cite="bib">@article{judd2012finding,
+  author  = {Judd, Kenneth L. and Renner, Philipp and Schmedders, Karl},
+  title   = {Finding All Pure-Strategy Equilibria in Games with Continuous Strategies},
+  journal = {Quantitative Economics},
+  year    = {2012},
+  volume  = {3},
+  number  = {2},
+  pages   = {289--331},
+  doi     = {10.3982/qe165}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe165" style="overflow-wrap:anywhere">10.3982/qe165</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can a game with many rivals be computed quickly?</p><a href="../TA-1001/"><b>Avoiding the curse of dimensionality in dynamic stochastic games</b></a><p style="font-size:17px;margin-top:4px">If only one thing changes at any moment. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do towns differ, or does the game have two endings?</p><a href="../TA-1071/"><b>Identification of games of incomplete information with multiple equilibria and unobserved heterogeneity</b></a><p style="font-size:17px;margin-top:4px">Data can sometimes tell. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
