@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locally robust inference for non-Gaussian SVAR models | The Analogist</title>
+<meta name="description" content="Economists sometimes separate hidden shocks by their odd shapes. But if the shapes are nearly normal, the usual methods sound far too sure. A new test stays honest: it gives a narrow answer when the data allow one and a wide answer when they don’t.">
+<meta property="og:title" content="Locally robust inference for non-Gaussian SVAR models | The Analogist">
+<meta property="og:description" content="Economists sometimes separate hidden shocks by their odd shapes. But if the shapes are nearly normal, the usual methods sound far too sure. A new test stays honest: it gives a narrow answer when the data allow one and a wide answer when they don’t.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Can we tell two hidden causes apart just by the shape of their surprises?</p><h1>Locally robust inference for non-Gaussian SVAR models</h1><p>Lukas Hoesch; Adam Lee; Geert Mesters. <i>Quantitative Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2024/05/01/Locally-Robust-Inference-for-Non-Gaussian-SVAR-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1186</p></div></section>
+<section class="line1">In one line: economists sometimes separate hidden shocks by their odd shapes. But if the shapes are nearly normal, the usual methods sound far too sure. A new test stays honest: it gives a narrow answer when the data allow one and a wide answer when they don’t.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Noises in the room above</h2>
+<p>It’s raining, and somebody is walking about above the guest room. Birte and Folkert lie in their beds and listen. Folkert’s bed stands by the window, Birte’s by the door.</p>
+<p>“There are two of them up there,” says Folkert. “Let’s work out who is where.”</p>
+<p>Both of them hear both guests, just not equally loud. At first it’s easy. One guest drops boots: thud, then nothing for a long time. The other one snores. Such different noises can be pulled apart. When the thud is loud at the window and faint at the door, they know where the boots are.</p>
+<p>Then the boots stop. Now both guests only shuffle softly, one just like the other. The two shuffles melt into a single murmur.</p>
+<p>Folkert keeps pointing. “One’s right there, above the lamp. Precisely there.”</p>
+<p>“How do you know?”</p>
+<p>“My method always gives a place.”</p>
+<p>Birte does it differently. She goes through the ceiling spot by spot and asks: could a guest be standing here, given what we’ve heard? If not, she crosses it out. After the boots only a small patch was left. With the shuffling, almost the whole ceiling remains.</p>
+<p>“That’s no answer,” says Folkert.</p>
+<p>“It is,” says Birte. “The answer is that we can’t tell.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Two guests upstairs</td><td>Hidden shocks, such as demand and supply</td></tr>
+<tr><td>Two beds</td><td>Two series we can observe, such as wages and jobs</td></tr>
+<tr><td>Thuds and snores</td><td>Shocks that don’t follow a bell curve</td></tr>
+<tr><td>Soft shuffling</td><td>Shocks close to a bell curve</td></tr>
+<tr><td>Folkert’s pointing</td><td>Standard methods that are too sure</td></tr>
+<tr><td>Birte’s spot-by-spot check</td><td>The new test and its confidence set</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte and Folkert could go upstairs and look. Nobody can do that with supply and demand. Also, the real test must learn the shape of each noise from the data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Wages and jobs move because of hidden shocks to demand and supply. To tell them apart, some studies use the shape of the shocks. It works if they are independent and at most one follows a bell curve.</p>
+<h3>What they did</h3><p>But what if they only just miss the bell curve? Lukas Hoesch, Adam Lee and Geert Mesters show that standard methods then fail. They build a test that stays reliable in this case and learns the shapes from the data.</p>
+<h3>What they found</h3><p>In computer trials with a 5% error target, one standard test was wrong 34.7% of the time under a bell curve. The new test stayed between about 4% and 8% in the same setting.</p>
+<h3>Why it matters</h3><p>Applied to US jobs, the test shows that the data say little about how strongly labor supply reacts. For oil they say more: supply barely reacts to the price. Studies that rely on shapes may have been too sure, and this gives them a way to check.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is a structural vector autoregression. It explains each series by past values and hidden shocks.</p>
+<p>The test fixes one possible value of the unknown link between the series and asks if the data speak against it.</p>
+<p>All values that survive form the confidence set. If the data are weak, the set is wide.</p>
+<p>The shapes of the shocks are estimated with flexible curves, so no family of shapes has to be assumed.</p>
+<p>For effects over time the authors combine two steps. This is safe but makes ranges wider than needed.</p>
+<p>The key assumption: the shocks are fully independent of each other. In both applications, tests don’t reject this.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what we see today = effect of the past + mix of hidden shocks</p>
+<p style="max-width:66ch;margin-bottom:24px">Y<sub>t</sub> = B · X<sub>t</sub> + A<sup>−1</sup> · ε<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>t</sub></td><td>The series we observe today</td><td>What Birte and Folkert hear</td></tr>
+<tr><td>X<sub>t</sub></td><td>Past values of the series</td><td>No match in the story</td></tr>
+<tr><td>ε<sub>t</sub></td><td>Hidden independent shocks</td><td>The guests’ noises</td></tr>
+<tr><td>A<sup>−1</sup></td><td>How each shock enters each series</td><td>Where the guests stand</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The matrix <i>A</i> is the puzzle. With bell-shaped shocks, many different <i>A</i> fit the data equally well. We shortened the notation.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often the tests are wrong under a bell curve</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of trials. The target is 5%. Two series, 500 periods.</p>
+<div class="dbar"><span style="flex:0 0 9em">New test, simple version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:15%"></i><span>5.3%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test, one-step version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>7.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Moment-based Wald test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:59%"></i><span>20.5%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Likelihood ratio test</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>34.7%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the new test keeps close to its error target, whether the shocks look like a bell curve or not.</li>
+<li>For some shapes the likelihood ratio test rejected the true value in every single trial.</li>
+<li>A robust rival by Drautzburg and Wright also stays near the target. But it spots wrong values less often.</li>
+<li>US jobs, 1970 to 2014: labor supply could react by up to 0.6 at the 67% level. At 95% nearly any value fits.</li>
+<li>Oil, 1973 to 2009: the reaction of supply to the price lies below 0.04 even at the 95% level.</li>
+<li>The effects of oil shocks on the price and on the world economy remain uncertain.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With many series, many past values and short data, the test rejects too often, in some cases about 20%.</li>
+<li>The shocks must be independent. Being uncorrelated is not enough.</li>
+<li>The two-step ranges for effects over time are cautious and could be narrower.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Both applications use older data. The authors chose them to compare with well-known studies.</li>
+<li>A wide range is honest but leaves policy questions open. Other information would be needed to narrow it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Structural vector autoregression</dt><dd style="margin:0 0 18px">A model of several series that are hit by hidden shocks.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">A surprise that past data don’t explain.</dd>
+<dt style="font-weight:600">Gaussian</dt><dd style="margin:0 0 18px">Following the bell curve.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data can pin down an answer.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">The data give only a faint hint.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All values the data don’t rule out.</dd>
+<dt style="font-weight:600">Score test</dt><dd style="margin:0 0 18px">A test that checks one fixed value without estimating it first.</dd>
+<dt style="font-weight:600">Elasticity</dt><dd style="margin:0 0 18px">By how many percent one thing changes when another rises by 1%.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">How a series moves over time after a shock.</dd>
+<dt style="font-weight:600">Bonferroni</dt><dd style="margin:0 0 18px">A cautious way to combine two tests.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hoesch, L., Lee, A., &amp; Mesters, G. (2024). Locally robust inference for non-Gaussian SVAR models. Quantitative Economics, 15(2), 523–570. https://doi.org/10.3982/qe2274</div>
+<div class="cite" data-cite="bib">@article{hoesch2024locally,
+  author  = {Hoesch, Lukas and Lee, Adam and Mesters, Geert},
+  title   = {Locally Robust Inference for Non-{Gaussian} {SVAR} Models},
+  journal = {Quantitative Economics},
+  year    = {2024},
+  volume  = {15},
+  number  = {2},
+  pages   = {523--570},
+  doi     = {10.3982/qe2274}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2274" style="overflow-wrap:anywhere">10.3982/qe2274</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does oil get expensive because of supply or demand?</p><a href="../TA-1050/"><b>The importance of supply and demand for oil prices: Evidence from non-Gaussianity</b></a><p style="font-size:17px;margin-top:4px">Rare, violent swings help to decide. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a clue is only faint?</p><a href="../TA-1149/"><b>On optimal inference in the linear IV model</b></a><p style="font-size:17px;margin-top:4px">The same problem with weak instruments. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
