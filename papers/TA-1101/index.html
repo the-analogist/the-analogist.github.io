@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to solve dynamic stochastic models computing expectations just once | The Analogist</title>
+<meta name="description" content="Models of the economy have to average over many possible futures, again and again. For most common methods this isn’t necessary. The averages can be worked out once at the start. After that the computer can act as if the future were certain.">
+<meta property="og:title" content="How to solve dynamic stochastic models computing expectations just once | The Analogist">
+<meta property="og:description" content="Models of the economy have to average over many possible futures, again and again. For most common methods this isn’t necessary. The averages can be worked out once at the start. After that the computer can act as if the future were certain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Does a computer have to think through every possible future each time?</p><h1>How to solve dynamic stochastic models computing expectations just once</h1><p>Kenneth L. Judd; Lilia Maliar; Serguei Maliar; Inna Tsener. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/11/01/How-to-solve-dynamic-stochastic-models-computing-expectations-just-once" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1101</p></div></section>
+<section class="line1">In one line: models of the economy have to average over many possible futures, again and again. For most common methods this isn’t necessary. The averages can be worked out once at the start. After that the computer can act as if the future were certain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Cocoa and lemonade</h2>
+<p>Onno has a cart at the lake. On it there’s room for twenty pots, cocoa or lemonade. Every evening he plans the next day.</p>
+<p>He takes a plan, such as twelve lemonade and eight cocoa. Then he works out what he’d earn in sunshine. Then with clouds. Then in rain. He takes the average and writes it down.</p>
+<p>Then he takes the next plan and starts again with sunshine.</p>
+<p>By eleven his sheet is full. Levke comes in to look for her scarf.</p>
+<p>“What does a pot of lemonade bring in on average?” she asks.</p>
+<p>“That depends on the weather.”</p>
+<p>“But the average over all weather doesn’t.”</p>
+<p>Onno looks at her. A pot of lemonade brings in nine when it’s sunny, five with clouds and one in the rain. That’s five on average. It was five in the last plan as well, and in the one before.</p>
+<p>Levke writes a small 5 on the menu board, next to the lemonade, and a small 6 next to the cocoa.</p>
+<p>“Now you can plan as if there were no weather,” she says.</p>
+<p>At a quarter past eleven Onno is in bed. He’s annoyed about the last two years.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tomorrow’s weather</td><td>Random events in the future</td></tr>
+<tr><td>One evening plan after another</td><td>The rounds in which the computer improves its solution</td></tr>
+<tr><td>Sunshine, clouds and rain each time</td><td>Averaging over many futures in every round</td></tr>
+<tr><td>The small numbers on the board</td><td>Averages worked out once, before the start</td></tr>
+<tr><td>“As if there were no weather”</td><td>The problem becomes one without chance</td></tr>
+<tr><td>Bed at a quarter past eleven</td><td>Less computing time for the same accuracy</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With Onno, each pot always brings in the same amount, however many he has. In the models, value bends, since a tenth pot is worth less than the first. The trick still works, because such a curve can be put together from simple pieces, and each has its own average.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Households and firms in economic models think about the future, and the future is uncertain. So the computer has to average over many possible events in every round of its calculation. With many kinds of events this takes far too long.</p>
+<h3>What they did</h3><p>Kenneth Judd, Lilia Maliar, Serguei Maliar and Inna Tsener show that the averages can be taken out of the rounds. If the solution is built from simple functions, chance only changes their weights, and always in the same way. They test this with several common methods.</p>
+<h3>What they found</h3><p>In a small model the computer needs between about a quarter less and four fifths less time. The accuracy stays the same. With 30 countries and 60 variables, only the new version finished the more exact solution in a reasonable time. It took under four hours.</p>
+<h3>Why it matters</h3><p>The trick isn’t a new method. It can be built into those that people already use, with a few lines of code.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The solution is written as a sum of simple terms, such as powers of capital and productivity.</p>
+<p>For each term, the average over chance is worked out beforehand. With normally distributed events, there’s even an exact formula.</p>
+<p>This needs two things: next period’s capital must be known today, and each term must split into a part with chance and one without.</p>
+<p>The authors compare pairs of programs that differ only in this one step.</p>
+<p>They test a growth model with one country, one with up to 30 countries and one with many different households.</p>
+<p>To check accuracy, they simulate 10,000 periods and see how well the model’s conditions hold.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average of tomorrow’s value = the same formula as today, with each weight multiplied by its own average</p>
+<p style="max-width:66ch;margin-bottom:24px">b′<sub>i</sub> = b<sub>i</sub> · I<sub>i</sub>, &nbsp; I<sub>i</sub> = exp(l<sub>i</sub>² σ² / 2)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b<sub>i</sub></td><td>Weight of term i, new in every round</td><td>How many pots of a kind</td></tr>
+<tr><td>I<sub>i</sub></td><td>Average effect of chance on term i, always the same</td><td>The small number on the board</td></tr>
+<tr><td>l<sub>i</sub></td><td>Power with which productivity enters</td><td>No match in the story</td></tr>
+<tr><td>σ</td><td>Size of the random events</td><td>How changeable the weather is</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With σ = 0.2 and a power of 1, the average is 1.0202. With 100 random draws one would be 1.8% off in the authors’ trial, and with higher powers up to 4.8%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long does the computer take?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Growth model with one country, fifth-degree solution, in seconds.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual method, as before</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8.73</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual method, averages once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>4.36</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Faster method, as before</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>0.87</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Faster method, averages once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:3%"></i><span>0.27</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for common ways of writing a solution, averages over the future have to be computed only once. The accuracy stays the same or gets better.</li>
+<li>In the small model this cuts the time to about half with the usual method and to about a third or a fifth with others.</li>
+<li>If people also choose how much to work, the gain shrinks to about 30%, because other steps take up the time.</li>
+<li>With 20 countries, the second-degree solution took 3,303 seconds instead of 13,840.</li>
+<li>With 30 countries, only the new version could solve this problem in a reasonable time, in 13,543 seconds.</li>
+<li>In a model with many different households, the time falls by about half.</li>
+<li>There, the largest errors near the borrowing limit are a bit bigger than with another common method.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For small models that are solved only once, the trick is useful but not essential, as the authors say.</li>
+<li>It doesn’t yet work if tomorrow’s capital itself depends on chance, as with investors who buy shares.</li>
+<li>For some methods the model has to be rewritten first, and the new function can be harder to fit.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Times were measured on one desktop computer and in one language. On others, the ratios may differ.</li>
+<li>The pots with fixed prices are our own example and simpler than anything in the paper.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bellman equation</dt><dd style="margin:0 0 18px">Value today equals what one gets now plus the average value of tomorrow.</dd>
+<dt style="font-weight:600">Euler equation</dt><dd style="margin:0 0 18px">A condition for saving just the right amount.</dd>
+<dt style="font-weight:600">Integral</dt><dd style="margin:0 0 18px">Here: an average over endlessly many possible events.</dd>
+<dt style="font-weight:600">Iteration</dt><dd style="margin:0 0 18px">One round of a calculation that’s repeated until nothing changes.</dd>
+<dt style="font-weight:600">Monte Carlo</dt><dd style="margin:0 0 18px">Averaging over random draws.</dd>
+<dt style="font-weight:600">Polynomial</dt><dd style="margin:0 0 18px">A sum of powers, such as 1, x and x².</dd>
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">Something one has to know today to plan for tomorrow.</dd>
+<dt style="font-weight:600">Stochastic</dt><dd style="margin:0 0 18px">With chance.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Judd, K. L., Maliar, L., Maliar, S., &amp; Tsener, I. (2017). How to solve dynamic stochastic models computing expectations just once. Quantitative Economics, 8(3), 851–893. https://doi.org/10.3982/qe329</div>
+<div class="cite" data-cite="bib">@article{judd2017how,
+  author  = {Judd, Kenneth L. and Maliar, Lilia and Maliar, Serguei and Tsener, Inna},
+  title   = {How to Solve Dynamic Stochastic Models Computing Expectations Just Once},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {3},
+  pages   = {851--893},
+  doi     = {10.3982/qe329}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe329" style="overflow-wrap:anywhere">10.3982/qe329</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can a huge model be solved at all?</p><a href="../TA-0998/"><b>Numerically stable and accurate stochastic simulation approaches for solving dynamic economic models</b></a><p style="font-size:17px;margin-top:4px">Work only where the economy really goes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many points does one have to check?</p><a href="../TA-1004/"><b>Merging simulation and projection approaches to solve high-dimensional problems with an application to a new Keynesian model</b></a><p style="font-size:17px;margin-top:4px">A few, if they’re well spread out. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

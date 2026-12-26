@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monetary policy switching and indeterminacy | The Analogist</title>
+<meta name="description" content="Central banks are told to raise interest rates by more than inflation rises. This paper shows that the rule can fail when policy switches back and forth. A gentle phase does no harm if a firmer one is near. And two good policies can go badly together if they’re too different.">
+<meta property="og:title" content="Monetary policy switching and indeterminacy | The Analogist">
+<meta property="og:description" content="Central banks are told to raise interest rates by more than inflation rises. This paper shows that the rule can fail when policy switches back and forth. A gentle phase does no harm if a firmer one is near. And two good policies can go badly together if they’re too different.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Can a central bank be too tough on inflation?</p><h1>Monetary policy switching and indeterminacy</h1><p>Jean Barthélemy; Magali Marx. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/01/01/Monetary-policy-switching-and-indeterminacy" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1100</p></div></section>
+<section class="line1">In one line: central banks are told to raise interest rates by more than inflation rises. This paper shows that the rule can fail when policy switches back and forth. A gentle phase does no harm if a firmer one is near. And two good policies can go badly together if they’re too different.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rumor at bedtime</h2>
+<p>Two people take turns looking after Waltraud’s three children. Mostly it’s Birte. Now and then it’s Reimar.</p>
+<p>Every evening, a rumor starts under the blankets: “Today we’re allowed to stay up.” Whether it dies or grows depends on who’s standing at the door.</p>
+<p>Birte is a little too soft. With her alone, the rumor would get bigger every night. But the children know that Reimar may be there tomorrow. He says “Bed” and means it. So it isn’t worth starting, even with Birte.</p>
+<p>Then Reimar decides to be really strict. At the first whisper, all toys are packed away and nobody gets a story. There are no more whispers. But there’s a huge uproar about the toys.</p>
+<p>The next day Birte is back. She has upset children and no toys. To calm them down, she lets them stay up a bit.</p>
+<p>“So it’s true,” whispers the smallest one.</p>
+<p>Waltraud listens to both of them. “You were each fine,” she says. “It’s the changing over.”</p>
+<p>“Should I be softer?” asks Reimar.</p>
+<p>“A bit firmer than Birte,” says Waltraud. “Not so firm that she has to clean up after you.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rumor</td><td>Expected inflation with no reason behind it</td></tr>
+<tr><td>Birte, a little too soft</td><td>A phase in which interest rates react too little</td></tr>
+<tr><td>Reimar may come tomorrow</td><td>People expect a firmer policy soon</td></tr>
+<tr><td>Reimar gets really strict</td><td>A policy that reacts extremely strongly</td></tr>
+<tr><td>The uproar about the toys</td><td>A deep slump in the economy</td></tr>
+<tr><td>“It’s the changing over”</td><td>Each policy is fine alone, but not in turns</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Children react to what happened yesterday. In the model, people look only ahead and calculate correctly. So the trouble comes from what they expect of later phases. And in the model nobody can sit down with both and agree on something.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If people expect inflation for no reason, it can come true. A well-known rule is meant to prevent this: the interest rate must rise by more than inflation does. But policy changes over time, and people know that.</p>
+<h3>What they did</h3><p>Jean Barthélemy and Magali Marx look for the exact condition under which only one stable path is left. They allow people’s expectations to depend on the whole past, which earlier work had limited. Then they apply this to a common model with two alternating policies.</p>
+<h3>What they found</h3><p>A policy that breaks the rule slightly does no harm if a firmer one can be expected. But even two policies that both follow the rule can leave room for groundless inflation. This happens if one is weak and long and the other short and extremely strong. In one example, the second policy has to react between 1.1 and 3.6 times as strongly as inflation rises.</p>
+<h3>Why it matters</h3><p>For the US in the 1970s this means that groundless inflation is a possible explanation. But it only works if people believed that the soft policy would last.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model is a standard one with sticky prices, and all numbers are per quarter.</p>
+<p>Policy jumps between two phases with fixed odds. Everyone knows the current phase but not the next one.</p>
+<p>The authors prove a condition that holds exactly when there’s one stable path. It follows all possible orders of future phases.</p>
+<p>Because there are endlessly many, they also give a computer procedure. It mostly takes less than a second.</p>
+<p>For the 1970s they use numbers from an earlier study and change only the odds of a switch.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">interest rate = reaction strength in this phase × inflation</p>
+<p style="max-width:66ch;margin-bottom:24px">r<sub>t</sub> = α<sub>s</sub> π<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>r<sub>t</sub></td><td>Interest rate, measured from its normal level</td><td>What happens at the first whisper</td></tr>
+<tr><td>α<sub>s</sub></td><td>How strongly policy reacts in phase s</td><td>How strict the person at the door is</td></tr>
+<tr><td>π<sub>t</sub></td><td>Inflation</td><td>How loud the whispering is</td></tr>
+<tr><td>s</td><td>The phase</td><td>Birte or Reimar</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We’ve left out the reaction to output and random shocks. The old rule says α must be above 1. With α = 0.98 in a long phase and 1.5 in the other, all is well. With 1.01 and 6 it isn’t, although both are above 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strong may the short phase be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Reaction in the second phase if the long first phase reacts with 0.99.</p>
+<div class="dbar"><span style="flex:0 0 9em">Below 1.1: too weak</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:28%"></i><span>1.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Up to 3.6: just right</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>3.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Above 3.6: too strong</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>more</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with changing policies the old rule is neither necessary nor enough. What counts is how well the two policies fit together.</li>
+<li>A soft phase with a reaction of 0.98 that lasts with a probability of 95% per quarter does no harm if the other reacts with 1.5.</li>
+<li>But such cases are rarer than an earlier study had thought. The soft phase may be only slightly too soft or has to be short.</li>
+<li>Two policies with 1.01 and 6 leave room for groundless inflation, although each would be fine alone.</li>
+<li>This second case needs prices that adjust slowly. If all prices moved at once, it couldn’t happen.</li>
+<li>For the 1970s, the soft policy must have been expected to last with a probability above about 94% per quarter. Published estimates include such values.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The example with 1.01 and 6 isn’t realistic, as the authors say themselves. They suspect that larger models have the problem more easily.</li>
+<li>For the 1970s they took existing numbers and didn’t estimate the model anew with switching.</li>
+<li>What people really expected in the 1970s is still open.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The odds of a switch are fixed. In real life, they may depend on inflation itself.</li>
+<li>A probability of 94% per quarter means about four years on average, by our own calculation.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Indeterminacy</dt><dd style="margin:0 0 18px">More than one stable path is possible.</dd>
+<dt style="font-weight:600">Markov switching</dt><dd style="margin:0 0 18px">Jumps between phases with fixed odds.</dd>
+<dt style="font-weight:600">New Keynesian model</dt><dd style="margin:0 0 18px">A common model in which prices adjust slowly.</dd>
+<dt style="font-weight:600">Output gap</dt><dd style="margin:0 0 18px">How far the economy is above or below its normal level.</dd>
+<dt style="font-weight:600">Rational expectations</dt><dd style="margin:0 0 18px">People use all they know and don’t make systematic mistakes.</dd>
+<dt style="font-weight:600">Regime</dt><dd style="margin:0 0 18px">A phase with its own rules.</dd>
+<dt style="font-weight:600">Sunspot</dt><dd style="margin:0 0 18px">A groundless event that matters only because people believe in it.</dd>
+<dt style="font-weight:600">Taylor principle</dt><dd style="margin:0 0 18px">The interest rate must rise by more than inflation.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Barthélemy, J., &amp; Marx, M. (2019). Monetary policy switching and indeterminacy. Quantitative Economics, 10(1), 353–385. https://doi.org/10.3982/qe673</div>
+<div class="cite" data-cite="bib">@article{barthelemy2019monetary,
+  author  = {Barth{\'e}lemy, Jean and Marx, Magali},
+  title   = {Monetary Policy Switching and Indeterminacy},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {353--385},
+  doi     = {10.3982/qe673}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe673" style="overflow-wrap:anywhere">10.3982/qe673</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How does a computer deal with many possible futures?</p><a href="../TA-1065/"><b>A generalized approach to indeterminacy in linear rational expectations models</b></a><p style="font-size:17px;margin-top:4px">A trick for models in which moods decide. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did the central bank cause the wild 1970s?</p><a href="../TA-0990/"><b>Sources of macroeconomic fluctuations: A regime-switching DSGE approach</b></a><p style="font-size:17px;margin-top:4px">Another look at the same years, with a different answer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
