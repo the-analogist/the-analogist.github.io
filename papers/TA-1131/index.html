@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The discretization filter | The Analogist</title>
+<meta name="description" content="Much of what drives the economy can’t be seen directly, only guessed from noisy signs. The good methods for this take days on a computer. This paper divides the unknown into a grid of boxes and keeps track of the odds for each box. For small problems, that’s often more than a hundred times faster.">
+<meta property="og:title" content="The discretization filter | The Analogist">
+<meta property="og:description" content="Much of what drives the economy can’t be seen directly, only guessed from noisy signs. The good methods for this take days on a computer. This paper divides the unknown into a grid of boxes and keeps track of the odds for each box. For small problems, that’s often more than a hundred times faster.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can one track something that nobody can see?</p><h1>The discretization filter: A simple way to estimate nonlinear state space models</h1><p>Leland E. Farmer. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/01/01/The-discretization-filter-A-simple-way-to-estimate-nonlinear-state-space-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1131</p></div></section>
+<section class="line1">In one line: much of what drives the economy can’t be seen directly, only guessed from noisy signs. The good methods for this take days on a computer. This paper divides the unknown into a grid of boxes and keeps track of the odds for each box. For small problems, that’s often more than a hundred times faster.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Where is the ferry?</h2>
+<p>Fog lies on the lake. Somewhere out there is the ferry, and it’s late. Hauke stands on the pier and hears its horn every few minutes.</p>
+<p>“Louder than before,” says Birte. “It’s close.”</p>
+<p>“Or the wind has turned.”</p>
+<p>Hauke gets the map from the ticket booth. With a pencil he draws a grid on it, eight boxes by six. In each box he writes how likely it is that the ferry is there. At the start, all get the same number.</p>
+<p>Then the horn sounds. Where it would be that loud, he makes the number bigger. Where it wouldn’t, smaller.</p>
+<p>“And in five minutes it won’t be in the same box anymore,” says Birte.</p>
+<p>“I know how it runs. From here it mostly goes one box to the east, sometimes two. So I push the numbers along. Then comes the next horn.”</p>
+<p>Two kids next to them have a plan of their own. They want to throw a thousand paper boats into the water and see which ones end up where the horn is.</p>
+<p>“That works, too,” says Hauke. “It only takes all day.”</p>
+<p>After the fifth horn, nearly everything is in three boxes in front of the pier. A light shows up in the fog.</p>
+<p>“Third box from the left,” says Birte. “Not bad for a pencil.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ferry in the fog</td><td>A state of the economy that can’t be seen, such as how nervous markets are</td></tr>
+<tr><td>The horn</td><td>The data</td></tr>
+<tr><td>The boxes on the map</td><td>The grid of points</td></tr>
+<tr><td>The numbers in the boxes</td><td>The odds for each possible state</td></tr>
+<tr><td>Pushing the numbers along</td><td>The table of odds for moving from one point to another</td></tr>
+<tr><td>A thousand paper boats</td><td>The usual method, which draws many random paths</td></tr>
+<tr><td>Eight boxes by six</td><td>Fine for two directions, but too many boxes with four or more</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hauke knows how the ferry runs and only wants to find it. In the paper, the rules themselves are unknown. The method tries many versions of the rules and keeps those under which the horn sounds are most likely.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models of the economy contain hidden parts and bends, such as an interest rate that can’t fall below zero. Straight-line methods miss the bends. Methods that draw random paths catch them but are very slow.</p>
+<h3>What they did</h3><p>Leland Farmer replaces the hidden part with a grid of points and a table of odds for moving between them. Then the computation is just a chain of simple steps. The paper proves that the results get close to the best possible with enough data and points.</p>
+<h3>What they found</h3><p>In tests with one hidden part, the method is about 101 to 466 times faster than a common method with random paths. With four, it’s slower. Used on US data, it finds that prices react less than a third as strongly to the state of the economy as a straight-line study said.</p>
+<h3>Why it matters</h3><p>That would mean that a surprise change in interest rates moves output more and prices less.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each point of the grid stands for one possible hidden state. A table says how likely each move is.</p>
+<p>With each new number in the data, the odds of all points are updated.</p>
+<p>The grid can be coarse. The paper gives a rule of thumb for how many points one needs.</p>
+<p>The key assumption: the hidden state can get from any point to any other, and tomorrow depends only on today.</p>
+<p>The method is tested on made-up data on changing risk in stock prices, and on a simple model with one to four hidden parts.</p>
+<p>Then it’s used on a standard model of the US economy with a floor for interest rates.</p>
+<p>The US data are quarterly and run from 1984 to 2017. The grid has 6,125 points.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new odds = (odds after the move) × (how well each point fits the new data), scaled to add up to 1</p>
+<p style="max-width:66ch;margin-bottom:24px">ζ<sub>t|t</sub> = ( P′ζ<sub>t−1|t−1</sub> ⊙ η<sub>t</sub> ) / 1′( P′ζ<sub>t−1|t−1</sub> ⊙ η<sub>t</sub> )</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ζ<sub>t|t</sub></td><td>The odds of all points after the data of period t</td><td>The numbers in the boxes</td></tr>
+<tr><td>P</td><td>Table of odds for moving from one point to another</td><td>How the ferry runs</td></tr>
+<tr><td>η<sub>t</sub></td><td>How likely the new data are at each point</td><td>How loud the horn would be in each box</td></tr>
+<tr><td>⊙</td><td>Multiply point by point</td><td>Box by box</td></tr>
+<tr><td>1′( … )</td><td>The sum over all points</td><td>All boxes together make 1</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the US model, there are 6,125 points. Each of the five hidden parts gets five or seven values, and 5 × 5 × 5 × 7 × 7 = 6,125.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many times faster is the grid?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Compared with drawing random paths, at about the same accuracy.</p>
+<div class="dbar"><span style="flex:0 0 9em">Stock price risk, 100 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:22%"></i><span>101</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Stock price risk, 1,000 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>466</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">One hidden part, 300 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:12%"></i><span>56</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Two hidden parts, 300 periods</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>23</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with one or two hidden parts, a simple grid gives about the same accuracy as random paths in a small fraction of the time.</li>
+<li>With three hidden parts, both are about equal. With four, the grid is about 18 times slower in one comparison.</li>
+<li>A straight-line method is even faster, but it gets the ups and downs of risk wrong, even with a lot of data.</li>
+<li>The results don’t depend on luck. The same data always give the same answer.</li>
+<li>In the US model, inflation rises by 0.076% if output is 1% higher relative to its potential. A straight-line study said 0.27%.</li>
+<li>The central bank reacts more strongly to inflation than in that study (3.47 instead of 2.55) and less to output (0.088 instead of 0.35).</li>
+<li>On a normal desktop computer, the US model takes a few days. With random paths, it would likely be weeks.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The number of points explodes with each further hidden part. With five, the US model is at the edge of what’s possible.</li>
+<li>For the US model, the grid is far smaller than the rule of thumb asks for.</li>
+<li>The proofs assume that the hidden state stays within fixed limits. In most models, it doesn’t.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The US results differ from the earlier study in several ways at once: more years, bends in the model and a smooth floor for interest rates. One can’t say how much each one adds.</li>
+<li>The model has only one kind of outcome, with inflation near its target. Others allow for a second one with falling prices.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discretization</dt><dd style="margin:0 0 18px">Replacing a smooth range by a limited number of points.</dd>
+<dt style="font-weight:600">Filter</dt><dd style="margin:0 0 18px">A method to work out a hidden state from noisy data.</dd>
+<dt style="font-weight:600">Likelihood</dt><dd style="margin:0 0 18px">How probable the data are under a given version of a model.</dd>
+<dt style="font-weight:600">Markov chain</dt><dd style="margin:0 0 18px">A process in which the next step depends only on the present one.</dd>
+<dt style="font-weight:600">New Keynesian model</dt><dd style="margin:0 0 18px">A model in which prices adjust slowly.</dd>
+<dt style="font-weight:600">Output gap</dt><dd style="margin:0 0 18px">How far production is from its potential.</dd>
+<dt style="font-weight:600">Particle filter</dt><dd style="margin:0 0 18px">A method that draws many random paths and keeps the fitting ones.</dd>
+<dt style="font-weight:600">Phillips curve</dt><dd style="margin:0 0 18px">The link between inflation and the state of the economy.</dd>
+<dt style="font-weight:600">Stochastic volatility</dt><dd style="margin:0 0 18px">Risk that itself changes at random.</dd>
+<dt style="font-weight:600">Zero lower bound</dt><dd style="margin:0 0 18px">The idea that interest rates can hardly go below zero.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Farmer, L. E. (2021). The discretization filter: A simple way to estimate nonlinear state space models. Quantitative Economics, 12(1), 41–76. https://doi.org/10.3982/qe1353</div>
+<div class="cite" data-cite="bib">@article{farmer2021discretization,
+  author  = {Farmer, Leland E.},
+  title   = {The Discretization Filter: A Simple Way to Estimate Nonlinear State Space Models},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {1},
+  pages   = {41--76},
+  doi     = {10.3982/qe1353}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1353" style="overflow-wrap:anywhere">10.3982/qe1353</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when interest rates can’t go lower?</p><a href="../TA-0332/"><b>Identification at the Zero Lower Bound</b></a><p style="font-size:17px;margin-top:4px">Such years can even help researchers. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can other steps be made faster, too?</p><a href="../TA-1101/"><b>How to solve dynamic stochastic models computing expectations just once</b></a><p style="font-size:17px;margin-top:4px">Averages over many futures can be worked out once. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

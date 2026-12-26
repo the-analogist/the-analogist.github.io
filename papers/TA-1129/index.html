@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The identification power of smoothness assumptions in models with counterfactual outcomes | The Analogist</title>
+<meta name="description" content="People stay in a training program for different lengths of time. What if all had stayed 16 weeks? Nobody knows, and without assumptions almost anything is possible. This paper adds one modest belief: a single extra week can’t change much. That shrinks the range a lot.">
+<meta property="og:title" content="The identification power of smoothness assumptions in models with counterfactual outcomes | The Analogist">
+<meta property="og:description" content="People stay in a training program for different lengths of time. What if all had stayed 16 weeks? Nobody knows, and without assumptions almost anything is possible. This paper adds one modest belief: a single extra week can’t change much. That shrinks the range a lot.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What would everyone earn after 16 weeks of training?</p><h1>The identification power of smoothness assumptions in models with counterfactual outcomes</h1><p>Wooyoung Kim; Koohyun Kwon; Soonwoo Kwon; Sokbae Lee. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/07/01/The-identification-power-of-smoothness-assumptions-in-models-with-counterfactual-outcomes" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1129</p></div></section>
+<section class="line1">In one line: people stay in a training program for different lengths of time. What if all had stayed 16 weeks? Nobody knows, and without assumptions almost anything is possible. This paper adds one modest belief: a single extra week can’t change much. That shrinks the range a lot.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Sixteen weeks of trombone</h2>
+<p>The brass band wants to know how many pieces a child can play after sixteen weeks of lessons. Birte has asked around. But the children stopped at all sorts of times.</p>
+<p>Enno took lessons for ten weeks and can play 5 pieces. Rika stayed for twenty weeks and can play 12.</p>
+<p>“So what about sixteen?” asks Birte.</p>
+<p>“Nobody forgets a piece,” says Hauke, who teaches the trombone. “So for Enno it would be at least 5. For Rika at most 12.”</p>
+<p>“And how many for Enno at most?”</p>
+<p>Hauke shrugs. “If we know nothing else? Fifty. A hundred.”</p>
+<p>“You must know something. You sit next to them every week.”</p>
+<p>He thinks about it. “More than one new piece a week, that’s never happened. Not on average.”</p>
+<p>Birte writes it down. Six more weeks for Enno: at most 11 pieces. Four fewer weeks for Rika: at least 8.</p>
+<p>“Enno between 5 and 11, Rika between 8 and 12,” she says. “Both together, on average, between six and a half and eleven and a half.”</p>
+<p>“That’s still a lot of room.”</p>
+<p>“Before, it was up to a hundred,” says Birte. “And if you’re wrong about the one piece, tell me, and I’ll do it again with two.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Weeks of lessons</td><td>Weeks in a training program, or years of school</td></tr>
+<tr><td>Pieces a child can play</td><td>Weekly pay, or the chance of having a job</td></tr>
+<tr><td>What Enno could play after sixteen weeks</td><td>An outcome nobody has seen</td></tr>
+<tr><td>“Nobody forgets a piece”</td><td>More training never hurts</td></tr>
+<tr><td>At most one new piece a week</td><td>The new belief: change can’t be too fast</td></tr>
+<tr><td>“I’ll do it again with two”</td><td>Trying out how much the belief matters</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Birte asks a teacher how fast children learn. The authors take their number from earlier studies and add a margin. They also use a third belief, that people who stay longer would do at least as well anyway. Birte doesn’t use that one.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>For each person, we only see what happened, not what would have happened with more or less training. Without assumptions, the range of what’s possible is often huge. Strong assumptions make it small but hard to believe.</p>
+<h3>What they did</h3><p>Wooyoung Kim, Koohyun Kwon, Soonwoo Kwon and Sokbae Lee try something in between. They set a cap on how much one more week can change on average. Then they work out the tightest range that follows, alone and with other mild beliefs.</p>
+<h3>What they found</h3><p>In a US training program for young people, 16 weeks raise weekly pay by 11 to 22 dollars. Without the cap, the range runs from a loss of 97 dollars to a gain of 852. For college and pay, though, the cap helps little.</p>
+<h3>Why it matters</h3><p>The method is useful where the length or dose of something varies. And one can show openly how the answer changes with the cap.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first data set comes from the National Job Corps Study. Chance decided who could join, so there is a fair comparison group.</p>
+<p>It covers 8,306 young people. Pay and work are measured four years after the draw.</p>
+<p>How long people stayed was their own choice, so one can’t simply compare long and short stays.</p>
+<p>The key assumption: on average, one more week adds between nothing and a fixed amount. For pay, that’s 1.14 dollars a week for each week of training.</p>
+<p>This number is on the high side on purpose. It adds up two effects from earlier studies and then some.</p>
+<p>A further belief is that those who stay longer would do at least as well as others with the same training.</p>
+<p>The second example is years of school and hourly pay of 1,257 men, from a well-known older study.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">nothing ≤ what more weeks add on average ≤ cap × number of extra weeks</p>
+<p style="max-width:66ch;margin-bottom:24px">0 ≤ g(t<sub>1</sub>, s) − g(t<sub>2</sub>, s) ≤ b · (t<sub>1</sub> − t<sub>2</sub>)   for t<sub>1</sub> &gt; t<sub>2</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g(t, s)</td><td>Average result with t weeks, for people who really had s weeks</td><td>Pieces after sixteen weeks for a child who had ten</td></tr>
+<tr><td>t<sub>1</sub>, t<sub>2</sub></td><td>Two lengths of training</td><td>Sixteen and ten weeks</td></tr>
+<tr><td>b</td><td>The most that one more week can add on average</td><td>One piece a week</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With b = 1.14 dollars, someone who left 10 weeks early would have earned at most 11.40 dollars a week more.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do 16 weeks of training add to weekly pay?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Width of the range in dollars, by our own math from the paper’s table. Smaller is better.</p>
+<div class="dbar"><span style="flex:0 0 9em">Training never hurts, no cap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>950</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Training never hurts, with cap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>11</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plus longer stayers do better, no cap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Plus longer stayers do better, with cap</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>9</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a cap on how fast results can change makes the range much smaller. The belief that more never hurts cuts the width by half again.</li>
+<li>For 16 weeks of training, weekly pay rises by 11.49 to 22.06 dollars. The comparison group earns about 202 dollars.</li>
+<li>For the chance of having a job, the gain lies between 1.3 and 2.9 percentage points.</li>
+<li>If one also believes that longer stayers would do better anyway, the range for pay is 13.31 to 22.06 dollars.</li>
+<li>Going from 16 to 36 weeks adds at most 18.05 dollars if the cap is 1 dollar a week. Without a cap, it’s 22.72.</li>
+<li>For four years of college, the usual cap of 20% a year changes nothing. Only a cap below 14% would help.</li>
+<li>The cap helps most where few people were seen near the length one asks about.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The cap can’t be read from the data. It rests on earlier studies or on judgment.</li>
+<li>The belief that more never hurts may fail for very long training. So the authors look only at up to 40 weeks.</li>
+<li>The cap alone says nothing new about the difference between two lengths of training.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The ranges don’t include the uncertainty from having only a sample. The true margins are wider.</li>
+<li>People who didn’t follow the result of the draw were left out. That may make the groups less alike.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Average treatment effect</dt><dd style="margin:0 0 18px">How much something changes the result on average.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">The lowest and highest value that fit the data and the assumptions.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">What would have happened under other conditions.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">Going only one way, for example never down.</dd>
+<dt style="font-weight:600">Partial identification</dt><dd style="margin:0 0 18px">Finding a range where no single number can be found.</dd>
+<dt style="font-weight:600">Selection</dt><dd style="margin:0 0 18px">When people choose their own treatment.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Trying out how the answer changes with an assumption.</dd>
+<dt style="font-weight:600">Smoothness</dt><dd style="margin:0 0 18px">Here: small changes in dose lead only to small changes in the result.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kim, W., Kwon, K., Kwon, S., &amp; Lee, S. (2018). The identification power of smoothness assumptions in models with counterfactual outcomes. Quantitative Economics, 9(2), 617–642. https://doi.org/10.3982/qe545</div>
+<div class="cite" data-cite="bib">@article{kim2018identification,
+  author  = {Kim, Wooyoung and Kwon, Koohyun and Kwon, Soonwoo and Lee, Sokbae},
+  title   = {The Identification Power of Smoothness Assumptions in Models with Counterfactual Outcomes},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {2},
+  pages   = {617--642},
+  doi     = {10.3982/qe545}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe545" style="overflow-wrap:anywhere">10.3982/qe545</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much can college add at most?</p><a href="../TA-1123/"><b>Concave-monotone treatment response and monotone treatment selection: With an application to the returns to schooling</b></a><p style="font-size:17px;margin-top:4px">Two simple beliefs give an upper limit. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who gains from school?</p><a href="../TA-0444/"><b>Returns to Education: The Causal Effects of Education on Earnings, Health, and Smoking</b></a><p style="font-size:17px;margin-top:4px">Almost everyone from finishing school, but not from college. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
