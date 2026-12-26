@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonstationary dynamic models with finite dependence | The Analogist</title>
+<meta name="description" content="To understand a choice, economists often have to model a whole life. But if two choices can lead to the same place a few steps later, everything after that cancels out. This paper gives a clear recipe for finding out when that works.">
+<meta property="og:title" content="Nonstationary dynamic models with finite dependence | The Analogist">
+<meta property="og:description" content="To understand a choice, economists often have to model a whole life. But if two choices can lead to the same place a few steps later, everything after that cancels out. This paper gives a clear recipe for finding out when that works.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Do we have to know the whole future?</p><h1>Nonstationary dynamic models with finite dependence</h1><p>Peter Arcidiacono; Robert A. Miller. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/07/01/Nonstationary-dynamic-models-with-finite-dependence" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1158</p></div></section>
+<section class="line1">In one line: to understand a choice, economists often have to model a whole life. But if two choices can lead to the same place a few steps later, everything after that cancels out. This paper gives a clear recipe for finding out when that works.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two paths to the suspension bridge</h2>
+<p>Reimar wants to know why people take the lake path. There’s also the forest path, and it’s shorter.</p>
+<p>“You’d have to know what they’re planning for the whole day,” says Onno. “Where they’ll have lunch. Whether they’ll go up to the hut. What the weather will be like at four.”</p>
+<p>That would be a lot of questions. Reimar only has a small notebook.</p>
+<p>He looks at the map. From the lake path, you can turn right after an hour, and then you’re at the suspension bridge. From the forest path, you can stop for a break, and then you get to the same bridge at the same time.</p>
+<p>“So lunch doesn’t matter,” says Reimar slowly.</p>
+<p>“Why not?”</p>
+<p>“Because it comes after the bridge. Whatever happens there happens in both cases. When I compare the paths, it drops out. I only need the part up to the bridge.”</p>
+<p>“But hardly anybody walks like that,” says Onno. “Most people at the lake don’t turn right.”</p>
+<p>“They don’t have to. They only need to be able to.”</p>
+<p>Onno bends over the map. “And what if there’s no bridge?”</p>
+<p>“Up to now, I’ve just looked until I found one,” says Reimar. “What I’d like is a way to check whether there is one at all.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Lake path or forest path</td><td>The choice we want to understand</td></tr>
+<tr><td>Lunch, hut and weather</td><td>The distant future, which isn’t in the data</td></tr>
+<tr><td>The suspension bridge</td><td>The same situation, reached by both choices</td></tr>
+<tr><td>The part up to the bridge</td><td>A few periods, which the data do cover</td></tr>
+<tr><td>“They only need to be able to”</td><td>The comparison paths needn’t be good choices</td></tr>
+<tr><td>A way to check for a bridge</td><td>The paper’s method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Reimar’s hikers can all stand on the bridge. In the paper, it’s enough if the chances of being in each situation are the same. To get there, the method may even give a path a negative weight. No hiker can walk that.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Choices such as studying or moving depend on the future. To estimate what people want, economists often model everything up to retirement. This takes a lot of computing time and needs guesses about years that no one has observed.</p>
+<h3>What they did</h3><p>Peter Arcidiacono and Robert A. Miller build on a known shortcut. If two choices can lead to the same situation after a few steps, all that follows cancels out. So far, researchers had to guess whether this holds. The authors turn it into a calculation with a fixed number of steps.</p>
+<h3>What they found</h3><p>The shortcut works far more often than was thought. The paper shows this for a job search in which an offer may never come. It also works for games between rivals, where each one reacts to the other.</p>
+<h3>Why it matters</h3><p>Researchers can study choices without knowing how life goes on after the data end. It’s a tool for others: the paper has no new facts about people.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>People choose again and again. Each choice changes their situation, partly by chance.</p>
+<p>What a choice is worth can be split into pay now, observed choice frequencies soon after, and the rest of the future.</p>
+<p>The authors look for two paths, one after each choice, that lead to the same mix of situations.</p>
+<p>For one step, this comes down to a system of linear equations. A simple check shows if it can be solved.</p>
+<p>For more steps, they first sort all paths by the situations they reach. There’s only a finite number of these groups.</p>
+<p>In games, the paths of the rivals have to line up first, and then one’s own.</p>
+<p>Three examples show how it’s done: job search, a game about taking part, and one about product quality.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of A − value of B = the difference until both paths meet + nothing after that</p>
+<p style="max-width:66ch;margin-bottom:24px">v<sub>A</sub> − v<sub>B</sub> = Σ<sub>s = 0…ρ</sub> β<sup>s</sup> (g<sub>A,s</sub> − g<sub>B,s</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v<sub>A</sub>, v<sub>B</sub></td><td>What each choice is worth in total</td><td>The whole day on either path</td></tr>
+<tr><td>ρ</td><td>Steps until both paths meet</td><td>Hours until the bridge</td></tr>
+<tr><td>g<sub>A,s</sub>, g<sub>B,s</sub></td><td>What each path brings in step s, corrected by observed choices</td><td>The hours before the bridge</td></tr>
+<tr><td>β</td><td>How much later steps count</td><td>How much Reimar cares about later</td></tr>
+<tr><td>s</td><td>Number of the step</td><td>The hour of the walk</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is ρ. If it’s 1 or 2, data for a few periods are enough. If the paths never meet, ρ is as long as life itself, and nothing is gained. The formula is our short form.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: whether the shortcut works can always be settled in a finite number of steps. Guessing is no longer needed.</li>
+<li>The well-known cases, such as leaving a market or replacing an engine, turn out to be the simplest ones.</li>
+<li>Job search: the shortcut works after one step, although no one can be sure of getting an offer. It takes weights above one or below zero.</li>
+<li>A game about taking part: it works after two steps, because the rival can be led to act the same way on both paths.</li>
+<li>Product quality: no one could have guessed the solution. The authors’ procedure finds it with a computer, for one starting point.</li>
+<li>Only situations that can be reached soon matter for the check. The total number of situations in the model doesn’t.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The shortcut doesn’t always exist. It may work for some choices and situations and not for others.</li>
+<li>In games, it depends on which outcome the players settle on. The rules alone don’t settle it.</li>
+<li>With more steps, the number of cases to check grows quickly.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper has no real data. How much precision the shortcut costs in small samples isn’t shown.</li>
+<li>Extreme weights could make results shaky. In one example, a weight is larger than 40.</li>
+<li>The method still needs an assumption about how people form expectations.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic discrete choice</dt><dd style="margin:0 0 18px">Choosing repeatedly from a few options, with later effects.</dd>
+<dt style="font-weight:600">Finite dependence</dt><dd style="margin:0 0 18px">Two choices can lead to the same situation after a few steps.</dd>
+<dt style="font-weight:600">Conditional choice probability</dt><dd style="margin:0 0 18px">How often people in a certain situation choose something.</dd>
+<dt style="font-weight:600">State variable</dt><dd style="margin:0 0 18px">Something that describes the present situation.</dd>
+<dt style="font-weight:600">Nonstationary</dt><dd style="margin:0 0 18px">The rules or conditions change over time.</dd>
+<dt style="font-weight:600">Terminal choice</dt><dd style="margin:0 0 18px">A choice after which nothing more is decided.</dd>
+<dt style="font-weight:600">Renewal choice</dt><dd style="margin:0 0 18px">A choice that sets everything back to the start.</dd>
+<dt style="font-weight:600">Markov-perfect equilibrium</dt><dd style="margin:0 0 18px">Rivals react only to the current situation, and correctly.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much the future counts compared with today.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arcidiacono, P., &amp; Miller, R. A. (2019). Nonstationary dynamic models with finite dependence. Quantitative Economics, 10(3), 853–890. https://doi.org/10.3982/qe626</div>
+<div class="cite" data-cite="bib">@article{arcidiacono2019nonstationary,
+  author  = {Arcidiacono, Peter and Miller, Robert A.},
+  title   = {Nonstationary Dynamic Models with Finite Dependence},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {3},
+  pages   = {853--890},
+  doi     = {10.3982/qe626}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe626" style="overflow-wrap:anywhere">10.3982/qe626</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which what-if answers are safe?</p><a href="../TA-1045/"><b>Identification of counterfactuals in dynamic discrete choice models</b></a><p style="font-size:17px;margin-top:4px">When missing knowledge doesn’t hurt. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we measure how patient people are?</p><a href="../TA-0932/"><b>Identifying the Discount Factor in Dynamic Discrete Choice Models</b></a><p style="font-size:17px;margin-top:4px">The number β from the formula. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

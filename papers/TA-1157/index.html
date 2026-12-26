@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference on sets in finance | The Analogist</title>
+<meta name="description" content="Sometimes data don’t give one answer but a whole range of them. The edge of that range is uncertain too, and not equally so everywhere. If the safety margin takes this into account, a popular model of share prices can be ruled out. With cruder margins, it can’t.">
+<meta property="og:title" content="Inference on sets in finance | The Analogist">
+<meta property="og:description" content="Sometimes data don’t give one answer but a whole range of them. The edge of that range is uncertain too, and not equally so everywhere. If the safety margin takes this into account, a popular model of share prices can be ruled out. With cruder margins, it can’t.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How sure can we be about a whole range?</p><h1>Inference on sets in finance</h1><p>Victor Chernozhukov; Emre Kocatulum; Konrad Menzel. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/07/01/Inference-on-sets-in-finance" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1157</p></div></section>
+<section class="line1">In one line: sometimes data don’t give one answer but a whole range of them. The edge of that range is uncertain too, and not equally so everywhere. If the safety margin takes this into account, a popular model of share prices can be ruled out. With cruder margins, it can’t.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rope around the bog</h2>
+<p>After the rain, part of the meadow is a bog. Hauke wants to put a rope around it, so that nobody gets stuck. How far should it be from the edge?</p>
+<p>“Five steps, everywhere,” says Merle.</p>
+<p>They try it. On the east side, there’s a stone wall. Beyond it, the ground is as dry as toast. Five steps are far too much there. On the west side, the bog turns into tall grass, and no one can see where it ends. Five steps are too few there.</p>
+<p>And there’s another problem. The picnic table stands behind the stone wall, three steps away. So it’s now inside the rope.</p>
+<p>“Is the table standing in the bog?” asks a man with a cake.</p>
+<p>“We can’t rule it out,” says Merle.</p>
+<p>The man looks at his dry shoes.</p>
+<p>Hauke pulls out the stakes. This time, they measure at each spot how sure they are. At the wall, the rope runs one step from the edge. In the tall grass, it’s nine.</p>
+<p>It’s about the same amount of rope. But now the table is outside.</p>
+<p>“Is the table in the bog?” asks the man.</p>
+<p>“No,” says Merle. “Definitely not.”</p>
+<p>He puts down his cake.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bog</td><td>All the values that fit the share prices</td></tr>
+<tr><td>The edge of the bog</td><td>The limit, estimated from data</td></tr>
+<tr><td>The rope</td><td>The range we state with 95% certainty</td></tr>
+<tr><td>Wall and tall grass</td><td>Places where the limit is known well or badly</td></tr>
+<tr><td>Five steps everywhere</td><td>A margin that ignores this</td></tr>
+<tr><td>The picnic table</td><td>The values that a popular model predicts</td></tr>
+<tr><td>“Definitely not”</td><td>The model doesn’t fit the data</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The table is one fixed spot. In the paper, the model’s values are uncertain too, so it gets a rope of its own. The model is ruled out if the two ropes don’t touch. Also, 95% certain isn’t “definitely”.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Some questions have a range as an answer. For example: which models of investors fit the prices of stocks and bonds? The edge of this range is estimated from data. So one needs a margin that covers the true range with a chance of 95%.</p>
+<h3>What they did</h3><p>Victor Chernozhukov, Emre Kocatulum and Konrad Menzel develop two ways to find such a margin. It’s wide where the data are vague and narrow where they’re precise. It also doesn’t depend on the units of measurement.</p>
+<h3>What they found</h3><p>They apply it to US stocks and bonds from 1960 to 2012. A common model says that shares pay well because people dislike risk. With the new margin, the model can be ruled out for any risk aversion from 0 to 58. Usual values are far lower. With cruder margins, this conclusion is lost.</p>
+<h3>Why it matters</h3><p>How one draws the margin can decide what one learns. This also holds outside finance, as a second example about taxes and work shows.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The range is described by one smooth inequality. A value belongs to it if the inequality holds.</p>
+<p>For each value, the authors work out how far it is from the edge, divided by how uncertain the edge is there.</p>
+<p>They find the cutoff by drawing new samples from the data again and again (the bootstrap).</p>
+<p>They prove that the resulting range covers the true one with the desired probability in large samples.</p>
+<p>Several inequalities can be merged into a single smooth one. The range gets slightly larger, but never too small.</p>
+<p>They compare the result with three simpler methods, using the same data.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">a value stays in the range if its distance beyond the edge ÷ the uncertainty at that spot is no larger than a cutoff</p>
+<p style="max-width:66ch;margin-bottom:24px">√n · m̂(θ) / s(θ) ≤ c</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>A value we want to check</td><td>A spot in the meadow</td></tr>
+<tr><td>m̂(θ)</td><td>How far it lies beyond the estimated edge</td><td>Steps from the edge of the bog</td></tr>
+<tr><td>s(θ)</td><td>Uncertainty of the edge at that spot</td><td>Wall or tall grass</td></tr>
+<tr><td>n</td><td>Number of observations</td><td>No match in the story</td></tr>
+<tr><td>c</td><td>Cutoff for 95% certainty</td><td>How careful Hauke wants to be</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number to watch is s(θ). If it’s left out, the margin is the same everywhere. That’s Merle’s five steps. The formula is our short form: the paper squares the left side and uses its own symbols.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with the new margin, the common model of share prices is ruled out for risk aversion from 0 to 58.</li>
+<li>Taken at face value, the estimates would need a risk aversion of about 75 to 88. That’s unrealistically high, as earlier studies also found.</li>
+<li>Without weighing by precision, the range also contains impossible-looking values. Then sensible risk aversion can no longer be ruled out.</li>
+<li>A detour through the three underlying figures gives a range that’s much too large. The new one lies completely inside it.</li>
+<li>The two new methods lead to nearly the same range.</li>
+<li>Taxes and work: studies disagree on how strongly people react to taxes. They only fit together if people make mistakes worth more than 0.3% of their spending.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs hold for large samples. The share price example has about 50 yearly observations.</li>
+<li>The range has to have a smooth edge. Where it comes to a point, the theory doesn’t apply.</li>
+<li>Merging several inequalities makes the range slightly larger than needed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only the simplest version of the share price model is tested. Newer versions may do better.</li>
+<li>Ruling out a model doesn’t tell us which one is right.</li>
+<li>The difference between the methods is shown in two examples. How large it is elsewhere, we don’t know.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Set identification</dt><dd style="margin:0 0 18px">When data only narrow an answer down to a range.</dd>
+<dt style="font-weight:600">Confidence region</dt><dd style="margin:0 0 18px">A range that contains the truth with a chosen probability.</dd>
+<dt style="font-weight:600">Hansen–Jagannathan bound</dt><dd style="margin:0 0 18px">A test of which models fit the prices of stocks and bonds.</dd>
+<dt style="font-weight:600">Stochastic discount factor</dt><dd style="margin:0 0 18px">How much a future dollar is worth, depending on what happens.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much someone dislikes uncertainty.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing new samples from one’s own data to measure uncertainty.</dd>
+<dt style="font-weight:600">Likelihood ratio</dt><dd style="margin:0 0 18px">A way to measure how well a value fits the data.</dd>
+<dt style="font-weight:600">Invariance</dt><dd style="margin:0 0 18px">A result doesn’t depend on the units used.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chernozhukov, V., Kocatulum, E., &amp; Menzel, K. (2015). Inference on sets in finance. Quantitative Economics, 6(2), 309–358. https://doi.org/10.3982/qe387</div>
+<div class="cite" data-cite="bib">@article{chernozhukov2015inference,
+  author  = {Chernozhukov, Victor and Kocatulum, Emre and Menzel, Konrad},
+  title   = {Inference on Sets in Finance},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {2},
+  pages   = {309--358},
+  doi     = {10.3982/qe387}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe387" style="overflow-wrap:anywhere">10.3982/qe387</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why have shares paid so well?</p><a href="../TA-1148/"><b>Recursive utility using the stochastic maximum principle</b></a><p style="font-size:17px;margin-top:4px">A model that tries to solve the puzzle. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do investors fear unknown odds?</p><a href="../TA-1006/"><b>Ambiguity and the historical equity premium</b></a><p style="font-size:17px;margin-top:4px">A second answer to the same puzzle. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
