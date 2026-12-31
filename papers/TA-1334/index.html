@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-k inference for volatility | The Analogist</title>
+<meta name="description" content="To measure how much prices swing, researchers usually want very many prices. But around a big announcement, there’s no time for that. This paper shows how to give an honest range from only ten minutes. In 104 of 109 announcements of the US central bank, the swings got larger at once.">
+<meta property="og:title" content="Fixed-k inference for volatility | The Analogist">
+<meta property="og:description" content="To measure how much prices swing, researchers usually want very many prices. But around a big announcement, there’s no time for that. This paper shows how to give an honest range from only ten minutes. In 104 of 109 announcements of the US central bank, the swings got larger at once.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How nervous is the market in just these ten minutes?</p><h1>Fixed-k inference for volatility</h1><p>Tim Bollerslev; Jia Li; Zhipeng Liao. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/11/01/Fixedk-inference-for-volatility" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1334</p></div></section>
+<section class="line1">In one line: to measure how much prices swing, researchers usually want very many prices. But around a big announcement, there’s no time for that. This paper shows how to give an honest range from only ten minutes. In 104 of 109 announcements of the US central bank, the swings got larger at once.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Ten looks at a shaking glass have to be enough. So the answer is a range, and that’s fine.</h2>
+<p>Maite is building a long row of dominoes on the kitchen table. Out on the street, men are working on the road. Each time their machine runs, the table trembles, and the row falls.</p>
+<p>She puts a glass of water beside the dominoes. Once a minute she writes down how far the water swings. She wants to know how much the table trembles right now.</p>
+<p>“You need a thousand looks for that,” says her brother. But by then the men have long since gone home. The trembling changes all the time.</p>
+<p>So Maite takes ten looks and doesn’t pretend that they’re a thousand. From ten looks she gives a range. And the range reaches further up than down, because ten looks can easily miss the big swings.</p>
+<p>At two o’clock the foreman blows his whistle. Maite leaves out the moment of the whistle itself, since everyone jumped then. She compares the ten minutes before with the ten minutes after. The two ranges don’t touch. Now she knows: the table really does tremble more. The dominoes go back in the box.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The trembling of the table</td><td>The true volatility at one moment</td></tr>
+<tr><td>The swings of the water</td><td>Price changes per minute</td></tr>
+<tr><td>Ten looks</td><td>A fixed small number of observations</td></tr>
+<tr><td>A range that reaches further up</td><td>An uneven confidence interval</td></tr>
+<tr><td>The whistle</td><td>An announcement of the central bank</td></tr>
+<tr><td>Leaving out the whistle itself</td><td>Dropping the minutes with the price jump</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">At the table, a machine does the trembling. In the market, traders do it themselves, while they work out what the news means. And the method also gives one band for a whole day, which Maite doesn’t need.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How strongly prices swing at one moment can’t be seen directly. It has to be estimated from price changes nearby. The usual theory assumes that a tiny window holds an endless number of prices. Real windows hold ten or twenty.</p>
+<h3>What they did</h3><p>Tim Bollerslev, Jia Li and Zhipeng Liao turn this around. They keep the number of prices in the window fixed and small. Then the estimate never becomes exact, but one knows precisely how wrong it can be.</p>
+<h3>What they found</h3><p>In simulated markets, their 90% ranges are right close to 90% of the time, even with very small windows. The usual ranges are right less often than they promise.</p>
+<h3>Why it matters</h3><p>The authors then look at 109 announcements of the US central bank between 2003 and 2017. In 104 of them, share prices swung significantly more right after the news than right before. They never swung significantly less. Within the hour, the swings usually began to calm down.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are prices per minute for futures on the S&P 500, July 2003 to March 2017.</p>
+<p>Each window has ten minutes. Two minutes before the news and three after it are left out, so that the price jump doesn’t count as volatility.</p>
+<p>The test divides the volatility after the news by the volatility before it. If nothing changed, the ratio follows a known distribution.</p>
+<p>The key assumption: within a few minutes, prices move almost like pure chance with a steady strength. Sudden jumps are cut out.</p>
+<p>With windows of only five minutes, the results are very similar.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">estimated volatility ÷ true volatility = the average of ten squared random draws</p>
+<p style="max-width:66ch;margin-bottom:24px">ĉ<sub>t</sub> / c<sub>t</sub> ≈ χ²<sub>k</sub> / k</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ĉ<sub>t</sub></td><td>The estimated variance at time t</td><td>What ten looks at the glass say</td></tr>
+<tr><td>c<sub>t</sub></td><td>The true variance at time t</td><td>How much the table really trembles</td></tr>
+<tr><td>k</td><td>The number of prices in the window</td><td>Ten looks</td></tr>
+<tr><td>χ²<sub>k</sub></td><td>The sum of k squared standard normal draws</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own sum for k = 10: if you cut 5% at each end, the true variance lies between about 0.55 and 2.5 times the estimate. For the test at the 10% level, the variance after the news must be at least about 2.3 times the one before.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>In how many of 109 announcements?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Number of announcements with a significant change in volatility (10% level).</p>
+<div class="dbar"><span style="flex:0 0 9em">Up right after the news</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:95%"></i><span>104</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Down again 10 minutes later</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>44</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Up shortly before the news</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>21</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Down shortly before the news</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>17</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Down right after the news</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in 104 of 109 announcements, volatility jumps up at once. It never jumps down significantly.</li>
+<li>With a stricter test at the 1% level, it’s still 95 of 109.</li>
+<li>Ten minutes later, volatility is significantly lower again in 44 cases and higher in 4.</li>
+<li>Shortly before the news, it rises in 21 cases and falls in 17. In the last 20 minutes, a rise is more common than chance would give.</li>
+<li>The band for a whole day covers the true path in 87.6% of simulations. The target is 90%. For a week it’s 82.1%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>A small window gives wide ranges. A larger one gives narrow ranges, but volatility may change inside it.</li>
+<li>The band for a whole path needs at least seven prices per window and rules out endless tiny jumps.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Leaked news might explain the rises shortly before the announcement. The paper mentions this but doesn’t test it. The results are about US share prices only.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly a price swings.</dd>
+<dt style="font-weight:600">Spot volatility</dt><dd style="margin:0 0 18px">Volatility at one single moment.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that holds the true value with a chosen frequency.</dd>
+<dt style="font-weight:600">Consistent estimator</dt><dd style="margin:0 0 18px">An estimate that becomes exact with endless data. The one here doesn’t.</dd>
+<dt style="font-weight:600">Chi-squared distribution</dt><dd style="margin:0 0 18px">The distribution of a sum of squared normal draws.</dd>
+<dt style="font-weight:600">Jump</dt><dd style="margin:0 0 18px">A sudden large change in a price.</dd>
+<dt style="font-weight:600">FOMC</dt><dd style="margin:0 0 18px">The committee that sets US interest rates.</dd>
+<dt style="font-weight:600">Futures</dt><dd style="margin:0 0 18px">Contracts to buy something later at a price agreed today.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bollerslev, T., Li, J., &amp; Liao, Z. (2021). Fixed-<i>k</i> inference for volatility. Quantitative Economics, 12(4), 1053–1084. https://doi.org/10.3982/qe1749</div>
+<div class="cite" data-cite="bib">@article{bollerslev2021fixed,
+  author  = {Bollerslev, Tim and Li, Jia and Liao, Zhipeng},
+  title   = {Fixed-$k$ Inference for Volatility},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {4},
+  pages   = {1053--1084},
+  doi     = {10.3982/qe1749}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1749" style="overflow-wrap:anywhere">10.3982/qe1749</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do rate decisions do to share prices?</p><a href="../TA-1190/"><b>Monetary policy and long-term interest rates</b></a><p style="font-size:17px;margin-top:4px">Interest rates and share prices. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when everybody is unsure?</p><a href="../TA-0896/"><b>The Distributional Effects of Economic Uncertainty</b></a><p style="font-size:17px;margin-top:4px">Shocks to uncertainty and what follows them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
