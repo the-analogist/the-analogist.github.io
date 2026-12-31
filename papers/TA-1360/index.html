@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddle cycles | The Analogist</title>
+<meta name="description" content="Common computer methods look only for economies that calm down after a shock. Models that swing forever by themselves are thrown out as if they had no solution. This paper changes one step, so that such models can be solved too, and just as quickly.">
+<meta property="og:title" content="Saddle cycles | The Analogist">
+<meta property="og:description" content="Common computer methods look only for economies that calm down after a shock. Models that swing forever by themselves are thrown out as if they had no solution. This paper changes one step, so that such models can be solved too, and just as quickly.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, What if an economy swings all by itself?</p><h1>Saddle cycles: Solving rational expectations models featuring limit cycles (or chaos) using perturbation methods</h1><p>Dana Galizia. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/07/01/Saddle-cycles-Solving-rational-expectations-models-featuring-limit-cycles-or-chaos-using-perturbation-methods" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1360</p></div></section>
+<section class="line1">In one line: common computer methods look only for economies that calm down after a shock. Models that swing forever by themselves are thrown out as if they had no solution. This paper changes one step, so that such models can be solved too, and just as quickly.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The inspector calls the swing broken because it doesn’t come to rest.</h2>
+<p>An inspector checks the swings in the park. The rule is simple: give the swing a small push and wait. If it comes to rest, it’s fine. If it swings higher and higher, something’s wrong, and it’s taken down.</p>
+<p>On the last swing sits Agda. The inspector gives her a small push. She leans back, stretches her legs and goes higher. At once the inspector writes: “Doesn’t come to rest. Broken.”</p>
+<p>But Agda doesn’t fly over the bar. After a while she swings to and fro, always equally high. Nobody needs to push her. When a gust of wind comes, she gets a bit off her beat and then finds it again.</p>
+<p>So the rule was too strict. A swing doesn’t have to come to rest. It only mustn’t go up without end. To find out which it is, looking at the first two swings isn’t enough. One has to wait and watch a while longer.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The swing at rest</td><td>The steady state</td></tr>
+<tr><td>A small push</td><td>A small shock</td></tr>
+<tr><td>The inspector’s rule</td><td>The usual method: only solutions that calm down count</td></tr>
+<tr><td>Agda’s even swinging</td><td>A limit cycle</td></tr>
+<tr><td>Going up without end</td><td>An explosive path, which is no solution</td></tr>
+<tr><td>Watching longer</td><td>Simulating with a more exact approximation</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Agda swings because she uses her strength. In the model, no single person does it. People expect the future and react to each other, and that alone keeps the economy moving. And one can see a swing, while the computer must first work out several possible paths and test each.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economies rise and fall. Most models explain it with shocks from outside, one after another. In some models, though, the economy swings by itself. It needs only small shocks to look irregular, as real data do.</p>
+<h3>What they did</h3><p>Such models have been hard to solve. Dana Galizia shows why. The usual quick method looks at the economy close to its resting point and keeps only paths that return there. If a model swings forever, no such path exists, and the software reports an error.</p>
+<h3>What they found</h3><p>The remedy: first find all candidate paths, then follow each with a more exact approximation. Those that explode are dropped. Those that stay within limits may stay, whether they come to rest or not.</p>
+<h3>Why it matters</h3><p>In an example with unemployment, risky loans and sticky prices, a solution takes about 0.008 seconds. A more exact method takes from 10 minutes up to several hours. Without shocks, this model has a recession every 40 quarters, that is, every ten years. The errors are small as long as the economy stays fairly close to its resting point.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper first explains the idea for models without chance, then for models with it.</p>
+<p>Every candidate solution belongs to a straight-line approximation near the resting point. There are only finitely many, so one can go through them.</p>
+<p>Theory removes many candidates at once. In one of the author’s examples, 252 combinations shrink to 6.</p>
+<p>The example model is fitted to US unemployment and hours worked from 1948 to 2015.</p>
+<p>Its accuracy is checked in two ways: how far decisions miss the best choice, and how close they come to a slower, very exact method.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">usual rule: the distance from rest must go to zero. New rule: the distance from rest must stay within limits</p>
+<p style="max-width:66ch;margin-bottom:24px">usual: y<sub>t</sub> → 0; new: |y<sub>t</sub>| stays bounded, with y<sub>t+1</sub> = π(y<sub>t</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>t</sub></td><td>How far the economy is from its resting point</td><td>How far the swing is from hanging still</td></tr>
+<tr><td>π</td><td>The rule that leads from today to tomorrow</td><td>How Agda moves from one swing to the next</td></tr>
+<tr><td>t</td><td>Time</td><td>Time</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the example, the usual rule finds no solution at all. The new rule finds one, with a recession every 40 quarters if no shocks occur.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a small change to the usual method lets it find solutions in which the economy swings forever. Models that calm down are solved as before.</li>
+<li>It stays quick. One solution of the example takes about 0.008 seconds, and fitting the model to data takes less than 20 minutes.</li>
+<li>It’s fairly exact. More than 99% of the time, decisions miss the best choice by less than 0.1% of consumption.</li>
+<li>With shocks, the swings become irregular. In one version, 26 to 42 quarters pass between recessions.</li>
+<li>Some models may have been given up in the past only because the software reported that they had no solution.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The approximation gets worse far from the resting point. For large swings or sharp kinks, slower methods are better.</li>
+<li>If a model has several solutions, the method can show that, but not always rule it out.</li>
+<li>It doesn’t say how to choose among several solutions.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows how to solve such models. It isn’t a test of whether real economies swing by themselves.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Steady state</dt><dd style="margin:0 0 18px">The point at which the economy would stay if nothing happened.</dd>
+<dt style="font-weight:600">Limit cycle</dt><dd style="margin:0 0 18px">A swing that repeats itself forever without any push from outside.</dd>
+<dt style="font-weight:600">Chaos</dt><dd style="margin:0 0 18px">Movement without shocks that never repeats exactly.</dd>
+<dt style="font-weight:600">Rational expectations</dt><dd style="margin:0 0 18px">People’s forecasts fit the model they live in.</dd>
+<dt style="font-weight:600">Perturbation method</dt><dd style="margin:0 0 18px">Solving a model near its resting point with simple curves.</dd>
+<dt style="font-weight:600">Linear approximation</dt><dd style="margin:0 0 18px">A straight line that replaces a curve near one point.</dd>
+<dt style="font-weight:600">Eigenvalue</dt><dd style="margin:0 0 18px">A number that shows whether a small deviation grows or shrinks.</dd>
+<dt style="font-weight:600">Transversality condition</dt><dd style="margin:0 0 18px">The condition that paths don’t explode.</dd>
+<dt style="font-weight:600">Business cycle</dt><dd style="margin:0 0 18px">The ups and downs of the economy.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Galizia, D. (2021). Saddle cycles: Solving rational expectations models featuring limit cycles (or chaos) using perturbation methods. Quantitative Economics, 12(3), 869–901. https://doi.org/10.3982/qe1491</div>
+<div class="cite" data-cite="bib">@article{galizia2021saddle,
+  author  = {Galizia, Dana},
+  title   = {Saddle Cycles: Solving Rational Expectations Models Featuring Limit Cycles (or Chaos) Using Perturbation Methods},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {3},
+  pages   = {869--901},
+  doi     = {10.3982/qe1491}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1491" style="overflow-wrap:anywhere">10.3982/qe1491</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the rules of the economy keep changing?</p><a href="../TA-1354/"><b>A tractable framework for analyzing a class of nonstationary Markov models</b></a><p style="font-size:17px;margin-top:4px">Working backward from a far-off end. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can worry about jobs feed on itself?</p><a href="../TA-0997/"><b>Precautionary saving and aggregate demand</b></a><p style="font-size:17px;margin-top:4px">Fear leads to saving, and saving to fewer jobs. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
