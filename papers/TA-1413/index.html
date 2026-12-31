@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite-sample auction inference using transaction prices | The Analogist</title>
+<meta name="description" content="Often an auction leaves only one number behind: the price. This paper shows how to turn a pile of such prices into honest limits for what all bidders were willing to pay. The limits hold even with few auctions.">
+<meta property="og:title" content="Finite-sample auction inference using transaction prices | The Analogist">
+<meta property="og:description" content="Often an auction leaves only one number behind: the price. This paper shows how to turn a pile of such prices into honest limits for what all bidders were willing to pay. The limits hold even with few auctions.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What can sale prices alone tell us about what bidders would pay?</p><h1>Finite-sample auction inference using transaction prices</h1><p>David M. Kaplan; Xin Liu. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/11/01/Finite-Sample-Auction-Inference-Using-Transaction-Prices" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1413</p></div></section>
+<section class="line1">In one line: often an auction leaves only one number behind: the price. This paper shows how to turn a pile of such prices into honest limits for what all bidders were willing to pay. The limits hold even with few auctions.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Only the second-best plane counts</h2>
+<p>Every lunch break, some children throw paper planes down the school corridor. The caretaker writes one thing on the board: how many children threw, and how far the second-best plane flew.</p>
+<p>Nobody writes down the other planes. Now Linde asks: how far does an ordinary plane fly?</p>
+<p>At first it looks hopeless. The second-best of ten is surely better than most. But Linde knows how many children threw. The second-best of two is the worse one. The second-best of ten is close to the top. So each number on the board has a known place, more or less.</p>
+<p>Days with few children say something about the weak planes. Days with many say something about the strong ones. Together they cover nearly everything.</p>
+<p>Linde doesn’t draw a line for the answer. After two days that would be a lie. Linde draws a wide band and says, “The truth is in here, with 90% certainty.”  And each new day on the board makes the band narrower.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A lunch break</td><td>An auction</td></tr>
+<tr><td>A child with a plane</td><td>A bidder</td></tr>
+<tr><td>How far the plane flies</td><td>What the bidder would pay at most</td></tr>
+<tr><td>The second-best distance</td><td>The price in a rising auction</td></tr>
+<tr><td>The band</td><td>The limits for all bidders’ values</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Planes fly as they fly. Bidders may think about what others will do, and in some auctions they bid below what they’d really pay. There the band covers the bids, and gives only one-sided limits for the values.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Sellers and researchers want to know what bidders would pay. It helps to set the lowest price or to see what an auction is worth. But records often hold only the final price and the number of bidders.</p>
+<h3>What they did</h3><p>David Kaplan and Xin Liu build a band around the whole spread of bidders’ values. It contains the truth with the promised chance, for example 90%. This is exact for any number of auctions, even a few. Nobody has to pick a setting by hand.</p>
+<h3>What they found</h3><p>Auctions with different numbers of bidders can be pooled. For a fixed number of bidders, another band stays valid if some goods were better in ways the data don’t show.</p>
+<h3>Why it matters</h3><p>They try it on 733 US timber auctions from the 1980s. With ten bidders, an auction creates $86 to $129 more value per thousand board-feet than giving the timber to a bidder by lot.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>With five similar bidders, the chance that the second-highest value lies below any given point follows a known formula. It only needs the number of bidders.</p>
+<p>So the spread of prices can be turned into the spread of values, and back.</p>
+<p>The authors sort the prices and put limits around each one. A computer sets how wide they must be, so that all hold at once.</p>
+<p>From the band they get limits for other things, such as the best lowest price for the seller.</p>
+<p>Key assumption: bidders are alike and their values don’t depend on each other. For pooling, values must not depend on how many take part. The timber data don’t speak against this, but the test isn’t strong.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value at rank τ among all bidders = price at rank F(τ) among all auctions</p>
+<p style="max-width:66ch;margin-bottom:24px">Q<sub>B</sub>(τ) = Q<sub>W</sub>(F<sub>β</sub>(τ))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>τ</td><td>A rank between 0 and 1; one half is the middle</td><td>How good a plane is among all planes</td></tr>
+<tr><td>Q<sub>B</sub></td><td>Bid or value at that rank</td><td>How far such a plane flies</td></tr>
+<tr><td>Q<sub>W</sub></td><td>Price at a rank among all prices</td><td>A number on the sorted board</td></tr>
+<tr><td>F<sub>β</sub></td><td>Known formula that uses the number of bidders</td><td>What “second-best of ten” means</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example of our own: with two bidders, the price in a rising auction is the lower value. The middle value of all bidders is then the price at rank 0.75, since both lie above the middle only a quarter of the time.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The more bidders, the more an auction is worth</h2>
+<p style="max-width:66ch;margin-bottom:18px">Lower end of the 95% range for the gain over a lottery, US dollars per thousand board-feet.</p>
+<div class="dbar"><span style="flex:0 0 9em">2 bidders</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>23.4</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4 bidders</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:59%"></i><span>50.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">7 bidders</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:84%"></i><span>72.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 bidders</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>85.6</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: prices and the number of bidders are enough for a band that is right as often as promised, even with few auctions.</li>
+<li>With 50 made-up auctions of five bidders each, the band says something useful about most of the range. With two auctions, it says little.</li>
+<li>Pooling auctions with 2 to 11 bidders gives a much narrower band than any single group.</li>
+<li>If goods differ in hidden ways, the lower limit hardly changes, but the upper one gets much wider.</li>
+<li>For the timber, the best lowest price lies $29 to $100 above the official estimate. This assumes the seller values it at that estimate.</li>
+<li>In computer tests, an older method for first-price auctions sometimes covered the truth less than half of the time. The new ranges do better but are 3 to 5 times as long there.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Some ranges need an upper limit for values. This has to be estimated, so the exact promise is lost there.</li>
+<li>Ranges for things computed from the band are too cautious, so they’re wider than needed.</li>
+<li>Hidden differences and changing numbers of bidders can’t be handled at the same time yet.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In rising auctions, the price is only close to the second-highest value.</li>
+<li>If timber firms guess at the same unknown worth of a forest, their values depend on each other. The band may then mislead.</li>
+<li>The dollar amounts are from the 1980s and haven’t been adjusted for inflation by us.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ascending auction</dt><dd style="margin:0 0 18px">An auction in which bids rise until one bidder is left.</dd>
+<dt style="font-weight:600">First-price auction</dt><dd style="margin:0 0 18px">The highest bid wins and is paid.</dd>
+<dt style="font-weight:600">Second-price auction</dt><dd style="margin:0 0 18px">The highest bid wins but pays the second-highest bid.</dd>
+<dt style="font-weight:600">Transaction price</dt><dd style="margin:0 0 18px">The price at which the good is sold.</dd>
+<dt style="font-weight:600">Private value</dt><dd style="margin:0 0 18px">What a good is worth to one bidder, whatever others think.</dd>
+<dt style="font-weight:600">Order statistic</dt><dd style="margin:0 0 18px">A value picked by rank, such as the second-highest.</dd>
+<dt style="font-weight:600">Quantile function</dt><dd style="margin:0 0 18px">It gives the value at each rank.</dd>
+<dt style="font-weight:600">Uniform confidence band</dt><dd style="margin:0 0 18px">Limits that hold for the whole curve at once.</dd>
+<dt style="font-weight:600">Finite-sample</dt><dd style="margin:0 0 18px">True for the data at hand, even if they are few.</dd>
+<dt style="font-weight:600">Reserve price</dt><dd style="margin:0 0 18px">The lowest price at which the seller will sell.</dd>
+<dt style="font-weight:600">Unobserved heterogeneity</dt><dd style="margin:0 0 18px">Differences that bidders see but the data don’t show.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kaplan, D. M., &amp; Liu, X. (2026). Finite-sample auction inference using transaction prices. Quantitative Economics, 17(4), 1290–1343. https://doi.org/10.3982/qe2777</div>
+<div class="cite" data-cite="bib">@article{kaplan2026finite,
+  author  = {Kaplan, David M. and Liu, Xin},
+  title   = {Finite-Sample Auction Inference Using Transaction Prices},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {4},
+  pages   = {1290--1343},
+  doi     = {10.3982/qe2777}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2777" style="overflow-wrap:anywhere">10.3982/qe2777</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How weak is the evidence from winning bids?</p><a href="../TA-1356/"><b>Large sample properties for estimators based on the order statistics approach in auctions</b></a><p style="font-size:17px;margin-top:4px">It shows where such data run out of information. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a rising auction hide?</p><a href="../TA-1128/"><b>Ascending auctions with bidder asymmetries</b></a><p style="font-size:17px;margin-top:4px">It sets limits when bidders’ values depend on each other. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
