@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tractable framework for analyzing a class of nonstationary Markov models | The Analogist</title>
+<meta name="description" content="Most models of the economy assume that its rules never change. This paper solves models in which they do. It picks a far-off end, works backward to today, and keeps only the early part of the plan. There, the choice of the end hardly matters.">
+<meta property="og:title" content="A tractable framework for analyzing a class of nonstationary Markov models | The Analogist">
+<meta property="og:description" content="Most models of the economy assume that its rules never change. This paper solves models in which they do. It picks a far-off end, works backward to today, and keeps only the early part of the plan. There, the choice of the end hardly matters.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How can one solve a model whose rules keep changing?</p><h1>A tractable framework for analyzing a class of nonstationary Markov models</h1><p>Lilia Maliar; Serguei Maliar; John B. Taylor; Inna Tsener. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/11/01/A-tractable-framework-for-analyzing-a-class-of-nonstationary-Markov-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1354</p></div></section>
+<section class="line1">In one line: most models of the economy assume that its rules never change. This paper solves models in which they do. It picks a far-off end, works backward to today, and keeps only the early part of the plan. There, the choice of the end hardly matters.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nobody knows where the hike will end. For the first ten days, that hardly matters.</h2>
+<p>Ebba plans a hike of many weeks. No two days on her hiking map are alike. First there’s flat forest, then a dry plateau, and later a pass with snow. How much food should she carry on day one?</p>
+<p>A plan of the kind “always carry three days’ worth” doesn’t fit here. The right amount depends on what’s left in the bag and on the date. So Ebba starts from the end. She pretends the hike stops in a village on day forty. For day thirty-nine she then knows what’s sensible, so also for day thirty-eight, and so on back to day one.</p>
+<p>But why that village? Perhaps she’ll walk on, or stop at the lake. So she tries another ending and does the sums again. The last days look quite different. The first twenty are almost the same.</p>
+<p>That’s all she needs. She tears off the second half of the plan and throws it away. The first half she puts in her pocket.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The map with no two days alike</td><td>An economy whose rules change over time</td></tr>
+<tr><td>Food left in the bag</td><td>Capital, or whatever is carried over</td></tr>
+<tr><td>The village on day forty</td><td>The assumed far-off end</td></tr>
+<tr><td>Working back from the end</td><td>Solving period by period, backward</td></tr>
+<tr><td>The first days hardly change</td><td>The turnpike property</td></tr>
+<tr><td>The part torn off</td><td>The later periods, which are thrown away</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Ebba can try out her plan by walking. The authors compare theirs with an exact solution, or with plans made for longer periods. And not every model behaves like the hike. In some, the far future matters just as much as tomorrow, and the method fails.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economies age, invent things, and join or leave unions. Most models still assume that the rules stay the same forever. Then one decision rule is enough for all times. Once the rules change, a new one is needed for each date.</p>
+<h3>What they did</h3><p>Lilia Maliar, Serguei Maliar, John B. Taylor and Inna Tsener propose a method in three steps. Assume that the economy settles down at some far-off date. Work backward from there. Then keep only the early periods, and check that they don’t depend on the end that was assumed.</p>
+<h3>What they found</h3><p>In a growth model with a known exact solution, the largest error is about 0.0001%. An older method misses by up to 7.4%. A naive one, which treats each period as if it would last forever, misses by up to 12%.</p>
+<h3>Why it matters</h3><p>The method also handles changes that people see coming. In one example they begin to consume more about 50 periods before a new technology arrives. There’s a limit. If promises about the far future have full force today, the method doesn’t work. Its own check shows that in the authors’ example.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The starting point is a growth model: people save, firms produce, and both productivity and the rules change over time. There’s no real-world dataset.</p>
+<p>For this model the authors prove the turnpike property. The longer the plan, the less the early part depends on its end.</p>
+<p>For other models they check it with numbers. They simulate the early periods with different ends and compare.</p>
+<p>Accuracy is measured in a case where growth is balanced and an exact solution exists.</p>
+<p>Further examples cover known technology switches, a kind of technical progress that makes growth uneven, and a model with sticky prices.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of consuming one unit today = patience × expected (value of consuming tomorrow × what one unit saved brings)</p>
+<p style="max-width:66ch;margin-bottom:24px">u′<sub>t</sub>(c<sub>t</sub>) = β E<sub>t</sub> [ u′<sub>t+1</sub>(c<sub>t+1</sub>) · (1 − δ + f′<sub>t+1</sub>) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c<sub>t</sub></td><td>Consumption in period t</td><td>What Ebba eats today</td></tr>
+<tr><td>u′<sub>t</sub></td><td>What one more unit is worth in period t</td><td>How much one more meal helps</td></tr>
+<tr><td>β</td><td>Patience</td><td>No match in the story</td></tr>
+<tr><td>δ</td><td>The share of capital that wears out</td><td>Food that spoils</td></tr>
+<tr><td>f′<sub>t+1</sub></td><td>What one more unit of capital brings tomorrow</td><td>No match in the story</td></tr>
+<tr><td>E<sub>t</sub></td><td>What one expects today</td><td>Ebba’s guess about the weather</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The small t on u and f is the new part: the rules carry a date. If tomorrow’s decision rule is known, this line gives today’s. Shortened by us; productivity shocks are left out.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Largest error against the exact solution</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent, growth model with balanced growth. The bar of the new method is too small to see.</p>
+<div class="dbar"><span style="flex:0 0 9em">Naive method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>12%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older path method (1983)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:62%"></i><span>7.4%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.0001%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: working backward from an assumed end and keeping only the early periods gives errors of at most about 0.0001% in the test case.</li>
+<li>It’s quick. The new method takes about 2 minutes for a plan of 200 periods and about 4 for one of 400. The older path method needs about 30 minutes and one hour.</li>
+<li>When a better technology is known to arrive, people start consuming more about 50 periods ahead. The day itself brings little change.</li>
+<li>A model in which progress makes capital more productive, and growth is uneven, takes about 12 minutes. The largest error there is about 0.01%.</li>
+<li>In a stylized model with sticky prices and announced interest rates, the check fails: the far future keeps its full weight today.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The turnpike property is proved for the growth model only. Elsewhere it must be checked with numbers.</li>
+<li>The check can’t catch every failure. Some models have more solutions without an end than with one.</li>
+<li>Only models in which the current situation sums up the past are covered.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The path of the changing rules has to be given. In practice nobody knows it, and the paper doesn’t show how much a wrong guess would cost.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nonstationary model</dt><dd style="margin:0 0 18px">A model whose rules change with time.</dd>
+<dt style="font-weight:600">Markov model</dt><dd style="margin:0 0 18px">A model in which today’s situation holds all that matters for tomorrow.</dd>
+<dt style="font-weight:600">Turnpike property</dt><dd style="margin:0 0 18px">For most of a long plan, its end has almost no influence.</dd>
+<dt style="font-weight:600">Decision rule</dt><dd style="margin:0 0 18px">A rule that says what to do in each situation.</dd>
+<dt style="font-weight:600">Euler equation</dt><dd style="margin:0 0 18px">A balance between consuming today and saving for tomorrow.</dd>
+<dt style="font-weight:600">Balanced growth</dt><dd style="margin:0 0 18px">All main quantities grow at steady rates.</dd>
+<dt style="font-weight:600">Forward guidance</dt><dd style="margin:0 0 18px">A central bank’s announcement of its future interest rates.</dd>
+<dt style="font-weight:600">Backward iteration</dt><dd style="margin:0 0 18px">Solving the last period first, then the one before, and so on.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Maliar, L., Maliar, S., Taylor, J. B., &amp; Tsener, I. (2020). A tractable framework for analyzing a class of nonstationary Markov models. Quantitative Economics, 11(4), 1289–1323. https://doi.org/10.3982/qe1360</div>
+<div class="cite" data-cite="bib">@article{maliar2020tractable,
+  author  = {Maliar, Lilia and Maliar, Serguei and Taylor, John B. and Tsener, Inna},
+  title   = {A Tractable Framework for Analyzing a Class of Nonstationary {M}arkov Models},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {4},
+  pages   = {1289--1323},
+  doi     = {10.3982/qe1360}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1360" style="overflow-wrap:anywhere">10.3982/qe1360</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can the averages be worked out just once?</p><a href="../TA-1101/"><b>How to solve dynamic stochastic models computing expectations just once</b></a><p style="font-size:17px;margin-top:4px">Another way to save computing time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the model is too big to solve everywhere?</p><a href="../TA-0998/"><b>Numerically stable and accurate stochastic simulation approaches for solving dynamic economic models</b></a><p style="font-size:17px;margin-top:4px">Solve it only where the economy goes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

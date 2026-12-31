@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating factor pricing models using high-frequency panels | The Analogist</title>
+<meta name="description" content="Models of share returns are often tested month by month. But some months are calm and others wild, and that can fool the test. This paper lets the clock run faster in wild times. Then several popular models fail that had seemed fine.">
+<meta property="og:title" content="Evaluating factor pricing models using high-frequency panels | The Analogist">
+<meta property="og:description" content="Models of share returns are often tested month by month. But some months are calm and others wild, and that can fool the test. This paper lets the clock run faster in wild times. Then several popular models fail that had seemed fine.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Do the usual models explain why some shares pay more?</p><h1>Evaluating factor pricing models using high-frequency panels</h1><p>Yoosoon Chang; Yongok Choi; Hwagyun Kim; Joon Y. Park. <i>Quantitative Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2016/11/01/Evaluating-factor-pricing-models-using-highfrequency-panels" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1357</p></div></section>
+<section class="line1">In one line: models of share returns are often tested month by month. But some months are calm and others wild, and that can fool the test. This paper lets the clock run faster in wild times. Then several popular models fail that had seemed fine.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A reading every hour tells you little. A reading every thousand turns of the wind wheel does.</h2>
+<p>The harbor club owns an old rowboat. Some say it always pulls a little to the left, whatever the wind does. Others say that’s only the wind. Sanna wants to find out.</p>
+<p>First she lets the boat drift and notes every hour how far it has moved to the side. That gives a muddle. In calm hours it hardly moves. In one stormy hour it gets thrown about so much that this single number drowns all the others. From this list nobody can tell whether the boat pulls to the left.</p>
+<p>Then Sanna has a better idea. There’s a small wind wheel on the pier. She now takes a reading each time it has turned a thousand times. In a storm, that’s every few minutes. In calm weather, it can take a whole day.</p>
+<p>Now each reading holds about the same amount of wind. No single one drowns out the rest. And the small pull to the left, which the hourly list had hidden, comes into view.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The rowboat</td><td>A group of shares</td></tr>
+<tr><td>The wind</td><td>The ups and downs of the whole market</td></tr>
+<tr><td>The steady pull to the left</td><td>A return the model can’t explain</td></tr>
+<tr><td>A reading every hour</td><td>The usual monthly data</td></tr>
+<tr><td>A thousand turns of the wind wheel</td><td>A fixed amount of market movement</td></tr>
+<tr><td>The stormy hour</td><td>A month with wild prices</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Sanna has one boat. The authors test many groups of shares at once, and a model fails if the unexplained returns together are too large. The wind also pushes every boat in much the same way, while groups of shares react to the market with different strength.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Why do some shares pay more than others? The simplest model says that only their link to the whole market counts. Others add factors, such as the size of firms or their book value compared with the share price.</p>
+<h3>What they did</h3><p>Tests of such models must cope with the fact that markets are calm for years and then wild. Yoosoon Chang, Yongok Choi, Hwagyun Kim and Joon Y. Park show that this can mislead the usual tests. They take a new sample point whenever the market has moved by a fixed amount.</p>
+<h3>What they found</h3><p>The data are daily US returns from July 1963 to December 2008. With monthly sampling, the simple model isn’t rejected for groups of small to large firms (p = 0.267). With the new clock it’s clearly rejected.</p>
+<h3>Why it matters</h3><p>The factor for book value passes its test. The factor for firm size doesn’t, not even for groups sorted by size. The well-known model with three factors fails as well, mostly because of small firms with a high price compared with their book value. Returns of consumer goods firms help a little there, but don’t solve it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The authors use groups of shares from a public data library: 10 by firm size, 10 by book value, 25 by both, and 30 industries.</p>
+<p>Daily returns show how much the market moves. They set the sampling points, so that each interval holds about as much movement as an average month.</p>
+<p>After that, ordinary regressions are enough. A joint test asks whether all unexplained returns are zero.</p>
+<p>This works if lasting changes in turbulence come from the market as a whole. The unexplained parts do rise and fall together with the market’s turbulence.</p>
+<p>In simulations, the usual test rejects true models less often than it should when price swings and returns are linked. The new one stays close to the target and finds false models more often.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">return of a group of shares = unexplained part + strength of the link × market return + other factors + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> x<sub>market</sub> + … + u<sub>i</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>i</sub></td><td>Return of group i above the safe rate</td><td>How far the boat moves to the side</td></tr>
+<tr><td>α<sub>i</sub></td><td>The part the model can’t explain</td><td>The steady pull to the left</td></tr>
+<tr><td>β<sub>i</sub></td><td>How strongly the group follows the market</td><td>How strongly the wind moves the boat</td></tr>
+<tr><td>x<sub>market</sub></td><td>Return of the whole market above the safe rate</td><td>The wind</td></tr>
+<tr><td>u<sub>i</sub></td><td>Noise</td><td>Single gusts and waves</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">A model is right only if every α is zero. For the smallest firms, α is 5.33% a year with the new clock (standard error 1.74). With monthly sampling it’s 0.45% (standard error 2.05). Shortened by us.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Unexplained yearly return of the smallest firms</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent a year, simple market model</p>
+<div class="dbar"><span style="flex:0 0 9em">Monthly sampling</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:8%"></i><span>0.45%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New clock</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5.33%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the new clock, the simple market model is clearly rejected for every set of shares. With monthly sampling it isn’t rejected for groups by size (p = 0.267) or by book value (p = 0.108).</li>
+<li>The model with market and book value isn’t rejected for groups sorted by book value (p = 0.109).</li>
+<li>The model with market and firm size is rejected for groups sorted by size. It does explain the gap between the smallest and the largest firms.</li>
+<li>The model with all three factors is rejected by both ways of sampling.</li>
+<li>With a factor for consumer goods firms in place of size, the odd group of small, highly priced firms fits better. The model as a whole is still rejected.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Days with sudden jumps in prices are left out.</li>
+<li>The factor for consumer goods firms needs more study before it’s used in such models.</li>
+<li>The strength of the link to the market is assumed to stay the same over time.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The data end in 2008 and cover US shares only.</li>
+<li>A rejected model can still be useful. The test says that it isn’t exactly right, not how much its errors cost.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">CAPM</dt><dd style="margin:0 0 18px">A model in which only the link to the whole market explains returns.</dd>
+<dt style="font-weight:600">Factor</dt><dd style="margin:0 0 18px">A common influence on many shares, measured by the return of a special group of shares.</dd>
+<dt style="font-weight:600">Fama–French model</dt><dd style="margin:0 0 18px">A model with three factors: market, firm size and book value.</dd>
+<dt style="font-weight:600">Alpha</dt><dd style="margin:0 0 18px">The part of a return that the model can’t explain.</dd>
+<dt style="font-weight:600">Beta</dt><dd style="margin:0 0 18px">How strongly a share follows the market.</dd>
+<dt style="font-weight:600">Book-to-market ratio</dt><dd style="margin:0 0 18px">A firm’s value in its accounts, divided by its value on the stock market.</dd>
+<dt style="font-weight:600">Volatility</dt><dd style="margin:0 0 18px">How strongly prices swing.</dd>
+<dt style="font-weight:600">Realized variance</dt><dd style="margin:0 0 18px">A measure of past swings, added up from many short intervals.</dd>
+<dt style="font-weight:600">Time change</dt><dd style="margin:0 0 18px">Measuring time by how much happens, not by the calendar.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chang, Y., Choi, Y., Kim, H., &amp; Park, J. Y. (2016). Evaluating factor pricing models using high-frequency panels. Quantitative Economics, 7(3), 889–933. https://doi.org/10.3982/qe251</div>
+<div class="cite" data-cite="bib">@article{chang2016evaluating,
+  author  = {Chang, Yoosoon and Choi, Yongok and Kim, Hwagyun and Park, Joon Y.},
+  title   = {Evaluating Factor Pricing Models Using High-Frequency Panels},
+  journal = {Quantitative Economics},
+  year    = {2016},
+  volume  = {7},
+  number  = {3},
+  pages   = {889--933},
+  doi     = {10.3982/qe251}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe251" style="overflow-wrap:anywhere">10.3982/qe251</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can one measure price swings in ten minutes?</p><a href="../TA-1334/"><b>Fixed-k inference for volatility</b></a><p style="font-size:17px;margin-top:4px">Useful around big announcements. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why have shares paid so well?</p><a href="../TA-1148/"><b>Recursive utility using the stochastic maximum principle</b></a><p style="font-size:17px;margin-top:4px">A simple model with one change. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
