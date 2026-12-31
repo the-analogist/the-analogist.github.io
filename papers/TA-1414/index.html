@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes correlated equilibrium and the comparison of information structures in games | The Analogist</title>
+<meta name="description" content="An outsider often can’t tell what each person has heard before they act. This paper shows how to list everything that could happen anyway. Imagine a helper who whispers advice, and keep every plan of advice that people would be happy to follow. The more people are sure to know, the shorter the list gets.">
+<meta property="og:title" content="Bayes correlated equilibrium and the comparison of information structures in games | The Analogist">
+<meta property="og:description" content="An outsider often can’t tell what each person has heard before they act. This paper shows how to list everything that could happen anyway. Imagine a helper who whispers advice, and keep every plan of advice that people would be happy to follow. The more people are sure to know, the shorter the list gets.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What can happen when we don’t know what people know?</p><h1>Bayes correlated equilibrium and the comparison of information structures in games</h1><p>Dirk Bergemann; Stephen Morris. <i>Theoretical Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2016/05/18/Bayes-correlated-equilibrium-and-the-comparison-of-information-structures-in-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1414</p></div></section>
+<section class="line1">In one line: an outsider often can’t tell what each person has heard before they act. This paper shows how to list everything that could happen anyway. Imagine a helper who whispers advice, and keep every plan of advice that people would be happy to follow. The more people are sure to know, the shorter the list gets.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The whisperer at the foggy lake</h2>
+<p>Two people sell soup by a lake. Each morning, each decides alone: open the stall, or stay home? On a clear day opening pays. In fog it costs money.</p>
+<p>Merle runs the lake office and wants to know what may happen tomorrow. There’s a weather board at the gate, and both sellers read it. But one may also hear the fog horn from bed. The other may have a cousin on the far shore. Merle can’t know.</p>
+<p>So must Merle think through every horn and every cousin? There’s a shortcut.</p>
+<p>Merle imagines one whisperer who knows the weather. The whisperer tells each seller, in private, “open” or “stay home”. Merle allows any plan of whispers, with one rule: each seller, thinking it over, must want to do as told.</p>
+<p>If the whisperer said “open” every day, even in fog, nobody would listen. If it’s said on clear days and only sometimes in fog, they would.</p>
+<p>All plans that pass the rule, taken together, are all the mornings that can happen. And if the board at the gate tells more, fewer plans pass.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two sellers</td><td>The players in the game</td></tr>
+<tr><td>Clear or foggy</td><td>The state of the world</td></tr>
+<tr><td>The board at the gate</td><td>What players know for sure</td></tr>
+<tr><td>The horn and the cousin</td><td>Extra information no outsider sees</td></tr>
+<tr><td>The whisperer’s plan</td><td>A decision rule</td></tr>
+<tr><td>“They must want to do as told”</td><td>Obedience</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper there is no whisperer. It’s a way to count. Every real source of news leads to a morning on the list. And for every morning on the list, some source of news leads to it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Games with hidden information are hard to study from outside. What people do depends on what they know, and that is seldom visible.</p>
+<h3>What they did</h3><p>Dirk Bergemann and Stephen Morris ask what can happen if players know at least some given facts, and maybe more. Their answer is a set they call the Bayes correlated equilibria. It has one condition: someone told to take an action, and knowing their own facts, must want to take it.</p>
+<h3>What they found</h3><p>They prove that this set is exactly what can happen under all possible extra information. So one simple set of conditions replaces a search through endless kinds of news.</p>
+<h3>Why it matters</h3><p>They also compare information. One set of facts is “individually sufficient” for another if, put simply, each player’s own signal already tells them all that the other set could. Then, in every game, fewer things can happen under it. The reverse holds too. More information means more conditions to meet, so it rules things out.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. A game has players, actions, payoffs and an unknown state. Separately, there is a description of what each player sees.</p>
+<p>Keeping these two apart lets the authors hold the game fixed and change only the information.</p>
+<p>Theorem 1 links the set to ordinary equilibrium play with extra signals. Theorem 2 links the order of information to the size of the set, in all games.</p>
+<p>With one player, the order is the famous one by David Blackwell. Theorem 3 gives a version of Blackwell’s result for many players who share the same goal.</p>
+<p>Key assumption: players agree on how likely each state is at the start, and they act in the best way given what they see.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">expected payoff from doing as advised ≥ expected payoff from doing anything else, given one’s own signal and the advice</p>
+<p style="max-width:66ch;margin-bottom:24px">Σ ψ(θ) π(t|θ) σ(a|t,θ) u<sub>i</sub>(a,θ) ≥ Σ ψ(θ) π(t|θ) σ(a|t,θ) u<sub>i</sub>(a′<sub>i</sub>,a<sub>−i</sub>,θ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The state</td><td>Clear or foggy</td></tr>
+<tr><td>ψ(θ)</td><td>How likely the state is</td><td>How often it’s clear</td></tr>
+<tr><td>π(t|θ)</td><td>How likely the signals t are in that state</td><td>What the board says</td></tr>
+<tr><td>σ(a|t,θ)</td><td>The advised actions</td><td>The whisperer’s plan</td></tr>
+<tr><td>u<sub>i</sub></td><td>Payoff of player i</td><td>A seller’s earnings</td></tr>
+<tr><td>a′<sub>i</sub></td><td>Any other action</td><td>Doing the opposite</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own small example, with one seller: it’s clear on 1 day in 3, opening earns 1 when clear and loses 1 in fog. With an empty board, the seller may open on anywhere from 0% to 67% of days. At most, half of the foggy days can be mixed in. If the board tells all, it’s exactly 33%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A board that says more leaves less open</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with one seller: the largest share of days on which the stall can be open.</p>
+<div class="dbar"><span style="flex:0 0 9em">Empty board</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>67%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Board tells all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>33%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the Bayes correlated equilibria are exactly the outcomes that can arise when players know the given facts and perhaps more.</li>
+<li>More information always shrinks this set, in every game, if “more” means individually sufficient. No other order works.</li>
+<li>Signals that only help players act together, and tell nothing new about the state to anyone alone, don’t change the set.</li>
+<li>With one player and no given facts, the problem becomes the well-known one of persuading someone by choosing what to show.</li>
+<li>An example with two investors: if they gain from investing together, the best extra news is public. If they get in each other’s way, it’s private.</li>
+<li>In that example, a little less than full truth is best. Each investor helps the other, so hiding some bad news raises the total.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The set says what can happen, and doesn’t say what is likely.</li>
+<li>The paper leaves open which extra signals are needed for each outcome.</li>
+<li>Even games with two players and two actions get messy to work out in full.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Players are assumed to reason without mistakes. Real people may not see that advice is slanted.</li>
+<li>When little is known about the facts people have, the set can be too wide to be of use.</li>
+<li>The paper has no data. It gives a tool that others can bring to data.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Game</dt><dd style="margin:0 0 18px">A situation where each person’s result depends on what others do too.</dd>
+<dt style="font-weight:600">State of the world</dt><dd style="margin:0 0 18px">A fact that matters and that people may not know.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A piece of news that says something about the state.</dd>
+<dt style="font-weight:600">Information structure</dt><dd style="margin:0 0 18px">A full description of who sees which signals and when.</dd>
+<dt style="font-weight:600">Bayes Nash equilibrium</dt><dd style="margin:0 0 18px">Everyone does their best, given what they know and what others do.</dd>
+<dt style="font-weight:600">Bayes correlated equilibrium</dt><dd style="margin:0 0 18px">A plan of advice that everyone wants to follow, given what they know.</dd>
+<dt style="font-weight:600">Obedience</dt><dd style="margin:0 0 18px">The condition that following the advice is best.</dd>
+<dt style="font-weight:600">Blackwell order</dt><dd style="margin:0 0 18px">A way to say that one source of news is better than another for every decision.</dd>
+<dt style="font-weight:600">Individual sufficiency</dt><dd style="margin:0 0 18px">This paper’s version of that order for many players.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">My action pays more when you do the same.</dd>
+<dt style="font-weight:600">Strategic substitutes</dt><dd style="margin:0 0 18px">My action pays less when you do the same.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bergemann, D., &amp; Morris, S. (2016). Bayes correlated equilibrium and the comparison of information structures in games. Theoretical Economics, 11(2), 487–522. https://doi.org/10.3982/te1808</div>
+<div class="cite" data-cite="bib">@article{bergemann2016bayes,
+  author  = {Bergemann, Dirk and Morris, Stephen},
+  title   = {Bayes Correlated Equilibrium and the Comparison of Information Structures in Games},
+  journal = {Theoretical Economics},
+  year    = {2016},
+  volume  = {11},
+  number  = {2},
+  pages   = {487--522},
+  doi     = {10.3982/te1808}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1808" style="overflow-wrap:anywhere">10.3982/te1808</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can we find every outcome of a game?</p><a href="../TA-1147/"><b>Finding all pure-strategy equilibria in games with continuous strategies</b></a><p style="font-size:17px;margin-top:4px">It lists all outcomes in games that go on over time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When should facts be shown?</p><a href="../TA-0509/"><b>Voluntary Disclosure and Personalized Pricing</b></a><p style="font-size:17px;margin-top:4px">It’s about people who choose what to tell. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
