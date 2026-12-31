@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normality tests for latent variables | The Analogist</title>
+<meta name="description" content="Economists often measure something that nobody can see directly, such as true output. They usually assume that all its surprises follow a bell curve. This paper gives tests for that, separately for the hidden thing and for the measuring errors. In US data, the 2008 crash breaks the assumption.">
+<meta property="og:title" content="Normality tests for latent variables | The Analogist">
+<meta property="og:description" content="Economists often measure something that nobody can see directly, such as true output. They usually assume that all its surprises follow a bell curve. This paper gives tests for that, separately for the hidden thing and for the measuring errors. In US data, the 2008 crash breaks the assumption.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Is the hidden thing wild, or only the way we measure it?</p><h1>Normality tests for latent variables</h1><p>Martín Almuzara; Dante Amengual; Enrique Sentana. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/07/01/Normality-tests-for-latent-variables" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1346</p></div></section>
+<section class="line1">In one line: economists often measure something that nobody can see directly, such as true output. They usually assume that all its surprises follow a bell curve. This paper gives tests for that, separately for the hidden thing and for the measuring errors. In US data, the 2008 crash breaks the assumption.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two thermometers in the water disagree. Did the sea turn cold, or did a thermometer slip?</h2>
+<p>Two thermometers hang from the bathing jetty. One is read by the lifeguard, the other writes its numbers down by itself. Neither is exact. So Jarle, who runs the beach, works out a best guess for the water each morning from both.</p>
+<p>His method has a quiet assumption: jumps are mostly small, and big ones are very rare. That goes for the water as well as for slips of the thermometers.</p>
+<p>Is it true? A visitor who’s good with numbers looks through his list. “Taken together, it seems fine,” the visitor says. “But let’s split it.” They write down three columns: how the water probably jumped, how the first thermometer slipped, how the second one did.</p>
+<p>Now it shows. The water moves gently. The slips don’t: one spring morning, both went badly wrong at once.</p>
+<p>Then comes the day of the cold current. The sea drops overnight as it hasn’t in years. From then on the water’s column has a jump that doesn’t fit gentle weather. Jarle should give wider margins for the cold side.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The real temperature of the water</td><td>True output</td></tr>
+<tr><td>The two thermometers</td><td>Two official measures of output</td></tr>
+<tr><td>Slips of the thermometers</td><td>Measuring errors</td></tr>
+<tr><td>Jumps are mostly small</td><td>The bell curve</td></tr>
+<tr><td>The three columns</td><td>Tests for each hidden part</td></tr>
+<tr><td>The cold current</td><td>The crash at the end of 2008</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">One could simply hold a third, better thermometer in the sea. For a country’s output, there’s no such thing. The hidden part has to be worked out from the two measures alone. And the test finds only certain departures from the bell curve: lopsidedness and too many extremes.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>US output is measured twice: by what gets spent and by what gets earned. In theory, the two are the same. In practice, they differ. One can combine them into a better guess of true output.</p>
+<h3>What they did</h3><p>The usual method for this works best if all surprises follow a bell curve. Whether that’s so is hard to check, since nobody sees the hidden parts.</p>
+<h3>What they found</h3><p>Martín Almuzara, Dante Amengual and Enrique Sentana build tests that can. They need only the simple model with bell curves, fitted once. Then they look at the best guess for each hidden part and ask whether it’s lopsided or has too many extremes.</p>
+<h3>Why it matters</h3><p>For 1984 to 2007, true output passes. The measuring errors don’t, mainly because of an odd moment around early 2000. If the years up to 2015 are added, true output fails clearly. The reason is the crash at the end of 2008. A model without the bell curve then gives wider and lopsided margins in the crisis.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The tests are derived with mathematical proof. They work for many models with hidden parts.</p>
+<p>The trick: replace what one can’t see with what one would expect it to be, given the data. Then test that.</p>
+<p>The authors show that not knowing the model’s other numbers exactly doesn’t disturb the test in long data.</p>
+<p>In short data, one part of the test comes out negative too often. So they get the critical values from 10,000 simulated samples.</p>
+<p>The key assumption is that the rest of the model is right, for example that the two measuring errors have nothing to do with each other.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">measured spending = true output + error 1, and measured income = true output + error 2</p>
+<p style="max-width:66ch;margin-bottom:24px">y<sub>E</sub> = x + v<sub>E</sub>,&nbsp;&nbsp; y<sub>I</sub> = x + v<sub>I</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>y<sub>E</sub>, y<sub>I</sub></td><td>Output by spending and by income</td><td>The two thermometers</td></tr>
+<tr><td>x</td><td>True output, which nobody sees</td><td>The real temperature</td></tr>
+<tr><td>v<sub>E</sub>, v<sub>I</sub></td><td>Measuring errors</td><td>The slips</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">All in logs, and shortened: the model also says how each part moves over time. The number that matters is the p-value for true output: 0.237 without the crisis, and 0.000 with it. A small value speaks against the bell curve.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is a hidden problem found?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Made-up data with 250 points in time. Only the hidden common part is lopsided and has too many extremes.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual test on the visible data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:23%"></i><span>23.22%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New test on the hidden part</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:59%"></i><span>59.01%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the crisis years, the bell curve is clearly rejected for true US output. Without them, it isn’t (p = 0.237).</li>
+<li>The measuring errors don’t follow a bell curve in either period (p = 0.002 and 0.004).</li>
+<li>A usual test on the visible data finds nothing for 1984 to 2007 (p = 0.299). It misses the trouble in the errors.</li>
+<li>In made-up data, tests aimed at the right hidden part nearly always find more than the usual one.</li>
+<li>Spending seems to measure output better than income does: its errors are smaller and don’t last.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results depend on two measuring errors that aren’t linked. The sources are mostly separate, which supports this, but others doubt it.</li>
+<li>A model without the bell curve needs heavy simulation.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The rejection for true output rests largely on one quarter. With longer data, the authors find other wild periods too, such as around 1980, but those results are in the supplement, which we didn’t read.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Latent variable</dt><dd style="margin:0 0 18px">Something that matters but can’t be seen directly.</dd>
+<dt style="font-weight:600">Normal distribution</dt><dd style="margin:0 0 18px">The bell curve: small surprises are common, big ones very rare, and both sides are alike.</dd>
+<dt style="font-weight:600">Skewness</dt><dd style="margin:0 0 18px">How lopsided a spread is.</dd>
+<dt style="font-weight:600">Kurtosis</dt><dd style="margin:0 0 18px">How often extremes turn up.</dd>
+<dt style="font-weight:600">GDP and GDI</dt><dd style="margin:0 0 18px">A country’s output, counted by spending and by income.</dd>
+<dt style="font-weight:600">Kalman filter</dt><dd style="margin:0 0 18px">A way to work out a hidden value step by step from noisy measures.</dd>
+<dt style="font-weight:600">Lagrange multiplier test</dt><dd style="margin:0 0 18px">A test that needs only the simple model, not the complicated one.</dd>
+<dt style="font-weight:600">Great Moderation</dt><dd style="margin:0 0 18px">The calm years of the US economy from the mid-1980s to 2007.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Almuzara, M., Amengual, D., &amp; Sentana, E. (2019). Normality tests for latent variables. Quantitative Economics, 10(3), 981–1017. https://doi.org/10.3982/qe859</div>
+<div class="cite" data-cite="bib">@article{almuzara2019normality,
+  author  = {Almuzara, Mart{\'\i}n and Amengual, Dante and Sentana, Enrique},
+  title   = {Normality Tests for Latent Variables},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {3},
+  pages   = {981--1017},
+  doi     = {10.3982/qe859}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe859" style="overflow-wrap:anywhere">10.3982/qe859</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When exactly did the US economy become calmer?</p><a href="../TA-1306/"><b>Likelihood-ratio-based confidence sets for the timing of structural breaks</b></a><p style="font-size:17px;margin-top:4px">A range of dates instead of a single one. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if old numbers were badly measured?</p><a href="../TA-1337/"><b>Drifts and volatilities under measurement error: Assessing monetary policy shocks over the last century</b></a><p style="font-size:17px;margin-top:4px">A look at 100 years of the US central bank. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
