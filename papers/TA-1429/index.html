@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragility of asymptotic agreement under Bayesian learning | The Analogist</title>
+<meta name="description" content="We often think that enough shared evidence makes everyone agree. This paper shows how shaky that is. If people are just slightly unsure what the evidence means, each may expect to learn the truth and still expect to disagree forever.">
+<meta property="og:title" content="Fragility of asymptotic agreement under Bayesian learning | The Analogist">
+<meta property="og:description" content="We often think that enough shared evidence makes everyone agree. This paper shows how shaky that is. If people are just slightly unsure what the evidence means, each may expect to learn the truth and still expect to disagree forever.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Will people agree once they’ve seen the same facts?</p><h1>Fragility of asymptotic agreement under Bayesian learning</h1><p>Daron Acemoglu; Victor Chernozhukov; Muhamet Yildiz. <i>Theoretical Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2016/01/30/Fragility-of-asymptotic-agreement-under-Bayesian-learning" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1429</p></div></section>
+<section class="line1">In one line: we often think that enough shared evidence makes everyone agree. This paper shows how shaky that is. If people are just slightly unsure what the evidence means, each may expect to learn the truth and still expect to disagree forever.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The bird behind the hedge</h2>
+<p>Every morning, a bird behind the hedge sings or stays silent. Nobody has seen it. Linde thinks it’s a thrush. Otto, too, has a hunch, but leans the other way.</p>
+<p>Both agree that a thrush sings on most mornings. Linde says on 75 of 100. Otto says on 70. Each is almost sure of the number, but allows a tiny chance that this bird’s singing means nothing.</p>
+<p>They keep a list. After a month the bird has sung on most days. That’s near enough to both numbers. Linde and Otto move closer together, and it looks as if they’ll soon agree.</p>
+<p>They go on for years. The list settles at 75 of 100.</p>
+<p>Linde is delighted. It’s exactly right, so it must be a thrush. Otto frowns. After so many mornings, 75 can’t be 70. So this must be the rare case where the singing means nothing. Otto goes back to the first hunch.</p>
+<p>Same bird, same list, and they’re far apart again.</p>
+<p>They could have known. From the start, each was nearly sure to find out the truth. And each was nearly sure that the other one wouldn’t.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Which bird it is</td><td>The unknown state</td></tr>
+<tr><td>Singing or silence</td><td>Public signals</td></tr>
+<tr><td>75 or 70 of 100</td><td>Views on how often a signal appears</td></tr>
+<tr><td>The tiny chance that it means nothing</td><td>Uncertainty about what signals mean</td></tr>
+<tr><td>Moving closer after a month</td><td>Agreement in the medium run</td></tr>
+<tr><td>Far apart after years</td><td>Lasting disagreement</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Anyone else would look behind the hedge or ask why the numbers differ. In the paper people know each other’s views and still keep to their own. The numbers 75 and 70 are ours.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models assume that people start with the same beliefs. A common defense is that shared experience brings them together. Acemoglu, Chernozhukov and Yildiz test this defense.</p>
+<h3>What they did</h3><p>In the usual setup, everyone knows exactly how evidence relates to the truth. Then beliefs do meet in the end. The authors add a very small doubt about this link.</p>
+<h3>What they found</h3><p>Each person still expects to learn the truth. But agreement needs more. Each must also expect the other to learn it. That’s where it breaks. For every standard model, there’s a tiny change that leaves lasting and large disagreement.</p>
+<h3>Why it matters</h3><p>It depends on how people treat surprises. If unlikely cases are thought to be extremely unlikely, agreement survives. If they are thought to be somewhat more likely, it doesn’t. And there’s a middle phase. When doubt is small, people’s views stay close for a long time before they drift apart. The paper also shows how this can delay a trade between a buyer and a seller.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper about two people who see the same endless row of signals.</p>
+<p>Each has a first belief about the truth and a belief about how often each signal appears in each case.</p>
+<p>The authors work out what each will believe after endlessly many signals. This depends only on the share of each signal.</p>
+<p>Then they let the doubt about the meaning of signals shrink toward zero and see if disagreement shrinks too.</p>
+<p>A simple case with two states and two signals carries the idea. General proofs follow, then an example with a buyer and a seller.</p>
+<p>Key assumption: no share of signals is held to be fully impossible.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">final belief in A = 1 ÷ (1 + first belief in B ÷ first belief in A × how much better the evidence fits B)</p>
+<p style="max-width:66ch;margin-bottom:24px">φ<sub>A</sub> = 1 / (1 + (π<sub>B</sub>/π<sub>A</sub>) × R)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>φ<sub>A</sub></td><td>Final belief that A is true</td><td>Belief that it’s a thrush after years</td></tr>
+<tr><td>π<sub>A</sub>, π<sub>B</sub></td><td>First beliefs in A and in B</td><td>The hunches at the start</td></tr>
+<tr><td>R</td><td>How well the evidence fits B compared with A</td><td>What the share of singing says</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The formula is written here for two possible states. Take the paper’s first beliefs of 2/3 and 1/3 in A. If the share fits what the first person expects under A, R is near 0, and the belief goes to 1. For the second person it fits neither case, so R is 1 and the belief stays at 1/3.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Same evidence, two final beliefs</h2>
+<p style="max-width:66ch;margin-bottom:18px">Belief that A is true, when the share of signals fits the first person’s number but not the second’s. First beliefs as in the paper’s example.</p>
+<div class="dbar"><span style="flex:0 0 9em">First person, start</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>0.67</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First person, end</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second person, start</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>0.33</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second person, end</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>0.33</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for every standard model there is a vanishingly small doubt that makes both people nearly certain to disagree in the end.</li>
+<li>Each person’s own learning is safe. With small doubt, each is nearly certain to learn the truth.</li>
+<li>Under an added smoothness condition, there’s a clear test. Agreement survives only if evidence that convinces one also fully convinces the other.</li>
+<li>With thin tails, such as the normal curve, agreement survives. With fat tails, such as the Pareto curve, it doesn’t.</li>
+<li>In between there’s a long time when views are close. This time gets longer as the doubt gets smaller.</li>
+<li>In the paper’s example, views come closer at first. Even when people know the odds to the third digit, expected disagreement starts growing fast after 30 signals or so. In the end it nears 5/9.</li>
+<li>When a buyer and a seller expect to disagree, they may put off a trade that they’d otherwise make at once.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result says that small doubts can break agreement, not that they always do.</li>
+<li>Two people know each other’s beliefs and see the same signals.</li>
+<li>The authors take no stand on which beliefs are right.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The final result needs endlessly many signals. In life, the middle phase may be all we ever see.</li>
+<li>Page 208 of the paper has a short list that swaps the two kinds of tails. The text around it and the theorem say what we report here.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What you believe before seeing evidence.</dd>
+<dt style="font-weight:600">Bayesian learning</dt><dd style="margin:0 0 18px">Changing beliefs step by step as evidence comes in.</dd>
+<dt style="font-weight:600">Common prior</dt><dd style="margin:0 0 18px">Everyone starts with the same beliefs.</dd>
+<dt style="font-weight:600">Asymptotic</dt><dd style="margin:0 0 18px">In the very long run.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A piece of evidence.</dd>
+<dt style="font-weight:600">Likelihood ratio</dt><dd style="margin:0 0 18px">How well evidence fits one story compared with another.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Being able to tell the truth from the evidence.</dd>
+<dt style="font-weight:600">Fat tails</dt><dd style="margin:0 0 18px">Rare cases aren’t that rare.</dd>
+<dt style="font-weight:600">Thin tails</dt><dd style="margin:0 0 18px">Rare cases are extremely rare.</dd>
+<dt style="font-weight:600">Fragile</dt><dd style="margin:0 0 18px">A tiny change is enough to break it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Acemoglu, D., Chernozhukov, V., &amp; Yildiz, M. (2016). Fragility of asymptotic agreement under Bayesian learning. Theoretical Economics, 11(1), 187–225. https://doi.org/10.3982/te436</div>
+<div class="cite" data-cite="bib">@article{acemoglu2016fragility,
+  author  = {Acemoglu, Daron and Chernozhukov, Victor and Yildiz, Muhamet},
+  title   = {Fragility of Asymptotic Agreement under {B}ayesian Learning},
+  journal = {Theoretical Economics},
+  year    = {2016},
+  volume  = {11},
+  number  = {1},
+  pages   = {187--225},
+  doi     = {10.3982/te436}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te436" style="overflow-wrap:anywhere">10.3982/te436</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How far apart can well-informed people be?</p><a href="../TA-0479/"><b>Feasible Joint Posterior Beliefs</b></a><p style="font-size:17px;margin-top:4px">It finds exact limits to disagreement. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people never agree about markets?</p><a href="../TA-0467/"><b>Self-Fulfilling Prophecies, Quasi Nonergodicity, and Wealth Inequality</b></a><p style="font-size:17px;margin-top:4px">It shows what lasting disagreement does to wealth. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
