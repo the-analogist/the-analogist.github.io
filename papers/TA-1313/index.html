@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent indices in assortative matching models | The Analogist</title>
+<meta name="description" content="Good workers end up at good firms, but the data never show everything that makes them good. If each firm has one worker, one can’t tell on which side the hidden part lies. If a firm has two, one can: its two workers should be equally good, so the differences between them show what the data miss.">
+<meta property="og:title" content="Latent indices in assortative matching models | The Analogist">
+<meta property="og:description" content="Good workers end up at good firms, but the data never show everything that makes them good. If each firm has one worker, one can’t tell on which side the hidden part lies. If a firm has two, one can: its two workers should be equally good, so the differences between them show what the data miss.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Who has hidden strengths, the worker or the firm?</p><h1>Latent indices in assortative matching models</h1><p>William Diamond; Nikhil Agarwal. <i>Quantitative Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2017/11/01/Latent-indices-in-assortative-matching-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1313</p></div></section>
+<section class="line1">In one line: good workers end up at good firms, but the data never show everything that makes them good. If each firm has one worker, one can’t tell on which side the hidden part lies. If a firm has two, one can: its two workers should be equally good, so the differences between them show what the data miss.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two years in the job, and picking at the best vineyard. Somebody’s hiding something.</h2>
+<p>At harvest time, everybody wants the same thing. Pickers want the vineyard with the best food and the nicest rooms. Vineyards want the best pickers. So the best find the best, and so on down the valley.</p>
+<p>Fiorella has a list of who works where. It says how many years each picker has done this and how large each vineyard is. Mostly the old hands are at the big places. But Gaspard, with two years, is at the biggest.</p>
+<p>“He must be quick,” she says.</p>
+<p>“Or the place is awful, and nobody else wanted it,” says her brother.</p>
+<p>The list doesn’t say. It would look the same either way.</p>
+<p>Then she notices that every vineyard has two pickers. Both got into the same place. So whatever that place is like, the two should be about equally good.</p>
+<p>She goes down the list again. Eleven years and two. Four and nine. One and eight. If years were what makes a good picker, these pairs would be closer.</p>
+<p>“So it isn’t the years,” she says. “There’s a lot about pickers that my list doesn’t know.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Pickers and vineyards</td><td>Workers and firms, or students and colleges</td></tr>
+<tr><td>Years and size</td><td>Traits in the data</td></tr>
+<tr><td>Quick hands, awful rooms</td><td>Hidden traits on each side</td></tr>
+<tr><td>The best find the best</td><td>Positive assortative matching</td></tr>
+<tr><td>One picker per place</td><td>One-to-one matches</td></tr>
+<tr><td>Two pickers at one place</td><td>Many-to-one matches</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Fiorella only looks at a few pairs. The proof needs a very large market. It also needs everyone to agree on who’s best, and real pickers may each like something else.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Good students go to good colleges and good workers to good firms. But the pattern is never perfect, because the data miss things such as talent or a kind boss. How much is hidden, and on which side?</p>
+<h3>What they did</h3><p>William Diamond and Nikhil Agarwal study markets where everyone agrees on a ranking and the best match with the best. They ask what a list of matches can reveal.</p>
+<h3>What they found</h3><p>If every match is one-to-one, as in marriage, the list can’t answer the question. Very different worlds give the same list. But if firms have at least two workers, it can. Two colleagues are equally good by the logic of the market. Their visible differences show how much is missing in the data.</p>
+<h3>Why it matters</h3><p>The authors also build a method to estimate the hidden parts from one large market. In computer tests it comes close to the truth. The idea has been used for young doctors at hospitals and for oil drilling contracts.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Each side has one overall score. It’s the sum of a part that depends on known traits and a hidden part.</p>
+<p>The proof treats the known traits of two colleagues as two noisy measurements of the same score.</p>
+<p>The estimate uses two patterns: how traits of workers and firms go together, and how much colleagues differ within a firm.</p>
+<p>It’s tested on made-up markets with 100 or 500 firms and up to 5 or 10 workers each, 500 times per case.</p>
+<p>The key assumption: everyone on one side ranks the other side in the same way. The hidden part must also have nothing to do with the known traits.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">quality of a worker = value of the known traits + hidden part</p>
+<p style="max-width:66ch;margin-bottom:24px">v = h(x) + e, &nbsp; u = g(z) + n, &nbsp; rank of v = rank of u</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v</td><td>Overall quality of a worker</td><td>How good a picker really is</td></tr>
+<tr><td>x</td><td>Known traits of the worker</td><td>Years of experience</td></tr>
+<tr><td>e</td><td>Hidden part of the worker</td><td>Quick hands</td></tr>
+<tr><td>u</td><td>Overall quality of a firm</td><td>How good a place really is</td></tr>
+<tr><td>z</td><td>Known traits of the firm</td><td>Size of the vineyard</td></tr>
+<tr><td>n</td><td>Hidden part of the firm</td><td>Awful rooms</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The letters e and n stand for Greek ones in the paper. If a firm has two workers, both have the same rank, so h(x) + e is about the same for both. When their x differ a lot, e must matter a lot.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How far off is the estimate?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Typical error for the weight of a firm’s known trait. The true weight is 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">100 firms, up to 5 workers</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.239</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">100 firms, up to 10</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.196</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">500 firms, up to 5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:36%"></i><span>0.086</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">500 firms, up to 10</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>0.080</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with two or more workers per firm, one large market is enough to learn how much is hidden on each side.</li>
+<li>With one-to-one matches it’s impossible, even if one is willing to assume a lot.</li>
+<li>One-to-one matches still show some things, such as how many years of experience make up for less schooling.</li>
+<li>They can’t even say if a trait is good or bad. Old workers at large firms could mean that both are wanted, or that neither is.</li>
+<li>In the smallest test market, the typical error for the worker’s trait was 0.093. In the largest it was 0.027.</li>
+<li>With two known traits per side, the errors were larger, above all for firms in small markets.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Everyone must agree on who’s best. With different tastes, the question is still open.</li>
+<li>Data from several markets might also help with one-to-one matches. That isn’t worked out here.</li>
+<li>The estimation method needs an assumption about the shape of the hidden part.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The method is tried on made-up markets only. For real ones, one has to look at the follow-up papers.</li>
+<li>Firms may want a mix, such as one experienced person and one beginner. Then two colleagues wouldn’t be equally good.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Assortative matching</dt><dd style="margin:0 0 18px">The best pair up with the best, and so on down.</dd>
+<dt style="font-weight:600">Latent index</dt><dd style="margin:0 0 18px">A hidden overall score.</dd>
+<dt style="font-weight:600">One-to-one match</dt><dd style="margin:0 0 18px">Each has one partner, as in marriage.</dd>
+<dt style="font-weight:600">Many-to-one match</dt><dd style="margin:0 0 18px">One side has several partners, as a firm has workers.</dd>
+<dt style="font-weight:600">Identification</dt><dd style="margin:0 0 18px">Whether the data could reveal the answer at all, even with endless observations.</dd>
+<dt style="font-weight:600">Measurement error</dt><dd style="margin:0 0 18px">The gap between what’s measured and what’s true.</dd>
+<dt style="font-weight:600">Transferable utility</dt><dd style="margin:0 0 18px">Partners can share the gain freely, for example through pay.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Diamond, W., &amp; Agarwal, N. (2017). Latent indices in assortative matching models. Quantitative Economics, 8(3), 685–728. https://doi.org/10.3982/qe736</div>
+<div class="cite" data-cite="bib">@article{diamond2017latent,
+  author  = {Diamond, William and Agarwal, Nikhil},
+  title   = {Latent Indices in Assortative Matching Models},
+  journal = {Quantitative Economics},
+  year    = {2017},
+  volume  = {8},
+  number  = {3},
+  pages   = {685--728},
+  doi     = {10.3982/qe736}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe736" style="overflow-wrap:anywhere">10.3982/qe736</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if tastes differ?</p><a href="../TA-1265/"><b>An empirical framework for many-to-one matching markets</b></a><p style="font-size:17px;margin-top:4px">It asks what lists of workers and firms reveal then. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do we really know about who marries whom?</p><a href="../TA-0489/"><b>Partial Identification in Matching Models for the Marriage Market</b></a><p style="font-size:17px;margin-top:4px">Another warning about one-to-one matches. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating demand for differentiated products with zeroes in market share data | The Analogist</title>
+<meta name="description" content="In a supermarket, many products don’t sell at all in a given week. Researchers often leave them out. But then only the lucky ones among the expensive products remain, and it looks as if the price hardly matters. With the zeros included, buyers of canned tuna turn out to be more than twice as sensitive to prices.">
+<meta property="og:title" content="Estimating demand for differentiated products with zeroes in market share data | The Analogist">
+<meta property="og:description" content="In a supermarket, many products don’t sell at all in a given week. Researchers often leave them out. But then only the lucky ones among the expensive products remain, and it looks as if the price hardly matters. With the zeros included, buyers of canned tuna turn out to be more than twice as sensitive to prices.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What can a shop learn from things nobody bought?</p><h1>Estimating demand for differentiated products with zeroes in market share data</h1><p>Amit Gandhi; Zhentong Lu; Xiaoxia Shi. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/05/01/Estimating-Demand-for-Differentiated-Products-with-Zeroes-in-Market-Share-Data" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1311</p></div></section>
+<section class="line1">In one line: in a supermarket, many products don’t sell at all in a given week. Researchers often leave them out. But then only the lucky ones among the expensive products remain, and it looks as if the price hardly matters. With the zeros included, buyers of canned tuna turn out to be more than twice as sensitive to prices.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>He crosses out every book that didn’t sell. That’s where the trouble starts.</h2>
+<p>Nilay has a stall at the book fair, with two hundred small books. In the evening Florian does the accounts. He wants to know if they’re too expensive.</p>
+<p>First he crosses out every title that didn’t sell today. “Zero tells me nothing,” he says.</p>
+<p>Then he looks at the rest. Among the cheap ones, many sold two or three. Among the dear ones, those still on his list also sold two or three. “See? Nobody cares about the price.”</p>
+<p>Nilay points at the crossed-out lines. “Most of these were dear. The dear ones on your list are the few that someone read aloud from, or that lay right in front.”</p>
+<p>Florian wants to write a small number instead of zero. “Half a book?” “Why not a hundredth?” Every number gives him another answer.</p>
+<p>So for each title they write two numbers, one surely too low on average and one surely too high. For the bestsellers, the two are almost the same. For the slow ones they’re far apart, and that’s fine. The bestsellers now do most of the talking, and the slow ones can’t lie anymore.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The titles</td><td>Products with their own bar code</td></tr>
+<tr><td>A day at the fair</td><td>One store in one week</td></tr>
+<tr><td>Crossing out zeros</td><td>Dropping products without sales</td></tr>
+<tr><td>Read aloud, or right in front</td><td>Hidden reasons why something sells</td></tr>
+<tr><td>“Half a book?”</td><td>Adding a small number to each zero</td></tr>
+<tr><td>The two numbers</td><td>Lower and upper bounds</td></tr>
+<tr><td>The bestsellers</td><td>Dominant products that pin down the answer</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Nilay can see which books lay in front. The data don’t show such things. The method also needs a second ingredient that the stall doesn’t have: the wholesale price, which moves the shop’s price for reasons of its own.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>To learn how buyers react to prices, economists compare the market shares of products. The usual formula needs the logarithm of each share. For a product that nobody bought, that doesn’t exist. In the supermarket data here, 24% to 59% of the entries are zeros.</p>
+<h3>What they did</h3><p>Amit Gandhi, Zhentong Lu and Xiaoxia Shi explain the zeros as chance. Every product has a small chance of being bought, but in some weeks nobody does. So the true value lies between two limits, which can be calculated.</p>
+<h3>What they found</h3><p>For well-selling products the limits almost touch, and these products settle the answer. The slow sellers can’t bend it anymore. In computer tests this works even when 95% of the entries are zeros.</p>
+<h3>Why it matters</h3><p>With data on canned tuna, a price rise of 1% costs 1.51% of sales on average. If zeros are dropped, it seems to be only 0.57%. Such numbers matter for pricing and for judging mergers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method adds a tiny number to each share for the lower limit, and a larger one for the upper limit. On average, the truth lies in between.</p>
+<p>It then looks for the price effect that breaks these limits the least. The computer work is about the same as with the usual method.</p>
+<p>The tuna data come from 93 stores of the Dominick’s chain around Chicago, 1989 to 1997.</p>
+<p>Prices can rise because something is popular. So the wholesale cost is used to find price changes that have another reason.</p>
+<p>The key assumption: some products sell so well that zeros hardly ever happen, and something known, such as the brand, tells which. No product may be completely hopeless either.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">log(share + tiny number) ≤ true log(chance of being bought) ≤ log(share + larger number), on average</p>
+<p style="max-width:66ch;margin-bottom:24px">E[log(s + a/n)] ≤ log(π) ≤ E[log(s + 2/n)]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s</td><td>Observed share; can be zero</td><td>Books sold today, out of all visitors</td></tr>
+<tr><td>π</td><td>True chance of being bought; never zero</td><td>How much people really like the book</td></tr>
+<tr><td>n</td><td>Number of possible buyers</td><td>Visitors to the fair</td></tr>
+<tr><td>a</td><td>A tiny number, almost zero</td><td>The number that’s surely too low</td></tr>
+<tr><td>E</td><td>Average over many weeks</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The letter a is ours, and we’ve left out a small correction. If a product sells 1,000 units, adding 2 changes almost nothing. If it sells none, it changes everything (our example). That’s why popular products decide.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How strongly tuna buyers react to the price</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average drop in sales, in percent, when the price rises by 1%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Zeros dropped</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>0.57</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.51</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: leaving out products without sales makes buyers look much less sensitive to prices than they are.</li>
+<li>For canned tuna the average price elasticity goes from −0.57 to −1.51 once zeros are handled properly.</li>
+<li>With zeros dropped, sales of 90% of the products seem to react weakly to the price. With the new method it’s 28%.</li>
+<li>During Lent, when many people buy tuna, the elasticity is −1.80. In the rest of the year it’s −1.10.</li>
+<li>Writing a small number instead of zero doesn’t help. The answer then depends on which number one picks.</li>
+<li>In computer tests with 82% to 96% zeros, the new method was almost exactly right. The usual ones were off by about a quarter to 40%.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Without some products that sell reliably, the method gives a range and no single number.</li>
+<li>It explains zeros by chance. If a product was out of stock or nobody noticed it, other methods fit better.</li>
+<li>The wholesale cost may be a poor tool if producers set it with an eye on demand.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The tuna example uses the simplest version of the model. It treats all buyers as alike, apart from chance.</li>
+<li>The new estimates are much less precise. The standard error for the price effect is 0.319, compared with 0.005.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Market share</dt><dd style="margin:0 0 18px">The part of all possible buyers who chose a product.</dd>
+<dt style="font-weight:600">Differentiated products</dt><dd style="margin:0 0 18px">Products that are similar but not the same, such as brands of tuna.</dd>
+<dt style="font-weight:600">Price elasticity</dt><dd style="margin:0 0 18px">By how many percent sales change when the price rises by 1%.</dd>
+<dt style="font-weight:600">Selection bias</dt><dd style="margin:0 0 18px">An error that comes from looking only at cases that made it onto the list.</dd>
+<dt style="font-weight:600">Moment inequality</dt><dd style="margin:0 0 18px">A statement that something is at most, or at least, zero on average.</dd>
+<dt style="font-weight:600">Long tail</dt><dd style="margin:0 0 18px">A few products sell a lot, and very many sell hardly anything.</dd>
+<dt style="font-weight:600">Instrument</dt><dd style="margin:0 0 18px">Something that moves the price but has no link to demand itself.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gandhi, A., Lu, Z., &amp; Shi, X. (2023). Estimating demand for differentiated products with zeroes in market share data. Quantitative Economics, 14(2), 381–418. https://doi.org/10.3982/qe1593</div>
+<div class="cite" data-cite="bib">@article{gandhi2023estimating,
+  author  = {Gandhi, Amit and Lu, Zhentong and Shi, Xiaoxia},
+  title   = {Estimating Demand for Differentiated Products with Zeroes in Market Share Data},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {2},
+  pages   = {381--418},
+  doi     = {10.3982/qe1593}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1593" style="overflow-wrap:anywhere">10.3982/qe1593</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What about flights that nobody books today?</p><a href="../TA-1193/"><b>Demand estimation with infrequent purchases and small market sizes</b></a><p style="font-size:17px;margin-top:4px">The same problem with plane tickets. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which products suffer most when prices rise?</p><a href="../TA-1308/"><b>Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence</b></a><p style="font-size:17px;margin-top:4px">It compares many groups of groceries. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
