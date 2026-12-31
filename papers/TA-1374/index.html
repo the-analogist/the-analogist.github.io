@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation of dynastic life-cycle discrete choice models | The Analogist</title>
+<meta name="description" content="Parents care about their children, who will care about theirs, and so on without end. That chain made such models nearly impossible to fit to data. This paper finds a shortcut, and uses it to ask why poor children often stay poor.">
+<meta property="og:title" content="Estimation of dynastic life-cycle discrete choice models | The Analogist">
+<meta property="og:description" content="Parents care about their children, who will care about theirs, and so on without end. That chain made such models nearly impossible to fit to data. This paper finds a shortcut, and uses it to ask why poor children often stay poor.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, How do you study parents who care about children who care about their own children?</p><h1>Estimation of dynastic life-cycle discrete choice models</h1><p>George-Levi Gayle; Limor Golan; Mehmet A. Soytas. <i>Quantitative Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2018/11/01/Estimation-of-dynastic-lifecycle-discrete-choice-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1374</p></div></section>
+<section class="line1">In one line: parents care about their children, who will care about theirs, and so on without end. That chain made such models nearly impossible to fit to data. This paper finds a shortcut, and uses it to ask why poor children often stay poor.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Is it worth fixing the treehouse roof for next year’s class?</h2>
+<p>Behind the school stands a treehouse. It belongs to the fourth grade, and each summer it goes to the next one. This year the roof leaks. Imre’s class can fix it or play.</p>
+<p>“If we fix it, the next class will have it good,” says Malou. How good? That depends on whether they look after it too. And they’ll do so only if they care about the class after them. Which again depends on the one after that. Imre tries to think it through to the end and gets a headache.</p>
+<p>Then Malou finds the old notebook. Every class has written down what it did: the state of the treehouse, work or play, what it looked like in summer. The classes are much alike. So the notebook already shows how a class acts in each case, and nobody has to think forever.</p>
+<p>Next the school lays the same solid floor for everyone. Imre wants to work out the effect from the old notes. “Careful,” says Malou. “With a new floor, the later classes will act differently too.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A class</td><td>A generation</td></tr>
+<tr><td>Work or play</td><td>Time with children, paid work, having children</td></tr>
+<tr><td>The state at handover</td><td>The child’s education</td></tr>
+<tr><td>The endless chain</td><td>Each generation cares about the next</td></tr>
+<tr><td>The notebook</td><td>Observed choices of two generations</td></tr>
+<tr><td>The same floor for everyone</td><td>Parents’ education no longer passes on by itself</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A class decides once and then leaves. In the paper, parents decide every year for 30 years, and also how many children they have. The shortcut works only if all generations face the same rules.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How well a child does depends on the parents. But why? Perhaps education rubs off by itself. Perhaps it’s time, money and decisions. To separate the two, one needs a model of families across generations. George-Levi Gayle, Limor Golan and Mehmet A. Soytas show how such a model can be fitted to data.</p>
+<h3>What they did</h3><p>The difficulty is the endless chain. The value of a child depends on that child’s own children. Solving this again and again takes very long. The authors rewrite the value so that it can be computed from choices people are seen to make. In a small test, this was as accurate as the full solution and 40 to over 500 times faster.</p>
+<h3>What they found</h3><p>They then use US data on families from 1968 to 1997. In the model, about 30% of children from the poorest fifth of families end up above the middle of the income range.</p>
+<h3>Why it matters</h3><p>What if parents’ education no longer passed on by itself? The share would rise to about 40%. The authors put the gain at about 20%. They conclude that decisions and limits, such as time and money, explain most of the lack of mobility at the bottom.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Parents in the model choose paid work, time with children and births each year from age 25. They value their own lives and those of their grown children.</p>
+<p>The trick assumes that generations face the same rules. Then the value of the next generation can be written with observed choices, and two generations of data are enough.</p>
+<p>A test with made-up data compares the shortcut with the full solution, for 1,000 to 40,000 families.</p>
+<p>The real data are from the Panel Study of Income Dynamics, a long-running US survey. The model is fitted to married couples.</p>
+<p>The effect of parents’ time on schooling is estimated with parents’ working hours and ages as outside sources of variation.</p>
+<p>Key assumption: nobody can save or borrow, and race is passed on without mixing, because the data hold too few other cases.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a life = own happiness over the years + weight on children × average value of the children’s lives</p>
+<p style="max-width:66ch;margin-bottom:24px">U = V + β<sup>T</sup> λ N<sup>1−ν</sup> × Ū</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>U</td><td>Total value of a parent’s life</td><td>What the treehouse is worth to Imre’s class</td></tr>
+<tr><td>V</td><td>Happiness from the parent’s own years</td><td>Their own year in the treehouse</td></tr>
+<tr><td>β<sup>T</sup></td><td>Later years count less</td><td>Next summer is far away</td></tr>
+<tr><td>λ</td><td>How much a child’s happiness counts next to one’s own</td><td>How much Imre’s class cares about the next one</td></tr>
+<tr><td>N<sup>1−ν</sup></td><td>Number of children, where each further one adds less</td><td>No match in the story</td></tr>
+<tr><td>Ū</td><td>Average value of the children’s own lives</td><td>What the treehouse will be worth to the next class</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We shortened the paper’s formula. The number that matters is λ. The estimate is 0.795, so near the end of a parent’s active years, a child’s happiness counts almost 80% as much as the parent’s own.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>From the poorest fifth to above the middle</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of children who make it, as rounded in the paper’s text.</p>
+<div class="dbar"><span style="flex:0 0 9em">Model as estimated</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>about 30%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Parents’ education doesn’t pass on by itself</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>about 40%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: models of endless family chains can be fitted to data quickly and well, with only two generations observed.</li>
+<li>With 1,000 made-up families, the new method took 0.65 seconds and the full solution 347.6. With 40,000 it was 12.60 against 509.8.</li>
+<li>If education didn’t pass on by itself, about 40% of children from the poorest fifth would get above the middle, not about 30%.</li>
+<li>If one forgets that later generations would also change their behavior, this effect comes out about 25% too large. With other common values for patience and care, it’s up to 90%.</li>
+<li>More time from the mother raises the chance of finishing college. More time from the father lowers the chance of not finishing high school.</li>
+<li>Families would react to the change: they’d work, have children and spend time with them differently.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model has too few births among white couples, about half of the true number, and too little time with children.</li>
+<li>Income and spending on children can’t be told apart well, since spending isn’t in the data.</li>
+<li>No saving, no divorce and no dislike of risk: the authors call the saving assumption extreme.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Nature” in this paper means education that passes on by itself. That isn’t the same as genes, and it can include things at home that weren’t measured.</li>
+<li>The paper gives the gain as about 20%, but the rounded shares of 30% and 40% would suggest more. The bars in its figure lie in between.</li>
+<li>The 80% for decisions and limits is what is left over. It wasn’t measured directly.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynastic model</dt><dd style="margin:0 0 18px">A model in which people care about their children, who care about theirs.</dd>
+<dt style="font-weight:600">Discrete choice</dt><dd style="margin:0 0 18px">A choice between a few options, such as no work, part-time or full-time.</dd>
+<dt style="font-weight:600">Intergenerational mobility</dt><dd style="margin:0 0 18px">How far children’s income moves away from their parents’.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much something counts if it happens later or to someone else.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">A “what if” run of the model.</dd>
+<dt style="font-weight:600">Conditional choice probability</dt><dd style="margin:0 0 18px">How often people in a given situation choose something.</dd>
+<dt style="font-weight:600">Curse of dimensionality</dt><dd style="margin:0 0 18px">Computing time explodes when a model has many possible situations.</dd>
+<dt style="font-weight:600">Human capital</dt><dd style="margin:0 0 18px">Knowledge and skills that raise what a person can earn.</dd>
+<dt style="font-weight:600">Structural estimation</dt><dd style="margin:0 0 18px">Fitting a full model of decisions to data.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Gayle, G.-L., Golan, L., &amp; Soytas, M. A. (2018). Estimation of dynastic life-cycle discrete choice models. Quantitative Economics, 9(3), 1195–1241. https://doi.org/10.3982/qe771</div>
+<div class="cite" data-cite="bib">@article{gayle2018estimation,
+  author  = {Gayle, George-Levi and Golan, Limor and Soytas, Mehmet A.},
+  title   = {Estimation of Dynastic Life-Cycle Discrete Choice Models},
+  journal = {Quantitative Economics},
+  year    = {2018},
+  volume  = {9},
+  number  = {3},
+  pages   = {1195--1241},
+  doi     = {10.3982/qe771}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe771" style="overflow-wrap:anywhere">10.3982/qe771</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does moving out of public housing help children?</p><a href="../TA-0045/"><b>Moved to Opportunity: The Long-Run Effects of Public Housing Demolition on Children</b></a><p style="font-size:17px;margin-top:4px">What changed for children in Chicago. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do brothers and sisters cost schooling?</p><a href="../TA-1020/"><b>Testing the quantity–quality model of fertility: Estimation using unrestricted family size models</b></a><p style="font-size:17px;margin-top:4px">Family size and education in Norway. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
