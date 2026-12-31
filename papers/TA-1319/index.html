@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A persistence-based Wold-type decomposition for stationary time series | The Analogist</title>
+<meta name="description" content="Prices and interest rates move for many reasons. Some pass in a day, others stay for years. This paper splits any steady series into layers, from quick to slow, that don’t overlap. For daily swings in an exchange rate, three slow layers do most of the work. For bonds, the useful signals sit in different layers.">
+<meta property="og:title" content="A persistence-based Wold-type decomposition for stationary time series | The Analogist">
+<meta property="og:description" content="Prices and interest rates move for many reasons. Some pass in a day, others stay for years. This paper splits any steady series into layers, from quick to slow, that don’t overlap. For daily swings in an exchange rate, three slow layers do most of the work. For bonds, the useful signals sit in different layers.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Which part of a change will last?</p><h1>A persistence-based Wold-type decomposition for stationary time series</h1><p>Fulvio Ortu; Federico Severino; Andrea Tamoni; Claudio Tebaldi. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/01/01/A-persistencebased-Woldtype-decomposition-for-stationary-time-series" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1319</p></div></section>
+<section class="line1">In one line: prices and interest rates move for many reasons. Some pass in a day, others stay for years. This paper splits any steady series into layers, from quick to slow, that don’t overlap. For daily swings in an exchange rate, three slow layers do most of the work. For bonds, the useful signals sit in different layers.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The janitor is grumpy today. Is it the spilled juice or the broken boiler?</h2>
+<p>Jonna and Titus want to borrow the gym key. Mr. Lindqvist, the janitor, has it. This morning he said “Hm” and walked past.</p>
+<p>“He’s grumpy,” says Titus. “Let’s ask next month.”</p>
+<p>Jonna thinks it depends on why. Somebody spilled juice on the stairs at eight. That kind of thing is over by lunch. It has also rained all week, and he hates the mud. That goes when the rain goes. And the boiler has been broken since autumn. That one stays.</p>
+<p>She draws three lines on her hand. The top one jumps every hour. The middle one changes every few days. The bottom one hardly moves at all. Add them up, and you get his face this morning.</p>
+<p>“So how will he be tomorrow?” asks Titus.</p>
+<p>“Forget the juice,” says Jonna. “Look at the boiler.”</p>
+<p>“The boiler is still broken.”</p>
+<p>“Then he’ll be a bit gloomy tomorrow, and the day after too. But not like now. We ask him after lunch.”</p>
+<p>After lunch he gives them the key. He even smiles a little.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>His mood this morning</td><td>The series on one day</td></tr>
+<tr><td>The juice</td><td>A shock that’s gone quickly</td></tr>
+<tr><td>The boiler</td><td>A shock that lasts</td></tr>
+<tr><td>Three lines on the hand</td><td>Layers with different persistence</td></tr>
+<tr><td>Add them up</td><td>The layers sum to the series</td></tr>
+<tr><td>Forget the juice</td><td>Forecast from the slow layers</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jonna knows what happened to him. The method doesn’t know causes. It only sees how long the effects last, by averaging past surprises over 2, 4, 8 and more days. And in the paper the layers never influence each other.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An exchange rate jumps when a number is published, drifts with politics and slowly follows deep changes. On a chart it’s all one line. Can one pull it apart?</p>
+<h3>What they did</h3><p>Fulvio Ortu, Federico Severino, Andrea Tamoni and Claudio Tebaldi show how. They start from the surprises that hit a series. They average them over 2, 4, 8 and more periods. From that they build layers, each with its own speed. The layers add up to the series and aren’t correlated with each other. So one can say how much of all the ups and downs belongs to each.</p>
+<h3>What they found</h3><p>The first test uses daily swings of the dollar against the Swiss franc. Shocks that last about 128, 256 and 512 working days explain most of them. A forecast from just these three does well three months ahead. One day ahead, a popular older model is better.</p>
+<h3>Why it matters</h3><p>The second uses US government bonds. The general level of interest rates seems useless for predicting bond returns. But its quick layers help a lot. For the gap between long and short rates, the slow layers help.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>A classic result says that any steady series is a sum of past surprises, each with a weight. The authors rearrange that sum.</p>
+<p>Surprises next to each other are averaged in pairs, then pairs of pairs, and so on. The differences between them make up the layers.</p>
+<p>They prove that this always works for steady series, and also the reverse: layers of this kind add up to a steady series.</p>
+<p>Data: 3,599 days of the dollar–franc rate, December 1989 to December 2003, and monthly US bond yields from 1971 to 2016.</p>
+<p>The key assumption: the series is steady, so its average and spread stay the same over time. The surprises must also be estimated first.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">series today = sum of layers, from the fastest to the slowest</p>
+<p style="max-width:66ch;margin-bottom:24px">x<sub>t</sub> = g<sub>t</sub><sup>(1)</sup> + g<sub>t</sub><sup>(2)</sup> + g<sub>t</sub><sup>(3)</sup> + …, &nbsp; var(x) = var(g<sup>(1)</sup>) + var(g<sup>(2)</sup>) + …</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>t</sub></td><td>The series at time t</td><td>His mood this morning</td></tr>
+<tr><td>g<sub>t</sub><sup>(j)</sup></td><td>Layer j: effects that last up to about 2<sup>j</sup> periods</td><td>One line on the hand</td></tr>
+<tr><td>j</td><td>The scale, from quick to slow</td><td>Juice, rain, boiler</td></tr>
+<tr><td>var</td><td>How much something goes up and down</td><td>How much each line moves</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The second part holds only because the layers aren’t correlated. With j = 7, 2<sup>7</sup> is 128 days, about half a year of trading. Layers 7, 8 and 9 matter most for the exchange rate.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What predicts bond returns?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the ups and downs in monthly US bond returns that is explained, 1971–2016.</p>
+<div class="dbar"><span style="flex:0 0 9em">Level of rates as it is</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Level split into layers</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:76%"></i><span>29%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Older method with forward rates</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>26%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best layers of level and gap together</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>38%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: any steady series can be split into layers with different speeds that don’t overlap.</li>
+<li>For the exchange rate, shocks of about half a year, one year and two years explain most of the daily swings.</li>
+<li>Three months ahead, the three slow layers explain 53.0% and the older model 52.3%. With nine layers it’s 60.2%.</li>
+<li>One day ahead the older model wins: 65.8% against 56.1% with three layers and 62.7% with nine.</li>
+<li>The level of interest rates explains 6% of bond returns. Split into layers, it explains 29%.</li>
+<li>Together with slow layers of the gap between long and short rates it’s 38%. A known method that needs inflation data reaches the same.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The layers depend on weights that are estimated. The paper doesn’t show how uncertain they are.</li>
+<li>Slow layers need long data. For the slowest one here, over 2,000 days are needed before it can start.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The bond results are for data already seen, not for real forecasts of the future.</li>
+<li>A layer isn’t a cause. That a shock lasts two years doesn’t say what it was.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Time series</dt><dd style="margin:0 0 18px">Numbers in order of time.</dd>
+<dt style="font-weight:600">Stationary</dt><dd style="margin:0 0 18px">Average, spread and links over time stay the same.</dd>
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How long the effect of a shock lasts.</dd>
+<dt style="font-weight:600">Wold decomposition</dt><dd style="margin:0 0 18px">A classic way to write a steady series as a sum of past surprises.</dd>
+<dt style="font-weight:600">Orthogonal</dt><dd style="margin:0 0 18px">Not correlated, so nothing is counted twice.</dd>
+<dt style="font-weight:600">Realized volatility</dt><dd style="margin:0 0 18px">How much a price swung in one day, measured from prices within the day.</dd>
+<dt style="font-weight:600">Slope of the yield curve</dt><dd style="margin:0 0 18px">The gap between long and short interest rates.</dd>
+<dt style="font-weight:600">Out-of-sample forecast</dt><dd style="margin:0 0 18px">A forecast for data that the model hasn’t seen.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ortu, F., Severino, F., Tamoni, A., &amp; Tebaldi, C. (2020). A persistence-based Wold-type decomposition for stationary time series. Quantitative Economics, 11(1), 203–230. https://doi.org/10.3982/qe994</div>
+<div class="cite" data-cite="bib">@article{ortu2020persistence,
+  author  = {Ortu, Fulvio and Severino, Federico and Tamoni, Andrea and Tebaldi, Claudio},
+  title   = {A Persistence-Based Wold-Type Decomposition for Stationary Time Series},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {1},
+  pages   = {203--230},
+  doi     = {10.3982/qe994}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe994" style="overflow-wrap:anywhere">10.3982/qe994</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do long bonds pay more?</p><a href="../TA-1315/"><b>Bond risk premia in consumption-based models</b></a><p style="font-size:17px;margin-top:4px">It looks for the reason behind the extra yield. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do markets return to their average?</p><a href="../TA-1258/"><b>Average crossing time: An alternative characterization of mean aversion and reversion</b></a><p style="font-size:17px;margin-top:4px">A simple way to measure how long it takes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

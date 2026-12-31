@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference in dynamic stochastic general equilibrium models with possible weak identification | The Analogist</title>
+<meta name="description" content="In large models of the economy, very different settings can fit the data equally well. That sounds hopeless, but it isn’t. The settings may differ and still agree on what happens after a shock. This method gives honest ranges for both. It can also leave out slow drifts that the model was never meant to explain.">
+<meta property="og:title" content="Inference in dynamic stochastic general equilibrium models with possible weak identification | The Analogist">
+<meta property="og:description" content="In large models of the economy, very different settings can fit the data equally well. That sounds hopeless, but it isn’t. The settings may differ and still agree on what happens after a shock. This method gives honest ranges for both. It can also leave out slow drifts that the model was never meant to explain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Can a model be useful if we can’t pin down its parts?</p><h1>Inference in dynamic stochastic general equilibrium models with possible weak identification</h1><p>Zhongjun Qu. <i>Quantitative Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2014/07/01/Inference-in-Dynamic-Stochastic-General-Equilibrium-Models-with-Possible-Weak-Identification" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1320</p></div></section>
+<section class="line1">In one line: in large models of the economy, very different settings can fit the data equally well. That sounds hopeless, but it isn’t. The settings may differ and still agree on what happens after a shock. This method gives honest ranges for both. It can also leave out slow drifts that the model was never meant to explain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two springs are hidden in the box. Lovisa can’t say which is stronger, but she knows how the gate will swing.</h2>
+<p>The garden gate closes by itself. There are two springs inside a metal box, and the box is welded shut. Lovisa has to write a note for the new tenants.</p>
+<p>“Which spring is the strong one?” asks Eamon.</p>
+<p>They push the gate and watch. It swings back in three seconds and rattles twice. A strong left spring with a weak right one would do that. The other way round would too. They push harder, then softer. It never tells.</p>
+<p>“Then we know nothing,” says Eamon.</p>
+<p>“We know quite a lot,” says Lovisa. “Push it halfway, and it’s shut in three seconds. That’s true whichever spring is strong.” She writes that down.</p>
+<p>There’s one more thing. The gatepost leans. It has been sinking for thirty years, a hair’s breadth at a time. Eamon wants to put the lean into the note about the springs.</p>
+<p>“That’s not the springs,” says Lovisa. “That’s the ground. If we blame the springs for it, we’ll get the springs wrong too.”</p>
+<p>So she looks only at how the gate swings within a few seconds, and leaves the lean for another day.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two hidden springs</td><td>Parameters that can’t be told apart</td></tr>
+<tr><td>A push</td><td>A shock to the economy</td></tr>
+<tr><td>How the gate swings back</td><td>Impulse response</td></tr>
+<tr><td>Both guesses fit</td><td>Lack of identification</td></tr>
+<tr><td>The sinking post</td><td>Slow changes that the model leaves out</td></tr>
+<tr><td>Watching only the swing</td><td>Using only business cycle frequencies</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Two springs can really be swapped without any effect. In economic models that’s often only nearly so. And the paper doesn’t give one answer for the swing but a band that should contain the true path.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists fit large models to data to learn how strongly a central bank reacts, or what a rise in interest rates does. But some numbers in these models can’t be told apart. Others are only weakly visible. The usual margins of error are then wrong.</p>
+<h3>What they did</h3><p>Zhongjun Qu looks at data by speed: slow waves, medium waves and quick ones. That makes the calculation simple. The new test asks if the fit could be improved near a value. All values that pass make up an honest set. It stays right even if some numbers can’t be known at all.</p>
+<h3>What they found</h3><p>From this set one can build bands for what happens after a shock. These can be narrow even when the settings behind them are unknown.</p>
+<h3>Why it matters</h3><p>One can also keep only waves of 1.5 to 8 years, the business cycle. That helps when the model misses slow changes. In one test with such changes, the version with all waves rejected the truth every time. The business cycle version did so about 6 times in 100, close to the 5 it promises.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method turns each series into waves of different length. Waves of different length are nearly independent, so their information simply adds up.</p>
+<p>At each value, it compares the slope of the fit with the information that the model says there should be.</p>
+<p>A computer search tries many values and keeps those that pass. The lowest and highest reaction among them form the band.</p>
+<p>It’s tested on made-up data from a small model with 13 unknown numbers and 80 to 320 quarters.</p>
+<p>The key assumption: shocks are bell-shaped. For other shapes there’s a corrected version. The model must also be right for the waves that one uses.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">band for the reaction = lowest to highest reaction among all settings that pass the test</p>
+<p style="max-width:66ch;margin-bottom:24px">band(k) = [ min IR(k, θ), max IR(k, θ) ], &nbsp; over all θ with S(θ) ≤ c</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The settings of the model</td><td>Strength of the two springs</td></tr>
+<tr><td>IR(k, θ)</td><td>Reaction k quarters after a shock</td><td>Where the gate is after k seconds</td></tr>
+<tr><td>S(θ)</td><td>Test number: how clearly these settings are wrong</td><td>How badly a guess fits the pushes</td></tr>
+<tr><td>c</td><td>Threshold from a chi-squared table</td><td>How much misfit is still normal</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If two settings give the same IR, it doesn’t matter which is true. The band doesn’t get wider. In the example, one setting could be anything from 0.99 to 4.87, as long as three others move along, and the data would look the same.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is the truth rejected?</h2>
+<p style="max-width:66ch;margin-bottom:18px">320 quarters, with a slowly moving inflation target that the model doesn’t know. It should be 5%.</p>
+<div class="dbar"><span style="flex:0 0 9em">All waves</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All but the slow waves</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:7%"></i><span>6.7%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Business cycle waves only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>6.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the test stays close to its promise even if some parts of the model can’t be known.</li>
+<li>With the right model and only business cycle waves, it was wrong in 6.0% to 8.9% of cases instead of 5%.</li>
+<li>After a shock, the bands were narrow when all waves were used, although four settings of the central bank can’t be told apart.</li>
+<li>Even such settings can have a useful range. One was between 0.46 and 0.78, when anything from 0 to 0.9 was allowed. Others could be nearly anything.</li>
+<li>Leaving out waves costs information. For small deviations, the business cycle version finds about 51% to 61% as many as the full one.</li>
+<li>If only the growth rate had changed once, the version with all waves rejected the truth 62.5% of the time.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With shocks that aren’t bell-shaped, one must know their shape to correct the test.</li>
+<li>Joint sets for many numbers are hard to picture and to describe.</li>
+<li>If the model gets the medium waves wrong, dropping the slow ones doesn’t help.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>All results come from one small model with made-up data. There’s no application to a real economy.</li>
+<li>One has to decide beforehand which waves the model should explain, and that choice can change the answer.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">Data hardly tell one value from another.</dd>
+<dt style="font-weight:600">Impulse response</dt><dd style="margin:0 0 18px">The path of the economy after a shock.</dd>
+<dt style="font-weight:600">Frequency</dt><dd style="margin:0 0 18px">How quickly a wave repeats.</dd>
+<dt style="font-weight:600">Spectrum</dt><dd style="margin:0 0 18px">How much of the movement comes from waves of each length.</dd>
+<dt style="font-weight:600">Business cycle</dt><dd style="margin:0 0 18px">Ups and downs of the economy that last about 1.5 to 8 years.</dd>
+<dt style="font-weight:600">Confidence band</dt><dd style="margin:0 0 18px">A range that should contain the whole true path.</dd>
+<dt style="font-weight:600">Taylor rule</dt><dd style="margin:0 0 18px">A formula for how a central bank sets its interest rate.</dd>
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy with planning people and random shocks.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Qu, Z. (2014). Inference in dynamic stochastic general equilibrium models with possible weak identification. Quantitative Economics, 5(2), 457–494. https://doi.org/10.3982/qe287</div>
+<div class="cite" data-cite="bib">@article{qu2014inference,
+  author  = {Qu, Zhongjun},
+  title   = {Inference in Dynamic Stochastic General Equilibrium Models with Possible Weak Identification},
+  journal = {Quantitative Economics},
+  year    = {2014},
+  volume  = {5},
+  number  = {2},
+  pages   = {457--494},
+  doi     = {10.3982/qe287}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe287" style="overflow-wrap:anywhere">10.3982/qe287</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is there a similar test without waves?</p><a href="../TA-1314/"><b>Maximum likelihood inference in weakly identified dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">It asks the same question directly over time. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which settings can’t be told apart?</p><a href="../TA-1288/"><b>Identification and frequency domain quasi-maximum likelihood estimation of linearized dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">It draws the whole line of settings that fit equally well. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
