@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence | The Analogist</title>
+<meta name="description" content="A shop with hundreds of products wants to know how buyers react to each price. Separate answers for every group are full of noise. This method first removes everything that could be predicted, then lets similar products share one answer. With grocery data, 40 product groups come down to 7.">
+<meta property="og:title" content="Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence | The Analogist">
+<meta property="og:description" content="A shop with hundreds of products wants to know how buyers react to each price. Separate answers for every group are full of noise. This method first removes everything that could be predicted, then lets similar products share one answer. With grocery data, 40 product groups come down to 7.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, Which products suffer most when the price goes up?</p><h1>Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence</h1><p>Vira Semenova; Matt Goldman; Victor Chernozhukov; Matt Taddy. <i>Quantitative Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2023/05/01/Inference-on-Heterogeneous-Treatment-Effects-in-High-Dimensional-Dynamic-Panels-under-Weak-Dependence" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1308</p></div></section>
+<section class="line1">In one line: a shop with hundreds of products wants to know how buyers react to each price. Separate answers for every group are full of noise. This method first removes everything that could be predicted, then lets similar products share one answer. With grocery data, 40 product groups come down to 7.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Dearer tea sold better. That can’t be the whole story.</h2>
+<p>Anouk sells forty kinds of tea from a cart at the station. She wants to know which ones people drop when they get dearer.</p>
+<p>Her notebook says something strange: in the weeks when tea was dear, she sold more of it.</p>
+<p>“Of course,” says Bela, who bakes next door. “You raise your prices when it’s cold. And when it’s cold, everyone wants tea.”</p>
+<p>So for each week, Anouk writes down what she’d have expected from the weather, the holidays and the week before: this price, that many cups. Then she keeps only the surprises. Mint was 20 cents dearer than expected. Were there fewer cups than expected?</p>
+<p>She’s strict about one thing. To guess week 12, she uses neither week 12 nor the weeks next to it. A cold spell lasts, and week 11 would give half the answer away.</p>
+<p>Now she could work out forty separate numbers. For the rare teas they’re nonsense: one says that people love it dear. So she starts from one answer for all, and gives a tea its own number only when the notebook insists.</p>
+<p>In the end, four teas are special. The rest behave alike.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Forty teas</td><td>Groups of products</td></tr>
+<tr><td>Cold weeks</td><td>Anything that moves both price and sales</td></tr>
+<tr><td>What she’d have expected</td><td>Predictions by machine learning</td></tr>
+<tr><td>The surprises</td><td>Residuals of price and sales</td></tr>
+<tr><td>Leaving out the weeks next door</td><td>Neighbors-left-out cross-fitting</td></tr>
+<tr><td>Own number only if needed</td><td>The lasso, which sets small differences to zero</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Anouk stops once she has her numbers. But starting from one answer pulls every number a little toward it. The paper has a further step that corrects this and gives margins of error.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>An effect is rarely the same for everyone. A price rise may hurt one product and barely touch another. But the more groups one looks at, the noisier the answers get. And picking groups by hand invites mistakes.</p>
+<h3>What they did</h3><p>The authors propose three steps. First, machine learning predicts price and sales from everything known before, and only the surprises are kept. Second, the surprises show how the effect differs between groups, with small differences set to zero. Third, a correction makes honest margins of error possible.</p>
+<h3>What they found</h3><p>The method is built for data that follow many units over time, where one week looks like the next. So when it predicts a week, the weeks nearby are left out. The authors prove that the second step works about as well as if the true surprises were known.</p>
+<h3>Why it matters</h3><p>With weekly data from a European food distributor, all sugar products react alike. A plain method gives nonsense for 7 of 40 groups. The new one gives none.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Time is cut into blocks. To predict one block, the computer learns from the others, but without the blocks next to it.</p>
+<p>Shops and products also have lasting differences. Most of these are explained by known traits, and only a few need a number of their own.</p>
+<p>The test case has 1,163 products at 8 sites, sold for delivery or pickup, over 208 weeks. The shop’s own catalog gives the groups.</p>
+<p>The key assumption: once past prices, past sales and product traits are known, this week’s price surprise has nothing to do with other reasons for buying.</p>
+<p>The method also needs weeks that lie far apart to be almost unrelated, and only a few groups that differ from the rest.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">sales surprise = (common effect + extra effect of the group) × price surprise + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">ỹ = (b + g) × p̃ + u</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ỹ</td><td>Sales minus expected sales</td><td>Fewer cups than expected</td></tr>
+<tr><td>p̃</td><td>Price minus expected price</td><td>20 cents dearer than expected</td></tr>
+<tr><td>b</td><td>The effect that all products share</td><td>One answer for all teas</td></tr>
+<tr><td>g</td><td>What a group adds to it; zero for most</td><td>The special teas</td></tr>
+<tr><td>u</td><td>Everything else</td><td>A school class that suddenly wants tea</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The short letters are ours. Prices and sales are in logarithms. So b + g is a price elasticity: at −0.5, a price rise of 10% would cost about 5% of sales (our example).</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Groups with an answer that makes no sense</h2>
+<p style="max-width:66ch;margin-bottom:18px">Out of 40 product groups: how many seem to sell more when the price goes up.</p>
+<div class="dbar"><span style="flex:0 0 9em">Plain least squares</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, step 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method, step 3</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: once the predictable part is removed, differences in effects can be learned about as well as if one knew the true surprises.</li>
+<li>That beats one big model whenever the effect is simpler than the rest of the story, such as seasons and habits.</li>
+<li>The method gives valid margins of error for one group, and for many groups at the same time.</li>
+<li>In the grocery data, 40 groups come down to 7 different answers.</li>
+<li>All sugar products get the same number, whatever their type or packaging.</li>
+<li>Least squares finds 7 groups that sell more at higher prices. The new method finds none.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>For data over time with lasting differences between units, the proofs cover the lasso only. Other learning methods may work, but that isn’t shown.</li>
+<li>Effects between products, such as tea against coffee, are only sketched.</li>
+<li>The method assumes that units, such as products in a shop, don’t affect each other.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The grocery example is shown in charts of all groups. Exact margins for each group aren’t given.</li>
+<li>No simulation tests how the method does in small data sets.</li>
+<li>If the shop changes prices because it knows something the data don’t show, the answers are off.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Heterogeneous effect</dt><dd style="margin:0 0 18px">An effect that isn’t the same for everyone.</dd>
+<dt style="font-weight:600">Price elasticity</dt><dd style="margin:0 0 18px">By how many percent sales change when the price rises by 1%.</dd>
+<dt style="font-weight:600">Residual</dt><dd style="margin:0 0 18px">What’s left after taking away the prediction.</dd>
+<dt style="font-weight:600">Cross-fitting</dt><dd style="margin:0 0 18px">Learn from one part of the data, use it on another.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that sets small effects to zero.</dd>
+<dt style="font-weight:600">Debiasing</dt><dd style="margin:0 0 18px">Correcting the pull toward zero that the lasso causes.</dd>
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">The same units observed again and again.</dd>
+<dt style="font-weight:600">Weak dependence</dt><dd style="margin:0 0 18px">Nearby weeks are alike, distant ones hardly.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Semenova, V., Goldman, M., Chernozhukov, V., &amp; Taddy, M. (2023). Inference on heterogeneous treatment effects in high-dimensional dynamic panels under weak dependence. Quantitative Economics, 14(2), 471–510. https://doi.org/10.3982/qe1670</div>
+<div class="cite" data-cite="bib">@article{semenova2023inference,
+  author  = {Semenova, Vira and Goldman, Matt and Chernozhukov, Victor and Taddy, Matt},
+  title   = {Inference on Heterogeneous Treatment Effects in High-Dimensional Dynamic Panels under Weak Dependence},
+  journal = {Quantitative Economics},
+  year    = {2023},
+  volume  = {14},
+  number  = {2},
+  pages   = {471--510},
+  doi     = {10.3982/qe1670}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1670" style="overflow-wrap:anywhere">10.3982/qe1670</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does an average effect hide?</p><a href="../TA-0371/"><b>The Sorted Effects Method: Discovering Heterogeneous Effects Beyond Their Averages</b></a><p style="font-size:17px;margin-top:4px">It lines up effects from smallest to largest. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who drives less when fuel costs more?</p><a href="../TA-0986/"><b>Measuring the price responsiveness of gasoline demand: Economic shape restrictions and nonparametric demand estimation</b></a><p style="font-size:17px;margin-top:4px">Another way to keep price effects sensible. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
