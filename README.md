@@ -18,6 +18,15 @@ The Papers page shows 20 papers at a time, highest TA number first, and builds i
 
 The names of the JEL codes are in `data/topics.json`.
 
+## When an author approves a page
+
+An author's approval is final: the page does not wait for our team's check.
+
+1. In `data/papers.json`, set the paper's `review` to `"Reviewed by the author"` and add `approved` with the date of the author's reply, such as `"2026-12-31"`. The home page then shows the paper under "Recently approved by authors" (the latest three), and the Papers page can filter and sort by it.
+2. On the paper's page, replace the lines "Not yet checked by our team" and "Not yet approved by the author" with the one line "Reviewed by the author". Never write that our team checked a page if it did not.
+
+If the author takes the approval back, undo both steps.
+
 ## Add a reading path
 
 1. Add it to `data/path.json` with a `slug`, which becomes its address, such as `/paths/first-steps/`. Never change a slug later.

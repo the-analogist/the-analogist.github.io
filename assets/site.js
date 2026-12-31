@@ -14,9 +14,15 @@ const papers=()=>get("papers").then(a=>a.filter(p=>p.status==="live"));
 /* TA numbers are given out in the order papers are explained. */
 const latest=(a,b)=>b.id.localeCompare(a.id,"en",{numeric:true});
 
+/* "approved" is the date an author approved the explainer. */
+const lastApproved=(a,b)=>(b.approved||"").localeCompare(a.approved||"")||latest(a,b);
+
 function home(P,path){
-  const newest=[...P].sort(latest).slice(0,3);
-  $("newest").innerHTML=newest.map(p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`).join("");
+  const row=p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`;
+  $("newest").innerHTML=[...P].sort(latest).slice(0,3).map(row).join("");
+  const approved=P.filter(p=>p.approved).sort(lastApproved).slice(0,3);
+  $("approvedlist").innerHTML=approved.map(row).join("");
+  $("approved").hidden=!approved.length;
   $("total").textContent=P.length;
   const count={};
   P.forEach(p=>{const c=count[p.field]=count[p.field]||{n:0,f:p.fields[0]};c.n++});
@@ -34,7 +40,8 @@ const SORTS={
   "year-new":(a,b)=>b.year-a.year||latest(a,b),
   "year-old":(a,b)=>a.year-b.year||latest(a,b),
   "title":(a,b)=>a.title.replace(/^\W+/,"").localeCompare(b.title.replace(/^\W+/,""),"en"),
-  "short":(a,b)=>a.minutes-b.minutes||latest(a,b)
+  "short":(a,b)=>a.minutes-b.minutes||latest(a,b),
+  "approved":lastApproved
 };
 /* Each filter returns the values that a paper matches. */
 const FILTERS={
@@ -44,6 +51,7 @@ const FILTERS={
   jel:p=>[...new Set((p.jel||[]).flatMap(c=>[c[0],c.slice(0,2),c]))],
   year:p=>[String(p.year)],
   type:p=>[unpublished(p)?"preprint":"published"],
+  review:p=>p.approved?["author"]:[],
   level:p=>[p.level]
 };
 
@@ -76,6 +84,7 @@ function library(P,T){
     jel:["Any JEL code",all("jel").filter(c=>c.length===1).sort().map(l=>({label:jelName(l),options:[[l,`All of ${l}`],...all("jel").filter(c=>c.length===2&&c[0]===l).sort().map(c=>[c,jelName(c)])]}))],
     year:["Any year",all("year").sort().reverse().map(y=>[y,y])],
     type:["Both",[["published","Published in a journal"],["preprint","Preprint or working paper"]]],
+    review:["All papers",[["author","Author approved"]]],
     level:["Any level",["Beginner","Intermediate","Advanced"].map(l=>[l,l])]
   };
   function read(){
@@ -94,7 +103,7 @@ function library(P,T){
   const matches=(r,skip)=>keys.every(k=>k===skip||!S[k]||r.v[k].includes(S[k]));
   function card({p}){
     const jel=(p.jel||[]).length?`<p class="m" style="margin:-10px 0 16px">JEL ${e(p.jel.join(", "))}${p.jel_source==="suggested"?" (our suggestion)":""}</p>`:"";
-    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
+    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}${p.approved?". <b>Reviewed by the author</b>":""}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
   }
   function draw(){
     const w=S.q.toLowerCase().replace(/https?:\/\/(dx\.)?doi\.org\//g,"").split(/\s+/).filter(Boolean);
