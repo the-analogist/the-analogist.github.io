@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A consistent specification test for dynamic quantile models | The Analogist</title>
+<meta name="description" content="Banks use models that say how bad a bad day can get. A model can be right on average and still fail exactly when it matters. This paper offers a test that looks for such failures everywhere at once.">
+<meta property="og:title" content="A consistent specification test for dynamic quantile models | The Analogist">
+<meta property="og:description" content="Banks use models that say how bad a bad day can get. A model can be right on average and still fail exactly when it matters. This paper offers a test that looks for such failures everywhere at once.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, How do you check a warning line for bad days?</p><h1>A consistent specification test for dynamic quantile models</h1><p>Peter Horvath; Jia Li; Zhipeng Liao; Andrew J. Patton. <i>Quantitative Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2022/01/01/A-consistent-specification-test-for-dynamic-quantile-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1379</p></div></section>
+<section class="line1">In one line: banks use models that say how bad a bad day can get. A model can be right on average and still fail exactly when it matters. This paper offers a test that looks for such failures everywhere at once.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Is Fiete’s row of pebbles in the right place?</h2>
+<p>Each evening, Fiete lays a row of pebbles across the beach. “Tomorrow the water will stay below this line,” says Fiete. “I’m wrong on 5 days out of 100.”</p>
+<p>Is that true? Fiete’s cousin Merle counts for a long time. The water crosses the row on exactly 5 days in 100. So all is well?</p>
+<p>Merle sorts the days by wind. On calm days, the water never crosses. On stormy days, it does so 15 times in 100. On average, Fiete is right. But nobody needs the line on calm days.</p>
+<p>So Merle draws a curve: how often is the row crossed, from no wind to storm? It should be flat at 5. It wobbles, of course. Is that chance or a real mistake?</p>
+<p>To find out, Merle writes each day on a card. For a flat curve, how large would wobbles be from luck alone? Merle draws cards from a hat, puts each one back, and draws a new curve. After a thousand rounds, Merle knows how big a harmless wobble can get. Fiete’s is bigger.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The row of pebbles</td><td>The model’s warning line for losses</td></tr>
+<tr><td>Water crosses the row</td><td>A loss larger than the model said</td></tr>
+<tr><td>5 days out of 100</td><td>The share the model promises</td></tr>
+<tr><td>Wind</td><td>Something known the day before, such as uncertainty</td></tr>
+<tr><td>The curve from calm to storm</td><td>The estimated chance of a miss at each level</td></tr>
+<tr><td>Cards from the hat</td><td>Bootstrap: draw the data again and again</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The wind numbers are our example. In the test, the largest wobble counts only after dividing by how noisy the curve is at that spot. And the story leaves out that the model itself was fitted to the same data.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Banks and their supervisors use a number called value at risk. It says: with 95% or 99% certainty, the loss won’t be larger than this. Peter Horvath, Jia Li, Zhipeng Liao and Andrew J. Patton show how to test whether a model gives the right number.</p>
+<h3>What they did</h3><p>If the model is right, no information known beforehand should tell when it fails. The test draws a flexible curve of the misses against such information. Then it asks if the curve is away from zero anywhere.</p>
+<h3>What they found</h3><p>Theory offers a quick way to judge this. For rare events, it breaks down. In simulations with a correct model at the 99% level, it raised a false alarm 33.6% of the time instead of 5%. The authors’ method redraws the data many times. It gave false alarms in 3.4% of cases.</p>
+<h3>Why it matters</h3><p>They then test a well-known measure of how firms endanger the whole market, called CoVaR. The part for the market holds up well. The part for single firms is rejected too often at the 95% level.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The test works for models of any quantile, so also for the middle of a distribution.</p>
+<p>For each day, note a 1 if the outcome stayed at or below the line and a 0 if not. Subtract the promised share. The average should be zero under all conditions.</p>
+<p>A flexible curve, built from more and more terms as data grow, estimates this average for each value of a variable known beforehand.</p>
+<p>The test looks at the largest distance from zero, measured in standard errors.</p>
+<p>Key assumption: the model’s own parameters are estimated much more precisely than the curve. Then their error can be ignored.</p>
+<p>The simulations use 10,000 made-up data sets with 2,000 days each. The application uses 1,823 US financial firms and 2,209 weeks from 1971 to 2013.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">promised share = chance that the outcome stays at or below the line, whatever we know beforehand</p>
+<p style="max-width:66ch;margin-bottom:24px">E[ 1{Y<sub>t+1</sub> ≤ f<sub>t</sub>} − q | X<sub>t</sub> = x ] = 0 for all x</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y<sub>t+1</sub></td><td>The loss in the next period</td><td>How far the water comes tomorrow</td></tr>
+<tr><td>f<sub>t</sub></td><td>The model’s line, set today</td><td>The row of pebbles</td></tr>
+<tr><td>1{…}</td><td>1 if the statement is true, else 0</td><td>Did the water stay below?</td></tr>
+<tr><td>q</td><td>The promised share, such as 0.95</td><td>95 days out of 100</td></tr>
+<tr><td>X<sub>t</sub></td><td>Something known today</td><td>The wind</td></tr>
+<tr><td>E[…]</td><td>The average</td><td>Average over many days</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the zero, and that it must hold for all x. A model that’s right only on average can pass a simple count and still fail here.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>False alarms when the model is right</h2>
+<p style="max-width:66ch;margin-bottom:18px">In percent, at the 99% level. It should be 5.</p>
+<div class="dbar"><span style="flex:0 0 9em">Theory shortcut</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>33.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Redrawing the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:10%"></i><span>3.4</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with the redrawing method, the test keeps its promise even far out in the tail, and it finds wrong models.</li>
+<li>When the model was wrong, the test noticed it in 96.9% of cases at the 95% level and in 72.8% at the 99% level.</li>
+<li>For single firms, the 95% model is rejected for 15.7% to 20.6% of firms. By chance, it’d be about 5%.</li>
+<li>For the market, the 95% model is rejected for 3.5% to 7.8%. That’s close to what chance would give.</li>
+<li>Without any extra variables, the market model at 95% is rejected for about 30% of firms. Adding only how much share prices swing brings this down to about 5%.</li>
+<li>The other six variables hardly help, alone or together.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The redrawing method is a practical tool. The authors don’t claim that theory makes it more exact than the shortcut.</li>
+<li>The test is somewhat careful: it raises fewer false alarms than allowed.</li>
+<li>To draw an error band around the curve of a wrong model, one would need a different way of redrawing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test says that something is wrong and roughly under which conditions. It doesn’t say how to repair the model.</li>
+<li>The answer depends on which variable is chosen for the curve. A mistake linked to something else can stay hidden.</li>
+<li>At the 99% level there are few extreme weeks per firm, so passing the test is weaker proof.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A line below which a given share of outcomes lies.</dd>
+<dt style="font-weight:600">Value at risk</dt><dd style="margin:0 0 18px">A loss that’s exceeded only rarely, for example on 5 days in 100.</dd>
+<dt style="font-weight:600">CoVaR</dt><dd style="margin:0 0 18px">How much the market’s value at risk moves when one firm is in trouble.</dd>
+<dt style="font-weight:600">Specification test</dt><dd style="margin:0 0 18px">A check whether a model has the right form.</dd>
+<dt style="font-weight:600">Bootstrap</dt><dd style="margin:0 0 18px">Drawing again and again from one’s own data to see how much chance can do.</dd>
+<dt style="font-weight:600">Size</dt><dd style="margin:0 0 18px">How often a test rejects a correct model.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test catches a wrong model.</dd>
+<dt style="font-weight:600">Series regression</dt><dd style="margin:0 0 18px">A flexible curve built from many simple pieces.</dd>
+<dt style="font-weight:600">GARCH</dt><dd style="margin:0 0 18px">A model in which calm and wild days come in clusters.</dd>
+<dt style="font-weight:600">Systemic risk</dt><dd style="margin:0 0 18px">The danger that trouble at one firm spreads to the whole market.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Horvath, P., Li, J., Liao, Z., &amp; Patton, A. J. (2022). A consistent specification test for dynamic quantile models. Quantitative Economics, 13(1), 125–151. https://doi.org/10.3982/qe1727</div>
+<div class="cite" data-cite="bib">@article{horvath2022consistent,
+  author  = {Horvath, Peter and Li, Jia and Liao, Zhipeng and Patton, Andrew J.},
+  title   = {A Consistent Specification Test for Dynamic Quantile Models},
+  journal = {Quantitative Economics},
+  year    = {2022},
+  volume  = {13},
+  number  = {1},
+  pages   = {125--151},
+  doi     = {10.3982/qe1727}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1727" style="overflow-wrap:anywhere">10.3982/qe1727</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How closely are large banks tied together?</p><a href="../TA-0745/"><b>Asymmetric Network Connectedness of Fears</b></a><p style="font-size:17px;margin-top:4px">Worries about bank shares jump from bank to bank. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which of two models is better?</p><a href="../TA-1302/"><b>A nondegenerate Vuong test</b></a><p style="font-size:17px;margin-top:4px">A known test names a winner too often. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
