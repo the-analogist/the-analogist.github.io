@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings risk and heterogeneous expected earnings profiles | The Analogist</title>
+<meta name="description" content="Over the years, some people pull far ahead in pay. This paper finds that most of it comes from surprises that stay for a long time. Built-in differences in how fast pay grows are small at best.">
+<meta property="og:title" content="Earnings risk and heterogeneous expected earnings profiles | The Analogist">
+<meta property="og:description" content="Over the years, some people pull far ahead in pay. This paper finds that most of it comes from surprises that stay for a long time. Built-in differences in how fast pay grows are small at best.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Labor" style="color:var(--mute)">Labor</a>, Do some people’s earnings grow faster by nature, or is it luck?</p><h1>Earnings risk and heterogeneous expected earnings profiles</h1><p>Scott Drewianka; Phillip Oberg. <i>Quantitative Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2025/07/01/Earnings-Risk-and-Heterogeneous-Expected-Earnings-Profiles" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1409</p></div></section>
+<section class="line1">In one line: over the years, some people pull far ahead in pay. This paper finds that most of it comes from surprises that stay for a long time. Built-in differences in how fast pay grows are small at best.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Strong legs or a good tailwind?</h2>
+<p>A group of cyclists rides across the country. After two weeks, Mina is far ahead and Jorge is far behind.</p>
+<p>“Mina has the stronger legs,” says one of the riders. “No,” says another, “Mina just had a tailwind on day three.” Both would explain the lead. How can one tell?</p>
+<p>They get out the logbook. If Mina had stronger legs, Mina would gain on the others a bit every day. A good week should be followed by another good week.</p>
+<p>That isn’t what the book shows. A big gain on one day says nothing about the day after or the week after. But the lead from day three is still there. It melts only slowly, as Mina takes longer breaks.</p>
+<p>So it’s mostly the wind. Perhaps Mina is also a tiny bit faster. But the gusts are so much larger that nobody could have known at the start who would be in front today.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The distance covered</td><td>A worker’s pay</td></tr>
+<tr><td>Stronger legs</td><td>A higher personal growth rate of pay</td></tr>
+<tr><td>A tailwind on day three</td><td>A surprise that lifts pay for years</td></tr>
+<tr><td>The lead that slowly melts</td><td>Surprises that fade by a few percent a year</td></tr>
+<tr><td>The logbook</td><td>Yearly survey data on pay</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Cyclists all ride the same road. Workers differ in age, schooling and the times they live in, and the paper takes this out first. And here “luck” means all surprises, a promotion as well as a layoff.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Two views compete. In one, each person has their own growth rate of pay, more or less fixed. In the other, all grow alike and surprises push people apart. The first makes the future look safer than the second.</p>
+<h3>What they did</h3><p>Scott Drewianka and Phillip Oberg test this with US survey data on 7,486 men from 1970 to 2015. They compare how pay changes over two years with how it changes over longer times around them.</p>
+<h3>What they found</h3><p>If people had their own growth rates, the link between the two should get stronger for longer times. It gets a bit weaker. That fits surprises that last long but slowly fade, by about 2% to 7% a year.</p>
+<h3>Why it matters</h3><p>Once this fading is counted, a small role for personal growth rates remains possible. But even in the most favorable case, the surprises are about a hundred times as large, measured by their variance. So people can hardly know where they will end up.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are a long-running US survey of families. The men are 22 to 69 years old and not students.</p>
+<p>First, the authors take out what age, year and region explain. A second version also takes out schooling, birth year and race.</p>
+<p>For each man, they multiply the change in pay over two years by the change over a longer time around it. This gives about 3 million numbers.</p>
+<p>They then check how these numbers change with the length of the longer time.</p>
+<p>Key assumption: short-lived ups and downs in pay are gone after three years.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">pay = what age and time explain + own level + own growth rate × years + lasting surprises so far + short-lived surprise</p>
+<p style="max-width:66ch;margin-bottom:24px">y = F + μ + θA + π + ν, with π<sub>t</sub> = ρπ<sub>t−1</sub> + η<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>A person’s own growth rate</td><td>Strength of the legs</td></tr>
+<tr><td>A</td><td>Years of age or experience</td><td>Days on the road</td></tr>
+<tr><td>π</td><td>Sum of lasting surprises</td><td>The lead so far</td></tr>
+<tr><td>ρ</td><td>How much of it is left a year later</td><td>How slowly the lead melts</td></tr>
+<tr><td>η</td><td>A new lasting surprise</td><td>A gust of wind</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The paper puts ρ between 0.93 and 0.98. In one of its two best versions, the variance is 0.027 for η and 0.00026 for θ. As typical sizes, that’s about 16% against 1.6% a year. (The two percentages are our own calculation.)</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much personal growth rates of pay differ</h2>
+<p style="max-width:66ch;margin-bottom:18px">Variance of the growth rate of yearly pay, times 10,000.</p>
+<div class="dbar"><span style="flex:0 0 9em">Earlier study (Baker 1997), about</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>8.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Earlier study (Guvenen 2009)</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>3.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">This paper, first best version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:26%"></i><span>2.6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">This paper, second best version</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:18%"></i><span>1.8</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: personal growth rates of pay differ little, if at all. Lasting surprises matter far more.</li>
+<li>A good two years say nothing about later good years, even up to 36 years apart.</li>
+<li>Lasting surprises fade a little each year. Several earlier studies couldn’t tell this from no fading at all.</li>
+<li>In one version, all estimates of personal growth rates are clearly above zero. In the other versions, many are not.</li>
+<li>Even in the best case, only about 5% of workers could be nearly sure to beat the average over their career.</li>
+<li>Adding personal growth rates to a model that doesn’t need them makes the risk look far too small.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The evidence isn’t one-sided. The strongest support for personal growth rates comes from one of the two best versions.</li>
+<li>Men must be in the survey for at least nine years to count. They may have steadier jobs than others.</li>
+<li>The initial position of a worker is hard to tell apart from a growth rate.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Only men are studied. For women, breaks and part-time work may change the picture.</li>
+<li>The data are from the United States. Pay may be more predictable elsewhere.</li>
+<li>“Surprise” means a surprise to the researcher. The worker may have seen it coming.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Earnings profile</dt><dd style="margin:0 0 18px">How a person’s pay moves over the years.</dd>
+<dt style="font-weight:600">Heterogeneous income profiles</dt><dd style="margin:0 0 18px">The view that each person has their own growth rate of pay.</dd>
+<dt style="font-weight:600">Restricted income profiles</dt><dd style="margin:0 0 18px">The view that growth rates are the same for similar people.</dd>
+<dt style="font-weight:600">Persistent shock</dt><dd style="margin:0 0 18px">A surprise that lasts for many years.</dd>
+<dt style="font-weight:600">Transitory shock</dt><dd style="margin:0 0 18px">A surprise that is soon gone.</dd>
+<dt style="font-weight:600">Variance</dt><dd style="margin:0 0 18px">How far values spread around their average.</dd>
+<dt style="font-weight:600">Autocorrelation</dt><dd style="margin:0 0 18px">Whether high values tend to follow high values.</dd>
+<dt style="font-weight:600">Unit root</dt><dd style="margin:0 0 18px">A process in which surprises never fade.</dd>
+<dt style="font-weight:600">Residual</dt><dd style="margin:0 0 18px">What is left after known causes are taken out.</dd>
+<dt style="font-weight:600">Misspecification</dt><dd style="margin:0 0 18px">Using a model that leaves out or adds the wrong things.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Drewianka, S., &amp; Oberg, P. (2025). Earnings risk and heterogeneous expected earnings profiles. Quantitative Economics, 16(3), 859–897. https://doi.org/10.3982/qe1663</div>
+<div class="cite" data-cite="bib">@article{drewianka2025earnings,
+  author  = {Drewianka, Scott and Oberg, Phillip},
+  title   = {Earnings Risk and Heterogeneous Expected Earnings Profiles},
+  journal = {Quantitative Economics},
+  year    = {2025},
+  volume  = {16},
+  number  = {3},
+  pages   = {859--897},
+  doi     = {10.3982/qe1663}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1663" style="overflow-wrap:anywhere">10.3982/qe1663</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do pay shocks last?</p><a href="../TA-1012/"><b>Labor income profiles are not heterogeneous: Evidence from income growth rates</b></a><p style="font-size:17px;margin-top:4px">The same question with other methods. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people see changes in pay coming?</p><a href="../TA-1291/"><b>Decomposing changes in income risk using consumption data</b></a><p style="font-size:17px;margin-top:4px">It uses what people spend to find out what they knew. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
