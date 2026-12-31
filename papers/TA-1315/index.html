@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond risk premia in consumption-based models | The Analogist</title>
+<meta name="description" content="Long bonds usually pay a bit more than short ones, and that extra goes up and down. Is the world riskier at times, or do people mind the same risk more? In this model of the US it’s almost all the second. People ask more for bearing inflation risk when they expect high inflation.">
+<meta property="og:title" content="Bond risk premia in consumption-based models | The Analogist">
+<meta property="og:description" content="Long bonds usually pay a bit more than short ones, and that extra goes up and down. Is the world riskier at times, or do people mind the same risk more? In this model of the US it’s almost all the second. People ask more for bearing inflation risk when they expect high inflation.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Why does the extra yield on long bonds change so much?</p><h1>Bond risk premia in consumption-based models</h1><p>Drew D. Creal; Jing Cynthia Wu. <i>Quantitative Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2020/11/01/Bond-risk-premia-in-consumptionbased-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1315</p></div></section>
+<section class="line1">In one line: long bonds usually pay a bit more than short ones, and that extra goes up and down. Is the world riskier at times, or do people mind the same risk more? In this model of the US it’s almost all the second. People ask more for bearing inflation risk when they expect high inflation.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Butter jumps about as much as it always did. So why does Bettine ask for more this year?</h2>
+<p>Bettine bakes cinnamon rolls for a café. The café can order week by week, at whatever butter costs then. Or it can fix one price for the whole summer. For that, Bettine adds a little extra. If butter gets dearer, she’s the one who pays.</p>
+<p>Caspar runs the café and keeps old bills. Some summers the extra was small. Two years ago it was large.</p>
+<p>“Was butter so wild that year?” he asks.</p>
+<p>They look. Butter went up and down by about as much as in other years.</p>
+<p>“So the risk was the same,” says Caspar. “But you wanted more for it.”</p>
+<p>Bettine thinks back. That was the spring when butter had been climbing for months. Everyone said it would go on. “I lay awake over it,” she says. “A jump of the same size felt worse.”</p>
+<p>They put two lines on the paper bag. One is where people thought butter was heading. The other is her extra. They go up together and come down together.</p>
+<p>“Good to know,” says Caspar. “I’ll ask for a fixed price in a calm spring.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Ordering week by week</td><td>Buying short bonds again and again</td></tr>
+<tr><td>A fixed price for the summer</td><td>A long bond</td></tr>
+<tr><td>Bettine’s extra</td><td>The term premium</td></tr>
+<tr><td>How wildly butter jumps</td><td>The amount of risk</td></tr>
+<tr><td>What she asks for the same jump</td><td>The price of risk</td></tr>
+<tr><td>Where butter seems to be heading</td><td>Expected inflation</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Bettine sets her price alone, while bond prices come from a whole market. In the model people also don’t lie awake. Their patience changes with inflation and growth, and that moves the price of risk.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If you lend money for five years, you could also lend it for three months again and again. The long loan usually pays a bit more. This extra, the term premium, has changed a lot over the years.</p>
+<h3>What they did</h3><p>There are two kinds of models. In one, the amount of risk changes. In the other, people ask a different price for the same risk. The second fits the data well but usually says little about why.</p>
+<h3>What they found</h3><p>Drew Creal and Jing Cynthia Wu build a model that has both. People care about what they consume and how patient they are changes with inflation and growth. The model is fitted to US data by month from 1959 to 2014.</p>
+<h3>Why it matters</h3><p>The changing price of risk explains nearly everything. It’s mostly the price of inflation risk, and it moves with expected inflation. The five-year premium rose in the 1960s and 1970s, was highest at about 2.5% in the early 1980s, and then fell. Without the changing patience, the model has bonds with the wrong slope: long ones pay less than short ones.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>Data: US consumption, consumer prices and government bond yields from 3 months to 5 years, February 1959 to June 2014.</p>
+<p>First the authors estimate how growth, inflation and their ups and downs move. For that they use a Bayesian method with many simulated paths.</p>
+<p>Then they choose the preferences that bring the model’s yields closest to the real ones.</p>
+<p>They switch off one part at a time: the changing patience, or the changing amount of risk. That shows which one matters.</p>
+<p>The key assumption: patience shifts with inflation and growth, in a simple straight-line way. The authors also check that the model has a solution at all, which isn’t so for all values.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">extra yield on a long bond ≈ price of risk × amount of risk</p>
+<p style="max-width:66ch;margin-bottom:24px">tp<sub>t</sub> ≈ λ<sub>t</sub> × σ<sub>t</sub>, &nbsp; λ<sub>t</sub> = a + b × (expected inflation)<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>tp<sub>t</sub></td><td>Term premium in month t</td><td>Bettine’s extra</td></tr>
+<tr><td>λ<sub>t</sub></td><td>Price of risk: what people ask per unit of risk</td><td>How much she minds a jump</td></tr>
+<tr><td>σ<sub>t</sub></td><td>Amount of risk: how large surprises usually are</td><td>How wildly butter jumps</td></tr>
+<tr><td>a, b</td><td>Fixed numbers. b says how strongly expected inflation matters</td><td>How much a rising trend worries her</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is shortened. The paper has several risks and exact formulas for each bond. The part that matters is b. If it were zero, the premium could change only when σ does, and then it hardly moves.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Average gap between 5-year and 3-month yields</h2>
+<p style="max-width:66ch;margin-bottom:18px">US data and three versions of the model, in percentage points. The bar for the last one shows its size only: it’s below zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">Data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.04</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Full model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>0.94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without changing amount of risk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>1.01</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Without changing patience</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:16%"></i><span>−0.17</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: nearly all changes in the term premium come from a changing price of risk, not from a changing amount.</li>
+<li>The price of expected-inflation risk matters most, and expected inflation itself moves it.</li>
+<li>Without changing patience, the premium is almost flat and below zero.</li>
+<li>With only consumption risk, the pattern is wrong: high in the 1960s and negative in the 1970s and 1980s.</li>
+<li>Without the changing amount of risk, the model fits the gap between long and short yields about as well: an average error of 0.85 against 0.80. Without changing patience it’s 1.30.</li>
+<li>The reward per unit of risk is modest, about 0.13 on average for one-year bonds and 0.10 for five-year bonds.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model misses single yields by more than purely statistical models do.</li>
+<li>The preferences are not estimated precisely. Risk aversion is about 17, with a standard error of about 9.</li>
+<li>For some values the model has no solution, so not every combination can be tried.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Why patience should move with inflation is assumed, not explained. So the model says what moves the premium, but not why people feel that way.</li>
+<li>The data end in 2014, before the inflation of the early 2020s.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Term premium</dt><dd style="margin:0 0 18px">The extra yield for holding a long bond instead of a row of short ones.</dd>
+<dt style="font-weight:600">Yield</dt><dd style="margin:0 0 18px">The yearly return of a bond if one keeps it to the end.</dd>
+<dt style="font-weight:600">Price of risk</dt><dd style="margin:0 0 18px">The reward people ask for one unit of risk.</dd>
+<dt style="font-weight:600">Stochastic volatility</dt><dd style="margin:0 0 18px">The size of surprises changes over time.</dd>
+<dt style="font-weight:600">Yield curve</dt><dd style="margin:0 0 18px">Yields of bonds from short to long.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much people dislike uncertain outcomes.</dd>
+<dt style="font-weight:600">Rate of time preference</dt><dd style="margin:0 0 18px">How much more people value today than tomorrow: their impatience.</dd>
+<dt style="font-weight:600">Sharpe ratio</dt><dd style="margin:0 0 18px">Extra return divided by its ups and downs.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Creal, D. D., &amp; Wu, J. C. (2020). Bond risk premia in consumption-based models. Quantitative Economics, 11(4), 1461–1484. https://doi.org/10.3982/qe887</div>
+<div class="cite" data-cite="bib">@article{creal2020bond,
+  author  = {Creal, Drew D. and Wu, Jing Cynthia},
+  title   = {Bond Risk Premia in Consumption-Based Models},
+  journal = {Quantitative Economics},
+  year    = {2020},
+  volume  = {11},
+  number  = {4},
+  pages   = {1461--1484},
+  doi     = {10.3982/qe887}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe887" style="overflow-wrap:anywhere">10.3982/qe887</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do shares pay more than safe savings?</p><a href="../TA-1006/"><b>Ambiguity and the historical equity premium</b></a><p style="font-size:17px;margin-top:4px">It adds the fear of not knowing the odds. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What about very long bonds?</p><a href="../TA-1251/"><b>An analytical framework to price long-dated climate-exposed assets</b></a><p style="font-size:17px;margin-top:4px">It asks what climate change does to interest rates far ahead. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

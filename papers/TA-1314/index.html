@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum likelihood inference in weakly identified dynamic stochastic general equilibrium models | The Analogist</title>
+<meta name="description" content="Large models of the economy have numbers that data hardly pin down. The usual tests then sound far too sure: in the authors’ example they reject the truth about 40 times in 100, not 5. A different test asks one simple thing about each value: would a small step away clearly fit better? That stays honest even when data say little.">
+<meta property="og:title" content="Maximum likelihood inference in weakly identified dynamic stochastic general equilibrium models | The Analogist">
+<meta property="og:description" content="Large models of the economy have numbers that data hardly pin down. The usual tests then sound far too sure: in the authors’ example they reject the truth about 40 times in 100, not 5. A different test asks one simple thing about each value: would a small step away clearly fit better? That stays honest even when data say little.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, When data say little, how sure can we be?</p><h1>Maximum likelihood inference in weakly identified dynamic stochastic general equilibrium models</h1><p>Isaiah Andrews; Anna Mikusheva. <i>Quantitative Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2015/03/01/Maximum-likelihood-inference-in-weakly-identified-dynamic-stochastic-general-equilibrium-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1314</p></div></section>
+<section class="line1">In one line: large models of the economy have numbers that data hardly pin down. The usual tests then sound far too sure: in the authors’ example they reject the truth about 40 times in 100, not 5. A different test asks one simple thing about each value: would a small step away clearly fit better? That stays honest even when data say little.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>“It’s at 94,” says Ragna. The radio hisses the same from 90 to 98.</h2>
+<p>The old kitchen radio has a wheel and no numbers one can trust. Ragna wants the music station from across the bay. She turns until it sounds best and makes a pencil mark at 94.</p>
+<p>“It’s at 94,” she says. “Maybe 93 or 95.”</p>
+<p>That would be right for the local station. There, a tiny turn makes the voice disappear. But the music station is weak. Ilie turns the wheel to 91. It hisses about as much. He tries 97. The same.</p>
+<p>“So where is it?” Ragna asks.</p>
+<p>“I don’t know. But we can say where it isn’t.”</p>
+<p>He stops at 85 and turns the wheel a little to the right. The music gets clearer at once. So it can’t be 85. He stops at 91 and turns a little each way. No clear change. So 91 may be right.</p>
+<p>He does this all along the wheel. In the end there are two pencil lines, at 90 and at 98.</p>
+<p>“That’s a lot of wheel,” says Ragna.</p>
+<p>“It’s a weak station,” says Ilie. “A small mark would only look better.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The place on the wheel</td><td>A parameter of the model</td></tr>
+<tr><td>How clear the music is</td><td>The likelihood: how well a value fits the data</td></tr>
+<tr><td>The weak station</td><td>Weak identification</td></tr>
+<tr><td>“Maybe 93 or 95”</td><td>The usual narrow confidence interval</td></tr>
+<tr><td>A small turn at each place</td><td>The score test</td></tr>
+<tr><td>The two pencil lines</td><td>An honest confidence set</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A radio has one wheel. The model in the paper has nine unknown numbers that move together, and one of them can hide behind another. And Ilie trusts his ear, while the test has to work out how much noise is normal.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Central banks and researchers use large models of the whole economy. Their numbers, such as how strongly a bank reacts to inflation, are estimated from data. But for some numbers the fit hardly changes, whatever value one takes. That’s called weak identification. The usual tests don’t work then.</p>
+<h3>What they did</h3><p>Isaiah Andrews and Anna Mikusheva study two versions of a test that looks at the slope of the fit. One uses the information seen in the data. The other uses the information that the model says there should be. Both stay right for a test of all numbers together, however little the data say.</p>
+<h3>What they found</h3><p>For a test of only some numbers, the others must be estimated first. That works if those others are well pinned down. If not, one has to test all of them together.</p>
+<h3>Why it matters</h3><p>In a small model with 200 periods of made-up data, the usual tests should be wrong 5 times in 100. They’re wrong about 40 times. The new ones are wrong 9 and 4.5 times. The price is wide ranges, but these still teach something.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The model has three equations: for prices, for spending and for the central bank. It has ten parameters, and nine are treated as unknown.</p>
+<p>At each value, the test takes the slope of the likelihood and compares it with the amount of information.</p>
+<p>The proof uses the fact that the slope adds up from surprises. Each new period brings a part that nobody could have predicted.</p>
+<p>The authors compare it with other methods from earlier papers, on the same made-up data.</p>
+<p>The key assumption: the model itself is right. The method also isn’t made for data that wander without ever coming back.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">test number = slope of the fit at this value, squared, ÷ information</p>
+<p style="max-width:66ch;margin-bottom:24px">LM(θ) = S(θ)′ · J(θ)<sup>−1</sup> · S(θ)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ</td><td>The values being tested</td><td>A place on the wheel</td></tr>
+<tr><td>S(θ)</td><td>Slope of the log-likelihood at that place (the score)</td><td>How much a small turn helps</td></tr>
+<tr><td>J(θ)</td><td>Information, seen in the data or expected from the model</td><td>How much the hiss usually varies</td></tr>
+<tr><td>LM(θ)</td><td>The test number</td><td>How clearly this place is wrong</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If θ is true, the slope should be near zero, apart from noise. With nine values tested, LM is compared with a chi-squared distribution with nine degrees of freedom. All values of θ that pass make up the honest range.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is the truth rejected?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Tests of all parameters in the example model. It should be 5%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Usual tests, highest of four</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>42.36%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Usual tests, lowest of four</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>39.16%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Slope test, information seen in the data</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>9%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Slope test, information from the model</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>4.5%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the slope test for all parameters stays right in large samples, even if data say very little.</li>
+<li>The version with the model’s own information keeps its promise better: 4.5% wrong instead of 5%. The version with information seen in the data is easier to compute and a little too strict, at 9%.</li>
+<li>For tests of some parameters, the errors were between 5.9% and 7.2% for the easier version, and between 4.0% and 5.1% for the other.</li>
+<li>The ranges are wide. For the central bank’s reaction to inflation, one example gives 0.58 to 8.88. The true value is 2.02.</li>
+<li>Two ways to measure information should agree in a correct model. With weak identification they differ a lot, although the model is right.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>There’s no formal test that says which parameters are well pinned down.</li>
+<li>Data with a permanent trend that wanders are not covered.</li>
+<li>If the model is wrong, a method that uses fewer of its assumptions may be safer, though it finds less.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The test numbers come from one small model. Models used by central banks are much larger.</li>
+<li>Testing many values of nine parameters takes work, so in practice one still has to choose where to look.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Likelihood</dt><dd style="margin:0 0 18px">How probable the data are, given certain values in the model.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">Data say so little about a value that very different ones fit almost equally well.</dd>
+<dt style="font-weight:600">Score</dt><dd style="margin:0 0 18px">The slope of the log-likelihood.</dd>
+<dt style="font-weight:600">Fisher information</dt><dd style="margin:0 0 18px">How sharply data are expected to point to one value.</dd>
+<dt style="font-weight:600">Wald test</dt><dd style="margin:0 0 18px">The usual test. It looks at the distance between the estimate and a value.</dd>
+<dt style="font-weight:600">Confidence set</dt><dd style="margin:0 0 18px">All the values that data don’t rule out.</dd>
+<dt style="font-weight:600">DSGE model</dt><dd style="margin:0 0 18px">A model of the whole economy with people who plan ahead and random shocks.</dd>
+<dt style="font-weight:600">Nuisance parameter</dt><dd style="margin:0 0 18px">A value one needs but isn’t asking about.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andrews, I., &amp; Mikusheva, A. (2015). Maximum likelihood inference in weakly identified dynamic stochastic general equilibrium models. Quantitative Economics, 6(1), 123–152. https://doi.org/10.3982/qe331</div>
+<div class="cite" data-cite="bib">@article{andrews2015maximum,
+  author  = {Andrews, Isaiah and Mikusheva, Anna},
+  title   = {Maximum Likelihood Inference in Weakly Identified Dynamic Stochastic General Equilibrium Models},
+  journal = {Quantitative Economics},
+  year    = {2015},
+  volume  = {6},
+  number  = {1},
+  pages   = {123--152},
+  doi     = {10.3982/qe331}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe331" style="overflow-wrap:anywhere">10.3982/qe331</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are there other honest methods?</p><a href="../TA-1072/"><b>Frequentist inference in weakly identified dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">Two more ways for the same kind of model. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What about simpler models?</p><a href="../TA-1149/"><b>On optimal inference in the linear IV model</b></a><p style="font-size:17px;margin-top:4px">The same worry in a one-equation setting. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
