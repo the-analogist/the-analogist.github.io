@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching with slot-specific priorities | The Analogist</title>
+<meta name="description" content="Seats on a plane or places at a school often follow different rules, one by one. Usual methods for matching people to places may then fail. This paper shows that a well-known process still works: the result is stable, and telling the truth is the best thing to do.">
+<meta property="og:title" content="Matching with slot-specific priorities | The Analogist">
+<meta property="og:description" content="Seats on a plane or places at a school often follow different rules, one by one. Usual methods for matching people to places may then fail. This paper shows that a well-known process still works: the result is stable, and telling the truth is the best thing to do.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you fill places when each one has its own rules?</p><h1>Matching with slot-specific priorities: Theory</h1><p>Scott Duke Kominers; Tayfun Sönmez. <i>Theoretical Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2016/05/18/Matching-with-slot-specific-priorities-theory" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1424</p></div></section>
+<section class="line1">In one line: seats on a plane or places at a school often follow different rules, one by one. Usual methods for matching people to places may then fail. This paper shows that a well-known process still works: the result is stable, and telling the truth is the best thing to do.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two couches in the cinema</h2>
+<p>A small cinema has two couches at the front. The first is only for those who pay extra money. The second takes money or loyalty stamps, but money comes first. If two offers are equal, the person with more visits wins. The first couch is filled first.</p>
+<p>Birk has the most visits. Birk and Mina both offer stamps. Birk gets the second couch, and Mina gets a regular seat.</p>
+<p>But suppose Birk also hands in an offer of money. Now Birk gets the first couch. The second one is free, and Mina’s stamps are good enough after all.</p>
+<p>This is odd. One more offer came in, and Mina, who had been turned away, got a couch.</p>
+<p>So the cinema never throws away an offer. All slips stay in a box. Whenever a new slip comes in, the box is emptied on the table and the couches are filled again from the start. Whoever is left out may write a new slip, with their next best way to pay.</p>
+<p>When nobody wants to write another slip, the couches are given out. Nobody can point to a couch and say: “I offered something better for that one.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The couches</td><td>Slots, such as upgrade seats</td></tr>
+<tr><td>Who may sit there, and in what order</td><td>Priorities of each slot</td></tr>
+<tr><td>Filling the first couch first</td><td>The order of precedence</td></tr>
+<tr><td>Money or stamps</td><td>Terms of a contract</td></tr>
+<tr><td>Slips kept in the box</td><td>The cumulative offer process</td></tr>
+<tr><td>Nobody has a fair complaint</td><td>Stability</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In a cinema people come and go, and a clerk decides on the spot. The paper assumes that everyone is there at the start and that all rules are fixed. The case of two seats, money and miles is the paper’s own airline example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many places are given out by rule: seats in business class, places at a school, jobs in branches of an army. Often the places in one group don’t follow the same rule. Some school places may go first to children who live nearby, others not.</p>
+<h3>What they did</h3><p>Kominers and Sönmez study such cases. Each place, or slot, has its own order of who comes first. The slots are filled in a fixed order. People can also offer different terms, such as money or miles.</p>
+<h3>What they found</h3><p>Earlier theory needed a condition that can fail here. An offer that was turned down may become welcome when another offer arrives. The authors show that a good outcome can be found all the same. The process keeps every offer and chooses anew each time.</p>
+<h3>Why it matters</h3><p>Its result is stable. Nobody gains by hiding their true wishes, not even as a group. And moving up in a priority order never hurts. One thing is lost: there may be no stable result that is best for everyone who applies.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and small examples.</p>
+<p>The process works in rounds. Someone who has no place offers the best contract that hasn’t been turned down yet. The branch looks at all offers it has ever had and keeps the best set.</p>
+<p>The main trick is to treat each slot as a tiny branch of its own that takes one person. In that simpler market, the older theory works.</p>
+<p>The authors link the two markets. A stable outcome in the simple one gives a stable outcome in the real one.</p>
+<p>They then apply the model to airline upgrades, where money, miles and status all count.</p>
+<p>Key assumption: each slot takes at most one contract, and its order doesn’t depend on who has the other slots.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">for each slot in turn: take the best offer from people who don’t have a slot yet</p>
+<p style="max-width:66ch;margin-bottom:24px">x<sub>1</sub> = best offer for slot 1 in Y;   x<sub>2</sub> = best offer for slot 2 in Y, leaving out the person in x<sub>1</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Y</td><td>All offers made so far</td><td>All slips in the box</td></tr>
+<tr><td>x<sub>1</sub></td><td>The offer that gets the first slot</td><td>The slip for the first couch</td></tr>
+<tr><td>x<sub>2</sub></td><td>The offer that gets the second slot</td><td>The slip for the second couch</td></tr>
+<tr><td>best</td><td>First in the order of that slot</td><td>Money first, then visits</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We put the paper’s choice rule in short form for two slots. With stamps from Birk and Mina, only Birk gets a couch. Add one offer of money from Birk, and both get one.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: the process that keeps all offers always ends in a stable outcome, even when each slot has its own order.</li>
+<li>Telling the truth is best. Even a group that plans together can’t make all its members better off by lying.</li>
+<li>If someone moves up in the priority orders, they never end up worse.</li>
+<li>A stable outcome that is best for all applicants may not exist. The paper gives an example.</li>
+<li>Even when it exists, the process may miss it. But if it’s also stable slot by slot, the process finds it.</li>
+<li>In the airline example, a turned-down offer becomes welcome after another person offers cash. This breaks the weakest condition used in earlier applications.</li>
+<li>The process can work like an auction with rising bids. A flyer might like paying $200 best, then 15,000 points, then $300.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The model doesn’t cover rules that set a minimum number for some group.</li>
+<li>It also leaves out the German system for university places, which works differently.</li>
+<li>The order in which slots are filled is taken as given, though it affects who gets in.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There’s no data, so we don’t learn how much people would gain in practice.</li>
+<li>Whether a rule is fair is a separate question. The paper shows how to apply given rules well.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching with contracts</dt><dd style="margin:0 0 18px">Pairing people and places when the terms can differ.</dd>
+<dt style="font-weight:600">Slot</dt><dd style="margin:0 0 18px">A single place with its own rule.</dd>
+<dt style="font-weight:600">Priority order</dt><dd style="margin:0 0 18px">A list of who comes first.</dd>
+<dt style="font-weight:600">Precedence order</dt><dd style="margin:0 0 18px">The order in which slots are filled.</dd>
+<dt style="font-weight:600">Stable outcome</dt><dd style="margin:0 0 18px">No person and branch would both rather change it.</dd>
+<dt style="font-weight:600">Cumulative offer process</dt><dd style="margin:0 0 18px">Offers come one by one, and none is thrown away.</dd>
+<dt style="font-weight:600">Substitutability</dt><dd style="margin:0 0 18px">A turned-down offer never becomes welcome because more offers arrive.</dd>
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Telling the truth is always best.</dd>
+<dt style="font-weight:600">Respecting improvements</dt><dd style="margin:0 0 18px">A higher priority never hurts.</dd>
+<dt style="font-weight:600">Market design</dt><dd style="margin:0 0 18px">Making the rules by which things are given out.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kominers, S. D., &amp; Sönmez, T. (2016). Matching with slot-specific priorities: Theory. Theoretical Economics, 11(2), 683–710. https://doi.org/10.3982/te1839</div>
+<div class="cite" data-cite="bib">@article{kominers2016matching,
+  author  = {Kominers, Scott Duke and S{\"o}nmez, Tayfun},
+  title   = {Matching with Slot-Specific Priorities: Theory},
+  journal = {Theoretical Economics},
+  year    = {2016},
+  volume  = {11},
+  number  = {2},
+  pages   = {683--710},
+  doi     = {10.3982/te1839}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1839" style="overflow-wrap:anywhere">10.3982/te1839</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can hospitals be brought to share kidney swaps?</p><a href="../TA-1418/"><b>Free riding and participation in large scale, multi-hospital kidney exchange</b></a><p style="font-size:17px;margin-top:4px">It’s another market that needs good rules. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is first come, first served a good rule?</p><a href="../TA-0465/"><b>Optimal Queue Design</b></a><p style="font-size:17px;margin-top:4px">It looks at how to run a waiting line. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
