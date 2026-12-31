@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive allocations and wealth distribution with multiple goods | The Analogist</title>
+<meta name="description" content="If two people like different goods and share risks, the richer one keeps paying for safety. So wealth drifts back toward the middle, and in the long run nobody ends up with nothing.">
+<meta property="og:title" content="Recursive allocations and wealth distribution with multiple goods | The Analogist">
+<meta property="og:description" content="If two people like different goods and share risks, the richer one keeps paying for safety. So wealth drifts back toward the middle, and in the long run nobody ends up with nothing.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, When does the richer side stop getting richer?</p><h1>Recursive allocations and wealth distribution with multiple goods: Existence, survivorship, and dynamics</h1><p>Riccardo Colacito; Mariano M. Croce; Zhao Liu. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/01/01/Recursive-allocations-and-wealth-distribution-with-multiple-goods-Existence-survivorship-and-dynamics" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1398</p></div></section>
+<section class="line1">In one line: if two people like different goods and share risks, the richer one keeps paying for safety. So wealth drifts back toward the middle, and in the long run nobody ends up with nothing.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One loves yoghurt, the other loves pickles</h2>
+<p>Romy and Mads look after a lonely island for a year. Every Friday, the supply boat brings one crate for both. It holds yoghurt and pickles, and the amounts change from week to week.</p>
+<p>Romy loves yoghurt. Mads loves pickles. So they swap, and when yoghurt is short, Romy gets a larger part of the crate to make up for it.</p>
+<p>In spring, Romy is ahead and has most of the food. You’d think that this goes on. But with a big share, swapping helps Romy little. A week with hardly any yoghurt hurts.</p>
+<p>So Romy makes Mads an offer: “Give me more in bad yoghurt weeks. In return, you get a bit more over the whole year.” Mads agrees.</p>
+<p>Slowly, the shares move back toward the middle. In autumn, Mads is ahead, and now it’s Mads who wants calm weeks. The lead changes hands, but nobody is ever left with an empty plate.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The crate of the week</td><td>What the economy produces</td></tr>
+<tr><td>Yoghurt and pickles</td><td>Two goods</td></tr>
+<tr><td>Romy and Mads</td><td>Two people or two countries</td></tr>
+<tr><td>The share of the crate</td><td>Share of wealth and spending</td></tr>
+<tr><td>The offer for bad weeks</td><td>Insurance between the two</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Romy and Mads talk and agree. In the model, a planner or perfect markets do this, and all promises are kept. The model’s lead can also last for a very long time.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many models of money and markets assume people who care about how uncertain their own future is. With one such person, the models work well. With two, there’s an old problem: often one of them ends up with everything.</p>
+<h3>What they did</h3><p>Riccardo Colacito, Mariano Croce and Zhao Liu show a way out. Their two people share two goods, and each likes one of them more. Both fear risk equally.</p>
+<h3>What they found</h3><p>The person with the larger share gains little from swapping goods. So this person buys costly insurance from the other, and gives up some future share for it. The smaller one is paid and grows. The paper proves that neither share can go to zero for good.</p>
+<h3>Why it matters</h3><p>There’s also a warning for people who solve such models on a computer. The simplest shortcut misses the pull toward the middle. It then says, wrongly, that one of the two will lose everything.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper has no data. It proves results for a balanced case: same patience, same fear of risk, and mirrored tastes.</p>
+<p>A small version with two periods shows why it happens. The full version runs forever.</p>
+<p>Then come computer runs of at least two million periods each. They test cases that the proof doesn’t cover, such as lasting shocks and unequal tastes.</p>
+<p>Key assumption: people dislike uncertainty about their future well-being itself, and prefer to learn early how things turn out.</p>
+<p>A slow, exact solution is compared with quick shortcuts of three levels of detail.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">well-being = (1 − patience) × log of today’s goods + patience × expected future well-being − a penalty for uncertainty about it</p>
+<p style="max-width:66ch;margin-bottom:24px">U = (1 − δ) log c + δ E(q) + (δ / 2θ) V(q)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c</td><td>Bundle of the two goods today</td><td>This week’s plate</td></tr>
+<tr><td>δ</td><td>Patience, 0.96 in the runs</td><td>How much later weeks count</td></tr>
+<tr><td>E(q)</td><td>Expected future well-being</td><td>What the rest of the year should bring</td></tr>
+<tr><td>V(q)</td><td>How uncertain that is</td><td>How much the weeks jump up and down</td></tr>
+<tr><td>θ</td><td>A negative number: the closer to zero, the stronger the fear of risk</td><td>How much a bad week is dreaded</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">As θ is negative, uncertainty lowers well-being. In the main runs, risk aversion is 5. Then θ = 1 / (1 − 5) = −0.25. The formula holds if future well-being is normally distributed.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Average share of the first person</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of all spending, when one thing is changed. The second person likes the second good.</p>
+<div class="dbar"><span style="flex:0 0 9em">Everything equal</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second person has less one-sided taste</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>46</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second good is 5% more jumpy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>58</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second good is 10% more jumpy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:56%"></i><span>56</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with two goods and mirrored tastes, both people keep a real share of wealth in the long run.</li>
+<li>A share above one half is expected to fall. A share below one half is expected to rise.</li>
+<li>If one’s favorite good is plentiful, one’s share goes down. The bad luck of the other is softened in this way.</li>
+<li>More fear of risk makes the pull to the middle stronger. When risk aversion goes from 3 to 7, the usual spread of the share falls from 21 to 16 points.</li>
+<li>The quickest shortcut has no pull to the middle at all. A second-level one misses how uncertainty changes over time. The third level is very close to the exact answer.</li>
+<li>If only the fear of risk differs and all else is equal, the less fearful person ends up with everything.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof covers only the balanced case. Other cases are shown by computer runs.</li>
+<li>The exact method was too heavy for the wider cases, so they rest on the third-level shortcut.</li>
+<li>The paper leaves time without steps, and what this means for the prices of shares, to later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The markets here are perfect. Real people often can’t insure themselves like this.</li>
+<li>The paper doesn’t compare its result with real wealth data.</li>
+<li>“In the long run” can be very long. The model doesn’t say that large gaps close soon.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Recursive preferences</dt><dd style="margin:0 0 18px">A way to describe people who care about how uncertain their future well-being is.</dd>
+<dt style="font-weight:600">Pareto weight</dt><dd style="margin:0 0 18px">How much one person counts in the planner’s choice. Here it tells who gets what share.</dd>
+<dt style="font-weight:600">Risk aversion</dt><dd style="margin:0 0 18px">How much a person dislikes risk.</dd>
+<dt style="font-weight:600">Intertemporal elasticity of substitution</dt><dd style="margin:0 0 18px">How willing a person is to shift spending over time.</dd>
+<dt style="font-weight:600">Ergodic distribution</dt><dd style="margin:0 0 18px">How often each situation occurs in the very long run.</dd>
+<dt style="font-weight:600">Mean reversion</dt><dd style="margin:0 0 18px">A pull back toward a usual level.</dd>
+<dt style="font-weight:600">Survivorship</dt><dd style="margin:0 0 18px">Both people keep something in the long run.</dd>
+<dt style="font-weight:600">Complete markets</dt><dd style="margin:0 0 18px">Every risk can be insured.</dd>
+<dt style="font-weight:600">Perturbation method</dt><dd style="margin:0 0 18px">A shortcut that solves a model near a resting point.</dd>
+<dt style="font-weight:600">Endowment</dt><dd style="margin:0 0 18px">Goods that arrive without work, like the crate.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Colacito, R., Croce, M. M., &amp; Liu, Z. (2019). Recursive allocations and wealth distribution with multiple goods: Existence, survivorship, and dynamics. Quantitative Economics, 10(1), 311–351. https://doi.org/10.3982/qe457</div>
+<div class="cite" data-cite="bib">@article{colacito2019recursive,
+  author  = {Colacito, Riccardo and Croce, Mariano M. and Liu, Zhao},
+  title   = {Recursive Allocations and Wealth Distribution with Multiple Goods: Existence, Survivorship, and Dynamics},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {1},
+  pages   = {311--351},
+  doi     = {10.3982/qe457}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe457" style="overflow-wrap:anywhere">10.3982/qe457</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it good to learn early what is coming?</p><a href="../TA-0881/"><b>Recursive Preferences, Correlation Aversion, and the Temporal Resolution of Uncertainty</b></a><p style="font-size:17px;margin-top:4px">It explains the taste for early news that this model uses. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who carries more of the risk in a village?</p><a href="../TA-0910/"><b>Heterogeneity and Risk Sharing in Village Economies</b></a><p style="font-size:17px;margin-top:4px">There, too, people share good and bad months. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic selection and distributional bounds on search costs in dynamic unit-demand models | The Analogist</title>
+<meta name="description" content="Buyers who find it easy to compare prices buy and leave. Those who find it hard stay in the market. So a look at today’s buyers makes comparing seem harder than it is for a typical new buyer.">
+<meta property="og:title" content="Dynamic selection and distributional bounds on search costs in dynamic unit-demand models | The Analogist">
+<meta property="og:description" content="Buyers who find it easy to compare prices buy and leave. Those who find it hard stay in the market. So a look at today’s buyers makes comparing seem harder than it is for a typical new buyer.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How hard is it for buyers to compare prices?</p><h1>Dynamic selection and distributional bounds on search costs in dynamic unit-demand models</h1><p>Jason R. Blevins; Garrett T. Senney. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/07/01/Dynamic-selection-and-distributional-bounds-on-search-costs-in-dynamic-unitdemand-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1399</p></div></section>
+<section class="line1">In one line: buyers who find it easy to compare prices buy and leave. Those who find it hard stay in the market. So a look at today’s buyers makes comparing seem harder than it is for a typical new buyer.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Can nobody here make up their mind?</h2>
+<p>The gift shop at the zoo is tiny. Only ten children may be inside at a time. When one has bought something and leaves, the next one goes in.</p>
+<p>At three o’clock, Mads looks through the window. Ten children stand at the shelves, turning every plush penguin over twice. “Kids today can’t choose,” says Mads. “They all need forever.”</p>
+<p>Romy works at the door and has seen every child go in. “Most don’t,” says Romy. “They walk in, grab a yo-yo, pay, and they’re gone. You never see them.”</p>
+<p>The slow ones stay. Whenever a quick one leaves, someone new comes in, and if that one is slow, too, there’s one more at the shelves. After an hour, the shop is full of slow children.</p>
+<p>Mads had looked at the shop. To learn about children, one has to look at the door.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The children in the shop</td><td>Buyers in the market today</td></tr>
+<tr><td>The children at the door</td><td>All new buyers</td></tr>
+<tr><td>Time needed to choose</td><td>Cost of comparing prices</td></tr>
+<tr><td>Paying and leaving</td><td>Buying the book</td></tr>
+<tr><td>The look through the window</td><td>A study of a single day</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the shop you can see who is slow. In the paper, nobody sees the buyers at all. The authors have only prices and must work out the rest from them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>The same new book costs $35 in one online shop and $179 in another. That can last only if many buyers don’t compare. Economists use price gaps like this to work out how costly comparing is.</p>
+<h3>What they did</h3><p>Jason Blevins and Garrett Senney point to a trap. Buyers can wait. If those with low costs buy sooner, the ones who are left have high costs. A snapshot then shows the wrong mix.</p>
+<h3>What they found</h3><p>Their method follows prices from day to day. The change in the mix tells them something about the newcomers. It gives an upper and a lower limit, without a full model of how people decide to wait.</p>
+<h3>Why it matters</h3><p>They use it on two textbooks sold online in 2006. A daily snapshot puts the typical cost of checking one more shop at about $11 and $9. For newcomers, most of their estimates are clearly lower.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are daily prices of two econometrics textbooks on nine websites, over 236 days in 2006. The books had 79 and 110 different sellers.</p>
+<p>First, each day’s prices show how many buyers check one shop, two shops and so on. That gives the costs of the buyers on that day.</p>
+<p>Then two days in a row are compared. Those who leave are replaced by newcomers, so the change sets limits on the newcomers’ costs.</p>
+<p>Key assumption: the newcomers are alike over time, and each buyer’s cost stays the same. How the chance of buying depends on cost is left open.</p>
+<p>The trap itself is tested in 240 computer experiments with made-up markets.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">mix of buyers tomorrow = buyers who stay + newcomers who replace those who bought</p>
+<p style="max-width:66ch;margin-bottom:24px">G<sub>t+1</sub>(c) = stay<sub>t</sub>(c) + H(c) × R<sub>t</sub></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>G<sub>t+1</sub>(c)</td><td>Share of tomorrow’s buyers with a cost up to c</td><td>Quick children in the shop</td></tr>
+<tr><td>stay<sub>t</sub>(c)</td><td>Share with a cost up to c who did not buy today</td><td>Quick children who are still there</td></tr>
+<tr><td>H(c)</td><td>Share of newcomers with a cost up to c</td><td>Quick children at the door</td></tr>
+<tr><td>R<sub>t</sub></td><td>Share of all buyers who bought today</td><td>How many left the shop</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If everyone buys, R is 1 and nobody stays. Then tomorrow’s mix is the same as at the door. We’ve written the paper’s formula in a shorter form.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Typical cost of checking one more shop</h2>
+<p style="max-width:66ch;margin-bottom:18px">Median in dollars. “Newcomers” is the middle of the two limits, or a simple curve fitted to them.</p>
+<div class="dbar"><span style="flex:0 0 9em">First book: daily snapshot</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>10.99</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First book: newcomers, middle of limits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>8.57</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First book: newcomers, simple curve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>4.44</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second book: daily snapshot</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>8.58</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second book: newcomers, middle of limits</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:46%"></i><span>5.06</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second book: newcomers, simple curve</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>4.37</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the daily snapshot overstates the typical cost, by 34% to 98% for the first book and 72% to 301% for the second.</li>
+<li>In the experiments, the snapshot is too high if low-cost buyers buy sooner, and too low if they buy later. If cost plays no role for buying, the error fades away.</li>
+<li>For the first book, around a quarter of buyers check all shops on most days. Another 25–30% check only one.</li>
+<li>If comparing became 10% cheaper on one chosen day, the average price would fall by $1.93. If it became 10% dearer, the average would rise by $1.11.</li>
+<li>The results fit a market in which people with low costs buy sooner and the others stay longer.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Shops in the model don’t plan ahead, even though buyers do.</li>
+<li>For very high costs, prices say little. Whoever checks only one shop could have any cost above a certain level.</li>
+<li>The model leaves out differences between websites, except for three kinds of sellers.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Two textbooks in 2006 are a small sample. Price websites have changed since then.</li>
+<li>The limits are wide. The lower one for the first book goes down to $0.23 under the stronger assumption.</li>
+<li>Nobody checked with real buyers. So we don’t know directly that the slow ones stayed.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Search cost</dt><dd style="margin:0 0 18px">What it costs a buyer, in time and effort, to check one more price.</dd>
+<dt style="font-weight:600">Price dispersion</dt><dd style="margin:0 0 18px">Different prices for the same thing.</dd>
+<dt style="font-weight:600">Dynamic selection</dt><dd style="margin:0 0 18px">Those who stay differ from those who leave, so the mix changes over time.</dd>
+<dt style="font-weight:600">Bounds</dt><dd style="margin:0 0 18px">An upper and a lower limit for something unknown.</dd>
+<dt style="font-weight:600">Unit demand</dt><dd style="margin:0 0 18px">Each buyer wants one piece and then leaves.</dd>
+<dt style="font-weight:600">Distribution</dt><dd style="margin:0 0 18px">How common each value is in a group.</dd>
+<dt style="font-weight:600">Median</dt><dd style="margin:0 0 18px">The value in the middle: half lie below, half above.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without assuming a certain shape for a curve.</dd>
+<dt style="font-weight:600">Counterfactual</dt><dd style="margin:0 0 18px">A “what if” calculation.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Blevins, J. R., &amp; Senney, G. T. (2019). Dynamic selection and distributional bounds on search costs in dynamic unit-demand models. Quantitative Economics, 10(3), 891–929. https://doi.org/10.3982/qe728</div>
+<div class="cite" data-cite="bib">@article{blevins2019dynamic,
+  author  = {Blevins, Jason R. and Senney, Garrett T.},
+  title   = {Dynamic Selection and Distributional Bounds on Search Costs in Dynamic Unit-Demand Models},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {3},
+  pages   = {891--929},
+  doi     = {10.3982/qe728}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe728" style="overflow-wrap:anywhere">10.3982/qe728</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can winning bids tell us?</p><a href="../TA-1356/"><b>Large sample properties for estimators based on the order statistics approach in auctions</b></a><p style="font-size:17px;margin-top:4px">It also asks how much prices alone can reveal. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Did nobody think of it, or did nobody want it?</p><a href="../TA-0571/"><b>Peer Effects in Consideration and Preferences</b></a><p style="font-size:17px;margin-top:4px">Another case where one must guess what people looked at. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
