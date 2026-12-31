@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting with panel data | The Analogist</title>
+<meta name="description" content="If you forecast many things at once, two simple ways can fail badly: treating each one alone, or treating all as the same. Mixing the two is better on average and almost never the worst choice.">
+<meta property="og:title" content="Forecasting with panel data | The Analogist">
+<meta property="og:description" content="If you forecast many things at once, two simple ways can fail badly: treating each one alone, or treating all as the same. Mixing the two is better on average and almost never the worst choice.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, Should each city get its own forecast, or one for all?</p><h1>Forecasting with panel data: Estimation uncertainty versus parameter heterogeneity</h1><p>M. Hashem Pesaran; Andreas Pick; Allan Timmermann. <i>Quantitative Economics</i>, 2026.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2026/05/01/Forecasting-with-Panel-Data-Estimation-Uncertainty-versus-Parameter-Heterogeneity" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1402</p></div></section>
+<section class="line1">In one line: if you forecast many things at once, two simple ways can fail badly: treating each one alone, or treating all as the same. Mixing the two is better on average and almost never the worst choice.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twelve ovens and one soufflé recipe</h2>
+<p>Elin runs a cooking school with twelve ovens. Tomorrow, twelve soufflés go in. How long should each one bake?</p>
+<p>Every oven is a bit different. Elin has a small notebook for each, but there are only four soufflés in each notebook. One fell because somebody opened the door. Another was made with tiny eggs. Four tries say little about an oven.</p>
+<p>So Elin could use the average of all the ovens instead. That’s 48 soufflés, which is a solid number. But oven seven runs very hot. With the average time, its soufflé turns black.</p>
+<p>In the end, Elin starts from the average and then moves a little toward each oven’s own notes. If the ovens seem much alike, it’s a small step. If they differ a lot, or if a notebook has many pages, it’s a big one.</p>
+<p>Not every soufflé is perfect. But this time, none is burned.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The ovens</td><td>Cities, or groups of goods</td></tr>
+<tr><td>A thin notebook</td><td>A short history for each one</td></tr>
+<tr><td>Bad luck with the eggs</td><td>Chance errors in an estimate</td></tr>
+<tr><td>The average of all ovens</td><td>One pooled model for all</td></tr>
+<tr><td>Oven seven</td><td>A city that behaves differently</td></tr>
+<tr><td>The step toward own notes</td><td>The weight in the mix</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Elin decides on the step by feeling. The paper calculates the best weight from the data. And ovens change little, while cities and prices can change over the years.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Someone who wants to forecast house prices in 362 US city areas has a choice. A separate model for each city fits its habits, but it learns from few numbers. One model for all learns from many, but it ignores differences.</p>
+<h3>What they did</h3><p>M. Hashem Pesaran, Andreas Pick and Allan Timmermann work out when each way is better. The first suffers from chance errors, which shrink with longer histories. The second suffers from real differences, and these never go away.</p>
+<h3>What they found</h3><p>So they mix the two. They derive the best weights and also test a related method called empirical Bayes. It pulls each city’s own estimate toward the average.</p>
+<h3>Why it matters</h3><p>For house prices, empirical Bayes beats the separate models in 94% of cities. For 187 kinds of consumer prices, it does so in 98%. And it’s hardly ever the worst method for any of them. The two simple ways often are.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The paper first proves how large the two kinds of error are, on average over many units.</p>
+<p>Computer experiments with made-up data then vary how different the units are and how long their histories are (20, 50 or 100 periods).</p>
+<p>The first real test uses house prices per quarter in 362 US city areas. The forecasts run from 1991 to 2023.</p>
+<p>The second uses up to 187 parts of the US consumer price index, month by month from 1973 to 2022.</p>
+<p>Every forecast uses only the 60 periods before it. Key assumption: apart from shared causes in the model, the units’ surprises are not strongly linked.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">forecast = weight × forecast from the unit’s own model + (1 − weight) × forecast from the pooled model</p>
+<p style="max-width:66ch;margin-bottom:24px">y* = ω ŷ<sub>own</sub> + (1 − ω) ŷ<sub>pooled</sub>, with ω = Δ / (Δ + h / T)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ω</td><td>Weight on the unit’s own model</td><td>Size of the step toward the notebook</td></tr>
+<tr><td>Δ</td><td>Error from ignoring real differences</td><td>How badly the average suits the ovens</td></tr>
+<tr><td>h / T</td><td>Error from too little data</td><td>How shaky a thin notebook is</td></tr>
+<tr><td>T</td><td>Length of the history</td><td>Soufflés per notebook</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: if both errors are equally large, the weight is 0.5. With a history four times as long, it rises to 0.8. This simple form leaves out a term that is zero when the predictors don’t react to past surprises.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often each method beats separate models</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of units with smaller errors than from their own model.</p>
+<div class="dbar"><span style="flex:0 0 9em">House prices: one model for all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:61%"></i><span>61</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">House prices: mix of the two</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">House prices: empirical Bayes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:94%"></i><span>94</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Consumer prices: one model for all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:44%"></i><span>44</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Consumer prices: mix of the two</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:73%"></i><span>73</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Consumer prices: empirical Bayes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>98</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: mixing own and pooled models usually gives the best forecasts and rarely the worst.</li>
+<li>Separate models were the worst of eight methods for 57% of the cities and 44% of the consumer prices.</li>
+<li>On average, empirical Bayes cut the squared errors by about 10% for house prices and 11% for consumer prices.</li>
+<li>One model for all is the riskier bet. For consumer prices it was the best method for 20% of the series and the worst for 40%.</li>
+<li>In the experiments with short histories and small differences, pooling cut errors by up to 25%. With large differences, it could be more than 50% worse.</li>
+<li>Empirical Bayes helped most when the current situation was unusual.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The theory needs units whose surprises aren’t strongly linked. Fully linked ones are left to other work.</li>
+<li>The model must stay stable over time. Sudden breaks aren’t covered.</li>
+<li>No method wins everywhere. It depends on the size and kind of the data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Both tests use US prices. For other data, such as sales or diseases, the gains may differ.</li>
+<li>The gains in average error are modest, around a tenth.</li>
+<li>The mix is harder to explain to a boss or a reader than one simple model.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Panel data</dt><dd style="margin:0 0 18px">Data on many units, each followed over time.</dd>
+<dt style="font-weight:600">Pooling</dt><dd style="margin:0 0 18px">Using one model for all units.</dd>
+<dt style="font-weight:600">Parameter heterogeneity</dt><dd style="margin:0 0 18px">The units really follow different rules.</dd>
+<dt style="font-weight:600">Estimation uncertainty</dt><dd style="margin:0 0 18px">An estimate is shaky because there’s little data.</dd>
+<dt style="font-weight:600">Fixed effects</dt><dd style="margin:0 0 18px">Each unit gets its own level, but all share the other rules.</dd>
+<dt style="font-weight:600">Empirical Bayes</dt><dd style="margin:0 0 18px">A method that pulls each estimate toward the average, as strongly as the data suggest.</dd>
+<dt style="font-weight:600">Forecast combination</dt><dd style="margin:0 0 18px">A weighted mix of several forecasts.</dd>
+<dt style="font-weight:600">Mean squared forecast error</dt><dd style="margin:0 0 18px">The average of the squared misses. Large misses count more.</dd>
+<dt style="font-weight:600">Out of sample</dt><dd style="margin:0 0 18px">Tested on data that the model hasn’t seen.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Pesaran, M. H., Pick, A., &amp; Timmermann, A. (2026). Forecasting with panel data: Estimation uncertainty versus parameter heterogeneity. Quantitative Economics, 17(2), 342–393. https://doi.org/10.3982/qe2589</div>
+<div class="cite" data-cite="bib">@article{pesaran2026forecasting,
+  author  = {Pesaran, M. Hashem and Pick, Andreas and Timmermann, Allan},
+  title   = {Forecasting with Panel Data: Estimation Uncertainty versus Parameter Heterogeneity},
+  journal = {Quantitative Economics},
+  year    = {2026},
+  volume  = {17},
+  number  = {2},
+  pages   = {342--393},
+  doi     = {10.3982/qe2589}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe2589" style="overflow-wrap:anywhere">10.3982/qe2589</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How strongly should one pull ratings toward the middle?</p><a href="../TA-0403/"><b>Optimal Shrinkage Estimation of Fixed Effects in Linear Panel Data Models</b></a><p style="font-size:17px;margin-top:4px">The same idea, used to rate people instead of forecasting. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom to trust when many experts give a forecast?</p><a href="../TA-0784/"><b>ℓ2-Relaxation: With Applications to Forecast Combination and Portfolio Analysis</b></a><p style="font-size:17px;margin-top:4px">It mixes forecasts from different experts. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
