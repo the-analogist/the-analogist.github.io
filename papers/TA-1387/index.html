@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoirs of an indifferent trader | The Analogist</title>
+<meta name="description" content="A market price gives you one number. But two different bets on the same election give you more: a whole picture of what may happen. This paper shows how to draw it, and that it’s often lopsided.">
+<meta property="og:title" content="Memoirs of an indifferent trader | The Analogist">
+<meta property="og:description" content="A market price gives you one number. But two different bets on the same election give you more: a whole picture of what may happen. This paper shows how to draw it, and that it’s often lopsided.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What do betting prices really say about an election?</p><h1>Memoirs of an indifferent trader: Estimating forecast distributions from prediction markets</h1><p>Joyce E. Berg; John Geweke; Thomas A. Rietz. <i>Quantitative Economics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2010/07/01/Memoirs-of-an-indifferent-trader-Estimating-forecast-distributions-from-prediction-markets" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1387</p></div></section>
+<section class="line1">In one line: a market price gives you one number. But two different bets on the same election give you more: a whole picture of what may happen. This paper shows how to draw it, and that it’s often lopsided.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How can the swing lose votes and still win?</h2>
+<p>The school votes on what comes to the playground: a swing or a slide. In the week before, the children trade two kinds of paper slips for acorns.</p>
+<p>Slip A pays as many acorns as the swing’s share of votes in percent. Slip B pays 100 acorns if the swing wins, and nothing if it loses.</p>
+<p>On Monday, slip A costs 49 acorns. Slip B costs 60. “That can’t be,” says Liv. “With 49 percent, the swing loses. Who pays 60 for a slip that probably pays nothing?”</p>
+<p>Espen thinks about someone who’d be happy with both prices. What would this person believe? Perhaps this: most likely the swing wins by a hair. But there’s some chance that it loses badly. On average, that makes 49. And still the swing wins six times out of ten.</p>
+<p>So nobody made a mistake. The two prices together tell a story that neither tells alone.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Slip A</td><td>A contract that pays by vote share</td></tr>
+<tr><td>Slip B</td><td>A contract that pays only if the candidate wins</td></tr>
+<tr><td>Someone who is happy with both prices</td><td>The “indifferent trader”</td></tr>
+<tr><td>Wins by a hair or loses badly</td><td>A lopsided picture of the possible results</td></tr>
+<tr><td>49 and 60</td><td>Real prices were like this on October 2, 2000</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The indifferent trader is only a tool for thinking. The paper doesn’t claim that such a person exists or that real traders all believe this. And many other pictures would fit the same prices as well.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>On the Iowa Electronic Markets, people trade small sums on the outcome of US elections. One contract pays according to a party’s share of the vote. Another pays one dollar if the party gets more votes. Each price says something, but how do they fit together?</p>
+<h3>What they did</h3><p>Joyce E. Berg, John Geweke and Thomas A. Rietz imagine a trader who sees all prices and wouldn’t want to change anything. What must this trader believe about the result? They look for the full list of chances: how likely is 48%, how likely is 49%, and so on.</p>
+<h3>What they found</h3><p>Researchers often assume a neat bell shape here. The authors prove which prices such shapes allow. On many days, the real prices don’t fit. So they use a method that takes no fixed shape. Among all pictures that fit the prices, it picks a smooth and narrow one.</p>
+<h3>Why it matters</h3><p>They use it for 399 days before four elections. The pictures are often lopsided, and some have two peaks.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The data are the best offers to buy and sell at midnight. They cover the last 100 days before the elections of 1992, 1996, 2000 and 2004.</p>
+<p>The offers set limits: the expected vote share must lie between the best offer to buy and the best offer to sell.</p>
+<p>The possible results are cut into 100 small steps. The method finds a chance for each step.</p>
+<p>Key assumption: among all fitting pictures, smooth and narrow ones are more believable. Without this, there would be no single answer.</p>
+<p>The authors also show a simple test for whether any picture fits at all. All 399 days pass it.</p>
+<p>It takes less than a second, so in 2008 they updated it every minute during the campaign.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">price of slip A = average share; price of slip B = total chance of all results above one half</p>
+<p style="max-width:66ch;margin-bottom:24px">v = E(f),  w = P(f &gt; 0.5)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f</td><td>The share of votes, not yet known</td><td>Votes for the swing</td></tr>
+<tr><td>v</td><td>Price of the contract on the share</td><td>49 acorns, or 0.49</td></tr>
+<tr><td>w</td><td>Price of the contract on winning</td><td>60 acorns, or 0.60</td></tr>
+<tr><td>E( )</td><td>The average over all possible results</td><td>What slip A pays on average</td></tr>
+<tr><td>P( )</td><td>The chance that something happens</td><td>How often the swing wins</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">On October 2, 2000, v was 0.4875 and w was 0.6005. One is below one half, the other above. No symmetric picture can do that. Symmetric means that the left half mirrors the right.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Days on which the usual shapes don’t fit</h2>
+<p style="max-width:66ch;margin-bottom:18px">Percent of 399 days, by the middle of the offers.</p>
+<div class="dbar"><span style="flex:0 0 9em">Any symmetric shape</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>11.0</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The “beta” shape</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:95%"></i><span>14.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Symmetric with one peak</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>15.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: prices often rule out the neat shapes that researchers like to assume. Dropping them is possible and fast.</li>
+<li>On 11.0% of the days, no symmetric shape fits the middle of the offers.</li>
+<li>On 23 days, the shape must be lopsided wherever between the offers the true price lies.</li>
+<li>The market knows something. The range it expects is narrower than the range of results in the elections from 1868 to 1988.</li>
+<li>The pictures don’t get narrower as election day comes closer. They also don’t become calmer.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result is one best picture. The paper doesn’t show how unsure one should be about it.</li>
+<li>Two settings of the method have to be chosen by hand.</li>
+<li>It can’t say what real traders believe, only what someone at ease with the prices would.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The method likes smooth and narrow pictures. Part of the narrowness may come from the method and not from the market.</li>
+<li>Four elections are few. We can’t judge from them how often the forecasts come true.</li>
+<li>Today’s betting markets are bigger, and their players may be different.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Prediction market</dt><dd style="margin:0 0 18px">A place to trade contracts that pay depending on a future event.</dd>
+<dt style="font-weight:600">Contract</dt><dd style="margin:0 0 18px">A promise to pay a sum if something happens.</dd>
+<dt style="font-weight:600">Bid and ask</dt><dd style="margin:0 0 18px">The best offer to buy and the best offer to sell.</dd>
+<dt style="font-weight:600">Distribution</dt><dd style="margin:0 0 18px">A list of all possible results with their chances.</dd>
+<dt style="font-weight:600">Risk-neutral</dt><dd style="margin:0 0 18px">Looks only at the average payoff, not at the danger.</dd>
+<dt style="font-weight:600">Bimodal</dt><dd style="margin:0 0 18px">With two peaks.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without a fixed shape chosen in advance.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What one believes before looking at the data.</dd>
+<dt style="font-weight:600">Standard deviation</dt><dd style="margin:0 0 18px">How far results typically lie from the average.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Berg, J. E., Geweke, J., &amp; Rietz, T. A. (2010). Memoirs of an indifferent trader: Estimating forecast distributions from prediction markets. Quantitative Economics, 1(1), 163–186. https://doi.org/10.3982/qe6</div>
+<div class="cite" data-cite="bib">@article{berg2010memoirs,
+  author  = {Berg, Joyce E. and Geweke, John and Rietz, Thomas A.},
+  title   = {Memoirs of an Indifferent Trader: Estimating Forecast Distributions from Prediction Markets},
+  journal = {Quantitative Economics},
+  year    = {2010},
+  volume  = {1},
+  number  = {1},
+  pages   = {163--186},
+  doi     = {10.3982/qe6}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe6" style="overflow-wrap:anywhere">10.3982/qe6</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can strangers tell who wins an election?</p><a href="../TA-0721/"><b>Thin-Slice Forecasts of Gubernatorial Elections</b></a><p style="font-size:17px;margin-top:4px">Ten seconds of video without sound. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What number do people give when asked for a forecast?</p><a href="../TA-0776/"><b>Testing Forecast Rationality for Measures of Central Tendency</b></a><p style="font-size:17px;margin-top:4px">It may not be the average. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
