@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identification- and singularity-robust inference for moment condition models | The Analogist</title>
+<meta name="description" content="A test in economics combines several clues. Most tests break down if the clues say too little, or if two of them say exactly the same. This paper builds two tests that stay honest in both cases. They’re fast, and with good clues one of them is as sharp as the standard methods.">
+<meta property="og:title" content="Identification- and singularity-robust inference for moment condition models | The Analogist">
+<meta property="og:description" content="A test in economics combines several clues. Most tests break down if the clues say too little, or if two of them say exactly the same. This paper builds two tests that stay honest in both cases. They’re fast, and with good clues one of them is as sharp as the standard methods.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Research methods</a>, What if two clues are the same clue?</p><h1>Identification- and singularity-robust inference for moment condition models</h1><p>Donald W. K. Andrews; Patrik Guggenberger. <i>Quantitative Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2019/11/01/Identification-and-singularityrobust-inference-for-moment-condition-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1328</p></div></section>
+<section class="line1">In one line: a test in economics combines several clues. Most tests break down if the clues say too little, or if two of them say exactly the same. This paper builds two tests that stay honest in both cases. They’re fast, and with good clues one of them is as sharp as the standard methods.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Five people saw the balloon come down. Two of them were looking out of the same window.</h2>
+<p>A hot air balloon has landed somewhere past the woods. Five people call Perla and say in which direction they saw it. She has a map, a ruler and a formula from a book. The formula weighs the calls by how much they differ.</p>
+<p>It won’t work. Two of the calls agree to the last degree. The formula divides by the difference between them, and that’s zero.</p>
+<p>“Then throw one away,” says Milo.</p>
+<p>“Which one?” asks Perla. She calls back. The two are sisters. They stood at the same window.</p>
+<p>So she counts them as one voice. But she doesn’t forget the second. If somebody claims that the balloon is at a spot which the sisters would have to see in two directions, that spot is out.</p>
+<p>On another evening, all five callers live on one long, straight road, and the balloon is far away at its end. The lines on the map lie almost on top of each other. The old formula would give a spot, very sure of itself.</p>
+<p>Perla draws a long stripe instead. “Somewhere in here,” she says. “That’s all they know.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The callers</td><td>Moment conditions, the clues in the data</td></tr>
+<tr><td>Two sisters at one window</td><td>Clues that carry the same information</td></tr>
+<tr><td>Dividing by zero</td><td>A variance matrix that is singular</td></tr>
+<tr><td>A spot the sisters would see differently</td><td>The extra rule for rejecting a value</td></tr>
+<tr><td>Lines on top of each other</td><td>Weak identification</td></tr>
+<tr><td>The long stripe</td><td>An honest, wide range</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Perla can phone the sisters and ask. Researchers can’t. They have to notice from the numbers that clues repeat each other. And their clues come with random errors, while the sisters really see the same thing.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many questions in economics are answered by combining conditions that must hold on average if a theory is right. Standard methods need two things. The conditions must say something clear about the answer. And no two of them may say the same.</p>
+<h3>What they did</h3><p>Both can fail. In some models the two even fail together. An example is a model of an economy that may switch between two states. If in truth there’s only one state, then part of the model has no meaning, and the clues collapse into fewer.</p>
+<h3>What they found</h3><p>Donald Andrews and Patrik Guggenberger build two tests that need almost no such conditions. They first find out how many separate clues there are. They use those, and they also use what the repeated ones rule out. The number of false alarms is right in large samples, however weak the clues.</p>
+<h3>Why it matters</h3><p>They use the tests on a well-known question: do people put off spending when returns are high? For most of eleven rich countries, hardly at all. With share returns, the honest answer is often that the data say nothing.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The proofs look at the worst case over all possible strengths of the clues, and at cases where the strength changes as data grow.</p>
+<p>The first test asks if the clues fit a value. The second also compares how well it fits with the best other value, and sets its threshold by the data.</p>
+<p>With one clue per unknown, the first is enough. With more, the authors recommend the second.</p>
+<p>They compare it with seven other tests in settings copied from eleven countries.</p>
+<p>The key assumption: the theory’s conditions hold at the true value, and the data have no extreme outliers.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">growth of spending = a constant + willingness to wait × return + noise</p>
+<p style="max-width:66ch;margin-bottom:24px">Δc = μ + ψ · r + ε</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Δc</td><td>How much spending grows</td><td>No match in the story</td></tr>
+<tr><td>r</td><td>Return on savings</td><td>No match in the story</td></tr>
+<tr><td>ψ</td><td>How much people wait when waiting pays, the unknown</td><td>Where the balloon is</td></tr>
+<tr><td>μ, ε</td><td>A constant and noise</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the example the tests are used on. In Sweden, ψ lies between −0.20 and 0.20. So if returns rise by one point, spending growth changes by a fifth of a point at most.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much do people wait when waiting pays?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Upper end of the 95% range for ψ, with interest rates. In all eleven countries, the range includes zero.</p>
+<div class="dbar"><span style="flex:0 0 9em">Italy</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>0.10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Sweden</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11%"></i><span>0.20</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">United States</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:27%"></i><span>0.49</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Germany</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>0.90</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Netherlands</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>1.79</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the two tests give the promised rate of false alarms, with weak clues and with repeated ones.</li>
+<li>With clear clues, the second test is as sharp as the best standard method.</li>
+<li>Standard methods gave a contradiction here: the number was clearly below one, but one divided by it wasn’t clearly above one. With the new tests, the two answers fit together.</li>
+<li>With share returns, both tests say for five of the eleven countries that any number is possible.</li>
+<li>In the comparison, one rival was a little sharper on average. But the new test ran more than 100 times faster and works for many more models.</li>
+<li>For the US, the first test leaves no value at all. That hints that the model itself is wrong there.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With weak clues, nobody knows if the second test is the best possible, except in one simple model.</li>
+<li>To test one unknown among several, the others must be clear from the data.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The conditions are met in many models, but they’re about large samples. In the authors’ own checks with 1,000 observations, false alarms were slightly more common than promised.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Moment condition</dt><dd style="margin:0 0 18px">Something that must be zero on average if the theory is right.</dd>
+<dt style="font-weight:600">Weak identification</dt><dd style="margin:0 0 18px">The data say little about the unknown.</dd>
+<dt style="font-weight:600">Singular variance matrix</dt><dd style="margin:0 0 18px">Some clues are exact combinations of others.</dd>
+<dt style="font-weight:600">Anderson–Rubin test</dt><dd style="margin:0 0 18px">A test that asks if a value fits the clues, good or bad ones.</dd>
+<dt style="font-weight:600">Likelihood ratio test</dt><dd style="margin:0 0 18px">A test that compares a value with the best-fitting one.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that holds the truth in, say, 95% of cases.</dd>
+<dt style="font-weight:600">Elasticity of intertemporal substitution</dt><dd style="margin:0 0 18px">How much people shift spending over time when returns change.</dd>
+<dt style="font-weight:600">Power</dt><dd style="margin:0 0 18px">How often a test finds that a wrong value is wrong.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Andrews, D. W. K., &amp; Guggenberger, P. (2019). Identification- and singularity-robust inference for moment condition models. Quantitative Economics, 10(4), 1703–1746. https://doi.org/10.3982/qe1219</div>
+<div class="cite" data-cite="bib">@article{andrews2019identification,
+  author  = {Andrews, Donald W. K. and Guggenberger, Patrik},
+  title   = {Identification- and Singularity-Robust Inference for Moment Condition Models},
+  journal = {Quantitative Economics},
+  year    = {2019},
+  volume  = {10},
+  number  = {4},
+  pages   = {1703--1746},
+  doi     = {10.3982/qe1219}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1219" style="overflow-wrap:anywhere">10.3982/qe1219</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When is a clue strong enough?</p><a href="../TA-0242/"><b>Valid t-Ratio Inference for IV</b></a><p style="font-size:17px;margin-top:4px">A rule of thumb for this turns out to be too loose. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if large models say little?</p><a href="../TA-1072/"><b>Frequentist inference in weakly identified dynamic stochastic general equilibrium models</b></a><p style="font-size:17px;margin-top:4px">Honest ranges for big models of the economy. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
