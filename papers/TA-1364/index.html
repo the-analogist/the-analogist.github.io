@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When consensus choice dominates individualism | The Analogist</title>
+<meta name="description" content="Suppose a group shares one goal, but nobody knows what the future holds, so each member chooses differently. If extra effort brings less and less, the group earns at least as much in total when everyone does the average. That’s true whatever the future turns out to be.">
+<meta property="og:title" content="When consensus choice dominates individualism | The Analogist">
+<meta property="og:description" content="Suppose a group shares one goal, but nobody knows what the future holds, so each member chooses differently. If extra effort brings less and less, the group earns at least as much in total when everyone does the average. That’s true whatever the future turns out to be.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, When is it better if everyone does the same thing?</p><h1>When consensus choice dominates individualism: Jensen’s inequality and collective decisions under uncertainty</h1><p>Charles F. Manski. <i>Quantitative Economics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2010/07/01/When-consensus-choice-dominates-individualism-Jensens-inequality-and-collective-decisions-under-uncertainty" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1364</p></div></section>
+<section class="line1">In one line: suppose a group shares one goal, but nobody knows what the future holds, so each member chooses differently. If extra effort brings less and less, the group earns at least as much in total when everyone does the average. That’s true whatever the future turns out to be.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One stand has nine umbrellas, the next has one. It rains. It would have been better to share them out.</h2>
+<p>Four friends each run an umbrella rental, at four ends of a long beach promenade. In the morning, each has to decide how many umbrellas to fetch from the depot. They cost the same per piece, whether they’re rented out or not.</p>
+<p>The four can’t agree on the weather. Ilja expects a downpour and wants nine. Mats sees nothing but blue sky and wants one. The other two want four and six. That makes twenty in all.</p>
+<p>Someone suggests: “Let’s each take five.” That’s also twenty, so the depot costs the same.</p>
+<p>If it pours, Mats would have had to send people away in the rain, while Ilja’s last umbrellas would hardly have been touched. With five each, more are rented out. If there’s only a shower, it’s similar, just less marked. In no weather do they earn less together.</p>
+<p>Even so, Ilja is unhappy, being sure of the rain. So they make a deal: each will get what their own number would have earned, plus a share of the extra. Now nobody has a reason to object. Not even someone who really knows what the weather will be.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The four friends</td><td>People with the same goal</td></tr>
+<tr><td>The unknown weather</td><td>The unknown state of the world</td></tr>
+<tr><td>Nine, one, four and six umbrellas</td><td>Choices made alone</td></tr>
+<tr><td>Five for everyone</td><td>The average choice for all</td></tr>
+<tr><td>The last umbrellas hardly get used</td><td>Falling extra returns</td></tr>
+<tr><td>Own earnings plus a share of the extra</td><td>Transfers that leave everyone better off</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The four stands are alike and don’t take customers from each other. If one stood at the station and one by the lighthouse, the same number wouldn’t suit all. The paper’s main result needs people with the same problem and the same goal.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Economists usually trust that people do best when each chooses alone. If everyone is made to do the same, somebody loses. Charles Manski shows a case where that’s wrong.</p>
+<h3>What they did</h3><p>It needs three things. All want the same and face the same choice. Nobody knows for certain what will happen, so they choose differently. And each extra step brings less than the one before.</p>
+<h3>What they found</h3><p>Then a simple rule from mathematics applies, Jensen’s inequality. If everyone takes the average of what they’d have chosen alone, the group’s average payoff is at least as high. This holds in every possible future, not on average only. If payments can be moved around, the gain can be shared so that nobody is worse off and some are better off.</p>
+<h3>Why it matters</h3><p>The paper suggests farm cooperatives as a use. In spring, nobody knows the autumn price. Farmers could report how much they would plant and fertilize, then all do the average. Manski knows of no cooperative that works this way. The same mathematics explains why the average of many forecasts tends to be good.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is pure theory. There are no data. The results are proven.</p>
+<p>The starting point is one group, one shared payoff function and an unknown state of the world. People may hold any beliefs and decide by any rule.</p>
+<p>Two worked examples show the size of the gain: firms that don’t know the price of their product, and investors who don’t know a return.</p>
+<p>Then the author asks whether people would tell the truth about their own choice. In a very large group they would, under two common ways of deciding.</p>
+<p>Key assumption: falling extra returns. If goals differ only slightly between people, the result can still hold.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">payoff of the average choice ≥ average payoff of the separate choices</p>
+<p style="max-width:66ch;margin-bottom:24px">f(m, s) ≥ average of f(x<sub>j</sub>, s), for every s</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f</td><td>The payoff everyone wants to be high</td><td>What a stand earns</td></tr>
+<tr><td>m</td><td>The average of all choices</td><td>Five umbrellas</td></tr>
+<tr><td>x<sub>j</sub></td><td>What person j would choose alone</td><td>Nine, one, four or six</td></tr>
+<tr><td>s</td><td>The state of the world, unknown when choosing</td><td>The weather</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The words “for every s” matter most. The group needn’t know or agree on how likely each future is. The number to note is zero: the group’s extra gain is never below it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with one goal and falling extra returns, the average choice for all does at least as well as separate choices, whatever happens.</li>
+<li>With the right payments, everyone can be made at least as well off as alone. That includes a person who knows the future for certain.</li>
+<li>Without such payments, everyone would rather choose alone, because each believes in their own choice.</li>
+<li>If people talk first, they may agree, when they differ only in what they’ve heard. If they differ in their basic beliefs, talking doesn’t help, but the average does.</li>
+<li>If extra returns don’t always fall, a weaker result holds for the middle choice: at least half of the people do no worse with it.</li>
+<li>A planner who can give any dose shouldn’t vary the dose between equal people. If there are only two options and nothing in between, varying can make sense.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It’s an open question how far the result goes beyond the cases studied.</li>
+<li>No cooperative is known to work this way, so it hasn’t been tried in practice.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In a small group, one person’s report shifts the average. Then it may pay to exaggerate. The paper’s result on honesty is for very large groups.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Jensen’s inequality</dt><dd style="margin:0 0 18px">When extra gains fall, the payoff of an average is at least the average of the payoffs.</dd>
+<dt style="font-weight:600">Concave function</dt><dd style="margin:0 0 18px">A curve that rises less and less, or bends downward.</dd>
+<dt style="font-weight:600">State of nature</dt><dd style="margin:0 0 18px">One of the possible ways the world may turn out.</dd>
+<dt style="font-weight:600">Pareto dominance</dt><dd style="margin:0 0 18px">Nobody is worse off, and somebody is better off.</dd>
+<dt style="font-weight:600">Transferable payoffs</dt><dd style="margin:0 0 18px">Gains that can be passed from one person to another, such as money.</dd>
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">Not knowing even how likely each outcome is.</dd>
+<dt style="font-weight:600">Incentive compatible</dt><dd style="margin:0 0 18px">Telling the truth is in one’s own interest.</dd>
+<dt style="font-weight:600">Consensus forecast</dt><dd style="margin:0 0 18px">The average of many people’s forecasts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Manski, C. F. (2010). When consensus choice dominates individualism: Jensen’s inequality and collective decisions under uncertainty. Quantitative Economics, 1(1), 187–202. https://doi.org/10.3982/qe5</div>
+<div class="cite" data-cite="bib">@article{manski2010consensus,
+  author  = {Manski, Charles F.},
+  title   = {When Consensus Choice Dominates Individualism: {J}ensen's Inequality and Collective Decisions under Uncertainty},
+  journal = {Quantitative Economics},
+  year    = {2010},
+  volume  = {1},
+  number  = {1},
+  pages   = {187--202},
+  doi     = {10.3982/qe5}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe5" style="overflow-wrap:anywhere">10.3982/qe5</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a crowd find the right answer?</p><a href="../TA-0361/"><b>Strategic Learning and the Topology of Social Networks</b></a><p style="font-size:17px;margin-top:4px">What happens when people learn by watching each other. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How far can well-informed people disagree?</p><a href="../TA-0479/"><b>Feasible Joint Posterior Beliefs</b></a><p style="font-size:17px;margin-top:4px">There’s an exact limit. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
