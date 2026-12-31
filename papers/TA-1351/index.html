@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear regression with many controls of limited explanatory power | The Analogist</title>
+<meta name="description" content="To find out what one thing does, one tries to hold everything else fixed. If the list of other things is long, one either leaves them out or gets a useless answer. This paper offers a middle way: say how much all of them together could matter at most.">
+<meta property="og:title" content="Linear regression with many controls of limited explanatory power | The Analogist">
+<meta property="og:description" content="To find out what one thing does, one tries to hold everything else fixed. If the list of other things is long, one either leaves them out or gets a useless answer. This paper offers a middle way: say how much all of them together could matter at most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What if many small things might have played a part?</p><h1>Linear regression with many controls of limited explanatory power</h1><p>Chenchuan (Mark) Li; Ulrich K. Müller. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/05/01/Linear-regression-with-many-controls-of-limited-explanatory-power" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1351</p></div></section>
+<section class="line1">In one line: to find out what one thing does, one tries to hold everything else fixed. If the list of other things is long, one either leaves them out or gets a useless answer. This paper offers a middle way: say how much all of them together could matter at most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Is it the oil on the axles? Or the batteries, the dust, the cold room?</h2>
+<p>At the toy train club, Rafi has put a drop of a new oil on some axles. The oiled trains get around the track eight seconds faster. He’s sure it’s the oil.</p>
+<p>“And the batteries?” asks Brit. “The dust on the rails? How cold it was? The weight of the wagons?” She fills two pages.</p>
+<p>Rafi could wave it all away. Then his eight seconds stand as firm as a rock. Or he could allow for each item without any limit. Then all he can say is that the oil does something between minus five and plus twenty seconds. That’s no use to anyone.</p>
+<p>Brit suggests a third way. “We don’t know what each item does. But how much could it all come to, on average? One second? Ten?” They do the sums for several values. Up to four seconds, the oil still clearly helps. Beyond that, one can’t tell any more.</p>
+<p>Now there’s something to talk about. Everyone at the club knows trains. Is four seconds a lot for dust, batteries and cold? They can judge that much better than two pages of questions.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The new oil</td><td>The cause one wants to study</td></tr>
+<tr><td>Eight seconds</td><td>The estimate without extra controls</td></tr>
+<tr><td>Brit’s two pages</td><td>The long list of possible controls</td></tr>
+<tr><td>Minus five to plus twenty</td><td>The estimate with all controls</td></tr>
+<tr><td>“How much could it all come to?”</td><td>The upper limit on their effect</td></tr>
+<tr><td>Four seconds</td><td>The limit up to which the result holds</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Rafi could simply oil half of the trains by drawing lots. Then he wouldn’t need Brit’s list. In many economic questions, that isn’t possible. And the method can’t say which limit is right. That remains a judgment.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Does a longer business relationship make a deal worth more? To find out, one compares firms and holds other things fixed. But which ones? The answer often depends on the choice.</p>
+<h3>What they did</h3><p>A popular way out is to assume that nearly all of the extra factors have no effect at all. A computer then picks the few that do. Chenchuan Li and Ulrich Müller find that hard to justify in the social sciences.</p>
+<h3>What they found</h3><p>They limit something else: how much all extra factors together move the outcome on average. With a limit of zero, one gets the result without them. With no limit, it’s the result with all of them. In between, there’s a smooth path.</p>
+<h3>Why it matters</h3><p>In an example on rose exports from Kenya, 123 extra factors blur the result. But it holds as long as they shift the value of a relationship by no more than 20.2% on average. In a second example, on crime in US states, the limit is only 0.6%. That result is very fragile.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The method needs just two estimates: one without the extra factors and one with all of them. The first is precise but perhaps wrong. The second is right but blurred.</p>
+<p>The limit says how far the first can be off. A test then combines both.</p>
+<p>The authors prove that in long lists, one can hardly do better than use these two estimates, as long as the extra factors have only small effects.</p>
+<p>The key assumption is the limit itself. It can’t be read from the data. So they advise showing results for many limits.</p>
+<p>In 20,000 simulated samples per case, the method is right about 95% of the time, as promised. The popular method falls to 3% in the worst case.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">outcome = effect × cause + known factors + extra factors, where the extra factors together stay below a limit</p>
+<p style="max-width:66ch;margin-bottom:24px">y = β·x + q′δ + z′γ + ε,&nbsp; with&nbsp; average of (z′γ)<sup>2</sup> ≤ κ<sup>2</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>β</td><td>The effect one is looking for</td><td>What the oil does</td></tr>
+<tr><td>x</td><td>The cause</td><td>Oiled or not</td></tr>
+<tr><td>z′γ</td><td>What the extra factors add together</td><td>Brit’s two pages</td></tr>
+<tr><td>κ</td><td>The limit for their typical size</td><td>Four seconds</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The number that matters is the largest κ at which β is still clearly not zero. It’s 0.203 for the rose exports, which is about 20% because the outcome is in logs.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much can the extra factors explain before the result is lost?</h2>
+<p style="max-width:66ch;margin-bottom:18px">As a share of what the basic model leaves open.</p>
+<div class="dbar"><span style="flex:0 0 9em">Rose exports from Kenya</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>18.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Lottery wins and work</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>1.8%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Crime in US states</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.7%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: one number shows how much hidden influence a finding can stand.</li>
+<li>Among 496 lottery players, people earn less after larger wins: about 5 cents less per dollar won. This holds as long as groups differ by less than 1,790 dollars on average.</li>
+<li>The method that picks a few factors jumps around in the rose example. A looser assumption doesn’t always give a wider range there.</li>
+<li>The new ranges are often much shorter than those with all factors, and not much longer in any case.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proof that one can’t do better holds only when the extra factors have small effects.</li>
+<li>With very many factors and grouped data, the usual error measures need extra care.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The method shows how fragile a result is, not whether it’s true. Factors that nobody has measured and put on the list aren’t covered.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Control variable</dt><dd style="margin:0 0 18px">Something held fixed by calculation so that it can’t mislead.</dd>
+<dt style="font-weight:600">Omitted variable bias</dt><dd style="margin:0 0 18px">An error that arises when something important is left out.</dd>
+<dt style="font-weight:600">Linear regression</dt><dd style="margin:0 0 18px">A method that adds up the parts each factor contributes.</dd>
+<dt style="font-weight:600">Sparsity</dt><dd style="margin:0 0 18px">The assumption that nearly all factors have no effect.</dd>
+<dt style="font-weight:600">Lasso</dt><dd style="margin:0 0 18px">A method that lets a computer pick a few factors from many.</dd>
+<dt style="font-weight:600">Confidence interval</dt><dd style="margin:0 0 18px">A range that contains the true value in, say, 95 of 100 cases.</dd>
+<dt style="font-weight:600">Statistically significant</dt><dd style="margin:0 0 18px">Too large to be explained easily by chance.</dd>
+<dt style="font-weight:600">Sensitivity analysis</dt><dd style="margin:0 0 18px">Checking how a result changes when assumptions change.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Li, C. (M.), &amp; Müller, U. K. (2021). Linear regression with many controls of limited explanatory power. Quantitative Economics, 12(2), 405–442. https://doi.org/10.3982/qe1577</div>
+<div class="cite" data-cite="bib">@article{li2021linear,
+  author  = {Li, Chenchuan (Mark) and M{\"u}ller, Ulrich K.},
+  title   = {Linear Regression with Many Controls of Limited Explanatory Power},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {2},
+  pages   = {405--442},
+  doi     = {10.3982/qe1577}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1577" style="overflow-wrap:anywhere">10.3982/qe1577</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How badly may assumptions fail before a result breaks?</p><a href="../TA-0925/"><b>Inference on Breakdown Frontiers</b></a><p style="font-size:17px;margin-top:4px">The same question, for assumptions of any kind. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if you only half believe your own assumptions?</p><a href="../TA-1347/"><b>Uncertain identification</b></a><p style="font-size:17px;margin-top:4px">Blending strong and weak ones. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

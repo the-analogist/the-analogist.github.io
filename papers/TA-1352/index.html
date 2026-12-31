@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposing equilibrium restrictions in the estimation of dynamic discrete games | The Analogist</title>
+<meta name="description" content="Firms react to each other. To measure how strongly, computers often guess, correct the guess, and repeat until nothing changes. Sometimes that never settles. This paper shows that it settles mostly when rivals seem to react weakly. If one keeps only those cases, competition looks too mild.">
+<meta property="og:title" content="Imposing equilibrium restrictions in the estimation of dynamic discrete games | The Analogist">
+<meta property="og:description" content="Firms react to each other. To measure how strongly, computers often guess, correct the guess, and repeat until nothing changes. Sometimes that never settles. This paper shows that it settles mostly when rivals seem to react weakly. If one keeps only those cases, competition looks too mild.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Research methods</a>, What do we miss when only the easy cases give an answer?</p><h1>Imposing equilibrium restrictions in the estimation of dynamic discrete games</h1><p>Victor Aguirregabiria; Mathieu Marcoux. <i>Quantitative Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/quantitative-economics/2021/11/01/Imposing-equilibrium-restrictions-in-the-estimation-of-dynamic-discrete-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1352</p></div></section>
+<section class="line1">In one line: firms react to each other. To measure how strongly, computers often guess, correct the guess, and repeat until nothing changes. Sometimes that never settles. This paper shows that it settles mostly when rivals seem to react weakly. If one keeps only those cases, competition looks too mild.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>In some houses, the plumber’s sum never settles. Those are just the ones where the showers fight.</h2>
+<p>A plumber looks after old houses with two flats and one hot-water pipe. If someone upstairs turns the shower up, it gets colder downstairs. So they turn theirs up as well, and it goes back and forth.</p>
+<p>The plumber wants to know how strongly the showers disturb each other. The method is simple: guess, work out what both would do, correct the guess, and start again. When the number no longer changes, it goes in the notebook.</p>
+<p>In quiet houses, this works. In others, the number jumps up, down and up again. After a hundred rounds, the plumber gives up and leaves the line blank.</p>
+<p>At the end of the year, the notebook says, “Showers hardly disturb each other.” Of course it does. The houses where they fight are missing.</p>
+<p>An apprentice tries something else. After each round, the apprentice looks at how far the last correction moved the number, and makes the next step longer or shorter. Now nearly every house gives an answer. And the average in the notebook goes up.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Two showers on one pipe</td><td>Firms that compete</td></tr>
+<tr><td>How strongly they disturb each other</td><td>The strength of competition</td></tr>
+<tr><td>Guess, correct, start again</td><td>The usual step-by-step method</td></tr>
+<tr><td>The blank lines</td><td>Data for which it doesn’t settle</td></tr>
+<tr><td>“Hardly disturb each other”</td><td>An estimate that’s too low</td></tr>
+<tr><td>The apprentice’s steps</td><td>The spectral method</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The plumber could measure the water. The researchers see only what firms do, for example whether they open a shop. How strongly they react to rivals has to be worked out. And in some games, the usual method always settles, but at a wrong answer.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Will a restaurant chain open here? That depends on what the other one does, today and later. Models of such games have a hard condition: everyone must be guessing right about everyone else.</p>
+<h3>What they did</h3><p>A common method meets it step by step. It guesses how likely each move is, estimates the model, updates the guess and repeats. But in some data, it goes on for ever.</p>
+<h3>What they found</h3><p>Victor Aguirregabiria and Mathieu Marcoux show why. What counts is whether the game looks stable in the data at hand, not in truth. By bad luck, even a stable game can look unstable. And where it settles, rivals tend to look less fierce. So the results one gets are tilted.</p>
+<h3>Why it matters</h3><p>They suggest another way of taking the steps, borrowed from numerical mathematics. In made-up data with 400 markets and a true competition effect of 2, the usual method settles in only 58% of the samples and then says 1.37 on average. The new one works in every sample and says 2.09.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>The first part is mathematics. The authors look at games right at the edge between stable and unstable and work out what the usual method does there.</p>
+<p>The second part uses made-up data from two well-known games in which firms enter and leave markets. The truth is known, so one can see who’s right. Each case is repeated 500 times.</p>
+<p>The third part uses real data on McDonald’s and Burger King in 422 British markets from 1991 to 1995.</p>
+<p>The new method treats the condition as one large system of equations. It picks the length of each step from the last two results. A huge table of how everything affects everything isn’t needed.</p>
+<p>The key assumption is that all data come from the same kind of equilibrium. One must also start from many different guesses.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">next guess = last guess − step length × (last guess − best response to it)</p>
+<p style="max-width:66ch;margin-bottom:24px">P<sub>k+1</sub> = P<sub>k</sub> − α<sub>k</sub> · [ P<sub>k</sub> − φ(P<sub>k</sub>) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P<sub>k</sub></td><td>Guess in round k of how likely each move is</td><td>The number in round k</td></tr>
+<tr><td>φ(P<sub>k</sub>)</td><td>What firms would do if this guess were right</td><td>What both showers would do</td></tr>
+<tr><td>α<sub>k</sub></td><td>Length of the step, newly chosen each time</td><td>The apprentice’s longer or shorter step</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With α = 1 in every round, it’s the usual method. The number that matters is how strongly a guess carries over to the next. If it’s above 1 in the data, the usual method doesn’t settle.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often is there an answer?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Made-up data with 400 markets, share of samples in which the usual method settles. The new one settles in at least 99.6%.</p>
+<div class="dbar"><span style="flex:0 0 9em">Very stable game</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:92%"></i><span>92.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mildly stable</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:58%"></i><span>58.0%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mildly unstable</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:43%"></i><span>43.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Very unstable</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:2%"></i><span>2.2%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if one keeps only the samples where the usual method settles, competition looks too weak. With a true value of 4, it says 1.75, and the new method 3.85.</li>
+<li>Even with 5,000 markets and a stable game, the usual method fails in 28.4% of the samples.</li>
+<li>In the other game, the usual method always settles, but often at a wrong answer: −1.75 instead of −2.4.</li>
+<li>The new method is also faster: about 23 seconds instead of 45 in the mildly stable game.</li>
+<li>For the two restaurant chains, all methods find the same answer, though 189,900 probabilities have to fit together.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>No one can prove that the best solution of all was found. One can only start from many points.</li>
+<li>The simple version of the new method misses the right answer more often in the second game. The version with extra safeguards does better.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In the real example, the choice of method makes no difference. So how often the problem arises in practice remains open.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic game</dt><dd style="margin:0 0 18px">A situation in which rivals decide again and again and think ahead.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A state in which everyone does what’s best, given what the others do.</dd>
+<dt style="font-weight:600">Fixed point</dt><dd style="margin:0 0 18px">A guess that no longer changes when one updates it.</dd>
+<dt style="font-weight:600">Convergence</dt><dd style="margin:0 0 18px">When repeated corrections settle down.</dd>
+<dt style="font-weight:600">Selection bias</dt><dd style="margin:0 0 18px">An error that arises because only certain cases are counted.</dd>
+<dt style="font-weight:600">Structural parameter</dt><dd style="margin:0 0 18px">A number in a model that stands for something real, such as entry costs.</dd>
+<dt style="font-weight:600">Spectral method</dt><dd style="margin:0 0 18px">A way of solving equations that sets the step length from the last results.</dd>
+<dt style="font-weight:600">Monte Carlo experiment</dt><dd style="margin:0 0 18px">A test of a method on made-up data where the truth is known.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Aguirregabiria, V., &amp; Marcoux, M. (2021). Imposing equilibrium restrictions in the estimation of dynamic discrete games. Quantitative Economics, 12(4), 1223–1271. https://doi.org/10.3982/qe1735</div>
+<div class="cite" data-cite="bib">@article{aguirregabiria2021imposing,
+  author  = {Aguirregabiria, Victor and Marcoux, Mathieu},
+  title   = {Imposing Equilibrium Restrictions in the Estimation of Dynamic Discrete Games},
+  journal = {Quantitative Economics},
+  year    = {2021},
+  volume  = {12},
+  number  = {4},
+  pages   = {1223--1271},
+  doi     = {10.3982/qe1735}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/qe1735" style="overflow-wrap:anywhere">10.3982/qe1735</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is there another way to make such a sum settle?</p><a href="../TA-0561/"><b>Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games</b></a><p style="font-size:17px;margin-top:4px">A method that reaches the best possible precision. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do shops guess what other shops will do?</p><a href="../TA-1317/"><b>Estimating dynamic discrete-choice games of incomplete information</b></a><p style="font-size:17px;margin-top:4px">Fitting such a model without going in circles. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
