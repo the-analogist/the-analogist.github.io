@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving matching under hard distributional constraints | The Analogist</title>
+<meta name="description" content="Some places must get a minimum number of people: country hospitals, army branches, schools. The usual trick is to close seats elsewhere in advance. This paper shows a better way. Look at people’s wishes first, and close a seat only when it’s needed.">
+<meta property="og:title" content="Improving matching under hard distributional constraints | The Analogist">
+<meta property="og:description" content="Some places must get a minimum number of people: country hospitals, army branches, schools. The usual trick is to close seats elsewhere in advance. This paper shows a better way. Look at people’s wishes first, and close a seat only when it’s needed.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can every place get enough people without ignoring what people want?</p><h1>Improving matching under hard distributional constraints</h1><p>Daniel Fragiadakis; Peter Troyan. <i>Theoretical Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2017/05/31/Improving-matching-under-hard-distributional-constraints" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1438</p></div></section>
+<section class="line1">In one line: some places must get a minimum number of people: country hospitals, army branches, schools. The usual trick is to close seats elsewhere in advance. This paper shows a better way. Look at people’s wishes first, and close a seat only when it’s needed.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nobody wants the coat check</h2>
+<p>Twelve helpers sign up for the theater evening. There are three jobs: lights, drinks and the coat check. The coat check needs at least two people, or coats pile up on the stairs.</p>
+<p>For years Birk had a simple rule. At most five may do lights and at most five may do drinks. So two are left for the coats, whatever people write on their slips. It always worked.</p>
+<p>This year Merle reads the slips first. Six want lights, three want drinks, and three really do want the coats. Under Birk’s rule one person would be sent away from the lights. For what? The coat check is full anyway.</p>
+<p>So Merle changes the order of things. She starts with no tight limits. Then she looks at the coat check. Are there two? Good, done.</p>
+<p>If not, she takes away one place at the lights. Somebody moves to their next wish. Still too few? Then one place at the drinks. And so on, until two people hang up coats. Which job loses a place next was written on the door before anyone handed in a slip. So it’s no use writing down a wish you don’t have.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The helpers</td><td>Students, doctors or cadets</td></tr>
+<tr><td>The three jobs</td><td>Schools, hospitals or army branches</td></tr>
+<tr><td>At least two at the coat check</td><td>A floor, a minimum that must be met</td></tr>
+<tr><td>Birk’s five and five</td><td>Artificial caps, set before anyone is asked</td></tr>
+<tr><td>Merle’s step by step way</td><td>Dynamic quotas</td></tr>
+<tr><td>The list on the door</td><td>The reduction sequence, fixed in advance</td></tr>
+<tr><td>A wish you don’t have</td><td>A false ranking</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story it doesn’t matter who has to move. In the paper, each school ranks its applicants, and the lowest ranked has to go. Schools can also have separate minimums for different groups.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Japan wants enough doctors in country hospitals. The US Army needs enough cadets in every branch. Some cities want students from rich and poor homes in every school. Fragiadakis and Troyan ask how to fill such minimums and still respect what people want.</p>
+<h3>What they did</h3><p>Today seats are often closed before anyone hands in a list. The caps must be low enough to work for every list people could possibly write. For the lists they do write, that’s often far too strict.</p>
+<h3>What they found</h3><p>The authors propose dynamic quotas. Start with the real limits and run the well-known deferred acceptance method. If all minimums are met, stop. If not, close one seat and go on. The order in which seats are closed is fixed beforehand.</p>
+<h3>Why it matters</h3><p>They prove that for any advance caps there’s such an order that leaves nobody worse off. For some lists, some people are better off. Nobody gains by lying about their wishes. And nobody has a fair complaint against another person of the same group.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper about rules for assigning people to places.</p>
+<p>Each place has a total capacity. For each group it also has a minimum and a maximum. All of them must be kept.</p>
+<p>The authors describe the usual way, advance caps, and show by example what it wastes.</p>
+<p>They then define the new method and compare the two for every possible set of wishes.</p>
+<p>To show that lying never pays, they look at lies that end the process sooner, later or at the same point.</p>
+<p>Key assumption: the order for closing seats can’t depend on the wishes. The authors say a version without this rule no longer makes honesty the best choice.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">highest advance cap that always works = (people in the group − minimum at one school) ÷ number of other schools, rounded down</p>
+<p style="max-width:66ch;margin-bottom:24px">L<sub>s,θ</sub> ≤ number of type θ at s ≤ U<sub>s,θ</sub>, and in the paper’s example: cap = ⌊(20 − 5) / 2⌋ = 7</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L<sub>s,θ</sub></td><td>Minimum number of group θ at school s</td><td>Two at the coat check</td></tr>
+<tr><td>U<sub>s,θ</sub></td><td>Maximum number of group θ at school s</td><td>Real limit for a job</td></tr>
+<tr><td>cap</td><td>A lower maximum set in advance</td><td>Birk’s five</td></tr>
+<tr><td>θ</td><td>The group, for example high or low income</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The cap formula is our short form for the paper’s example. There, three schools have 20 seats each. There are 20 students from each of two groups, and each school needs between 5 and 15 of each. A cap of 8 can fail, as the paper shows. A cap of 7 always works.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Reading the lists first lets everyone have their first choice</h2>
+<p style="max-width:66ch;margin-bottom:18px">Students who get their first choice, out of 40, in the paper’s second set of wishes. The 34 is our own count of the most that are possible.</p>
+<div class="dbar"><span style="flex:0 0 9em">Dynamic quotas</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>40</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Advance cap of 7</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>34 at most</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for every set of advance caps, there’s a dynamic quotas method that leaves nobody worse off. For some wishes, some people gain.</li>
+<li>In the paper’s example, caps of 7 fill every minimum for any wishes. But they turn students away even where all 40 first choices would fit.</li>
+<li>With any order that closes one seat at a time, honesty is the best policy. Neither a lie that ends the process early nor one that prolongs it helps the liar.</li>
+<li>The method keeps the fairness of the old one. Nobody envies a person of the same group who has lower priority.</li>
+<li>The result of the new method is the same as running the usual method with the final limits. What those are, nobody knows in advance.</li>
+<li>The idea also works with other well-known methods for handing out places.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The new method isn’t perfect. With minimums, no method can be honest, fair within groups and as good as possible all at once.</li>
+<li>Two different orders for closing seats can’t be ranked. Each suits different people.</li>
+<li>If the minimums add up to all the people there are, nothing is left to choose and the method can’t help.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper has no real lists, so we don’t learn how many people would gain.</li>
+<li>Someone must still decide which seats go first. That can be a hot political question.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Floor</dt><dd style="margin:0 0 18px">A minimum number that must be reached.</dd>
+<dt style="font-weight:600">Ceiling</dt><dd style="margin:0 0 18px">A maximum number.</dd>
+<dt style="font-weight:600">Artificial caps</dt><dd style="margin:0 0 18px">Maximums set lower than needed, so that minimums elsewhere are filled.</dd>
+<dt style="font-weight:600">Deferred acceptance</dt><dd style="margin:0 0 18px">People apply step by step. Places hold on to the best applicants so far and turn others away.</dd>
+<dt style="font-weight:600">Dynamic quotas</dt><dd style="margin:0 0 18px">Limits that are lowered step by step, only if needed.</dd>
+<dt style="font-weight:600">Reduction sequence</dt><dd style="margin:0 0 18px">The fixed order in which seats are closed.</dd>
+<dt style="font-weight:600">Strategyproof</dt><dd style="margin:0 0 18px">Telling the truth is always the best you can do.</dd>
+<dt style="font-weight:600">Justified envy</dt><dd style="margin:0 0 18px">You want a place held by someone with lower priority there.</dd>
+<dt style="font-weight:600">Pareto better</dt><dd style="margin:0 0 18px">Nobody is worse off, and someone is better off.</dd>
+<dt style="font-weight:600">Priority</dt><dd style="margin:0 0 18px">A school’s ranking of its applicants.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fragiadakis, D., &amp; Troyan, P. (2017). Improving matching under hard distributional constraints. Theoretical Economics, 12(2), 863–908. https://doi.org/10.3982/te2195</div>
+<div class="cite" data-cite="bib">@article{fragiadakis2017improving,
+  author  = {Fragiadakis, Daniel and Troyan, Peter},
+  title   = {Improving Matching under Hard Distributional Constraints},
+  journal = {Theoretical Economics},
+  year    = {2017},
+  volume  = {12},
+  number  = {2},
+  pages   = {863--908},
+  doi     = {10.3982/te2195}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2195" style="overflow-wrap:anywhere">10.3982/te2195</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if each seat follows its own rule?</p><a href="../TA-1424/"><b>Matching with slot-specific priorities: Theory</b></a><p style="font-size:17px;margin-top:4px">It shows that the same step by step process still works there. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Who should get a free college place?</p><a href="../TA-0764/"><b>The Large Core of College Admission Markets: Theory and Evidence</b></a><p style="font-size:17px;margin-top:4px">It uses real applications from Hungary. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
