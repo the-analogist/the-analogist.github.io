@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the existence of approximate equilibria and sharing rule solutions in discontinuous games | The Analogist</title>
+<meta name="description" content="Then no choice is ever quite the best. You can settle for almost the best, or change the rule for ties. Both lead to the same place.">
+<meta property="og:title" content="On the existence of approximate equilibria and sharing rule solutions in discontinuous games | The Analogist">
+<meta property="og:description" content="Then no choice is ever quite the best. You can settle for almost the best, or change the rule for ties. Both lead to the same place.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What happens in a contest where the best spot is just short of the edge?</p><h1>On the existence of approximate equilibria and sharing rule solutions in discontinuous games</h1><p>Philippe Bich; Rida Laraki. <i>Theoretical Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2017/02/01/On-the-existence-of-approximate-equilibria-and-sharing-rule-solutions-in-discontinuous-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1622</p></div></section>
+<section class="line1">In one line: then no choice is ever quite the best. You can settle for almost the best, or change the rule for ties. Both lead to the same place.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two coffee bikes</h2>
+<p>The path along the river is 4 kilometers long. Nuno may sell coffee on the first 3. Tilo may sell on the last one.</p>
+<p>People are spread out evenly, and everyone goes to the nearest coffee bike.</p>
+<p>“I’m staying right at the line,” says Tilo. “At kilometer 3.”</p>
+<p>Nuno looks at the map. “At kilometer 2, I’d get everyone up to the middle. That’s 2.5 kilometers of people.”</p>
+<p>“And closer?”</p>
+<p>“At 2.9 I’d get 2.95. At 2.99, even more.”</p>
+<p>“Then come all the way to the line,” says Tilo.</p>
+<p>Nuno moves the bike right next to Tilo’s. Now people can’t tell who’s nearer. Half go to each of them.</p>
+<p>“That’s only 2 kilometers,” says Nuno and rolls back a bit.</p>
+<p>“How far back?”</p>
+<p>“As little as possible. But however close I get, a bit closer would be better.”</p>
+<p>They push the bikes back and forth until the coffee is cold.</p>
+<p>Merle comes by. “What if you share it differently at the line? Whoever comes from the left buys from Nuno. Whoever comes from the right buys from Tilo.”</p>
+<p>“Then I’d get 3,” says Nuno. “And Tilo gets 1.”</p>
+<p>“I don’t get more anywhere else anyway,” says Tilo.</p>
+<p>Both put down the kickstand.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A place for the bike</td><td>A strategy</td></tr>
+<tr><td>Kilometers of customers</td><td>The payoff</td></tr>
+<tr><td>Right next to each other</td><td>A tie, where payoffs jump</td></tr>
+<tr><td>“A bit closer would be better”</td><td>No best reply, so no Nash equilibrium</td></tr>
+<tr><td>Nuno at 2.99</td><td>An approximate equilibrium</td></tr>
+<tr><td>Left to Nuno, right to Tilo</td><td>A new sharing rule</td></tr>
+<tr><td>3 and 1 in both cases</td><td>Both ways lead to the same result</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The bikes come from an example the paper itself uses, there with two psychologists on a highway. The theorems cover far more, such as auctions and price wars.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many contests, a tiny step changes everything. If you bid one cent more, you get the painting. If you’re one cent cheaper, all the customers come. Then there may be no outcome in which everyone is happy with their choice. The usual tool, the Nash equilibrium, finds nothing.</p>
+<h3>What they did</h3><p>There are two known ways out. You can accept choices that are almost the best. Or you can change what happens in a tie, for example who wins when two bids are the same.</p>
+<h3>What they found</h3><p>Bich and Laraki show how the two are linked. They describe a new kind of solution that lies between them. It always exists when each player’s good choices lie together, without gaps. This also shows that a fitting rule for ties can be found without anyone rolling dice.</p>
+<h3>Why it matters</h3><p>Every almost-best outcome is also an outcome with a changed rule for ties. The other way round isn’t always true. But the authors name conditions under which almost-best outcomes exist. Many auctions meet them, even when bidders’ information is linked.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs and many examples, without data.</p>
+<p>The games have a limited range of choices, and payoffs may jump at some points.</p>
+<p>In the first part, players make fixed choices. For this, each player’s good choices must lie together, which is called quasiconcave.</p>
+<p>In the second part, players may choose by chance, and that condition isn’t needed.</p>
+<p>The proofs of existence build on earlier work by Reny. The authors also show games where nothing exists, so their conditions can’t simply be dropped.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">Nuno gets everyone up to the middle between both bikes, but only half of all if both stand on the line</p>
+<p style="max-width:66ch;margin-bottom:24px">u<sub>1</sub>(x, y) = (x + y) / 2 if x < y,  and u<sub>1</sub>(3, 3) = 2</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u<sub>1</sub></td><td>Payoff of the first player, in kilometers</td><td>Nuno’s share of the path</td></tr>
+<tr><td>x</td><td>Place of the first player, from 0 to 3</td><td>Nuno’s bike</td></tr>
+<tr><td>y</td><td>Place of the second player, from 3 to 4</td><td>Tilo’s bike</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With Tilo at 3, Nuno gets (2.9 + 3) / 2 = 2.95 at kilometer 2.9. The closer to 3, the closer the payoff gets to 3. Right at 3 it drops to 2. This jump is the whole problem.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How much does Nuno get?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Kilometers of customers when Tilo stands at 3. Our calculation with the paper’s formula.</p>
+<div class="dbar"><span style="flex:0 0 9em">Nuno at 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>2.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nuno at 2.9</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>2.95</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nuno at 2.99</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:99%"></i><span>2.995</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nuno at 3, shared half and half</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Nuno at 3, each keeps their side</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>3</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if each player’s good choices lie together, there’s always a way to settle ties so that fixed choices form an equilibrium.</li>
+<li>This answers a question other researchers had left open in 2002.</li>
+<li>Every approximate equilibrium is also an equilibrium under some changed rule for ties. In the example, both give 3 and 1.</li>
+<li>The authors name a condition, weaker than earlier ones, under which an approximate equilibrium must exist.</li>
+<li>In an auction where the highest bidder pays their bid, the one with the higher value bids a tiny bit more than the other one’s value. That’s an approximate equilibrium.</li>
+<li>With chance allowed, an approximate equilibrium exists in many auctions, even if what bidders know is linked. Some of these auctions have no exact equilibrium.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Without the conditions, even an approximate equilibrium may be missing. The authors show an example where players choose when to stop.</li>
+<li>For more than two players whose values depend on each other, the question stays open.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The results say that a solution exists. They don’t say how players would find it.</li>
+<li>In real life you can’t place a bike a hair’s breadth away. With steps of one meter, the problem would look different.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Nobody can do better by changing only their own choice.</dd>
+<dt style="font-weight:600">Discontinuous game</dt><dd style="margin:0 0 18px">A game in which a tiny step can change the payoff a lot.</dd>
+<dt style="font-weight:600">Approximate equilibrium</dt><dd style="margin:0 0 18px">Nobody could gain more than a tiny amount by changing.</dd>
+<dt style="font-weight:600">Sharing rule</dt><dd style="margin:0 0 18px">A rule for what everyone gets in a tie.</dd>
+<dt style="font-weight:600">Pure strategy</dt><dd style="margin:0 0 18px">A fixed choice, without chance.</dd>
+<dt style="font-weight:600">Mixed strategy</dt><dd style="margin:0 0 18px">A choice made with certain chances.</dd>
+<dt style="font-weight:600">Quasiconcave</dt><dd style="margin:0 0 18px">Here: a player’s good choices lie together, without gaps.</dd>
+<dt style="font-weight:600">First-price auction</dt><dd style="margin:0 0 18px">The highest bidder wins and pays their own bid.</dd>
+<dt style="font-weight:600">Correlated types</dt><dd style="margin:0 0 18px">What one bidder knows says something about what others know.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bich, P., &amp; Laraki, R. (2017). On the existence of approximate equilibria and sharing rule solutions in discontinuous games. Theoretical Economics, 12(1), 79–108. https://doi.org/10.3982/te2081</div>
+<div class="cite" data-cite="bib">@article{bich2017existence,
+  author  = {Bich, Philippe and Laraki, Rida},
+  title   = {On the Existence of Approximate Equilibria and Sharing Rule Solutions in Discontinuous Games},
+  journal = {Theoretical Economics},
+  year    = {2017},
+  volume  = {12},
+  number  = {1},
+  pages   = {79--108},
+  doi     = {10.3982/te2081}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2081" style="overflow-wrap:anywhere">10.3982/te2081</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people bid when their money may run out?</p><a href="../TA-1607/"><b>First-price auctions with budget constraints</b></a><p style="font-size:17px;margin-top:4px">An auction with sudden jumps. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Are there always prices that fit?</p><a href="../TA-1512/"><b>Walrasian equilibrium in large, quasilinear markets</b></a><p style="font-size:17px;margin-top:4px">Another question about whether a solution exists. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

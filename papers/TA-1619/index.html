@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monotonic redistribution of performance-based allocations | The Analogist</title>
+<meta name="description" content="The same rate for everyone. If nobody may lose out while their own work and the total stay the same, no other rule is left.">
+<meta property="og:title" content="Monotonic redistribution of performance-based allocations | The Analogist">
+<meta property="og:description" content="The same rate for everyone. If nobody may lose out while their own work and the total stay the same, no other rule is left.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public; Microeconomics</a>, Which tax rule follows from a few simple wishes about fairness?</p><h1>Monotonic redistribution of performance-based allocations: A case for proportional taxation</h1><p>André Casajus. <i>Theoretical Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2015/10/11/Monotonic-redistribution-of-performance-based-allocations-a-case-for-proportional-taxation" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1619</p></div></section>
+<section class="line1">In one line: the same rate for everyone. If nobody may lose out while their own work and the total stay the same, no other rule is left.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three pails of blueberries</h2>
+<p>Oona, Veit and Merle pick blueberries all weekend. They want to share, so that nobody goes home with almost nothing.</p>
+<p>“Everything over 7 kilos goes into the pot,” Veit suggests. “We split the pot by three.”</p>
+<p>On Saturday Veit picks 13 kilos, Oona 4 and Merle 1.</p>
+<p>So 6 kilos go into the pot, and everyone gets 2. Merle goes home with 3.</p>
+<p>On Sunday Veit picks 9, Oona 8 and Merle 1 again. This time only 3 kilos go into the pot.</p>
+<p>Merle looks into the pail. “Only 2 kilos? I picked as much as yesterday.”</p>
+<p>“Maybe we had less altogether,” says Oona.</p>
+<p>Veit adds it up. “No. It was 18 both times.”</p>
+<p>“So I did the same, all of us did the same, and I get less. Why?”</p>
+<p>Nobody has an answer.</p>
+<p>“What if each of us puts in half?” asks Oona. “However much it is.”</p>
+<p>They work it out for both days. Half of 18 is 9, so everyone gets 3 from the pot. Merle keeps half a kilo and would have 3.5 on both days.</p>
+<p>“Now it only depends on what I pick and what we all pick,” says Merle.</p>
+<p>“Does it have to be half?” asks Veit.</p>
+<p>“No. A third would work too. It just has to be the same for all.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Kilos picked</td><td>Performance</td></tr>
+<tr><td>Kilos taken home</td><td>Reward after redistribution</td></tr>
+<tr><td>Everything over 7 kilos</td><td>A rule that treats high performance differently</td></tr>
+<tr><td>Merle gets less on Sunday</td><td>Monotonicity is broken</td></tr>
+<tr><td>Half from each of them</td><td>Proportional taxation</td></tr>
+<tr><td>The pot, split by three</td><td>Tax money that helps everyone equally</td></tr>
+<tr><td>“A third would work too”</td><td>The tax rate stays open</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The friends count what they pick, and nothing gets lost. Real taxes cost money to collect. People may also work less when they’re taxed. The paper leaves out both.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Should people with a high income pay a higher share of it, or should everyone pay the same share? Economists have argued about this for a long time. In 1845, McCulloch warned that without one rate for all, you’re at sea without a compass.</p>
+<h3>What they did</h3><p>André Casajus asks which rule follows from a few simple wishes. People produce something, and then part of it is shared out again. No group of people gets special treatment.</p>
+<h3>What they found</h3><p>There are three wishes. Nothing gets lost when it’s shared. People who perform the same get the same. And if your own performance doesn’t fall and the total doesn’t either, then you shouldn’t get less.</p>
+<h3>Why it matters</h3><p>With three or more people, only one kind of rule fits. Everyone gives the same share of what they made, and the money is split equally. How high the share is stays open. It can be anything from nothing to everything.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a short theory paper with a mathematical proof, without data.</p>
+<p>Each member of a society has one number, their performance. A rule turns all these numbers into rewards.</p>
+<p>The author writes down three wishes as axioms and looks for all rules that fit them.</p>
+<p>The key assumption is the third one, monotonicity. It links your reward to your own performance and to the total, and to nothing else.</p>
+<p>The result holds for every number of people except two. For two, the author gives another rule that also fits.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">your reward is the part you keep, plus an equal share of what everyone paid in</p>
+<p style="max-width:66ch;margin-bottom:24px">f<sub>i</sub> = (1 − τ) · x<sub>i</sub> + τ · (x<sub>1</sub> + … + x<sub>n</sub>) / n</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>f<sub>i</sub></td><td>What person i has in the end</td><td>Merle’s 3.5 kilos</td></tr>
+<tr><td>x<sub>i</sub></td><td>What person i produced</td><td>Merle’s 1 kilo</td></tr>
+<tr><td>τ</td><td>The tax rate, between 0 and 1</td><td>One half</td></tr>
+<tr><td>n</td><td>The number of people</td><td>3</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For Merle that’s half of 1, plus half of 18 divided by 3. So 0.5 + 3 = 3.5 kilos. The number that matters is τ. At 0 nobody shares, at 1 everyone gets the same.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What Merle takes home</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example, in kilos. Merle picks 1 kilo on both days, and the group picks 18.</p>
+<div class="dbar"><span style="flex:0 0 9em">Over 7 kilos, Saturday</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Over 7 kilos, Sunday</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Half from each, Saturday</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>3.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Half from each, Sunday</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>3.5</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with three or more people, the three wishes leave only proportional taxation with an equal payout.</li>
+<li>The rate isn’t fixed. Any share from 0 to 100% fits, so other reasons have to settle it.</li>
+<li>With only two people, the result fails. For example: if the first person did better, both keep their own. Otherwise they split equally.</li>
+<li>The result is about all taxes taken together. Taxes on shopping often take a bigger share from people with low incomes. So an income tax with rising rates isn’t ruled out.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>In real life, sharing things out costs something. The model leaves that out.</li>
+<li>The model can’t tell taxes on income from taxes on shopping.</li>
+<li>People differ only in their performance, and not in their needs.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Performance is taken as given. Whether people work less because of the tax doesn’t come up.</li>
+<li>Whoever finds the third wish too strict doesn’t have to accept the result.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Proportional tax</dt><dd style="margin:0 0 18px">Everyone pays the same share of their income.</dd>
+<dt style="font-weight:600">Progressive tax</dt><dd style="margin:0 0 18px">The share goes up with income.</dd>
+<dt style="font-weight:600">Regressive tax</dt><dd style="margin:0 0 18px">The share goes down as income goes up.</dd>
+<dt style="font-weight:600">Redistribution</dt><dd style="margin:0 0 18px">Taking something from some people and sharing it out again.</dd>
+<dt style="font-weight:600">Efficiency</dt><dd style="margin:0 0 18px">Here: nothing gets lost when things are shared.</dd>
+<dt style="font-weight:600">Symmetry</dt><dd style="margin:0 0 18px">Equal performance brings equal reward.</dd>
+<dt style="font-weight:600">Monotonicity</dt><dd style="margin:0 0 18px">If your performance and the total don’t fall, your reward doesn’t fall.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple rule taken as the starting point of a proof.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Casajus, A. (2015). Monotonic redistribution of performance-based allocations: A case for proportional taxation. Theoretical Economics, 10(3), 887–892. https://doi.org/10.3982/te1897</div>
+<div class="cite" data-cite="bib">@article{casajus2015monotonic,
+  author  = {Casajus, Andr{\'e}},
+  title   = {Monotonic Redistribution of Performance-Based Allocations: A Case for Proportional Taxation},
+  journal = {Theoretical Economics},
+  year    = {2015},
+  volume  = {10},
+  number  = {3},
+  pages   = {887--892},
+  doi     = {10.3982/te1897}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1897" style="overflow-wrap:anywhere">10.3982/te1897</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How high can taxes go before they bring in less?</p><a href="../TA-0985/"><b>How do tax progressivity and household heterogeneity affect Laffer curves?</b></a><p style="font-size:17px;margin-top:4px">Here people work less when taxes rise. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should machines be taxed to keep pay gaps small?</p><a href="../TA-1407/"><b>Technical change, wage inequality, and optimal taxes in an assignment model</b></a><p style="font-size:17px;margin-top:4px">Another question about who should pay. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
