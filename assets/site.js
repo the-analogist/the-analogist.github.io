@@ -9,7 +9,13 @@ const href=p=>`${root}papers/${encodeURIComponent(p.id)}/`;
 const filter=(k,v)=>`${root}papers/?${k}=${encodeURIComponent(v)}`;
 const short=p=>p.title.split(":")[0];
 const wave=(w=56,h=40)=>`<svg width="${w}" height="${h}" viewBox="0 0 56 40" fill="none" stroke-linecap="round" stroke-width="6" aria-hidden="true" style="flex:none"><path d="M6 14c8-9 15-9 22-2s14 7 22-2" stroke="#14284B"/><path d="M6 30c8-9 15-9 22-2s14 7 22-2" stroke="#B8792B"/></svg>`;
-const papers=()=>get("papers").then(a=>a.filter(p=>p.status==="live"));
+/* A paper whose field label says "Research methods" also counts in that field. */
+const METHODS_FIELD="Research methods";
+const papers=()=>get("papers").then(a=>a.filter(p=>p.status==="live").map(p=>p.field.includes(METHODS_FIELD)&&!p.fields.includes(METHODS_FIELD)?{...p,fields:[...p.fields,METHODS_FIELD]}:p));
+
+/* Fields or methods from topics.json with their number of papers, largest first, without empty ones. */
+const byCount=(P,names,key)=>names.map(t=>({...t,n:P.filter(p=>p[key].includes(t.name)).length})).filter(t=>t.n).sort((a,b)=>b.n-a.n);
+const HOME_FIELDS=15;
 
 /* TA numbers are given out in the order papers are explained. */
 const latest=(a,b)=>b.id.localeCompare(a.id,"en",{numeric:true});
@@ -19,17 +25,15 @@ const newestBy=date=>(a,b)=>date(b).localeCompare(date(a))||latest(a,b);
 const byAuthor=newestBy(p=>p.approved||"");
 const byAnyone=newestBy(p=>[p.approved||"",p.team_approved||""].sort()[1]);
 
-function home(P,path){
+function home(P,path,T){
   const row=p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`;
   $("newest").innerHTML=[...P].sort(latest).slice(0,3).map(row).join("");
   const approved=P.filter(p=>p.approved).sort(byAuthor).slice(0,3);
   $("approvedlist").innerHTML=approved.map(row).join("");
   $("approved").hidden=!approved.length;
   $("total").textContent=P.length;
-  const count={};
-  P.forEach(p=>{const c=count[p.field]=count[p.field]||{n:0,f:p.fields[0]};c.n++});
-  const max=Math.max(...Object.values(count).map(c=>c.n));
-  $("bars").innerHTML=`<p class="mute" style="font-size:16px">By field</p>`+Object.entries(count).sort((a,b)=>b[1].n-a[1].n).map(([name,c])=>`<a class="bar" href="${filter("field",c.f)}"><span>${e(name)}</span><span class="trk"><i style="width:${c.n/max*100}%"></i></span><b>${c.n}</b></a>`).join("");
+  const count=byCount(P,T.fields,"fields").slice(0,HOME_FIELDS),max=count[0].n;
+  $("bars").innerHTML=`<p class="mute" style="font-size:16px">By field</p>`+count.map(f=>`<a class="bar" href="${filter("field",f.name)}"><span>${e(f.name)}</span><span class="trk"><i style="width:${f.n/max*100}%"></i></span><b>${f.n}</b></a>`).join("");
   $("path").innerHTML=path.start.map(s=>[P.find(p=>p.id===s.id),s.note]).filter(s=>s[0]).slice(0,3).map(([p,note],i)=>`<a class="step" href="${href(p)}"><small>Step ${i+1} · ${e(p.level)} · ${p.minutes} minutes</small><b>${e(short(p))}</b><span class="mute">${e(note)}</span></a>`).join("");
 }
 
@@ -186,10 +190,9 @@ function onePath(P,path){
 }
 
 function topics(P,T){
-  const nf=f=>P.filter(p=>p.fields.includes(f)).length,nm=m=>P.filter(p=>p.methods.includes(m)).length;
-  $("tstat").innerHTML=`<div><b>${P.length}</b>papers explained</div><div><b>${T.fields.filter(f=>nf(f.name)).length}</b>of ${T.fields.length} fields covered</div><div><b>${P.reduce((a,p)=>a+p.minutes,0)}</b>minutes of reading</div>`;
-  $("tgrid").innerHTML=T.fields.map(f=>{const n=nf(f.name);return `<a class="topic${n?"":" zero"}" href="${filter("field",f.name)}"><h3><span>${e(f.name)}</span><span>${n}</span></h3><p>${e(f.note)}</p></a>`}).join("");
-  $("mgrid").innerHTML=T.methods.map(m=>`<a href="${filter("method",m.name)}"><h3>${e(m.name)} · ${nm(m.name)}</h3><p class="mute">${e(m.note)}</p></a>`).join("");
+  const list=(names,key,k)=>byCount(P,names,key).map(t=>`<a class="trow" href="${filter(k,t.name)}"><b>${e(t.name)}</b><span class="mute">${e(t.note)}</span><span class="n">${t.n}</span></a>`).join("");
+  $("tfields").innerHTML=list(T.fields,"fields","field");
+  $("tmethods").innerHTML=list(T.methods,"methods","method");
 }
 
 function contact(){
@@ -228,11 +231,11 @@ function paper(){
 }
 
 const run=(names,fn,box)=>Promise.all(names.map(n=>n==="papers"?papers():get(n))).then(a=>fn(...a)).catch(err=>{console.error(err);$(box).innerHTML="<p>This list could not load. Please refresh the page.</p>"});
-if(page==="home")run(["papers","path"],home,"newest");
+if(page==="home")run(["papers","path","topics"],home,"newest");
 if(page==="papers")run(["papers","topics"],library,"results");
 if(page==="paths")run(["papers","path"],paths,"tracks");
 if(page==="path")run(["papers","path"],onePath,"tracks");
-if(page==="topics")run(["papers","topics"],topics,"tgrid");
+if(page==="topics")run(["papers","topics"],topics,"tfields");
 if(page==="about")contact();
 if(page==="paper")paper();
 })();
