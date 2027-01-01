@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair-efficient reallocation of indivisible objects | The Analogist</title>
+<meta name="description" content="Let all point at what they want most, and trade in circles. Even if you ask for very little from a swapping rule, this is the only one that works.">
+<meta property="og:title" content="Pair-efficient reallocation of indivisible objects | The Analogist">
+<meta property="og:description" content="Let all point at what they want most, and trade in circles. Even if you ask for very little from a swapping rule, this is the only one that works.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What’s the best way to swap things when everybody brings one?</p><h1>Pair-efficient reallocation of indivisible objects</h1><p>Özgün Ekici. <i>Theoretical Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2024/05/13/Pair-efficient-reallocation-of-indivisible-objects" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1530</p></div></section>
+<section class="line1">In one line: let all point at what they want most, and trade in circles. Even if you ask for very little from a swapping rule, this is the only one that works.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>After the secret Santa</h2>
+<p>At the office party everyone has drawn a secret Santa present. Now three people aren’t quite happy. Mina has a puzzle but would love the mug. Otto has the mug but would love the socks. Linde has the socks but would love the puzzle.</p>
+<p>“Just swap,” says Birk. “Two at a time, until no two people want to anymore.”</p>
+<p>So they try. Mina asks Otto for the mug. But Otto doesn’t want a puzzle. Otto asks Linde for the socks, but Linde doesn’t want a mug. Linde asks Mina for the puzzle, but what should Mina do with socks?</p>
+<p>“Then nobody can swap,” says Birk. “So everything’s fine.”</p>
+<p>“Nothing’s fine,” says Mina.</p>
+<p>Veit has another idea. “Everybody point at the present you want most.” Mina points at the mug, Otto at the socks, Linde at the puzzle. “You see? You’re standing in a circle. Now each of you passes your present to the one who’s pointing at it.”</p>
+<p>Three seconds later all three are happy. Then the others point as well, and the next circle forms.</p>
+<p>“What if I point at something else, to be clever?” asks Otto.</p>
+<p>“Try it,” says Veit. “It won’t get you anything better.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The presents everyone starts with</td><td>Endowments: each agent owns one object</td></tr>
+<tr><td>No two people want to swap</td><td>Pair efficiency</td></tr>
+<tr><td>Everybody is still unhappy</td><td>An outcome that isn’t Pareto-efficient</td></tr>
+<tr><td>Pointing and passing along in a circle</td><td>Top trading cycles</td></tr>
+<tr><td>Nobody has to take something worse</td><td>Individual rationality</td></tr>
+<tr><td>“It won’t get you anything better”</td><td>Strategy-proofness</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story people can stop at any time. In the paper a rule decides for everyone at once, from lists in which people rank all things.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Employees want to swap tasks, and families want to swap homes. Money isn’t used. How should it be done?</p>
+<h3>What they did</h3><p>There’s an old method. Everybody points at the thing they want most. This always makes at least one circle. All in the circle get what they pointed at and leave. The rest start again. Lying never helps, and nobody ends up with something worse than before.</p>
+<h3>What they found</h3><p>It was known that this is the only such method if the result must be perfect, so that no group could still gain by trading. But is that too much to ask? Large groups often don’t even notice that they could trade.</p>
+<h3>Why it matters</h3><p>So Ekici asks for less. It’s enough that no two people would still want to swap. Now there should be room for other methods. But there isn’t. The old method is still the only one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own.</p>
+<p>Each person owns one thing and ranks all things. A rule turns these rankings into a new distribution.</p>
+<p>The author asks for three properties. Lying never helps, nobody gets something worse than their own thing, and no two people want to swap afterward.</p>
+<p>To show that only one rule has all three, the author measures how long another rule gives the same result as the old method. Then the first point where they differ leads to a contradiction.</p>
+<p>Key assumption: nobody is ever undecided between two things.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">not allowed: i likes j’s thing better than their own, and j likes i’s thing better than their own</p>
+<p style="max-width:66ch;margin-bottom:24px">no i, j with μ(j) P<sub>i</sub> μ(i) and μ(i) P<sub>j</sub> μ(j)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>i, j</td><td>Two people</td><td>Mina and Otto</td></tr>
+<tr><td>μ(i)</td><td>What i has at the end</td><td>Mina’s present</td></tr>
+<tr><td>P<sub>i</sub></td><td>Is liked better by i</td><td>Mug before puzzle for Mina</td></tr>
+<tr><td>μ</td><td>The whole distribution</td><td>Who has which present</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is a weak demand. In one example of the paper, seven people each want something else most. Only one distribution is perfect, with everyone getting their favorite. But more than 128 meet the weak demand.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: trading in circles is the only rule under which lying never helps, nobody loses, and no two people want to swap afterward.</li>
+<li>So the weaker demand gives no new rules, although it allows far more outcomes.</li>
+<li>An earlier result follows from this one. It asked for a perfect outcome, which is more than is needed.</li>
+<li>None of the three properties can be left out. Without any one of them, other rules are possible.</li>
+<li>In what order the circles are traded makes no difference for the result.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result is for cases in which everyone brings exactly one thing and gets one.</li>
+<li>The way of proving it, by measuring how alike two rules are, may be useful for other problems. The paper doesn’t try this.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>People must rank everything on offer. With hundreds of homes, that’s a lot to ask.</li>
+<li>The rule uses only people’s wishes. If a boss cares about who does which task, this may not be enough.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Endowment</dt><dd style="margin:0 0 18px">What someone owns at the start.</dd>
+<dt style="font-weight:600">Top trading cycles</dt><dd style="margin:0 0 18px">Everyone points at their favorite, and circles trade.</dd>
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Nobody can ever gain by lying.</dd>
+<dt style="font-weight:600">Individually rational</dt><dd style="margin:0 0 18px">Nobody ends up with something worse than their own.</dd>
+<dt style="font-weight:600">Pareto-efficient</dt><dd style="margin:0 0 18px">Nobody can gain without someone else losing.</dd>
+<dt style="font-weight:600">Pair-efficient</dt><dd style="margin:0 0 18px">No two people would both gain from a swap.</dd>
+<dt style="font-weight:600">Indivisible</dt><dd style="margin:0 0 18px">Something that can’t be cut into pieces.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ekici, Ö. (2024). Pair-efficient reallocation of indivisible objects. Theoretical Economics, 19(2), 551–564. https://doi.org/10.3982/te5471</div>
+<div class="cite" data-cite="bib">@article{ekici2024pair,
+  author  = {Ekici, {\"O}zg{\"u}n},
+  title   = {Pair-Efficient Reallocation of Indivisible Objects},
+  journal = {Theoretical Economics},
+  year    = {2024},
+  volume  = {19},
+  number  = {2},
+  pages   = {551--564},
+  doi     = {10.3982/te5471}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5471" style="overflow-wrap:anywhere">10.3982/te5471</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which rules for sharing things can’t be cheated?</p><a href="../TA-1426/"><b>Incentive compatible allocation and exchange of discrete resources</b></a><p style="font-size:17px;margin-top:4px">What changes if nobody owns anything at the start. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you split rooms and rent?</p><a href="../TA-1525/"><b>Budget balance, fairness, and minimal manipulability</b></a><p style="font-size:17px;margin-top:4px">Sharing things that can’t be cut, with money. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
