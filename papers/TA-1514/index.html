@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social distance and network structures | The Analogist</title>
+<meta name="description" content="It depends on how much two people must share before they connect. If one thing is enough, news gets around fast.">
+<meta property="og:title" content="Social distance and network structures | The Analogist">
+<meta property="og:description" content="It depends on how much two people must share before they connect. If one thing is enough, news gets around fast.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Why is it such a small world in some groups and not in others?</p><h1>Social distance and network structures</h1><p>Ryota Iijima; Yuichiro Kamada. <i>Theoretical Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2017/05/31/Social-distance-and-network-structures" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1514</p></div></section>
+<section class="line1">In one line: it depends on how much two people must share before they connect. If one thing is enough, news gets around fast.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The lost songbook</h2>
+<p>After a big summer camp, Mina finds a songbook in the grass. Inside is the name Nuno. Mina doesn’t know any Nuno.</p>
+<p>First Mina asks the band. You only join that band if you like the same songs, live in the same area and have the same evening free. So all its members are much alike, and they all know each other. Nobody knows a Nuno. Mina asks their friends, and it’s the same small circle again.</p>
+<p>Then Mina looks through the phone. It holds lots of people Mina only chats with. One thing in common is enough for that. With Otto it’s skipping stones. With Anke it’s where they live. Otto and Anke have never met.</p>
+<p>Mina writes to Otto. “Nuno? We’re on the same team on Tuesdays,” Otto replies. “But that one lives at the other end of the country.”</p>
+<p>Two days later the songbook is in the mail.</p>
+<p>“My band would do anything for me,” Mina tells Anke. “But they couldn’t find Nuno. The person I just skip stones with could.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Songs, area, free evening</td><td>Dimensions of a person’s traits</td></tr>
+<tr><td>The band, where all must fit</td><td>Links that need closeness in every dimension</td></tr>
+<tr><td>Chats, where one thing is enough</td><td>Links that need closeness in one dimension</td></tr>
+<tr><td>All band members know each other</td><td>High clustering</td></tr>
+<tr><td>Otto and Anke have never met</td><td>Low clustering</td></tr>
+<tr><td>From Mina over Otto to Nuno</td><td>A short path</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper links come from a cost and a benefit, and people sit in an endless crowd spread evenly over all traits. Nobody passes on messages there.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In some networks, your friends all know each other, but strangers are far away. In others, your friends hardly know each other, yet you can reach anyone in a few steps. Why?</p>
+<h3>What they did</h3><p>In one study, economists who write papers together were on average 9.5 steps apart. In another, people linked by email were only 5.0 steps apart. The email network was also much less tightly knit.</p>
+<h3>What they found</h3><p>Iijima and Kamada explain this by how people judge closeness. People have many traits. For an email, one shared trait may do. To write a paper together, you need to match in more ways.</p>
+<h3>Why it matters</h3><p>If few matches are enough, your contacts can be very different from each other. That makes circles loose and paths short. If everything must match, paths become endless in a large crowd.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It compares its results with patterns from earlier studies, but tests no data itself.</p>
+<p>Each person has several traits, like points on several scales. The distance between two people is the gap on their first, second or third closest scale, depending on how many matches a link needs.</p>
+<p>A link brings more joy the closer two people are, and each link costs the same. So people link up if their distance is below a cutoff.</p>
+<p>The authors then work out two numbers for a very large crowd with a very small cutoff: how tightly knit it is, and how many steps lie between two people.</p>
+<p>Key assumptions: traits are independent and spread evenly, and everyone counts matches the same way. Parts of this are relaxed later.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average number of steps = number of traits ÷ (traits − matches needed), rounded up</p>
+<p style="max-width:66ch;margin-bottom:24px">APL* = ⌈ m / (m − k) ⌉, if k &lt; m</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>APL*</td><td>Average number of steps between two people</td><td>Mina to Otto to Nuno: 2</td></tr>
+<tr><td>m</td><td>Number of traits that matter</td><td>Songs, area, free evening: 3</td></tr>
+<tr><td>k</td><td>How many must match for a link</td><td>1 for a chat, 3 for the band</td></tr>
+<tr><td>⌈ ⌉</td><td>Round up to a whole number</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With 3 traits and 1 match needed, it takes 3 ÷ 2 = 1.5, rounded up to 2 steps. If all traits must match, the number of steps grows without end.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The more must match, the longer the way</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average steps between two people if five traits matter. Worked out by us from the paper’s formula.</p>
+<div class="dbar"><span style="flex:0 0 9em">1 match needed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>2 steps</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2 matches needed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:40%"></i><span>2 steps</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3 matches needed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>3 steps</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4 matches needed</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5 steps</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if not every trait must match, any two people are only a few steps apart, even in a huge crowd.</li>
+<li>If every trait must match, paths grow without end.</li>
+<li>When more traits start to matter but the matches needed stay the same, circles become looser and paths get shorter or stay as they are. The authors see new ways to communicate as an example.</li>
+<li>With two traits, 3 in 8 pairs of your contacts know each other if one match is enough. If both must match, it is 9 in 16.</li>
+<li>Tightness can first fall and then rise as more matches are needed.</li>
+<li>If some people link more easily than others, the model also gives other known patterns. For example, people with many links tend to know others with many links.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The neat formulas need an endless crowd in which everyone has very many links. Real networks differ.</li>
+<li>If traits are spread unevenly, the formula for tightness changes. The one for steps does not.</li>
+<li>It can be hard to say how many traits matter in a real network.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper doesn’t count traits in the email or co-author network. That these differ in the matches needed is a sensible guess, not a measured fact.</li>
+<li>Real links also come from chance, family and work.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">People or things and the links between them.</dd>
+<dt style="font-weight:600">Clustering coefficient</dt><dd style="margin:0 0 18px">How often two of your contacts know each other.</dd>
+<dt style="font-weight:600">Average path length</dt><dd style="margin:0 0 18px">The average number of steps from one person to another.</dd>
+<dt style="font-weight:600">Small world</dt><dd style="margin:0 0 18px">Short paths even though there are very many people.</dd>
+<dt style="font-weight:600">Social distance</dt><dd style="margin:0 0 18px">How far apart two people are in their traits.</dd>
+<dt style="font-weight:600">Triangle inequality</dt><dd style="margin:0 0 18px">The rule that two things close to a third can’t be far from each other.</dd>
+<dt style="font-weight:600">Pairwise stable</dt><dd style="margin:0 0 18px">No two people want to add a link, and nobody wants to cut one.</dd>
+<dt style="font-weight:600">Assortativity</dt><dd style="margin:0 0 18px">Well-connected people are linked to other well-connected people.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Iijima, R., &amp; Kamada, Y. (2017). Social distance and network structures. Theoretical Economics, 12(2), 655–689. https://doi.org/10.3982/te1873</div>
+<div class="cite" data-cite="bib">@article{iijima2017social,
+  author  = {Iijima, Ryota and Kamada, Yuichiro},
+  title   = {Social Distance and Network Structures},
+  journal = {Theoretical Economics},
+  year    = {2017},
+  volume  = {12},
+  number  = {2},
+  pages   = {655--689},
+  doi     = {10.3982/te1873}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1873" style="overflow-wrap:anywhere">10.3982/te1873</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do small players link only to big ones?</p><a href="../TA-1422/"><b>Nestedness in networks: A theoretical model and some applications</b></a><p style="font-size:17px;margin-top:4px">Another simple rule that shapes whole networks. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people share their time among friends?</p><a href="../TA-1509/"><b>A model of weighted network formation</b></a><p style="font-size:17px;margin-top:4px">What changes when links can be strong or weak. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
