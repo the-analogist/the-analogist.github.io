@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A general analysis of boundedly rational learning in social networks | The Analogist</title>
+<meta name="description" content="Usually not for sure. If people look only at what their neighbors did last, a wrong choice can win even though most people had it right at first.">
+<meta property="og:title" content="A general analysis of boundedly rational learning in social networks | The Analogist">
+<meta property="og:description" content="Usually not for sure. If people look only at what their neighbors did last, a wrong choice can win even though most people had it right at first.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, If everyone simply follows their neighbors, will the best choice win in the end?</p><h1>A general analysis of boundedly rational learning in social networks</h1><p>Manuel Mueller-Frank; Claudia Neri. <i>Theoretical Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2021/01/15/A-general-analysis-of-boundedly-rational-learning-in-social-networks" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1648</p></div></section>
+<section class="line1">In one line: usually not for sure. If people look only at what their neighbors did last, a wrong choice can win even though most people had it right at first.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Nine plots and the snails</h2>
+<p>There are nine garden plots in a row along the railroad tracks. Everyone has snails. Some put copper tape around their beds, and some scatter coffee grounds.</p>
+<p>In the first spring, everyone decides alone. Five choose tape and four choose coffee. The tape is in plots one, two, five, eight and nine.</p>
+<p>Merle has plot five. Merle looks to the left: coffee. To the right: coffee, too.</p>
+<p>“Two against one,” says Merle. “They’ll have their reasons.” And next year, there’s coffee in plot five.</p>
+<p>The others also look left and right. But for them, it comes out the way they did it before.</p>
+<p>In the third spring, a beginner walks along the path and counts. Tape, tape, coffee, coffee, coffee, coffee, coffee, tape, tape.</p>
+<p>“So coffee is better?” the beginner asks at the gate.</p>
+<p>“Must be,” says Tilo from plot nine. “There are five of them.”</p>
+<p>“But you have tape.”</p>
+<p>“My neighbor has tape, too,” says Tilo. “So I’m sticking with it.”</p>
+<p>It stays that way for the next ten years.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The nine gardeners</td><td>People in a network</td></tr>
+<tr><td>Tape or coffee</td><td>A choice between two actions</td></tr>
+<tr><td>Everyone decides alone</td><td>First choice, from private information</td></tr>
+<tr><td>Looking left and right</td><td>Seeing only your neighbors</td></tr>
+<tr><td>“They’ll have their reasons”</td><td>Quasi-Bayesian updating</td></tr>
+<tr><td>Merle switches</td><td>Information gets lost</td></tr>
+<tr><td>Five had tape at first</td><td>What everyone together knew</td></tr>
+<tr><td>It stays that way</td><td>Learning fails</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A gardener would soon see which bed has more snails. In the paper, nobody finds out if their choice was good. They see only what the others do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People learn from each other by watching. Exact reasoning would be far too hard: you’d have to ask why each neighbor does what they do, and whom they’ve watched. So people use rules of thumb. Mueller-Frank and Neri ask how well such rules can work at all.</p>
+<h3>What they did</h3><p>They look at all rules that use only what the neighbors did last, and that never change. The question is whether everyone ends up with the choice that would be best given all the first choices together. They show that this works for every network only in rare cases, in which a single sighting is enough to convince anyone.</p>
+<h3>What they found</h3><p>In those cases, one rule is nearly the only one that works. You treat every neighbor as if they’d decided all alone.</p>
+<h3>Why it matters</h3><p>In all other cases, this rule fails when the network is too long. It’s enough if two people are more than four steps apart. Close-knit groups also block it. A better rule exists, but everyone would have to follow a precise plan, perhaps for a very long time.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>Each person gets a private hint, chooses one of two actions, and then sees again and again what the neighbors choose.</p>
+<p>The key assumption is that people look only at the last round and always use the same rule.</p>
+<p>The authors then loosen this step by step: first people know the whole network, and then the rule may change over time.</p>
+<p>Small examples in the appendix show that the limits really matter.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how many people who all know each other are enough to save all the information</p>
+<p style="max-width:66ch;margin-bottom:24px">m ≥ ln(n) / ln(2) + 1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>m</td><td>The size of a group in which everyone sees everyone</td><td>No match in the story</td></tr>
+<tr><td>n</td><td>The number of people in the network</td><td>Nine gardeners</td></tr>
+<tr><td>ln</td><td>The natural logarithm</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This holds only for the clever plan that changes over time. The paper’s example: for a billion people, a core of 31 is enough. We checked it: ln(1,000,000,000) / ln(2) is about 29.9, plus 1 is 30.9. For a village of 1,000 people, it would be 11.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many plots have tape?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example: nine in a row, each follows the majority of themselves and their neighbors.</p>
+<div class="dbar"><span style="flex:0 0 9em">First spring</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>5 of 9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Every year after that</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>4 of 9</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with simple, fixed rules, learning works in every network only if one sighting of a certain choice is enough to convince people.</li>
+<li>In such cases, people who treat all neighbors alike must act as if each neighbor had decided alone.</li>
+<li>In the other cases studied, this rule fails as soon as two people are more than 4 steps apart.</li>
+<li>Small, close-knit groups also prevent learning, because they only confirm each other.</li>
+<li>Knowing the whole network doesn’t help if the rule stays the same forever.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The clever plan asks people to act against their own interest for a long time, and to coordinate perfectly. The authors say so themselves.</li>
+<li>The limit of 4 steps may not be exact. The authors suspect that it’s even smaller.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Learning” is strict here. It has to work for every possible start. In many networks, people may still be right most of the time.</li>
+<li>There are only two choices, and nobody sees how well theirs worked. With finer choices or own experience, it can look much better.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Observational learning</dt><dd style="margin:0 0 18px">You learn from what others do.</dd>
+<dt style="font-weight:600">Bounded rationality</dt><dd style="margin:0 0 18px">People use simple rules because exact thinking is too hard.</dd>
+<dt style="font-weight:600">Quasi-Bayesian</dt><dd style="margin:0 0 18px">You treat every action as if it came only from that person’s own information.</dd>
+<dt style="font-weight:600">Diameter</dt><dd style="margin:0 0 18px">The longest of all shortest paths between two people.</dd>
+<dt style="font-weight:600">Bayesian contagion</dt><dd style="margin:0 0 18px">One sighting is enough to change your mind.</dd>
+<dt style="font-weight:600">Information retention</dt><dd style="margin:0 0 18px">What was known at first isn’t lost on the way.</dd>
+<dt style="font-weight:600">Cohesive group</dt><dd style="margin:0 0 18px">Its members mostly know each other.</dd>
+<dt style="font-weight:600">DeGroot model</dt><dd style="margin:0 0 18px">Everyone takes an average of their neighbors’ opinions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mueller-Frank, M., &amp; Neri, C. (2021). A general analysis of boundedly rational learning in social networks. Theoretical Economics, 16(1), 317–357. https://doi.org/10.3982/te2974</div>
+<div class="cite" data-cite="bib">@article{muellerfrank2021general,
+  author  = {Mueller-Frank, Manuel and Neri, Claudia},
+  title   = {A General Analysis of Boundedly Rational Learning in Social Networks},
+  journal = {Theoretical Economics},
+  year    = {2021},
+  volume  = {16},
+  number  = {1},
+  pages   = {317--357},
+  doi     = {10.3982/te2974}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2974" style="overflow-wrap:anywhere">10.3982/te2974</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">And what if everyone reasons perfectly?</p><a href="../TA-1434/"><b>A general framework for rational learning in social networks</b></a><p style="font-size:17px;margin-top:4px">Then opinions nearly always become one. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the world keeps changing?</p><a href="../TA-0528/"><b>Learning from Neighbours about a Changing State</b></a><p style="font-size:17px;margin-top:4px">Why it helps to ask people with different sources. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

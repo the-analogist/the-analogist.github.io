@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo-Bayesian updating | The Analogist</title>
+<meta name="description" content="Move your belief just far enough to fit the hint, and leave everything else alone. But be careful: a new hint can push out an old one.">
+<meta property="og:title" content="Pseudo-Bayesian updating | The Analogist">
+<meta property="og:description" content="Move your belief just far enough to fit the hint, and leave everything else alone. But be careful: a new hint can push out an old one.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, How do you change your mind when a hint comes that you never expected?</p><h1>Pseudo-Bayesian updating</h1><p>Chen Zhao. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/01/20/Pseudo-Bayesian-updating" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1649</p></div></section>
+<section class="line1">In one line: move your belief just far enough to fit the hint, and leave everything else alone. But be careful: a new hint can push out an old one.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who wins the pie contest?</h2>
+<p>Before the pie contest, Taavi and Linde are betting on the winner. Taavi gives Nuno two chances in ten, Merle three and Jorge five.</p>
+<p>Then one of the judges walks past. The judge stops at Merle’s pie for a long time and only glances at Jorge’s.</p>
+<p>“Merle has at least as good a chance as Jorge,” says Linde.</p>
+<p>Taavi hadn’t expected that. Taavi thinks for a moment. “All right. Four for Merle, four for Jorge. Nuno stays at two.”</p>
+<p>A little later, someone carries a plate to the back. It’s a second piece of Nuno’s pie, for the same judge.</p>
+<p>“Ah,” says Linde. “Then Nuno is at least as good as Merle.”</p>
+<p>“Three and three, then,” says Taavi.</p>
+<p>“And Jorge?”</p>
+<p>“Still four.”</p>
+<p>Linde looks at the slip of paper. “So now Jorge is ahead of Merle again. Did you forget the judge at Merle’s pie?”</p>
+<p>Taavi looks at the numbers. “I didn’t forget it. It’s just not in there anymore.”</p>
+<p>“Then let’s go through it once more from the top,” says Linde. “Both hints. As often as it takes.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Two, three and five chances in ten</td><td>The prior</td></tr>
+<tr><td>The judge at Merle’s pie</td><td>Unexpected information</td></tr>
+<tr><td>“At least as good a chance as Jorge”</td><td>A qualitative statement</td></tr>
+<tr><td>“Four and four, Nuno stays at two”</td><td>The conservative rule</td></tr>
+<tr><td>Jorge is ahead of Merle again</td><td>Recency bias</td></tr>
+<tr><td>“Both hints, as often as it takes”</td><td>Repetitive learning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Taavi could write both hints down and look for numbers that fit both. In the paper, the person remembers only their current beliefs, not where they came from.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Textbooks say how to learn from news: with Bayes’ rule. But for that, you have to have thought beforehand about all the news that could come, and how likely each piece is. With a surprise, that’s impossible. Chen Zhao looks for a rule that works anyway.</p>
+<h3>What they did</h3><p>The news here has a simple form: “This is at least as likely as that.” Zhao asks for three sensible properties. If two hints have nothing to do with each other, their order shouldn’t matter. If you already believe a hint, nothing changes. And it’s only the parts in which the two cases differ that count.</p>
+<h3>What they found</h3><p>From this, it follows that you move belief only between the two cases named, in proportion to what you believed before. If you also move as little as possible, both end up equal. This is the same as staying as close as possible to your old belief.</p>
+<h3>Why it matters</h3><p>There’s a catch. If two hints pull at the same thing, the last one wins. But if you go over both again and again in the cautious way, you’ll get closer and closer to a belief that fits both.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs and number examples, without data.</p>
+<p>A person has a belief about the world and then hears one hint after another.</p>
+<p>The key assumption is that they turn each piece of news into a simple comparison.</p>
+<p>The author shows that the three properties lead exactly to this family of rules, and that no others fit.</p>
+<p>A bold and a middle version of the rule are compared with the cautious one.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">after the hint, both cases share their joint belief equally</p>
+<p style="max-width:66ch;margin-bottom:24px">P<sub>new</sub>(A) = P<sub>new</sub>(B) = (P(A) + P(B)) / 2</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>P(A)</td><td>Your belief in the case that the hint favors</td><td>Merle, three in ten</td></tr>
+<tr><td>P(B)</td><td>Your belief in the other case</td><td>Jorge, five in ten</td></tr>
+<tr><td>P<sub>new</sub></td><td>Your belief after the hint</td><td>Four and four</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the cautious version, and it applies only if you believed in B more than in A. With the paper’s numbers: (0.3 + 0.5) / 2 = 0.4. The second hint gives (0.2 + 0.4) / 2 = 0.3. Then the first hint is broken again, because 0.3 is less than 0.4. If you keep repeating both, each case ends up at 1/3.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How likely is Jorge to win?</h2>
+<p style="max-width:66ch;margin-bottom:18px">The paper’s example with the cautious rule.</p>
+<div class="dbar"><span style="flex:0 0 9em">Before</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After the first hint</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>40%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After both, once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>40%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After many repeats</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>33%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: three simple properties lead to a family of rules. They move belief only between the two cases that the hint compares.</li>
+<li>With the cautious rule, the new belief is as close as possible to the old one, by a common measure from statistics.</li>
+<li>If news is a plain fact, such as “this didn’t happen”, all these rules agree with Bayes’ rule.</li>
+<li>All except the boldest rule can suffer from recency bias: a later hint can undo an earlier one.</li>
+<li>With the cautious rule, repeating helps. As long as the hints can all be true together, you get closer and closer to a belief that fits them all.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Hints about something that you held to be impossible are ignored in the model.</li>
+<li>To test the rule, you’d have to know people’s beliefs before and after each hint. The author admits that this is hard.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper says how one could learn sensibly. It doesn’t test whether people do it this way.</li>
+<li>How news turns into a clear comparison is left open. In real life, people often argue about exactly that.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayes’ rule</dt><dd style="margin:0 0 18px">The standard way to change beliefs when facts come in.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What you believe before the news.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What you believe after the news.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple property that you demand of a rule.</dd>
+<dt style="font-weight:600">Kullback–Leibler divergence</dt><dd style="margin:0 0 18px">A measure of how far one belief is from another.</dd>
+<dt style="font-weight:600">Recency bias</dt><dd style="margin:0 0 18px">The latest news counts too much.</dd>
+<dt style="font-weight:600">Qualitative</dt><dd style="margin:0 0 18px">A comparison without exact numbers.</dd>
+<dt style="font-weight:600">Orthogonal</dt><dd style="margin:0 0 18px">Two hints that neither support nor contradict each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Zhao, C. (2022). Pseudo-Bayesian updating. Theoretical Economics, 17(1), 253–289. https://doi.org/10.3982/te4535</div>
+<div class="cite" data-cite="bib">@article{zhao2022pseudo,
+  author  = {Zhao, Chen},
+  title   = {Pseudo-{B}ayesian Updating},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {1},
+  pages   = {253--289},
+  doi     = {10.3982/te4535}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4535" style="overflow-wrap:anywhere">10.3982/te4535</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people react too much or too little to news?</p><a href="../TA-0013/"><b>Overinference from Weak Signals and Underinference from Strong Signals</b></a><p style="font-size:17px;margin-top:4px">It depends on how strong the news is. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you choose when many explanations fit?</p><a href="../TA-1643/"><b>Subjectivity in inductive inference</b></a><p style="font-size:17px;margin-top:4px">Data alone isn’t enough. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
