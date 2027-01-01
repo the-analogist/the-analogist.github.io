@@ -14,13 +14,15 @@ const papers=()=>get("papers").then(a=>a.filter(p=>p.status==="live"));
 /* TA numbers are given out in the order papers are explained. */
 const latest=(a,b)=>b.id.localeCompare(a.id,"en",{numeric:true});
 
-/* "approved" is the date an author approved the explainer. */
-const lastApproved=(a,b)=>(b.approved||"").localeCompare(a.approved||"")||latest(a,b);
+/* "approved" is the date an author approved the explainer, "team_approved" the date our team did. */
+const newestBy=date=>(a,b)=>date(b).localeCompare(date(a))||latest(a,b);
+const byAuthor=newestBy(p=>p.approved||"");
+const byAnyone=newestBy(p=>[p.approved||"",p.team_approved||""].sort()[1]);
 
 function home(P,path){
   const row=p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`;
   $("newest").innerHTML=[...P].sort(latest).slice(0,3).map(row).join("");
-  const approved=P.filter(p=>p.approved).sort(lastApproved).slice(0,3);
+  const approved=P.filter(p=>p.approved).sort(byAuthor).slice(0,3);
   $("approvedlist").innerHTML=approved.map(row).join("");
   $("approved").hidden=!approved.length;
   $("total").textContent=P.length;
@@ -41,7 +43,7 @@ const SORTS={
   "year-old":(a,b)=>a.year-b.year||latest(a,b),
   "title":(a,b)=>a.title.replace(/^\W+/,"").localeCompare(b.title.replace(/^\W+/,""),"en"),
   "short":(a,b)=>a.minutes-b.minutes||latest(a,b),
-  "approved":lastApproved
+  "approved":byAnyone
 };
 /* Each filter returns the values that a paper matches. */
 const FILTERS={
@@ -51,7 +53,7 @@ const FILTERS={
   jel:p=>[...new Set((p.jel||[]).flatMap(c=>[c[0],c.slice(0,2),c]))],
   year:p=>[String(p.year)],
   type:p=>[unpublished(p)?"preprint":"published"],
-  review:p=>p.approved?["author"]:[],
+  review:p=>p.approved||p.team_approved?[p.approved&&"author",p.team_approved&&"team"].filter(Boolean):["none"],
   level:p=>[p.level]
 };
 
@@ -84,9 +86,11 @@ function library(P,T){
     jel:["Any JEL code",all("jel").filter(c=>c.length===1).sort().map(l=>({label:jelName(l),options:[[l,`All of ${l}`],...all("jel").filter(c=>c.length===2&&c[0]===l).sort().map(c=>[c,jelName(c)])]}))],
     year:["Any year",all("year").sort().reverse().map(y=>[y,y])],
     type:["Both",[["published","Published in a journal"],["preprint","Preprint or working paper"]]],
-    review:["All papers",[["author","Author approved"]]],
+    review:["All papers",[["author","The author"],["team","Our team"],["none","No one yet"]]],
     level:["Any level",["Beginner","Intermediate","Advanced"].map(l=>[l,l])]
   };
+  /* These lists keep a choice that has no papers, so readers see that it exists. */
+  const SHOW_EMPTY=["review"];
   function read(){
     const u=new URLSearchParams(location.search);
     S.q=u.get("q")||"";S.sort=u.get("sort") in SORTS?u.get("sort"):"";
@@ -103,7 +107,7 @@ function library(P,T){
   const matches=(r,skip)=>keys.every(k=>k===skip||!S[k]||r.v[k].includes(S[k]));
   function card({p}){
     const jel=(p.jel||[]).length?`<p class="m" style="margin:-10px 0 16px">JEL ${e(p.jel.join(", "))}${p.jel_source==="suggested"?" (our suggestion)":""}</p>`:"";
-    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}${p.approved?". <b>Reviewed by the author</b>":""}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
+    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}${p.approved?". <b>Reviewed by the author</b>":""}${p.team_approved?". <b>Checked by our team</b>":""}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
   }
   function draw(){
     const w=S.q.toLowerCase().replace(/https?:\/\/(dx\.)?doi\.org\//g,"").split(/\s+/).filter(Boolean);
@@ -118,7 +122,7 @@ function library(P,T){
     if(keep)document.querySelectorAll(".chip").forEach(b=>{if(b.dataset.k===keep.k&&b.dataset.v===keep.v)b.focus({preventScroll:true})});
     selects.forEach(el=>{
       const k=el.dataset.k,c=counts(k),[any,list]=OPTIONS[k];
-      const opt=([v,label])=>c[v]||S[k]===v?`<option value="${e(v)}">${e(label)} (${c[v]||0})</option>`:"";
+      const opt=([v,label])=>c[v]||S[k]===v||SHOW_EMPTY.includes(k)?`<option value="${e(v)}">${e(label)} (${c[v]||0})</option>`:"";
       let html=list.map(o=>{if(Array.isArray(o))return opt(o);const inner=o.options.map(opt).join("");return inner&&`<optgroup label="${e(o.label)}">${inner}</optgroup>`}).join("");
       const known=list.some(o=>Array.isArray(o)?o[0]===S[k]:o.options.some(x=>x[0]===S[k]));
       if(S[k]&&!known)html+=opt([S[k],S[k]]);
@@ -132,7 +136,9 @@ function library(P,T){
     const from=(S.page-1)*PER_PAGE,shown=res.slice(from,from+PER_PAGE);
     $("cnt").textContent=pages>1?`Papers ${from+1} to ${from+shown.length} of ${res.length}`:res.length===1?"1 paper":res.length+" papers";
     $("clr").style.display=S.q||keys.some(k=>S[k])?"":"none";
+    const noTeam=S.review==="team"&&!rows.some(r=>r.v.review.includes("team"));
     $("results").innerHTML=res.length?shown.map(card).join("")
+      :noTeam?`<div class="card"><h2 style="font-weight:400;font-size:30px;margin-bottom:8px">Our team has not approved a paper yet</h2><p style="max-width:56ch">Read <a href="${root}about/#check">how we check</a> to see what our team’s mark will mean.</p></div>`
       :`<div class="card"><h2 style="font-weight:400;font-size:30px;margin-bottom:8px">No explainer here yet</h2><p style="max-width:56ch">Know a paper that belongs here? <a href="${root}about/#contact">Ask us to explain it</a>, with its title or DOI.</p></div>`;
     $("pager").innerHTML=pager(S.page,pages,address);
   }

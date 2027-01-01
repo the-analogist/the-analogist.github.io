@@ -27,6 +27,12 @@ An author's approval is final: the page does not wait for our team's check.
 
 If the author takes the approval back, undo both steps.
 
+## When our team approves a page
+
+Add `team_approved` with the date, such as `"2027-01-15"`, to the paper's record in `data/papers.json`, and on the paper's page replace "Not yet checked by our team" with "Checked by our team". Do this only after a person on the team has compared the page with the paper.
+
+The "Approved by" filter on the Papers page reads `approved` (the author) and `team_approved` (our team). A paper with neither counts as "No one yet".
+
 ## Add a reading path
 
 1. Add it to `data/path.json` with a `slug`, which becomes its address, such as `/paths/first-steps/`. Never change a slug later.
