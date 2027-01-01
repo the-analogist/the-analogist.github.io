@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamics in stochastic evolutionary models | The Analogist</title>
+<meta name="description" content="Because the old habit keeps pulling people back. Only if several rare slips come right after each other does it tip over. And then it goes fast.">
+<meta property="og:title" content="Dynamics in stochastic evolutionary models | The Analogist">
+<meta property="og:description" content="Because the old habit keeps pulling people back. Only if several rare slips come right after each other does it tip over. And then it goes fast.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Why does nothing change for ages, and then everything at once?</p><h1>Dynamics in stochastic evolutionary models</h1><p>David K. Levine; Salvatore Modica. <i>Theoretical Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2016/01/30/Dynamics-in-stochastic-evolutionary-models" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1633</p></div></section>
+<section class="line1">In one line: because the old habit keeps pulling people back. Only if several rare slips come right after each other does it tip over. And then it goes fast.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The new step</h2>
+<p>Five friends meet for swing dance every Thursday. Everyone dances with everyone, and everyone does the old step.</p>
+<p>There’s a newer one that’s twice as much fun. But it only works if both do it. Otherwise you just step on each other’s toes.</p>
+<p>Jorge tries it in September. “Ouch,” says Mina. After two dances, Jorge is back to the old step.</p>
+<p>Anke tries it in November, and Mina in January. It’s the same every time.</p>
+<p>“It’ll never catch on,” says Tilo.</p>
+<p>In March, Jorge forgets for a moment and does the new step. Anke, at the other end of the room, happens to be trying it out as well.</p>
+<p>Tilo is dancing with Jorge and stumbles. Then with Anke, and stumbles again.</p>
+<p>“Two of the four do the new one,” says Tilo. “Then I’d better do it too.”</p>
+<p>A quarter of an hour later, all five are doing it.</p>
+<p>“Half a year of nothing,” says Mina, out of breath, “and now this.”</p>
+<p>“If one more of you had gone back to the old step, it would’ve been over again,” says Jorge.</p>
+<p>“Could it flip back?” asks Tilo.</p>
+<p>“It could. But then three of us would have to get it wrong, one right after the other.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>All old, or all new</td><td>Two stable states</td></tr>
+<tr><td>Jorge tries it alone</td><td>A failed attempt</td></tr>
+<tr><td>A slip in the dance</td><td>A mutation</td></tr>
+<tr><td>How many slips it takes</td><td>Resistance</td></tr>
+<tr><td>Two slips for the new step</td><td>The radius of the old habit</td></tr>
+<tr><td>A quarter of an hour</td><td>A direct route: rare but fast</td></tr>
+<tr><td>Three slips to go back</td><td>The better habit is more stable</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Friends could just talk and agree to switch. In the paper, nobody can do that. Each one looks only at what the others are doing right now.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many things can go one way or another, but everyone has to do the same: a greeting, a currency, a form of government. Such habits can last for a very long time. Economists could already say which habit wins in the long run. Levine and Modica ask how the change itself happens.</p>
+<h3>What they did</h3><p>They study systems in which people mostly do what’s best for them, and very rarely something else. It takes a certain number of rare steps to leave a habit. The authors call this resistance.</p>
+<h3>What they found</h3><p>First, there are many failed attempts. Each one gets stuck and falls back. The change that works looks different. It takes the path with the fewest rare steps, hardly ever turns back and is over quickly.</p>
+<h3>Why it matters</h3><p>They apply this to the fall of great powers. In their model, there’s a long rule with failed uprisings, a quick fall, a long time of disorder and a quick rise of someone new. They compare this with the end of the last Chinese dynasty, which fell within a year in 1911 after decades of failed uprisings.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, and with one case from history as an illustration.</p>
+<p>A system has a limited number of states. From each one, it jumps to the next with certain chances.</p>
+<p>The key assumption is that some jumps are very rare. All results hold when they’re rare enough.</p>
+<p>The authors compare all possible paths from one stable state to another and work out which ones are likely.</p>
+<p>They call the case from history limited. It’s meant to show what the theory can say, not to test it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the time until a habit falls grows very fast with the number of slips it takes</p>
+<p style="max-width:66ch;margin-bottom:24px">waiting time ≈ (1/ε)<sup>r</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ε</td><td>How rarely someone slips</td><td>One in a hundred</td></tr>
+<tr><td>r</td><td>How many slips it takes to leave the habit</td><td>Two for the old step, three for the new one</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">It gives the order of magnitude, not the exact time. With ε = 0.01, that’s about 10,000 rounds for r = 2 and about 1,000,000 for r = 3. So one more slip makes the habit last about a hundred times longer.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How long does it take?</h2>
+<p style="max-width:66ch;margin-bottom:18px">The paper’s example with five people and ε = 0.1, our own calculation. Rounds on average; the third bar is too short to draw to scale.</p>
+<div class="dbar"><span style="flex:0 0 9em">Until the better habit falls</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>4,522</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Until the worse habit falls</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:5%"></i><span>238</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">The final change itself</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>15</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: when a stable state ends, it almost surely ends along the path with the fewest rare steps. And that path is short.</li>
+<li>Before that, there are many failed attempts. The ones that need fewer slips than the full change happen again and again.</li>
+<li>Nearly all the time is spent in stable states, and very little in between.</li>
+<li>The authors give a step-by-step way to work out how much time is spent in each state in the long run, even with many states.</li>
+<li>In the model of great powers, the time of disorder lasts longer than the fall and the rise, if land is split into enough small pieces.</li>
+<li>In China, the fall took less than a year. The disorder that followed lasted about 35 years.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results hold for rare steps. How rare they must be is given only by rough bounds.</li>
+<li>The case from history is one example. Whether the predictions fit many cases is a question the authors leave to another paper.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In history, people plan and join forces. Calling a revolution a chain of random slips leaves out a lot.</li>
+<li>You often see only afterwards that an attempt was the one that worked. The theory can’t say when it comes.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Convention</dt><dd style="margin:0 0 18px">A habit that’s good for you as long as the others have it too.</dd>
+<dt style="font-weight:600">Markov chain</dt><dd style="margin:0 0 18px">A system where the next step depends only on where you are now.</dd>
+<dt style="font-weight:600">Resistance</dt><dd style="margin:0 0 18px">How many rare steps a path needs.</dd>
+<dt style="font-weight:600">Radius</dt><dd style="margin:0 0 18px">The smallest number of rare steps needed to leave a stable state.</dd>
+<dt style="font-weight:600">Basin</dt><dd style="margin:0 0 18px">All states from which the system goes back by itself.</dd>
+<dt style="font-weight:600">Stochastically stable</dt><dd style="margin:0 0 18px">States you see most of the time when slips are very rare.</dd>
+<dt style="font-weight:600">Mutation</dt><dd style="margin:0 0 18px">A rare step that isn’t the best one at that moment.</dd>
+<dt style="font-weight:600">Hegemony</dt><dd style="margin:0 0 18px">One group controls everything.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Levine, D. K., &amp; Modica, S. (2016). Dynamics in stochastic evolutionary models. Theoretical Economics, 11(1), 89–131. https://doi.org/10.3982/te1978</div>
+<div class="cite" data-cite="bib">@article{levine2016dynamics,
+  author  = {Levine, David K. and Modica, Salvatore},
+  title   = {Dynamics in Stochastic Evolutionary Models},
+  journal = {Theoretical Economics},
+  year    = {2016},
+  volume  = {11},
+  number  = {1},
+  pages   = {89--131},
+  doi     = {10.3982/te1978}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1978" style="overflow-wrap:anywhere">10.3982/te1978</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a bad start hurt forever?</p><a href="../TA-1493/"><b>Stochastic stability in monotone economies</b></a><p style="font-size:17px;margin-top:4px">When the past is slowly forgotten. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can bad habits survive?</p><a href="../TA-1481/"><b>Survival of dominated strategies under evolutionary dynamics</b></a><p style="font-size:17px;margin-top:4px">Why some never disappear for good. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
