@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank-optimal assignments in uniform markets | The Analogist</title>
+<meta name="description" content="Surprisingly close, even in huge crowds: between first and second wish on average. Choosing in random order does much worse.">
+<meta property="og:title" content="Rank-optimal assignments in uniform markets | The Analogist">
+<meta property="og:description" content="Surprisingly close, even in huge crowds: between first and second wish on average. Choosing in random order does much worse.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How close can everyone get to their top wish?</p><h1>Rank-optimal assignments in uniform markets</h1><p>Afshin Nikzad. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/01/20/Rank-optimal-assignments-in-uniform-markets" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1690</p></div></section>
+<section class="line1">In one line: surprisingly close, even in huge crowds: between first and second wish on average. Choosing in random order does much worse.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Who gets the surfboard?</h2>
+<p>Elin is moving abroad and has four things to give away: a surfboard, a hammock, a record player and a sewing machine. Four friends are sitting on the boxes.</p>
+<p>“We’ll draw lots,” says Taavi. “Then everybody chooses in turn.”</p>
+<p>Taavi goes first and takes the surfboard. Merle gets the hammock, Otto the record player. All three are beaming.</p>
+<p>The sewing machine is left for Linde.</p>
+<p>“What would you have liked?” asks Elin.</p>
+<p>“The surfboard. Then the hammock, then the record player.” Linde shrugs. “I can’t sew.”</p>
+<p>Elin turns to Taavi. “And what was in second place for you?”</p>
+<p>“The sewing machine. Why?”</p>
+<p>“Then you take that one, and Linde gets the surfboard. You go down by one. Linde goes up by three.”</p>
+<p>“But I drew number one.”</p>
+<p>“That’s exactly why I’d rather have had four lists,” says Elin. “Then I’d have seen it right away.”</p>
+<p>Taavi hands over the surfboard. “Next time, I’ll put the sewing machine last.”</p>
+<p>“I know,” says Elin. “That’s the problem with lists.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Four things, four friends</td><td>Objects and the people who get them</td></tr>
+<tr><td>Drawing lots and choosing in turn</td><td>Random serial dictatorship</td></tr>
+<tr><td>Linde’s fourth wish</td><td>A bad rank, which pulls up the average</td></tr>
+<tr><td>Elin looks at all four lists</td><td>The assignment with the best average rank</td></tr>
+<tr><td>“I’ll put it last”</td><td>Why this method can be tricked</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, people don’t know the others’ lists beforehand. Taavi has just heard one of them.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Schools, courses or jobs often have to be given out by wish lists. Success is then often measured like this: on average, which place on their list do people get? Lower is better.</p>
+<h3>What they did</h3><p>Afshin Nikzad studies a simple world in which everyone’s list is completely random. As many people as places are waiting. How good can the average get if someone looks at all the lists and distributes as well as possible?</p>
+<h3>What they found</h3><p>The answer: there’s a fixed limit that doesn’t depend on the size of the crowd. In simulations, the average stays below 2, even with 10,000 people. So on average, people get something between their first and second wish.</p>
+<h3>Why it matters</h3><p>A common method does worse: draw an order, then everyone chooses in turn. There, the average grows without limit as the crowd grows. But it has an advantage: nobody can gain by lying. The best assignment can’t promise that, at least not in every case.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs and some simulations.</p>
+<p>Nikzad connects everyone with their three top wishes and every object with three people who rank it fairly high. Then comes the proof that in this network, almost always everyone can be given something.</p>
+<p>The difficult part is that these links depend on each other. An inequality from physics and probability theory helps here.</p>
+<p>The simulations use 1,000 random markets each for up to 400 people, and ten markets each for 1,000 and 10,000 people.</p>
+<p>The key assumption is that wishes are random and independent. In real life, many people want the same things.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how is the average worked out?</p>
+<p style="max-width:66ch;margin-bottom:24px">average rank = sum of everyone’s places on their own list ÷ number of people</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Rank</td><td>The place that what I get has on my own list</td><td>Linde: first 4, then 1</td></tr>
+<tr><td>Number of people</td><td>Everyone who gets something</td><td>Four friends</td></tr>
+<tr><td>Average rank</td><td>The lower, the better; 1 would be perfect</td><td>First 1.75, then 1.25</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With the story’s numbers: after drawing lots, (1 + 1 + 1 + 4) ÷ 4 = 1.75. After the swap, (2 + 1 + 1 + 1) ÷ 4 = 1.25.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Which wish do people get on average?</h2>
+<p style="max-width:66ch;margin-bottom:18px">10,000 people and 10,000 objects, random lists. Best assignment: average of ten simulated markets in the paper. Random order: worked out by us; the paper gives the natural logarithm of the number of people as a rough value, about 9.2.</p>
+<div class="dbar"><span style="flex:0 0 9em">Choosing in random order</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8.8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Best assignment</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:21%"></i><span>1.8</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in random markets, the best possible average rank stays below a fixed limit, however many people there are.</li>
+<li>For large markets with one place per object, the proof gives a limit of 7.75. In simulations, the values stay below 2: 1.831 for 1,000 people and 1.827 for 10,000.</li>
+<li>If people choose in random order, the average rank grows without limit. This also holds if each object has several places, as long as their number grows slowly enough.</li>
+<li>With four or more objects, no method can always find the best average and at the same time make honesty the best choice in every case.</li>
+<li>But if all lists are random and nobody knows the others’ lists, being honest pays on average, even with the best assignment.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Whether there’s a method in which honesty always pays and the average still stays limited remains open.</li>
+<li>The same goes for the question of honesty when wishes are similar or not evenly spread.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The average counts every step on the list the same. For Linde, the step from third to fourth wish may have been much worse than from first to second.</li>
+<li>A good average can hide single people with a very bad place. Whether that’s fair is a question of its own.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Rank</dt><dd style="margin:0 0 18px">The place of an object on a person’s wish list.</dd>
+<dt style="font-weight:600">Average rank</dt><dd style="margin:0 0 18px">The mean of these places over all people.</dd>
+<dt style="font-weight:600">Rank-optimal</dt><dd style="margin:0 0 18px">No other way of giving things out has a lower average rank.</dd>
+<dt style="font-weight:600">Random serial dictatorship</dt><dd style="margin:0 0 18px">An order is drawn, and everyone chooses in turn.</dd>
+<dt style="font-weight:600">Uniform market</dt><dd style="margin:0 0 18px">Every order of wishes is equally likely for everyone.</dd>
+<dt style="font-weight:600">Dominant-strategy incentive compatible</dt><dd style="margin:0 0 18px">Honesty is the best choice, whatever others do.</dd>
+<dt style="font-weight:600">Bayesian incentive compatible</dt><dd style="margin:0 0 18px">Honesty is the best choice on average if one only knows the odds for the others’ lists.</dd>
+<dt style="font-weight:600">Pareto efficient</dt><dd style="margin:0 0 18px">Nobody can get something better without someone else losing.</dd>
+<dt style="font-weight:600">Perfect matching</dt><dd style="margin:0 0 18px">Everyone has exactly one object, and none is left over.</dd>
+<dt style="font-weight:600">FKG inequality</dt><dd style="margin:0 0 18px">A rule about when two random events help or hinder each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Nikzad, A. (2022). Rank-optimal assignments in uniform markets. Theoretical Economics, 17(1), 25–55. https://doi.org/10.3982/te4171</div>
+<div class="cite" data-cite="bib">@article{nikzad2022rank,
+  author  = {Nikzad, Afshin},
+  title   = {Rank-Optimal Assignments in Uniform Markets},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {1},
+  pages   = {25--55},
+  doi     = {10.3982/te4171}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4171" style="overflow-wrap:anywhere">10.3982/te4171</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does the method matter in a large crowd?</p><a href="../TA-1596/"><b>Payoff equivalence of efficient mechanisms in large matching markets</b></a><p style="font-size:17px;margin-top:4px">It matters for you, but hardly for everyone together. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can things be given out without money?</p><a href="../TA-1426/"><b>Incentive compatible allocation and exchange of discrete resources</b></a><p style="font-size:17px;margin-top:4px">It finds every method that wastes nothing and can’t be tricked by groups. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
