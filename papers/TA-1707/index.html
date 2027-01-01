@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal allocations with α-MaxMin utilities, Choquet expected utilities, and prospect theory | The Analogist</title>
+<meta name="description" content="If they share at least one view of the odds, a split without any risk can be right. If they don’t, or if two of them love the unknown, betting against each other is better.">
+<meta property="og:title" content="Optimal allocations with α-MaxMin utilities, Choquet expected utilities, and prospect theory | The Analogist">
+<meta property="og:description" content="If they share at least one view of the odds, a split without any risk can be right. If they don’t, or if two of them love the unknown, betting against each other is better.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, How should people share risk if some of them like the unknown?</p><h1>Optimal allocations with α-MaxMin utilities, Choquet expected utilities, and prospect theory</h1><p>Patrick Beißner; Jan Werner. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/07/20/Optimal-allocations-with-%CE%B1-MaxMin-utilities-Choquet-expected-utilities-and-Prospect-Theory" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1707</p></div></section>
+<section class="line1">In one line: if they share at least one view of the odds, a split without any risk can be right. If they don’t, or if two of them love the unknown, betting against each other is better.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Soup and iced tea</h2>
+<p>Merle sells soup at the festival. Nuno has the stand next door, with iced tea. If it rains, Merle takes in 600 euros and Nuno nothing. If the sun shines, it’s the other way round.</p>
+<p>“Together, we always have 600,” says Merle. “Let’s split it. 300 each, whatever happens.”</p>
+<p>“That would be sensible,” says Nuno.</p>
+<p>“But?”</p>
+<p>“But it’s going to be sunny.”</p>
+<p>“Nobody knows that.”</p>
+<p>“No. But it’s at least 60 percent. Maybe 80.” Nuno looks up. “What do you think?”</p>
+<p>“Half at most,” says Merle. “More like a third.”</p>
+<p>“Then we could do it differently. If it’s sunny, I get 350 and you get 250. If it rains, you get 350.”</p>
+<p>Merle works it out on the back of a receipt. “I like that better than 300.”</p>
+<p>“Me too.”</p>
+<p>“We can’t both be right.”</p>
+<p>“No,” says Nuno. “But right now, we’re both happier.”</p>
+<p>“And if we’d agreed about the weather?”</p>
+<p>“Then it’d be 300 each,” says Nuno, “unless we both liked a bit of a thrill.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Together always 600 euros</td><td>No risk for the group as a whole (no aggregate risk)</td></tr>
+<tr><td>300 each, whatever happens</td><td>A split without risk</td></tr>
+<tr><td>“At least 60 percent, maybe 80”</td><td>A range of odds someone thinks possible (set of priors)</td></tr>
+<tr><td>“Half at most”</td><td>Another range. The two don’t overlap</td></tr>
+<tr><td>350 and 250</td><td>A bet between the two</td></tr>
+<tr><td>“We’re both happier”</td><td>Nobody can be made better off without hurting the other (Pareto optimal)</td></tr>
+<tr><td>“We both liked a bit of a thrill”</td><td>Liking the unknown (ambiguity seeking)</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, people don’t negotiate. It only describes which splits can’t be improved. And it covers any number of people and many possible situations. Rain and sun are just two.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If people dislike risk and agree on the odds, it’s clear how to share: everybody gives up some of their own risk. If the group as a whole has none, nobody should carry any.</p>
+<h3>What they did</h3><p>But experiments show that many people act differently. Some like unknown odds. Some take big chances to avoid a loss. Popular theories allow for this, but their curves have kinks and bend the wrong way. The usual mathematics fails there.</p>
+<h3>What they found</h3><p>Patrick Beißner and Jan Werner bring in a tool from the 1980s that can handle such curves. It splits a kink into two parts, one that bends up and one that bends down. With it, they work out conditions that every good split must meet.</p>
+<h3>Why it matters</h3><p>One result: even if nobody’s odds are fixed, a split without risk can only be best if there’s one view of the odds that everyone finds possible.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. There are no data.</p>
+<p>The authors look at three well-known theories of choice. In one, people weigh the worst case against the best case. In the second, they bend the odds. In the third, prospect theory, they see gains and losses separately.</p>
+<p>For each, they show how the new tool is applied. Then they derive conditions for good splits.</p>
+<p>The conditions are necessary: a split that breaks them can be improved. Only a stricter form is enough by itself, and only against small changes.</p>
+<p>A worked example with two people and prospect theory shows what the curves look like.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how does someone rate an uncertain amount?</p>
+<p style="max-width:66ch;margin-bottom:24px">value = α × worst expected value + (1 − α) × best expected value</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Worst expected value</td><td>What you get on average if the odds are as bad as you think possible</td><td>Nuno with 60 percent sun</td></tr>
+<tr><td>Best expected value</td><td>The same with the best odds</td><td>Nuno with 80 percent sun</td></tr>
+<tr><td>α</td><td>How much weight the worst case gets, from 0 to 1</td><td>Close to 1: cautious. Close to 0: likes a thrill</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the first of the three theories. If α is 1, only the worst case counts. If it’s 0, only the best.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What’s a bet with unknown odds worth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example: you win 100 euros or nothing. You think the chance is somewhere between 30 and 50 percent.</p>
+<div class="dbar"><span style="flex:0 0 9em">Only the worst case counts</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>30</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Both count the same</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>40</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Only the best case counts</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>50</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the authors give conditions that every good split must meet, even if curves have kinks and bend the wrong way.</li>
+<li>If extra money matters less and less to everyone, each good split also looks right to ordinary people with fixed odds from the same ranges.</li>
+<li>If the group has no risk, a split without risk can be best only if the ranges of odds overlap.</li>
+<li>If at least two people look only at the best case, a split without risk is never best.</li>
+<li>For bent odds of the usual kind, where very good and very bad results get too much weight, the results are similar.</li>
+<li>In the example with prospect theory, the kinks are at few points. But some good splits lie exactly there.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors call their results modest compared with what’s known for cautious people. The conditions are mostly necessary, not sufficient.</li>
+<li>Infinitely many possible situations are left for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The results hold for splits in which everyone gets something in each situation.</li>
+<li>The paper doesn’t test which of the three theories fits people best.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">You don’t know the odds themselves.</dd>
+<dt style="font-weight:600">Ambiguity seeking</dt><dd style="margin:0 0 18px">Liking unknown odds.</dd>
+<dt style="font-weight:600">Pareto optimal</dt><dd style="margin:0 0 18px">Nobody can be made better off without hurting someone else.</dd>
+<dt style="font-weight:600">Aggregate risk</dt><dd style="margin:0 0 18px">Risk that the group as a whole can’t get rid of.</dd>
+<dt style="font-weight:600">Set of priors</dt><dd style="margin:0 0 18px">All odds that someone thinks possible.</dd>
+<dt style="font-weight:600">α-MaxMin</dt><dd style="margin:0 0 18px">A theory in which people weigh the worst case against the best.</dd>
+<dt style="font-weight:600">Choquet expected utility</dt><dd style="margin:0 0 18px">A theory in which odds needn’t add up as usual.</dd>
+<dt style="font-weight:600">Prospect theory</dt><dd style="margin:0 0 18px">People judge gains and losses from a starting point, and losses hurt more.</dd>
+<dt style="font-weight:600">Concave</dt><dd style="margin:0 0 18px">A curve that gets flatter and flatter.</dd>
+<dt style="font-weight:600">Quasidifferential</dt><dd style="margin:0 0 18px">A pair of sets that describes how a curve with kinks goes up or down.</dd>
+<dt style="font-weight:600">First-order condition</dt><dd style="margin:0 0 18px">Something that must hold at the best point.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Beißner, P., &amp; Werner, J. (2023). Optimal allocations with α-MaxMin utilities, Choquet expected utilities, and prospect theory. Theoretical Economics, 18(3), 993–1022. https://doi.org/10.3982/te5060</div>
+<div class="cite" data-cite="bib">@article{beissner2023optimal,
+  author  = {Bei{\ss}ner, Patrick and Werner, Jan},
+  title   = {Optimal Allocations with $\alpha$-MaxMin Utilities, Choquet Expected Utilities, and Prospect Theory},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {3},
+  pages   = {993--1022},
+  doi     = {10.3982/te5060}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5060" style="overflow-wrap:anywhere">10.3982/te5060</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can one person have three kinds of caution?</p><a href="../TA-1446/"><b>Intertemporal substitution and recursive smooth ambiguity preferences</b></a><p style="font-size:17px;margin-top:4px">It keeps apart dislike of ups and downs, of risk, and of unknown odds. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people bet on both sides?</p><a href="../TA-0695/"><b>Eliciting Ambiguity with Mixing Bets</b></a><p style="font-size:17px;margin-top:4px">It shows how one can recognize that someone doesn’t know the odds. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
