@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning with minimal information in continuous games | The Analogist</title>
+<meta name="description" content="Often, yes. Try a small change, keep going if it helps, turn back if it doesn’t, and make smaller and smaller changes.">
+<meta property="og:title" content="Learning with minimal information in continuous games | The Analogist">
+<meta property="og:description" content="Often, yes. Try a small change, keep going if it helps, turn back if it doesn’t, and make smaller and smaller changes.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can you find the right price without knowing the market?</p><h1>Learning with minimal information in continuous games</h1><p>Sebastian Bervoets; Mario Bravo; Mathieu Faure. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/11/19/Learning-with-minimal-information-in-continuous-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1669</p></div></section>
+<section class="line1">In one line: often, yes. Try a small change, keep going if it helps, turn back if it doesn’t, and make smaller and smaller changes.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The price of the tea blend</h2>
+<p>Nuno sells a tea blend at the Saturday market. Every other week, before setting up, Nuno flips a coin. Heads, the price goes up a little. Tails, it goes down a little.</p>
+<p>In the evening, Nuno counts what’s left after costs and compares it with the week before.</p>
+<p>“It was up, and I earned more,” says Nuno to Merle, who has the next stall. “So next time I’ll go up some more. If I’d earned less, I’d go down instead.”</p>
+<p>“What do the others charge?”</p>
+<p>“What others?”</p>
+<p>Merle laughs. “There’s Elin by the fountain and Tilo by the gate. Their tea is hardly any different.”</p>
+<p>“I didn’t know that.”</p>
+<p>“And the change gets smaller each time?”</p>
+<p>“Otherwise I’d never come to rest.”</p>
+<p>In autumn, Merle walks around and looks at the three price tags. They differ a little, but for weeks they’ve hardly moved.</p>
+<p>“Have you three talked?”</p>
+<p>“With whom?” asks Nuno, and puts the coin away.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The price of the tea</td><td>An action that can be any number</td></tr>
+<tr><td>The coin</td><td>A random try, up or down</td></tr>
+<tr><td>Comparing two evenings</td><td>The only information a player has</td></tr>
+<tr><td>“If I’d earned less, I’d go down”</td><td>The learning rule</td></tr>
+<tr><td>Changes that get smaller</td><td>Steps that shrink over time</td></tr>
+<tr><td>“What others?”</td><td>Players don’t even know that they’re in a game</td></tr>
+<tr><td>Price tags that hardly move</td><td>Convergence to a Nash equilibrium</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">At a real market, rain and holidays also change what you earn. In the paper, only the players’ own choices do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many situations, your result depends on what others do, and you don’t know what that is. You only see how you did. Can people still end up where nobody wants to change anything?</p>
+<h3>What they did</h3><p>Researchers have studied this mostly for a few fixed choices, such as left or right. You can try all of them. Prices, hours or amounts of money can be any number, so that’s no longer possible.</p>
+<h3>What they found</h3><p>Sebastian Bervoets, Mario Bravo and Mathieu Faure suggest a simple rule. Change your number a little, up or down by chance. If your result gets better, move that way, and further the more it helped. If it gets worse, go the other way. Over time, the trial steps get smaller.</p>
+<h3>Why it matters</h3><p>They prove for several large groups of games that this leads to a Nash equilibrium. One of them covers games in which everyone wants to do more when the others do more. There, the end point is even a stable one, as long as the players aren’t split into two camps.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data or experiments.</p>
+<p>Each player has one number that can’t be negative, such as a price or an effort. For given choices of the others, one number is best.</p>
+<p>The authors compare the random path with a smooth path without chance. Where the smooth path comes to rest, the random one can end too. Then they rule out the unwanted places.</p>
+<p>The key assumption is that effects between two players have the same sign. If you help me by doing more, I also help you by doing more.</p>
+<p>They also show what can be changed. Players needn’t all move at once, but trying up and down must be equally likely.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the next number</p>
+<p style="max-width:66ch;margin-bottom:24px">next = now + direction × change in result × now</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Next</td><td>The number after the trial</td><td>The new price</td></tr>
+<tr><td>Now</td><td>The number before the trial</td><td>The old price</td></tr>
+<tr><td>Direction</td><td>+1 if you tried more, −1 if you tried less</td><td>Heads or tails</td></tr>
+<tr><td>Change in result</td><td>How much better or worse the trial was</td><td>What was left on two evenings</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Here’s our own example. The price is 4. Nuno tries a bit more and earns 0.1 more. The next price is 4 + 1 × 0.1 × 4 = 4.40. Had Nuno tried a bit less, the result would have been about 0.1 lower. Then it’s 4 + (−1) × (−0.1) × 4 = 4.40. So the coin decides only what is tried, not where things go.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the process comes to rest at a point, that point is a Nash equilibrium. Places where somebody could still do better are ruled out.</li>
+<li>In games where doing more invites others to do more, it always comes to rest at an equilibrium. It’s a stable one unless the players fall into two camps that only affect each other.</li>
+<li>In games in which everyone’s gains move like one common measure, it ends at an equilibrium, provided that the equilibria lie apart from each other.</li>
+<li>In games with steadily falling extra gains and a single equilibrium, it ends there for certain.</li>
+<li>It doesn’t matter if everyone tries at the same time or only some do.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If equilibria lie close together in a whole line, the authors can’t always say where the process ends.</li>
+<li>With two camps, for example just two players, an unstable equilibrium can’t be ruled out in every game.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper shows that it works, but not how long it takes. It could be very long.</li>
+<li>Players see their result exactly. With luck and noise in it, the trials would be harder to read.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Nobody can do better by changing only their own choice.</dd>
+<dt style="font-weight:600">Continuous game</dt><dd style="margin:0 0 18px">A game in which you choose a number, not one of a few options.</dd>
+<dt style="font-weight:600">Payoff-based learning</dt><dd style="margin:0 0 18px">Learning only from your own results.</dd>
+<dt style="font-weight:600">Gradient</dt><dd style="margin:0 0 18px">The direction in which things get better, and how fast.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">If the others do more, you want to do more as well.</dd>
+<dt style="font-weight:600">Potential game</dt><dd style="margin:0 0 18px">A game in which one common measure shows who gains by changing.</dd>
+<dt style="font-weight:600">Stable equilibrium</dt><dd style="margin:0 0 18px">After a small push, you come back to it.</dd>
+<dt style="font-weight:600">Bipartite</dt><dd style="margin:0 0 18px">Split into two camps, with effects only between the camps.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bervoets, S., Bravo, M., &amp; Faure, M. (2020). Learning with minimal information in continuous games. Theoretical Economics, 15(4), 1471–1508. https://doi.org/10.3982/te3435</div>
+<div class="cite" data-cite="bib">@article{bervoets2020learning,
+  author  = {Bervoets, Sebastian and Bravo, Mario and Faure, Mathieu},
+  title   = {Learning with Minimal Information in Continuous Games},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {4},
+  pages   = {1471--1508},
+  doi     = {10.3982/te3435}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3435" style="overflow-wrap:anywhere">10.3982/te3435</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can someone take advantage of how you learn?</p><a href="../TA-0691/"><b>Strategic Teaching and Learning in Games</b></a><p style="font-size:17px;margin-top:4px">If you always adapt, others may teach you the wrong thing. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which rules can people learn to use?</p><a href="../TA-1532/"><b>Designing stable mechanisms for economic environments</b></a><p style="font-size:17px;margin-top:4px">A clever rule is no use if nobody settles down. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locally Bayesian learning in networks | The Analogist</title>
+<meta name="description" content="It runs in a circle and comes back. People who only know their own friends then take old news for new.">
+<meta property="og:title" content="Locally Bayesian learning in networks | The Analogist">
+<meta property="og:description" content="It runs in a circle and comes back. People who only know their own friends then take old news for new.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How does one rumor turn into three?</p><h1>Locally Bayesian learning in networks</h1><p>Wei Li; Xu Tan. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/02/03/Locally-Bayesian-learning-in-networks" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1668</p></div></section>
+<section class="line1">In one line: it runs in a circle and comes back. People who only know their own friends then take old news for new.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Is the tea shop closing?</h2>
+<p>On Monday, Mina sees an empty window at the tea shop and mentions it to Oona and Nuno. “Maybe they’re closing.”</p>
+<p>Oona and Nuno don’t know each other. But both know Taavi. By Wednesday, Taavi has heard it twice, from two people who have nothing to do with each other.</p>
+<p>“Then it must be true,” says Taavi on the phone to Oona. “I’ve got it from somewhere else as well.”</p>
+<p>Oona passes that on to Mina. So does Nuno, who has had the same call.</p>
+<p>On Friday, Mina sits down in the tea shop, a little sad. “It’s certain now.” Linde, at the next table, looks up. “I’ve heard it from two sides,” says Mina.</p>
+<p>“And where did they get it?”</p>
+<p>“From Taavi.”</p>
+<p>“And Taavi?”</p>
+<p>Mina counts on her fingers and stops at the third. “From them, I think.”</p>
+<p>“And they?”</p>
+<p>Mina puts the cup down. Over by the window, someone is kneeling on the floor with a spirit level, putting up a new shelf.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The empty window</td><td>One piece of evidence</td></tr>
+<tr><td>Mina, Oona, Taavi and Nuno</td><td>Four people in a simple circle</td></tr>
+<tr><td>Oona and Nuno don’t know each other</td><td>Everyone sees only their own part of the network</td></tr>
+<tr><td>“I’ve got it from somewhere else as well”</td><td>Two copies of one report, taken for two reports</td></tr>
+<tr><td>“From two sides”</td><td>The report comes back to where it began</td></tr>
+<tr><td>The new shelf</td><td>The truth, which would have been easy to check</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, people are careful: they remember everything and subtract what they already know. They go wrong only because they don’t know the links between the others.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>We learn much from friends, and they learn from theirs. So the same news can reach us several times. To judge it properly, you’d have to know who heard it from whom.</p>
+<h3>What they did</h3><p>Wei Li and Xu Tan study people who do their best. They remember every conversation. When a friend’s opinion changes in a way they didn’t expect, they take this for new information. But they see only their own circle of friends and act as if nobody else existed.</p>
+<h3>What they found</h3><p>This works perfectly in some networks. These are made of groups in which everybody knows everybody, joined like the branches of a tree. There, each piece of news reaches everyone exactly once.</p>
+<h3>Why it matters</h3><p>If the network has a ring in which not all know each other, news goes around and gets counted again. With one ring, endless good evidence still wins in the end. With two or more, a wrong belief can grow faster than the truth comes in. The authors see in this an explanation for echo chambers.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, examples and a few computer runs, without data.</p>
+<p>People want to find out which of several things is true. They get hints of their own and tell their friends in each round what they believe.</p>
+<p>The authors find a simple rule that leads to the same beliefs as full calculation. From each friend’s report, take away what you expected to hear. What remains is new.</p>
+<p>The key assumption is that each person takes their own circle of friends for the whole network.</p>
+<p>The result for good networks holds in both directions: in every other network, some news leads somebody astray.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what’s new in a friend’s report</p>
+<p style="max-width:66ch;margin-bottom:24px">new = what the friend says − what I expected the friend to say</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>New</td><td>What I take for fresh information</td><td>Another sign that it’s closing</td></tr>
+<tr><td>What the friend says</td><td>How strongly the friend believes it now</td><td>Oona’s opinion on Friday</td></tr>
+<tr><td>What I expected</td><td>What the friend should believe after everything I know of</td><td>Only what came from Mina</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Suppose Mina expects Oona to count one report, because Mina told Oona once. Oona says two. So 2 − 1 = 1 seems to be new. The same comes from Nuno. Together with the first sight of the window, Mina now counts three. In the paper, this happens in round five. Every four rounds, two more are added.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many reports the first person counts</h2>
+<p style="max-width:66ch;margin-bottom:18px">The paper’s example with four people in a circle. In truth, there is only one report.</p>
+<div class="dbar"><span style="flex:0 0 9em">Round 1</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:14%"></i><span>1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Round 5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:43%"></i><span>3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Round 9</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Round 13</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>7</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: everyone learns correctly, and as fast as possible, exactly if the network is made of tight groups joined like a tree.</li>
+<li>With one ring, a single report makes everybody far too sure. If each person gets endless hints of their own, they still find the truth.</li>
+<li>With two or more rings, people can believe the wrong thing for good, however many correct hints come later.</li>
+<li>In an example with eight people, each gets one wrong hint and then only correct ones. All end up sure of the wrong answer.</li>
+<li>There’s a second kind of error. If two of my friends know each other and share a source I don’t know of, my opinion can swing back and forth forever.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If a network has both problems, rings and hidden shared sources, the authors can’t say in general how it ends.</li>
+<li>It takes a lot of calculation to learn like this. Another paper by the authors looks at people with less mental capacity.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>People can ask “Where did you hear that?” In the model, they pass on only how sure they are.</li>
+<li>Real people often do know that friends of friends exist, even if they don’t know who they are.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian learning</dt><dd style="margin:0 0 18px">Changing a belief by exactly as much as the evidence deserves.</dd>
+<dt style="font-weight:600">Local network</dt><dd style="margin:0 0 18px">Your friends and the links among them.</dd>
+<dt style="font-weight:600">Simple circle</dt><dd style="margin:0 0 18px">A ring of at least four people in which each knows only the two next to them.</dd>
+<dt style="font-weight:600">Clique</dt><dd style="margin:0 0 18px">A group in which everybody knows everybody.</dd>
+<dt style="font-weight:600">Social quilt</dt><dd style="margin:0 0 18px">A network of cliques joined like a tree.</dd>
+<dt style="font-weight:600">Echo chamber</dt><dd style="margin:0 0 18px">A place where the same opinion comes back to you again and again.</dd>
+<dt style="font-weight:600">Misspecified belief</dt><dd style="margin:0 0 18px">A wrong idea about how the world is built, which is never questioned.</dd>
+<dt style="font-weight:600">Law of large numbers</dt><dd style="margin:0 0 18px">With enough independent evidence, the truth shows.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Li, W., &amp; Tan, X. (2020). Locally Bayesian learning in networks. Theoretical Economics, 15(1), 239–278. https://doi.org/10.3982/te3273</div>
+<div class="cite" data-cite="bib">@article{li2020locally,
+  author  = {Li, Wei and Tan, Xu},
+  title   = {Locally {B}ayesian Learning in Networks},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {1},
+  pages   = {239--278},
+  doi     = {10.3982/te3273}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3273" style="overflow-wrap:anywhere">10.3982/te3273</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if people only copy their neighbors?</p><a href="../TA-1648/"><b>A general analysis of boundedly rational learning in social networks</b></a><p style="font-size:17px;margin-top:4px">Then the majority can be led astray. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a large society find the truth?</p><a href="../TA-1428/"><b>Dynamics of information exchange in endogenous social networks</b></a><p style="font-size:17px;margin-top:4px">It needs people who collect and spread news. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
