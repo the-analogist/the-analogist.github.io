@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transitive regret | The Analogist</title>
+<meta name="description" content="No. If regret really changes your choices, you can prefer A to B, B to C, and C to A. Only if it makes no difference are you safe.">
+<meta property="og:title" content="Transitive regret | The Analogist">
+<meta property="og:description" content="No. If regret really changes your choices, you can prefer A to B, B to C, and C to A. Only if it makes no difference are you safe.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, Can you let regret guide you and still choose without going round in circles?</p><h1>Transitive regret</h1><p>Sushil Bikhchandani; Uzi Segal. <i>Theoretical Economics</i>, 2011.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2011/01/23/Transitive-regret" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1591</p></div></section>
+<section class="line1">In one line: no. If regret really changes your choices, you can prefer A to B, B to C, and C to A. Only if it makes no difference are you safe.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three tickets at the roller disco</h2>
+<p>There’s a big wheel at the roller disco, with a yellow, a green and a blue third. Each ticket says how many gumballs you get for each color.</p>
+<p>Birk holds ticket B: 9 for yellow, 20 for green, 28 for blue.</p>
+<p>“I’ve got ticket A,” says Nuno. “8, 19 and 30. Want to swap? Costs you one sticker.”</p>
+<p>Birk compares. Yellow: one less. Green: one less. But blue: two more. “If blue comes up and I don’t have A, I’ll be really annoyed. Missing one gumball doesn’t bother me.” Birk swaps.</p>
+<p>“I’ve also got C,” says Nuno. “10, 18 and 29.”</p>
+<p>Two more on yellow, otherwise one less. Birk thinks of yellow and pays another sticker.</p>
+<p>“And here’s a B again.”</p>
+<p>B has two more than C on green. Birk pays and takes it. Then Birk looks at the ticket for a long time.</p>
+<p>“I had this one at the start.”</p>
+<p>“Yes,” says Nuno, and puts three stickers on a roller skate. “Should we go round again?”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The wheel with three colors</td><td>Chance: what will happen isn’t known yet</td></tr>
+<tr><td>The tickets</td><td>The options to choose from</td></tr>
+<tr><td>“I’ll be really annoyed”</td><td>Expected regret</td></tr>
+<tr><td>Two missed gumballs count far more than two times one</td><td>Regret grows faster than the difference</td></tr>
+<tr><td>B to A to C to B</td><td>A choice that runs in a circle</td></tr>
+<tr><td>Three stickers gone</td><td>What such a circle can cost</td></tr>
+<tr><td>Someone who only adds up: 57 each time</td><td>Expected utility, without regret</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A real Birk would notice the trick after the first round. And a person who chooses among all three tickets at once may feel regret differently. The paper looks at choices between two options.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>You take one option, and later see what the other would have given. That can hurt. A well-known theory says that people think of this beforehand and choose so that they won’t regret much. It explains some choices that the standard model can’t.</p>
+<h3>What they did</h3><p>But the theory has a side effect: choices can run in circles. Until now, one could hope that this came from a technical detail. In older versions, regret was worked out for each event separately and then added up.</p>
+<h3>What they found</h3><p>Bikhchandani and Segal show that it isn’t the detail. They let people weigh their regrets in nearly any way. Still, whoever never chooses in circles must act as if regret played no role at all, just like in the standard model.</p>
+<h3>Why it matters</h3><p>So one must give something up. Either regret stays out of standard models, or it’s described in another way, or economists accept choices that run in circles.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. Its result is a mathematical proof, without data.</p>
+<p>The options are lotteries with a finite number of outcomes. For each event one can see what both options would have brought.</p>
+<p>Feelings depend only on two amounts: what you got and what you could have got.</p>
+<p>The key step: if choices don’t run in circles, then two lotteries with the same chances must be equally good. It no longer matters which event brings what.</p>
+<p>From there, the authors show step by step that only the standard model is left.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">choose X over Y if the overall value of all possible regrets and joys is at least zero</p>
+<p style="max-width:66ch;margin-bottom:24px">X ≿ Y &nbsp;⇔&nbsp; V( ψ(x<sub>1</sub>, y<sub>1</sub>), p<sub>1</sub>; … ; ψ(x<sub>n</sub>, y<sub>n</sub>), p<sub>n</sub> ) ≥ 0</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>i</sub>, y<sub>i</sub></td><td>What X and Y bring in event i</td><td>Gumballs for each color</td></tr>
+<tr><td>ψ(x, y)</td><td>Joy if x is more than y, regret if it’s less</td><td>How annoyed Birk would be</td></tr>
+<tr><td>p<sub>i</sub></td><td>How likely event i is</td><td>One third per color</td></tr>
+<tr><td>V</td><td>Any way to weigh all these feelings together</td><td>How Birk sums it up</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The story uses the paper’s example, where feelings grow with the third power of the difference. From B to A: −1 − 1 + 8 = 6, divided by three colors. The result is above zero for each of the three swaps. That’s the circle.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if regret guides choices between two options and they never run in a circle, the person acts exactly as in the standard model of expected utility.</li>
+<li>So any regret theory of this kind that goes beyond the standard model leads to circles.</li>
+<li>This holds for nearly any way of weighing regrets, even if they aren’t simply added up event by event.</li>
+<li>Without circles, two lotteries with the same chances must be equally good, even if they pay in different events.</li>
+<li>The reverse isn’t true. The example in the story treats such lotteries as equal and still leads to a circle.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result doesn’t cover lotteries that are independent of each other. There, some regret models without circles exist.</li>
+<li>It’s about regret over single outcomes. Regret defined in other ways can work without circles.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper doesn’t test how often people really choose in circles.</li>
+<li>Choices among three or more options at once aren’t the topic here.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Regret</dt><dd style="margin:0 0 18px">The bad feeling that another choice would have been better.</dd>
+<dt style="font-weight:600">Rejoicing</dt><dd style="margin:0 0 18px">The good feeling that your choice was the better one.</dd>
+<dt style="font-weight:600">Transitive</dt><dd style="margin:0 0 18px">If A beats B and B beats C, then A beats C.</dd>
+<dt style="font-weight:600">Expected utility</dt><dd style="margin:0 0 18px">Each result gets a value, weighted by how likely it is.</dd>
+<dt style="font-weight:600">Lottery</dt><dd style="margin:0 0 18px">Here: any option with an uncertain result.</dd>
+<dt style="font-weight:600">Event</dt><dd style="margin:0 0 18px">Something that may happen, such as the wheel stopping on blue.</dd>
+<dt style="font-weight:600">Functional</dt><dd style="margin:0 0 18px">A rule that turns a whole list of results into one number.</dd>
+<dt style="font-weight:600">Continuity</dt><dd style="margin:0 0 18px">Small changes in the options don’t suddenly reverse the choice.</dd>
+<dt style="font-weight:600">Impossibility result</dt><dd style="margin:0 0 18px">A proof that certain wishes can’t all be met.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bikhchandani, S., &amp; Segal, U. (2011). Transitive regret. Theoretical Economics, 6(1), 95–108. https://doi.org/10.3982/te738</div>
+<div class="cite" data-cite="bib">@article{bikhchandani2011transitive,
+  author  = {Bikhchandani, Sushil and Segal, Uzi},
+  title   = {Transitive Regret},
+  journal = {Theoretical Economics},
+  year    = {2011},
+  volume  = {6},
+  number  = {1},
+  pages   = {95--108},
+  doi     = {10.3982/te738}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te738" style="overflow-wrap:anywhere">10.3982/te738</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why does more choice sometimes make us do nothing?</p><a href="../TA-1528/"><b>Choice overload and asymmetric regret</b></a><p style="font-size:17px;margin-top:4px">Regret in another setting. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can we model people who need a good reason?</p><a href="../TA-1427/"><b>Rationalization</b></a><p style="font-size:17px;margin-top:4px">Another source of odd-looking choices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

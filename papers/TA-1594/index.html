@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robust mechanism design and dominant strategy voting rules | The Analogist</title>
+<meta name="description" content="Yes, if you judge it by what voters expect. Let everyone also list what they could live with. If one option is on all lists, take it. Otherwise draw.">
+<meta property="og:title" content="Robust mechanism design and dominant strategy voting rules | The Analogist">
+<meta property="og:description" content="Yes, if you judge it by what voters expect. Let everyone also list what they could live with. If one option is on all lists, take it. Otherwise draw.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Public</a>, Is there a voting rule that’s always at least as good as drawing one person who decides?</p><h1>Robust mechanism design and dominant strategy voting rules</h1><p>Tilman Börgers; Doug Smith. <i>Theoretical Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2014/05/16/Robust-mechanism-design-and-dominant-strategy-voting-rules" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1594</p></div></section>
+<section class="line1">In one line: yes, if you judge it by what voters expect. Let everyone also list what they could live with. If one option is on all lists, take it. Otherwise draw.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A name for the band</h2>
+<p>The band has a concert on Saturday and still no name. Merle wants “Gravel”. Jorge wants “Nine Forks”. Tilo won’t say yet.</p>
+<p>“We’ll draw straws,” says Jorge. “Whoever gets the short one picks the name. Nobody can cheat, because it makes no sense to lie.”</p>
+<p>“Two times out of three I’ll hate the name,” says Merle.</p>
+<p>Tilo has an idea. Everyone writes down their favorite. Below it, they write every name they could live with. “If one name is on all three papers, we take that. If not, we draw straws.”</p>
+<p>“And if I don’t want to give in?” asks Jorge.</p>
+<p>“Then you only write your favorite. You lose nothing.”</p>
+<p>They write. “Wet Socks” is on all three papers. Nobody loves it, but nobody minds.</p>
+<p>Later, Merle sees Tilo’s paper on the floor. At the very top it says “Gravel”.</p>
+<p>“You wanted Gravel too?”</p>
+<p>“Of course,” says Tilo.</p>
+<p>Merle sits down on the amplifier. “If I’d known that, I’d never have written down Wet Socks.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Drawing straws</td><td>Random dictatorship</td></tr>
+<tr><td>“It makes no sense to lie”</td><td>A dominant strategy: honesty is best whatever others do</td></tr>
+<tr><td>Names they could live with</td><td>The set of acceptable options</td></tr>
+<tr><td>“You only write your favorite”</td><td>Everyone can force a return to the draw</td></tr>
+<tr><td>Wet Socks on all papers</td><td>The compromise</td></tr>
+<tr><td>What Merle expected when writing</td><td>The view before the others’ wishes are known</td></tr>
+<tr><td>Tilo’s paper on the floor</td><td>The view afterward: the compromise was worse for Merle</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The three could simply have talked first. In the paper, nobody knows the others’ wishes for sure, and the person who designs the rule knows nothing about what voters believe.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Suppose a voting rule should make honesty the best plan for everyone, no matter what the others do. A famous result says that with three or more options, hardly anything is left. One person decides, or chance picks who decides.</p>
+<h3>What they did</h3><p>Börgers and Smith loosen one demand. What voters do may depend on what they believe about the others. But the rule must work whatever these beliefs are.</p>
+<h3>What they found</h3><p>Their rule is simple. Everyone ranks the options and marks those they find acceptable. If some option is acceptable to all, the person drawn must choose among those. If not, the person drawn picks freely.</p>
+<h3>Why it matters</h3><p>Since everyone can block a compromise, nobody expects to do worse than with a simple draw. Sometimes all expect to do better. But that’s only true before the votes are known. Judged afterward, no rule can beat the draw for everyone in every case.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>Voters have a favorite, a least liked option and no ties. They care about chances as well as rankings.</p>
+<p>The designer wants a rule that works for every possible set of wishes and beliefs.</p>
+<p>The authors compare rules in two ways: by what voters expect when they vote, and by what comes out once all wishes are known.</p>
+<p>They require that voters behave the same way if their beliefs are merely written down differently.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">a compromise is better for voter i if it’s worth more than the average of everyone’s favorites, weighted by who may be drawn</p>
+<p style="max-width:66ch;margin-bottom:24px">u<sub>i</sub>(a) &gt; Σ<sub>j</sub> p<sub>j</sub> · u<sub>i</sub>(b<sub>j</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>u<sub>i</sub></td><td>How much voter i likes an option</td><td>How much Merle likes a name</td></tr>
+<tr><td>a</td><td>The compromise</td><td>Wet Socks</td></tr>
+<tr><td>b<sub>j</sub></td><td>The favorite of voter j</td><td>Gravel or Nine Forks</td></tr>
+<tr><td>p<sub>j</sub></td><td>The chance that voter j is drawn</td><td>One third each</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: three voters with equal chances. Each gives their own favorite 1 point, the others’ favorites 0 and the compromise 0.6. The draw is worth 1/3 to each. So 0.6 is better for all three.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: whenever no single voter is certain to decide, the rule with a compromise is at least as good as the draw for what every voter expects, and sometimes better.</li>
+<li>This needs no knowledge of what voters believe about each other.</li>
+<li>It holds for all plausible outcomes of the rule, as long as voters are honest and agree to a compromise when everyone’s wishes are known and it helps all.</li>
+<li>If everyone has the same favorite, it wins. If everyone dislikes the same option most, it never does.</li>
+<li>Judged after all wishes are known, no rule is at least as good as the draw for everyone in every case.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results are proved for a limited, finite number of possible wishes and beliefs. For the largest possible set, the first result remains open.</li>
+<li>The authors don’t know which voting rules can’t be improved at all.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>With many voters, it’s hard to find an option that all accept. Then the rule is often just a draw.</li>
+<li>The paper doesn’t test how real voters would use such a rule.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dominant strategy</dt><dd style="margin:0 0 18px">A plan that’s best whatever the others do.</dd>
+<dt style="font-weight:600">Random dictatorship</dt><dd style="margin:0 0 18px">Chance picks one person, who then decides alone.</dd>
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A set of rules that turns choices into a result.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Works without knowing what people believe.</dd>
+<dt style="font-weight:600">Pareto improvement</dt><dd style="margin:0 0 18px">Someone is better off and nobody is worse off.</dd>
+<dt style="font-weight:600">Interim</dt><dd style="margin:0 0 18px">When you know your own wishes but not those of others.</dd>
+<dt style="font-weight:600">Ex post</dt><dd style="margin:0 0 18px">Afterward, when all is known.</dd>
+<dt style="font-weight:600">Bayesian equilibrium</dt><dd style="margin:0 0 18px">Everyone does their best, given what they believe about the others.</dd>
+<dt style="font-weight:600">Gibbard–Satterthwaite theorem</dt><dd style="margin:0 0 18px">With three or more options, a rule where honesty is always best makes one person decide.</dd>
+<dt style="font-weight:600">Approval voting</dt><dd style="margin:0 0 18px">Everyone marks all the options they find acceptable.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Börgers, T., &amp; Smith, D. (2014). Robust mechanism design and dominant strategy voting rules. Theoretical Economics, 9(2), 339–360. https://doi.org/10.3982/te1111</div>
+<div class="cite" data-cite="bib">@article{borgers2014robust,
+  author  = {B{\"o}rgers, Tilman and Smith, Doug},
+  title   = {Robust Mechanism Design and Dominant Strategy Voting Rules},
+  journal = {Theoretical Economics},
+  year    = {2014},
+  volume  = {9},
+  number  = {2},
+  pages   = {339--360},
+  doi     = {10.3982/te1111}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1111" style="overflow-wrap:anywhere">10.3982/te1111</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much power lies in the order of votes?</p><a href="../TA-1554/"><b>Sequential voting and agenda manipulation</b></a><p style="font-size:17px;margin-top:4px">Another weak spot of voting rules. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whose advice should you follow if you can’t tell who copied whom?</p><a href="../TA-0688/"><b>A Random Dictator Is All You Need</b></a><p style="font-size:17px;margin-top:4px">Another case where a draw is useful. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
