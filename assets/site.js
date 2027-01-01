@@ -190,11 +190,9 @@ function onePath(P,path){
 }
 
 function topics(P,T){
-  const F=T.fields.filter(f=>!f.not_on_topics_page);
-  const nf=f=>P.filter(p=>p.fields.includes(f)).length,nm=m=>P.filter(p=>p.methods.includes(m)).length;
-  $("tstat").innerHTML=`<div><b>${P.length}</b>papers explained</div><div><b>${F.filter(f=>nf(f.name)).length}</b>of ${F.length} fields covered</div>`;
-  $("tgrid").innerHTML=F.map(f=>{const n=nf(f.name);return `<a class="topic${n?"":" zero"}" href="${filter("field",f.name)}"><h3><span>${e(f.name)}</span><span>${n}</span></h3><p>${e(f.note)}</p></a>`}).join("");
-  $("mgrid").innerHTML=T.methods.map(m=>`<a href="${filter("method",m.name)}"><h3>${e(m.name)} · ${nm(m.name)}</h3><p class="mute">${e(m.note)}</p></a>`).join("");
+  const list=(names,key,k)=>byCount(P,names,key).map(t=>`<a class="trow" href="${filter(k,t.name)}"><b>${e(t.name)}</b><span class="mute">${e(t.note)}</span><span class="n">${t.n}</span></a>`).join("");
+  $("tfields").innerHTML=list(T.fields,"fields","field");
+  $("tmethods").innerHTML=list(T.methods,"methods","method");
 }
 
 function contact(){
@@ -237,7 +235,7 @@ if(page==="home")run(["papers","path","topics"],home,"newest");
 if(page==="papers")run(["papers","topics"],library,"results");
 if(page==="paths")run(["papers","path"],paths,"tracks");
 if(page==="path")run(["papers","path"],onePath,"tracks");
-if(page==="topics")run(["papers","topics"],topics,"tgrid");
+if(page==="topics")run(["papers","topics"],topics,"tfields");
 if(page==="about")contact();
 if(page==="paper")paper();
 })();

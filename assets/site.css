@@ -168,22 +168,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .allp+.ptitle{padding-top:36px}
 .track li a{font-weight:600;font-size:19px;line-height:1.35}
 
-.tstat{display:flex;flex-wrap:wrap;gap:24px 64px;padding-bottom:48px}
-.tstat div{flex:1 1 180px;border-top:3px solid var(--navy);padding-top:14px}
-.tstat div:first-child{border-color:var(--och)}
-.tstat b{display:block;font-size:56px;font-weight:400;line-height:1}
+.tsec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 64px;border-top:1px solid var(--navy);padding:14px 0 44px}
+.tsec h2{font-size:28px;padding-top:10px}
+.trow{display:grid;grid-template-columns:13em minmax(0,1fr) 3em;gap:2px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.trow:last-child{border-bottom:0}
+.trow b{font-weight:600;font-size:19px}.trow:hover b{text-decoration:underline}
+.trow .mute{font-size:17px}
+.trow .n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:960px){.tsec{grid-template-columns:140px minmax(0,1fr);gap:0 32px}.tsec h2{font-size:24px}.trow{grid-template-columns:minmax(0,1fr) auto}.trow .mute{grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.tsec{grid-template-columns:72px minmax(0,1fr);gap:0 20px}.tsec h2{font-size:19px;padding-top:14px}.trow b{font-size:18px}.trow .mute{font-size:16px}}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 40px;border-top:1px solid var(--line)}
 .topic{padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;display:block}
-.topic h3{font-size:22px;font-weight:600;display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
-.topic:hover h3 span:first-child{text-decoration:underline}
 .topic p{font-size:17px;color:var(--mute)}
 .topic h2{font-size:24px;font-weight:600;line-height:1.25;margin-bottom:6px}
 .topic:hover h2 span{text-decoration:underline}
 .topic .n{color:var(--navy);margin-top:8px}
-.topic.zero h3{font-weight:400}
-.mgrid{display:flex;flex-wrap:wrap;gap:28px 48px}
-.mgrid>a{flex:1 1 240px;text-decoration:none}
-.mgrid h3{font-size:21px;font-weight:600;margin-bottom:4px}
 
 /* parts of a paper page: without JavaScript every part is shown */
 .parts a{display:flex;align-items:center}
