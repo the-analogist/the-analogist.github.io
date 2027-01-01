@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy-proof tie-breaking in matching with priorities | The Analogist</title>
+<meta name="description" content="Almost never. Only three kinds of priority lists leave any hope, and one of those is still in doubt.">
+<meta property="og:title" content="Strategy-proof tie-breaking in matching with priorities | The Analogist">
+<meta property="og:description" content="Almost never. Only three kinds of priority lists leave any hope, and one of those is still in doubt.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Education</a>, When two children have an equal claim to a school place, can the tie be broken without wasting places or rewarding tricks?</p><h1>Strategy-proof tie-breaking in matching with priorities</h1><p>Lars Ehlers; Alexander Westkamp. <i>Theoretical Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2018/10/04/Strategy-proof-tie-breaking-in-matching-with-priorities" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1679</p></div></section>
+<section class="line1">In one line: almost never. Only three kinds of priority lists leave any hope, and one of those is still in doubt.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>A second wish that isn’t one</h2>
+<p>On Sundays the small museum is run by volunteers. Three rooms need someone: clocks, model trains, maps.</p>
+<p>Anke and Nuno both want the clocks, and nothing else. Tilo wants the trains, or failing that the clocks. Oona wants the maps, or failing that the clocks.</p>
+<p>The rules hang in the office. Tilo and Oona took the clock course, so they come first there. Anke and Nuno have the same claim. With the trains, Anke comes before Tilo. With the maps, Nuno comes before Oona.</p>
+<p>Nobody is in anyone’s way this week. Only the clocks need a lot, and Anke wins. Nuno goes home.</p>
+<p>The next week, Nuno writes on the form: clocks, then maps.</p>
+<p>The office works it out. If Anke gets the clocks, Nuno has a right to the maps. Then Oona must leave the maps and has a right to the clocks, ahead of Anke. So Anke can’t keep them either way. The simplest answer that suits everyone else: Nuno gets the clocks, Oona the maps.</p>
+<p>“You don’t even like maps,” says Anke.</p>
+<p>“No,” says Nuno.</p>
+<p>Anke takes a fresh form and writes: clocks, then trains.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Rooms</td><td>Places at schools, or dorm rooms</td></tr>
+<tr><td>The rules in the office</td><td>Priorities, which are fixed and known to all</td></tr>
+<tr><td>Anke and Nuno at the clocks</td><td>A tie in the priorities</td></tr>
+<tr><td>The chain over maps and clocks</td><td>Fairness: nobody may envy someone with a lower claim</td></tr>
+<tr><td>“Clocks, then maps”</td><td>A false list of wishes that pays off</td></tr>
+<tr><td>Anke’s fresh form</td><td>Whoever loses the tie has such a trick</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The trick needs exactly such a pattern of priorities. In a real city, families rarely know enough about the others to work it out.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>School places, dorm rooms and donor kidneys are often given out by priority. Siblings come first, for instance. But many people have exactly the same claim. Lars Ehlers and Alexander Westkamp ask how such ties can be broken well.</p>
+<h3>What they did</h3><p>They want two things at once. Nobody should gain by stating false wishes. And once claims are respected, no place should be wasted: there must be no other fair division that’s better for some and worse for none.</p>
+<h3>What they found</h3><p>Without ties, a well-known method does both. With ties, it gets hard. The authors look at lists that have either no ties or a tie among at least four people, and in which nobody is ahead of someone else everywhere.</p>
+<h3>Why it matters</h3><p>At most three kinds remain. Either there are no ties. Or at each place, at most one person is ahead of the rest, like a tenant in their own room. Or at each place, at most one person is behind the rest.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>People have strict wishes that only they know. Places have priorities that everyone knows, and these can contain ties. No money changes hands.</p>
+<p>The authors first show that in certain situations, a tie can be broken in only one way. Then they look for patterns in which two such duties clash.</p>
+<p>The key assumption is that priorities are mixed: if one person is ahead of another somewhere, it’s the other way around elsewhere. There must also be no ties or a tie among at least four people.</p>
+<p>The authors support this with school choice, where groups with equal claims are usually either tiny or very large. In a supplement, they show by counterexample that the result fails if either part is dropped.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">when is a tie impossible to break well?</p>
+<p style="max-width:66ch;margin-bottom:24px">no good method if: 3 and 4 come before 1 and 2 at place o, 1 and 2 are tied there, 1 comes before 3 at place p, and 2 comes before 4 at place q</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>1 and 2</td><td>Two people with an equal claim</td><td>Anke and Nuno</td></tr>
+<tr><td>3 and 4</td><td>Two people who come before them at the place in question</td><td>Tilo and Oona</td></tr>
+<tr><td>o</td><td>The place with the tie</td><td>The clocks</td></tr>
+<tr><td>p and q</td><td>Two other places where the order is reversed</td><td>The trains and the maps</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Each loser of the tie has a trick here. If 1 wins, 2 names q as a second wish and gets o. If 2 wins, 1 does the same with p. So any rule for the lot fails. This is one of two such patterns in the paper.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: with six or more people and under the two assumptions, at most three kinds of priority lists allow a method that’s both honest and free of waste.</li>
+<li>Two of the three were known. Without ties, the deferred acceptance method works. If at most one person is ahead at each place, trading in circles works.</li>
+<li>The third kind, with at most one person behind at each place, works as long as at most two people are ever in that position. For three or more, the authors suspect it doesn’t.</li>
+<li>If two or more schools each have at least two groups of several equal children, there’s no such method. That’s common where living nearby counts.</li>
+<li>If whole groups must have nothing to gain by agreeing on false wishes, only one kind remains: at most one person ahead at each place. This holds for four or more people.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors couldn’t settle whether the third kind works with three or more people who are behind.</li>
+<li>If either of the two assumptions is dropped, there are other lists that work. The authors doubt that they matter in practice.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result says that some loss is unavoidable, not how large it is. In practice it may be small.</li>
+<li>The paper asks for methods that work for every possible set of wishes. A method that fails only in rare cases also counts as a failure.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Priority</dt><dd style="margin:0 0 18px">A place’s ranking of the people who want it.</dd>
+<dt style="font-weight:600">Weak priority</dt><dd style="margin:0 0 18px">A ranking in which ties are allowed.</dd>
+<dt style="font-weight:600">Stable matching</dt><dd style="margin:0 0 18px">A division in which nobody would rather have a free place, or one held by someone with a lower claim.</dd>
+<dt style="font-weight:600">Constrained efficient</dt><dd style="margin:0 0 18px">Among the fair divisions, there’s none that’s better for some and worse for none.</dd>
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Nobody can gain by stating false wishes.</dd>
+<dt style="font-weight:600">Strongly group-strategy-proof</dt><dd style="margin:0 0 18px">Even a group can’t make one member better off with false wishes without hurting another member.</dd>
+<dt style="font-weight:600">Deferred acceptance</dt><dd style="margin:0 0 18px">People apply in turn, and places keep the best applicants for the time being until nothing changes.</dd>
+<dt style="font-weight:600">Top trading cycles</dt><dd style="margin:0 0 18px">People point to what they want, and circles of swaps are carried out.</dd>
+<dt style="font-weight:600">Indifference class</dt><dd style="margin:0 0 18px">A group of people with exactly the same claim.</dd>
+<dt style="font-weight:600">Solvable</dt><dd style="margin:0 0 18px">A list of priorities for which an honest method without avoidable waste exists.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Ehlers, L., &amp; Westkamp, A. (2018). Strategy-proof tie-breaking in matching with priorities. Theoretical Economics, 13(3), 1009–1041. https://doi.org/10.3982/te2547</div>
+<div class="cite" data-cite="bib">@article{ehlers2018strategyproof,
+  author  = {Ehlers, Lars and Westkamp, Alexander},
+  title   = {Strategy-Proof Tie-Breaking in Matching with Priorities},
+  journal = {Theoretical Economics},
+  year    = {2018},
+  volume  = {13},
+  number  = {3},
+  pages   = {1009--1041},
+  doi     = {10.3982/te2547}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2547" style="overflow-wrap:anywhere">10.3982/te2547</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should all schools use one lot, or each its own?</p><a href="../TA-1458/"><b>Lotteries in student assignment: An equivalence result</b></a><p style="font-size:17px;margin-top:4px">It compares two simple ways to break ties. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can waste be avoided if families agree?</p><a href="../TA-1477/"><b>School choice under partial fairness</b></a><p style="font-size:17px;margin-top:4px">There, children can give up a claim that doesn’t help them. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
