@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal persuasion via bi-pooling | The Analogist</title>
+<meta name="description" content="Not very finely. Cut the range into pieces. In each piece, either tell everything or use at most two messages. That’s always enough.">
+<meta property="og:title" content="Optimal persuasion via bi-pooling | The Analogist">
+<meta property="og:description" content="Not very finely. Cut the range into pieces. In each piece, either tell everything or use at most two messages. That’s always enough.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How finely must you cut up the truth to persuade someone?</p><h1>Optimal persuasion via bi-pooling</h1><p>Itai Arieli; Yakov Babichenko; Rann Smorodinsky; Takuro Yamashita. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/01/18/Optimal-persuasion-via-bi-pooling" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1479</p></div></section>
+<section class="line1">In one line: not very finely. Cut the range into pieces. In each piece, either tell everything or use at most two messages. That’s always enough.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The key behind the fence</h2>
+<p>At Mina’s birthday there is a game. A key is hidden somewhere along a fence, 12 meters long. Every spot is equally likely.</p>
+<p>Jorge knows the spot. He may give Anke one hint, and it must be true. Anke will start at the spot that is right on average.</p>
+<p>Jorge has his own wish. At meter 4 stands the cake, at meter 8 the music. He wants Anke to start at one of these two.</p>
+<p>“Say left half or right half,” whispers Mina. Jorge shakes his head. “Then she starts at 3 or at 9. Nothing’s there.”</p>
+<p>He thinks for a while. Then he makes up two hints. The first: “Between meter 1 and meter 7.” The average is 4.</p>
+<p>The second: “In the very first meter, or after meter 7.” Mina counts on her fingers. The one odd meter at the start pulls the average down from 9.5 to 8.</p>
+<p>“Cake or music,” says Jorge, “and never a lie.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The spot of the key</td><td>The state of the world</td></tr>
+<tr><td>Jorge, who picks the hints</td><td>The sender</td></tr>
+<tr><td>Anke, who starts at the average</td><td>The receiver, who acts on the expected value</td></tr>
+<tr><td>Left half or right half</td><td>Pooling: one message per piece</td></tr>
+<tr><td>Jorge’s two odd hints</td><td>Bi-pooling: two messages that share one piece</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Jorge makes up his hints while he already knows the spot. In the model, the sender fixes the rule for hints before learning the truth, and the other person knows the rule.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A rating agency, a school or a seller often knows more than the people who decide. They can choose how much to say. If the truth can be any number in a range, there are endless ways to group it into messages.</p>
+<h3>What they did</h3><p>This paper asks which ways we really need to look at, when people act on the average they expect.</p>
+<h3>What they found</h3><p>The answer is short. Cut the range into pieces. In some, tell the exact truth. In others, give only one message, or two messages that share the piece. For every problem of this kind, one of these simple plans is best.</p>
+<h3>Why it matters</h3><p>The list can’t be made shorter. For each plan on it, there is a problem where only its spread of expected values is best. The authors also show that a best plan never needs to be unfair. Better cases can always get better grades on average, if the sender may use chance.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data.</p>
+<p>The truth is a number between 0 and 1. A message leads the receiver to an average. So a plan is a spread of averages.</p>
+<p>All possible spreads form a set. The best one can always be found at a corner of this set. The authors prove that the corners are exactly the plans with at most two messages per piece.</p>
+<p>They then use an older tool, a “price function”, to find the best plan in examples.</p>
+<p>Key assumptions: the receiver’s choice depends only on the average, and the sender commits to the plan in advance.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">two averages can share a piece if they lie on both sides of its middle and are at most half the piece apart</p>
+<p style="max-width:66ch;margin-bottom:24px">z₂ − z₁ ≤ ½ (y₂ − y₁)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>z₁, z₂</td><td>The two averages that the messages lead to</td><td>Meter 4 and meter 8</td></tr>
+<tr><td>y₁, y₂</td><td>Where the piece begins and ends</td><td>Meter 0 and meter 12</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This holds if all values are equally likely. For Jorge, the fence is 12 long, so the two spots may be up to 6 apart. The cake and the music are 4 apart, so it works. With spots 2 and 10 it couldn’t.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: for every problem of this kind there is a best plan with at most two messages in each piece. Elsewhere it tells the exact truth.</li>
+<li>None of these plans is superfluous. For each resulting spread of averages there is a problem where it is the only best one.</li>
+<li>One message per piece isn’t always enough. The paper’s example has the same numbers as Jorge’s fence.</li>
+<li>There is always a best plan in which better cases get better messages on average. It may need a random draw.</li>
+<li>Two messages can also be given without chance, by nesting one interval inside another.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The same result on two messages per piece was found by others at about the same time. New here is that every such plan is the only best one somewhere.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>If people also care about risk, and so look past the average, the result doesn’t apply.</li>
+<li>The paper tells us what a best plan looks like. Finding it in a hard case still takes work.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian persuasion</dt><dd style="margin:0 0 18px">Choosing in advance what to reveal, to steer someone’s choice.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">The true value that only the sender sees.</dd>
+<dt style="font-weight:600">Posterior mean</dt><dd style="margin:0 0 18px">The average the receiver expects after the message.</dd>
+<dt style="font-weight:600">Pooling</dt><dd style="margin:0 0 18px">Giving many cases the same message.</dd>
+<dt style="font-weight:600">Bi-pooling</dt><dd style="margin:0 0 18px">Giving the cases in one piece at most two messages.</dd>
+<dt style="font-weight:600">Full disclosure</dt><dd style="margin:0 0 18px">Telling the exact truth.</dd>
+<dt style="font-weight:600">Mean-preserving contraction</dt><dd style="margin:0 0 18px">A less spread-out version with the same average.</dd>
+<dt style="font-weight:600">Extreme point</dt><dd style="margin:0 0 18px">A corner of a set: it’s not a mix of others.</dd>
+<dt style="font-weight:600">Monotone policy</dt><dd style="margin:0 0 18px">Better cases get better messages on average.</dd>
+<dt style="font-weight:600">Price function</dt><dd style="margin:0 0 18px">A helper curve that proves a plan is best.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Arieli, I., Babichenko, Y., Smorodinsky, R., &amp; Yamashita, T. (2023). Optimal persuasion via bi-pooling. Theoretical Economics, 18(1), 15–36. https://doi.org/10.3982/te4663</div>
+<div class="cite" data-cite="bib">@article{arieli2023optimal,
+  author  = {Arieli, Itai and Babichenko, Yakov and Smorodinsky, Rann and Yamashita, Takuro},
+  title   = {Optimal Persuasion via Bi-Pooling},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {1},
+  pages   = {15--36},
+  doi     = {10.3982/te4663}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4663" style="overflow-wrap:anywhere">10.3982/te4663</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When should bad news be told exactly?</p><a href="../TA-1454/"><b>Censorship as optimal persuasion</b></a><p style="font-size:17px;margin-top:4px">When people’s own views differ in a certain way. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How open should a school be about grades?</p><a href="../TA-1421/"><b>Optimal information disclosure: A linear programming approach</b></a><p style="font-size:17px;margin-top:4px">Sometimes fully, sometimes not at all. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
