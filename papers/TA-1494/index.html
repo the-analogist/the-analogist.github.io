@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do you defend a network? | The Analogist</title>
+<meta name="description" content="The few that hold it together, or else everything. And sometimes it is wiser to leave the most central part open.">
+<meta property="og:title" content="How do you defend a network? | The Analogist">
+<meta property="og:description" content="The few that hold it together, or else everything. And sometimes it is wiser to leave the most central part open.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Which parts of a network should you protect?</p><h1>How do you defend a network?</h1><p>Marcin Dziubiński; Sanjeev Goyal. <i>Theoretical Economics</i>, 2017.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2017/02/01/How-do-you-defend-a-network" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1494</p></div></section>
+<section class="line1">In one line: the few that hold it together, or else everything. And sometimes it is wiser to leave the most central part open.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four towns on paper</h2>
+<p>Otto and Linde play a game with pen and paper. Otto draws four towns. One sits in the middle, and the other three are joined only to it.</p>
+<p>Towns that hang together score their number times itself. So four joined towns are worth 16, and three single ones only 3.</p>
+<p>Otto may put a fence around a town, which costs him 3½ points. Then Linde may erase towns without a fence. In round one each erased town costs her 4 points.</p>
+<p>Otto thinks about fencing the middle. But then Linde would rub out two of the others, and he’d be left with half a point. So he fences nothing. Linde erases the middle, and Otto keeps 3.</p>
+<p>In round two erasing costs 6. Now he fences the middle. Linde takes only one town, and Otto keeps 5½.</p>
+<p>In round three it costs 10. He fences the middle again, and she leaves everything alone.</p>
+<p>“So the middle isn’t always the one to save?” asks Linde. “No,” says Otto. “First I have to know how expensive your eraser is.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Towns and roads</td><td>Nodes and links, such as airports and flights</td></tr>
+<tr><td>A fence</td><td>Spending on protection</td></tr>
+<tr><td>Linde’s eraser</td><td>An attack or a natural disaster</td></tr>
+<tr><td>The town in the middle</td><td>A separator: without it the network falls apart</td></tr>
+<tr><td>Leaving it open</td><td>Strategic exposure</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the game, a fence always works. Real protection can fail, and the paper looks at that only in an appendix.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Airports, power lines and pipelines form networks. Storms can break them, and so can people. Protecting everything costs too much. So what should be protected first?</p>
+<h3>What they did</h3><p>Dziubiński and Goyal set up a game. A defender protects some points, and then an attacker removes others. Each step costs money. A large connected piece is worth much more than several small ones.</p>
+<h3>What they found</h3><p>A clever attack aims at points whose loss cuts the network into pieces. So a good defense picks the smallest set that blocks such cuts. If it pays to go further than that, it pays to protect everything.</p>
+<h3>Why it matters</h3><p>There are surprises. An extra link can make the defender worse off. And when each point decides about its own safety, the result can be very bad, because people wait for each other.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data.</p>
+<p>The network is given. The defender moves first, the attacker sees it and then moves. The authors work backward from the last step.</p>
+<p>They use two ideas from the mathematics of networks. One is a set of points that cuts the network. The other is a set that touches every such cut.</p>
+<p>Then they let each point decide for itself and compare the total results.</p>
+<p>Key assumptions: protection always works, and the value of a piece depends only on its size and grows faster than its size.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">value of a connected piece = its size times itself</p>
+<p style="max-width:66ch;margin-bottom:24px">16 = 4 × 4, but 3 = 1 + 1 + 1</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>4 × 4</td><td>Four points that are all connected</td><td>Four joined towns</td></tr>
+<tr><td>1 + 1 + 1</td><td>Three points without the middle one</td><td>Three single towns</td></tr>
+<tr><td>13</td><td>What an attack on the middle destroys</td><td>16 − 3</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the paper’s own small example. An attack on the middle is worth it only if it costs less than 13. That’s why no defense is needed above 13.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>A dearer attack makes the defender better off</h2>
+<p style="max-width:66ch;margin-bottom:18px">What the defender keeps in the four-point example, when protecting one point costs 3.5.</p>
+<div class="dbar"><span style="flex:0 0 9em">Attack costs 0.5: protect all</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>2</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Attack costs 4: protect none</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:19%"></i><span>3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Attack costs 6: protect the middle</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:34%"></i><span>5.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Attack costs 10: protect the middle</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:78%"></i><span>12.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Attack costs 14: protect none</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>16</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the best defense either protects a smallest set that blocks the chosen cuts, or it protects every point.</li>
+<li>The best attack aims first at points that split the network, and then at single points if this is cheap.</li>
+<li>How much is protected can go up or down as attacks get dearer. In the example it goes from four to none to one to none.</li>
+<li>In another example, one extra link lowers the defender’s result from 51 to 44, if protecting a point costs 50.</li>
+<li>It can be best to leave a key point open. The authors call this a queen sacrifice, as in chess.</li>
+<li>If each point decides for itself, there can be far too little or far too much protection. The loss has no upper limit.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Protection is assumed to be perfect. The authors see a general study without this as an open task.</li>
+<li>Only the size of each piece counts, not how it is wired inside.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The attacker knows everything about the defense. Real attackers often don’t.</li>
+<li>The paper gives rules, not a ready tool. For a large real network the right set may be hard to compute.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Node</dt><dd style="margin:0 0 18px">A point in a network, such as an airport.</dd>
+<dt style="font-weight:600">Link</dt><dd style="margin:0 0 18px">A connection between two nodes.</dd>
+<dt style="font-weight:600">Separator</dt><dd style="margin:0 0 18px">A set of nodes whose loss splits the network.</dd>
+<dt style="font-weight:600">Transversal</dt><dd style="margin:0 0 18px">A set of nodes that touches every separator in a list.</dd>
+<dt style="font-weight:600">Component</dt><dd style="margin:0 0 18px">A piece in which all nodes are connected.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">What you do helps or hurts others, and you don’t count it.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">I want to do more if you do more.</dd>
+<dt style="font-weight:600">Strategic substitutes</dt><dd style="margin:0 0 18px">I want to do less if you do more.</dd>
+<dt style="font-weight:600">Price of anarchy</dt><dd style="margin:0 0 18px">How much is lost if everyone decides alone.</dd>
+<dt style="font-weight:600">Windmill graph</dt><dd style="margin:0 0 18px">A network of groups that are joined only through one node.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dziubiński, M., &amp; Goyal, S. (2017). How do you defend a network? Theoretical Economics, 12(1), 331–376. https://doi.org/10.3982/te2088</div>
+<div class="cite" data-cite="bib">@article{dziubinski2017how,
+  author  = {Dziubi{\'n}ski, Marcin and Goyal, Sanjeev},
+  title   = {How Do You Defend a Network?},
+  journal = {Theoretical Economics},
+  year    = {2017},
+  volume  = {12},
+  number  = {1},
+  pages   = {331--376},
+  doi     = {10.3982/te2088}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2088" style="overflow-wrap:anywhere">10.3982/te2088</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Where should the links in a network go?</p><a href="../TA-1455/"><b>Efficient networks in games with local complementarities</b></a><p style="font-size:17px;margin-top:4px">Good networks often have a strong center. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do friends and enemies form camps?</p><a href="../TA-1456/"><b>Friends and enemies: A model of signed network formation</b></a><p style="font-size:17px;margin-top:4px">Another game of links and attacks. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic stability in monotone economies | The Analogist</title>
+<meta name="description" content="Not if luck can turn the order around. As long as the one behind has some chance of getting ahead one day, the start is slowly forgotten.">
+<meta property="og:title" content="Stochastic stability in monotone economies | The Analogist">
+<meta property="og:description" content="Not if luck can turn the order around. As long as the one behind has some chance of getting ahead one day, the start is slowly forgotten.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Macroeconomics" style="color:var(--mute)">Macroeconomics</a>, Does it matter forever where you start?</p><h1>Stochastic stability in monotone economies</h1><p>Takashi Kamihigashi; John Stachurski. <i>Theoretical Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2014/05/16/Stochastic-stability-in-monotone-economies" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1493</p></div></section>
+<section class="line1">In one line: not if luck can turn the order around. As long as the one behind has some chance of getting ahead one day, the start is slowly forgotten.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two trout lakes</h2>
+<p>Taavi looks after a lake in the north. Mina looks after one in the south. They put in trout in the same spring. Taavi got a good delivery, 900 fish. Mina’s truck broke down, and only 100 arrived.</p>
+<p>The lakes are alike. Each year about half of the trout are caught or eaten, and about 300 young ones grow up. But no year is average. There are cold springs and hungry herons, and they don’t hit both lakes at once.</p>
+<p>For a few years Taavi’s lake is ahead. “That’s the head start,” Mina says.</p>
+<p>Then a bad winter comes to the north. For the first time Mina counts more.</p>
+<p>After that it goes back and forth. Twelve years later a student comes by and sees only the newest counts, 640 and 570. “Which lake got the good delivery?”</p>
+<p>Mina shrugs. “You can’t tell from that any more.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>A lake with its trout</td><td>A household, a firm or an economy</td></tr>
+<tr><td>900 and 100</td><td>Different starting points</td></tr>
+<tr><td>More fish now, more fish next year</td><td>The process is monotone</td></tr>
+<tr><td>The year Mina counts more</td><td>Order reversal</td></tr>
+<tr><td>Counts after twelve years</td><td>The stationary distribution</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">These lakes always refill. If a lake with few fish stayed empty for good, the start would matter forever, and the paper’s result wouldn’t apply.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Will two families that start rich and poor look alike in the long run? Will two countries? Many models ask this. They need to know if the economy settles into one long-run pattern, whatever the start.</p>
+<h3>What they did</h3><p>A much-used result from 1992 gives an answer. But it needs all values to stay within fixed limits. So it can’t be used if shocks can be of any size, as in many standard models.</p>
+<h3>What they found</h3><p>Kamihigashi and Stachurski drop the limits. They ask for two main things. More today must mean more tomorrow, on average and with the same luck. And whoever is behind must have some chance to get ahead at some time.</p>
+<h3>Why it matters</h3><p>With two mild extra conditions, there is exactly one long-run pattern, and every start leads to it. They show it with a fish stock and with a model of family wealth.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data, only computed examples.</p>
+<p>The authors follow two copies of an economy with different starts and separate luck.</p>
+<p>If the order of the two can flip, their chances become more and more alike. The authors turn this into a proof with a new kind of fixed point result.</p>
+<p>They add simple ways to check the conditions, so that others can use the result.</p>
+<p>Key assumptions: the process only depends on the present, more now means more later, and it doesn’t run off to extremes.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">stock next year = half of today’s stock + new fish + luck</p>
+<p style="max-width:66ch;margin-bottom:24px">next = 0.5 × now + 300 + luck</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>now</td><td>The stock this year</td><td>900 in one lake, 100 in the other</td></tr>
+<tr><td>0.5</td><td>How much carries over</td><td>Half the trout survive</td></tr>
+<tr><td>300</td><td>What is added on average</td><td>Young fish</td></tr>
+<tr><td>luck</td><td>A random shock</td><td>Cold springs and herons</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The form is like the paper’s simplest example, the numbers are ours. On average the gap halves each year: 800, 400, 200, 100. After ten years less than one fish is left of it. So it’s luck that decides who is ahead.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The head start melts away</h2>
+<p style="max-width:66ch;margin-bottom:18px">Average gap between the two lakes in our example, in fish.</p>
+<div class="dbar"><span style="flex:0 0 9em">Start</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>800</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After 1 year</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>400</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After 2 years</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>200</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After 3 years</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:13%"></i><span>100</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if more today means more tomorrow and the order can flip, the economy settles into one pattern under two mild conditions.</li>
+<li>The conditions are also necessary. If they fail, the economy does not settle in this way.</li>
+<li>The result covers shocks of any size, which the older one didn’t.</li>
+<li>The chance of a flip can be tiny. It only has to be above zero at some time.</li>
+<li>In the fish model, a small change in patience can matter a lot. Around a discount factor of 0.965 the long-run stock jumps.</li>
+<li>In the wealth model, rich and poor families have the same long-run chances, although poor ones can’t borrow freely.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result says where things end up, not how fast they get there.</li>
+<li>The authors leave the link to very unequal wealth, with fat tails, for later work.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The long run may be very long. People may live and die before the start is forgotten.</li>
+<li>The wealth example has no shocks that hit everybody at once.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Stationary distribution</dt><dd style="margin:0 0 18px">A pattern that stays the same from one year to the next.</dd>
+<dt style="font-weight:600">Global stability</dt><dd style="margin:0 0 18px">Every start leads to the same long-run pattern.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">More today means more tomorrow.</dd>
+<dt style="font-weight:600">Mixing</dt><dd style="margin:0 0 18px">Moving around widely, so that the start gets lost.</dd>
+<dt style="font-weight:600">Order reversing</dt><dd style="margin:0 0 18px">The one behind has some chance to get ahead.</dd>
+<dt style="font-weight:600">Markov process</dt><dd style="margin:0 0 18px">The future depends only on the present.</dd>
+<dt style="font-weight:600">State space</dt><dd style="margin:0 0 18px">All values that are possible.</dd>
+<dt style="font-weight:600">Shock</dt><dd style="margin:0 0 18px">A change that nobody could foresee.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much the future counts.</dd>
+<dt style="font-weight:600">Overlapping generations</dt><dd style="margin:0 0 18px">A model in which old and young live at the same time.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kamihigashi, T., &amp; Stachurski, J. (2014). Stochastic stability in monotone economies. Theoretical Economics, 9(2), 383–407. https://doi.org/10.3982/te1367</div>
+<div class="cite" data-cite="bib">@article{kamihigashi2014stochastic,
+  author  = {Kamihigashi, Takashi and Stachurski, John},
+  title   = {Stochastic Stability in Monotone Economies},
+  journal = {Theoretical Economics},
+  year    = {2014},
+  volume  = {9},
+  number  = {2},
+  pages   = {383--407},
+  doi     = {10.3982/te1367}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1367" style="overflow-wrap:anywhere">10.3982/te1367</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens to wealth if people share risks?</p><a href="../TA-1398/"><b>Recursive allocations and wealth distribution with multiple goods: Existence, survivorship, and dynamics</b></a><p style="font-size:17px;margin-top:4px">Another long-run question about rich and poor. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does your ancestors’ history still matter?</p><a href="../TA-0280/"><b>Post-1500 Population Flows and the Long-Run Determinants of Economic Growth and Inequality</b></a><p style="font-size:17px;margin-top:4px">What real data say about old starting points. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
