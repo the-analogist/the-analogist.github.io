@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order independence of iterated dominance in extensive games | The Analogist</title>
+<meta name="description" content="The list of plans left over can change. What really happens in the game doesn’t.">
+<meta property="og:title" content="The order independence of iterated dominance in extensive games | The Analogist">
+<meta property="og:description" content="The list of plans left over can change. What really happens in the game doesn’t.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, If you cross out bad moves in a different order, do you end up somewhere else?</p><h1>The order independence of iterated dominance in extensive games</h1><p>Jing Chen; Silvio Micali. <i>Theoretical Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2013/01/18/The-order-independence-of-iterated-dominance-in-extensive-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1521</p></div></section>
+<section class="line1">In one line: the list of plans left over can change. What really happens in the game doesn’t.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Four turns with chocolate coins</h2>
+<p>Taavi and Otto play a small game with chocolate coins. It has at most four turns. Taavi can stop at once and get 2, or go on. Then Otto can stop and get 1, or go on. Then Taavi can stop and get 1, or go on. Last, Otto can stop and get 2, or give Taavi 3. Whoever doesn’t stop the game gets nothing, and after a gift Otto has nothing either.</p>
+<p>Mina and Elin watch. Each wants to work out on paper what will happen. They cross out plans that make no sense.</p>
+<p>Mina starts at the end. “Otto won’t give away 3 coins for nothing. So Taavi would stop on the third turn. So Otto should stop on the second.”</p>
+<p>Elin thinks differently. “If Taavi goes on at the start, Taavi must be hoping for the 3. Otherwise 2 coins right away would be better. So Otto can wait and take 2 at the end.”</p>
+<p>They compare their sheets. On Mina’s, Otto stops early. On Elin’s, Otto stops late. “One of us is wrong,” says Mina.</p>
+<p>Then the game begins. Taavi takes 2 coins and eats the first one. It’s over.</p>
+<p>“Look,” says Elin. “That’s on both our sheets.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The four turns</td><td>An extensive game: players move one after another</td></tr>
+<tr><td>Crossing out plans that make no sense</td><td>Iterated elimination of dominated strategies</td></tr>
+<tr><td>Mina’s way and Elin’s way</td><td>Two orders of elimination</td></tr>
+<tr><td>Otto stops early or late</td><td>Different plans that are left over</td></tr>
+<tr><td>Taavi takes 2 at once, on both sheets</td><td>The same history of play</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Real players may not think that far. The theorem is about perfect reasoning, where everyone trusts everyone else to reason well.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>One way to predict a game is to cross out bad plans. Then you look again, because some other plans may now be bad as well. You go on until nothing is left to cross out.</p>
+<h3>What they did</h3><p>If all players move at the same time, and you only cross out plans that are always worse, the order doesn’t matter. In games with turns, people had only one fixed order that was known to work: always cross out everything you can.</p>
+<h3>What they found</h3><p>Chen and Micali define more carefully what “worse” means in games with turns. You compare two plans only in cases where they would lead to a different course of play.</p>
+<h3>Why it matters</h3><p>With this, the order doesn’t matter for what you’ll see. The leftover plans can look very different. But they lead to exactly the same possible courses of the game. And these are the same ones that an older, well-known method predicts.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own.</p>
+<p>The games are finite, without dice or other outside luck, and players never forget what they have seen or done.</p>
+<p>The authors first show that their idea of “worse” matches an older one at every step of the crossing out. That builds a bridge to the known method, called extensive-form rationalizability.</p>
+<p>Then they use a tool from computer science. If two different steps can always be brought back together by further steps, all routes lead to the same end. The authors adapt this to plans that lead to the same play.</p>
+<p>Key assumption: all players reason well, and expect the others to do so as long as what they see allows it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">plan s is worse than plan b, if b pays more in every case where the two lead to a different course of play</p>
+<p style="max-width:66ch;margin-bottom:24px">u<sub>i</sub>(s, t) &lt; u<sub>i</sub>(b, t) for every t with H(s, t) ≠ H(b, t)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>s, b</td><td>Two plans of the same player</td><td>Otto stops early, or late</td></tr>
+<tr><td>t</td><td>A plan of the others that is still possible</td><td>What Taavi may do</td></tr>
+<tr><td>u<sub>i</sub></td><td>What player i gets</td><td>Chocolate coins</td></tr>
+<tr><td>H</td><td>The history: which moves are really made</td><td>What the watchers see</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">At least one such case must exist. In the game above, giving away 3 coins is worse for Otto than stopping at the end. The two plans differ only if Taavi goes on twice, and then Otto gets 0 or 2. We write b where the paper uses the Greek letter sigma.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: however you cross out plans, the possible courses of play at the end are the same. They are also the same as in extensive-form rationalizability.</li>
+<li>The leftover plans themselves can have nothing in common. In the coin game, Otto stops early after one order and late after another.</li>
+<li>Each player may even use an order of their own. If everyone then picks a plan from their own list, the possible courses of play stay the same.</li>
+<li>If a game has just one solution by reasoning back from the end, there is an order that leaves it standing. With several, some may fail.</li>
+<li>A stricter way of crossing out plans, known from earlier work, never adds a new course of play. It may leave fewer.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results are for finite games in which nobody forgets what they knew.</li>
+<li>For the older idea of “worse,” the authors know no direct proof. They need their new idea as a bridge.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper says which courses of play are possible. Often there are several, and then it doesn’t say which one to expect.</li>
+<li>In experiments with such games, people often go on for longer than this theory says. The paper doesn’t deal with that.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Extensive game</dt><dd style="margin:0 0 18px">A game in which players move in turns.</dd>
+<dt style="font-weight:600">Strategy</dt><dd style="margin:0 0 18px">A full plan: what to do in every situation that may come up.</dd>
+<dt style="font-weight:600">Dominated</dt><dd style="margin:0 0 18px">Worse than another plan.</dd>
+<dt style="font-weight:600">Iterated elimination</dt><dd style="margin:0 0 18px">Crossing out bad plans, then looking again, and so on.</dd>
+<dt style="font-weight:600">Order independence</dt><dd style="margin:0 0 18px">The result doesn’t depend on the order of the steps.</dd>
+<dt style="font-weight:600">History</dt><dd style="margin:0 0 18px">The list of moves that were really made.</dd>
+<dt style="font-weight:600">Backward induction</dt><dd style="margin:0 0 18px">Working out a game from its last move to its first.</dd>
+<dt style="font-weight:600">Rationalizability</dt><dd style="margin:0 0 18px">What can happen when all players reason well about each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chen, J., &amp; Micali, S. (2013). The order independence of iterated dominance in extensive games. Theoretical Economics, 8(1), 125–163. https://doi.org/10.3982/te942</div>
+<div class="cite" data-cite="bib">@article{chen2013order,
+  author  = {Chen, Jing and Micali, Silvio},
+  title   = {The Order Independence of Iterated Dominance in Extensive Games},
+  journal = {Theoretical Economics},
+  year    = {2013},
+  volume  = {8},
+  number  = {1},
+  pages   = {125--163},
+  doi     = {10.3982/te942}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te942" style="overflow-wrap:anywhere">10.3982/te942</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people go on when stopping looks smarter?</p><a href="../TA-1506/"><b>Best experienced payoff dynamics and cooperation in the centipede game</b></a><p style="font-size:17px;margin-top:4px">What people who learn from a few tries do in such a game. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can an early move give away someone’s plan?</p><a href="../TA-1484/"><b>Forward induction reasoning revisited</b></a><p style="font-size:17px;margin-top:4px">More on reading plans from moves, as Elin does. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
