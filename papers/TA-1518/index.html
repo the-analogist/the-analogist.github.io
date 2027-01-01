@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal sequential contests | The Analogist</title>
+<meta name="description" content="If you want the most effort, yes, always. If the effort is a waste, such as lobbying, keep it secret.">
+<meta property="og:title" content="Optimal sequential contests | The Analogist">
+<meta property="og:description" content="If you want the most effort, yes, always. If the effort is a waste, such as lobbying, keep it secret.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Should people in a contest see how hard the others are trying?</p><h1>Optimal sequential contests</h1><p>Toomas Hinnosaar. <i>Theoretical Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2024/01/26/Optimal-sequential-contests" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1518</p></div></section>
+<section class="line1">In one line: if you want the most effort, yes, always. If the effort is a waste, such as lobbying, keep it secret.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Bags on the beach</h2>
+<p>Every spring Linde’s town cleans its beach. For each bag of litter you bring, one slip with your name goes into a box. In the evening one slip is drawn, and the winner gets a bike.</p>
+<p>Last year everybody collected alone and handed in their bags at the end. Nobody knew what the others had.</p>
+<p>This year Linde does it differently. People go one after another, and each pile of bags stays on the pier for all to see.</p>
+<p>Veit is first. “If I bring just a few, the rest will smell a chance,” Veit thinks. So Veit drags up a huge pile.</p>
+<p>Then comes Anke. Anke looks at Veit’s pile and sighs, but the bike is still worth a good morning’s work. After that it’s Tjark’s turn. Two piles are already there, and Tjark collects only a little.</p>
+<p>In the evening Linde counts. Tjark did much less than last year. But Veit did more, by a bigger margin. “That’s more bags than ever,” says Linde.</p>
+<p>“Next year I’m going first,” says Tjark.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Each bag is one slip in the box</td><td>Your chance to win equals your share of all effort</td></tr>
+<tr><td>The bike</td><td>The prize</td></tr>
+<tr><td>Handing in bags at the end</td><td>A simultaneous contest, with hidden effort</td></tr>
+<tr><td>One after another, piles on the pier</td><td>A sequential contest, with full transparency</td></tr>
+<tr><td>Veit’s huge pile</td><td>Extra effort to put off the others</td></tr>
+<tr><td>“I’m going first”</td><td>The earlier-mover advantage</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper all players are equally able, and the cost of a bag is always the same. Tired arms don’t count there.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In a research race, teams compete for one discovery. Around a government office, firms compete for a favor. In the first case we want as much effort as possible. In the second it’s mostly a waste.</p>
+<h3>What they did</h3><p>Hinnosaar asks what happens when players act one after another and can see what has been done so far. This was known only for small or special cases, because the usual way of solving it gets out of hand.</p>
+<h3>What they found</h3><p>The paper finds a neat way around that, and a clear answer. The more players see, the higher the total effort. Early players try harder to put off those who come later. The late ones hold back, but by less.</p>
+<h3>Why it matters</h3><p>So a research prize needs a public score. For lobbying, the model says that secrecy leads to the least waste.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own.</p>
+<p>Players with equal skill arrive in a fixed order and choose their effort once. At some moments the total effort so far is made public. Your chance to win is your share of all effort.</p>
+<p>Normally you would solve such a game from the end, step by step, and the formulas grow without limit. The author turns the question around. For each final total, how much must have been done before each step?</p>
+<p>That leads to one equation for the whole contest, with exactly one solution.</p>
+<p>Key assumptions: everyone is alike, and the order and the moments of disclosure are known to all.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">part of the prize not used up = about 1 ÷ players, if all act at once; about 1 ÷ 2 to the power of players, if they act in turn</p>
+<p style="max-width:66ch;margin-bottom:24px">1 − X* ≈ 1/n &nbsp; or &nbsp; 1 − X* ≈ 1/2<sup>n</sup></p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>X*</td><td>Total effort, when the prize is worth 1</td><td>All bags on the pier</td></tr>
+<tr><td>n</td><td>Number of players</td><td>Everyone who collects</td></tr>
+<tr><td>1 − X*</td><td>The part of the prize that is not eaten up by effort</td><td>What the bike is worth beyond all the work</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">These are close only for large contests. With 14 players, 2<sup>14</sup> is 16,384. That’s why 14 players in turn do about as much as 16,000 at once.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>In turn beats all at once</h2>
+<p style="max-width:66ch;margin-bottom:18px">Total effort, when the prize is worth 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">4 at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>0.75</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">10 at once</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:90%"></i><span>0.90</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4 in turn</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:91%"></i><span>0.91</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">5 in turn</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:96%"></i><span>0.96</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: each time more is made public, total effort goes up.</li>
+<li>So the most effort comes if all act in turn and see everything. The least comes if all act at once and see nothing.</li>
+<li>Three players in turn do more in total (0.79) than four at once (0.75). It takes 24 at once to match five in turn.</li>
+<li>Those who go earlier try harder and also gain more, always.</li>
+<li>If you can show the score only a few times, split the players into groups of equal size, as far as possible.</li>
+<li>In very large contests, effort eats up nearly the whole prize, whatever the rules. In turn, this happens with far fewer players.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Players who differ in skill are harder to handle, because some may stay out.</li>
+<li>If the score is shown only sometimes by chance, or only under conditions, the results can change.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Less lobbying is not the only thing that matters. Openness can have other benefits that the model leaves out.</li>
+<li>Real people may give up, or enjoy winning more than the prize. The model has neither.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Contest</dt><dd style="margin:0 0 18px">Everyone pays with effort, but only some win.</dd>
+<dt style="font-weight:600">Tullock contest</dt><dd style="margin:0 0 18px">A contest where your chance to win is your share of all effort.</dd>
+<dt style="font-weight:600">Simultaneous</dt><dd style="margin:0 0 18px">All choose at once, without seeing the others.</dd>
+<dt style="font-weight:600">Sequential</dt><dd style="margin:0 0 18px">Players choose one after another.</dd>
+<dt style="font-weight:600">Rent seeking</dt><dd style="margin:0 0 18px">Spending effort to get a favor, without making anything new.</dd>
+<dt style="font-weight:600">Backward induction</dt><dd style="margin:0 0 18px">Solving a game from its last step to its first.</dd>
+<dt style="font-weight:600">First-mover advantage</dt><dd style="margin:0 0 18px">Going first pays off.</dd>
+<dt style="font-weight:600">Disclosure</dt><dd style="margin:0 0 18px">Making something public.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hinnosaar, T. (2024). Optimal sequential contests. Theoretical Economics, 19(1), 207–244. https://doi.org/10.3982/te5536</div>
+<div class="cite" data-cite="bib">@article{hinnosaar2024optimal,
+  author  = {Hinnosaar, Toomas},
+  title   = {Optimal Sequential Contests},
+  journal = {Theoretical Economics},
+  year    = {2024},
+  volume  = {19},
+  number  = {1},
+  pages   = {207--244},
+  doi     = {10.3982/te5536}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5536" style="overflow-wrap:anywhere">10.3982/te5536</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do more rivals mean more effort?</p><a href="../TA-1508/"><b>The shape of luck and competition in winner-take-all tournaments</b></a><p style="font-size:17px;margin-top:4px">It depends on luck, as this paper shows. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many prizes should a big contest have?</p><a href="../TA-1480/"><b>Performance-maximizing large contests</b></a><p style="font-size:17px;margin-top:4px">Another choice the organizer has to make. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
