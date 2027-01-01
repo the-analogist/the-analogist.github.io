@@ -20,13 +20,21 @@ const HOME_FIELDS=15;
 /* TA numbers are given out in the order papers are explained. */
 const latest=(a,b)=>b.id.localeCompare(a.id,"en",{numeric:true});
 
+/* The two marks explained on the About page, with the same icons. */
+const MARKS={
+  "Checked by our team":'<path d="M14 25l7 7 14-16" stroke-width="3.6"/>',
+  "Reviewed by the author":'<path d="M15 33l2.5-8L30 12.5l5.5 5.5L23 30.5zM14 37h20" stroke-width="3"/>'
+};
+const mark=t=>`<span class="mark"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke-width="2.4"/>${MARKS[t]}</svg>${t}</span>`;
+const marks=p=>(p.team_approved?mark("Checked by our team"):"")+(p.approved?mark("Reviewed by the author"):"");
+
 /* "approved" is the date an author approved the explainer, "team_approved" the date our team did. */
 const newestBy=date=>(a,b)=>date(b).localeCompare(date(a))||latest(a,b);
 const byAuthor=newestBy(p=>p.approved||"");
 const byAnyone=newestBy(p=>[p.approved||"",p.team_approved||""].sort()[1]);
 
 function home(P,path,T){
-  const row=p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span></span>${wave()}<span class="s">${e(p.hook)}</span></a>`;
+  const row=p=>`<a class="row" href="${href(p)}"><span class="a"><small>${e(p.field)}</small><b>${e(p.title)}</b><span>${e(p.authors_short)}, ${p.year}</span>${marks(p)}</span>${wave()}<span class="s">${e(p.hook)}</span></a>`;
   $("newest").innerHTML=[...P].sort(latest).slice(0,3).map(row).join("");
   const approved=P.filter(p=>p.approved).sort(byAuthor).slice(0,3);
   $("approvedlist").innerHTML=approved.map(row).join("");
@@ -112,7 +120,7 @@ function library(P,T){
   const matches=(r,skip)=>keys.every(k=>k===skip||!S[k]||r.v[k].includes(S[k]));
   function card({p}){
     const jel=(p.jel||[]).length?`<p class="m" style="margin:-10px 0 16px">JEL ${e(p.jel.join(", "))}${p.jel_source==="suggested"?" (our suggestion)":""}</p>`:"";
-    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}${p.approved?". <b>Reviewed by the author</b>":""}${p.team_approved?". <b>Checked by our team</b>":""}</p><h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
+    return `<article class="card"><p class="m">${e(p.field)}. ${e(p.method)}. ${e(p.level)}, ${p.minutes} minutes. ${e(p.id)}</p>${marks(p)}<h2><a href="${href(p)}">${e(p.title)}</a></h2><p class="by">${e(p.authors_short)}. <i>${e(p.published_in)}</i>, ${p.year}.${p.doi?` DOI ${e(p.doi)}`:""}</p>${jel}<div class="st">${wave(40,30)}<p>${e(p.hook)}</p></div></article>`;
   }
   function draw(){
     const w=S.q.toLowerCase().replace(/https?:\/\/(dx\.)?doi\.org\//g,"").split(/\s+/).filter(Boolean);
@@ -186,7 +194,7 @@ function onePath(P,path){
   const from=(now-1)*PER_PATH_PAGE,shown=list.slice(from,from+PER_PATH_PAGE);
   $("psum").textContent=size(list)+(pages>1?`. Showing ${from+1} to ${from+shown.length}.`:"");
   $("tracks").style.counterReset=`k ${from}`;
-  $("tracks").innerHTML=shown.map(p=>`<li><div><a href="${href(p)}">${e(short(p))}</a><p class="mute" style="font-size:16px">${e(p.authors_short)}, ${p.year} · ${e(p.level)} · ${p.minutes} minutes</p></div></li>`).join("");
+  $("tracks").innerHTML=shown.map(p=>`<li><div><a href="${href(p)}">${e(short(p))}</a><p class="mute" style="font-size:16px">${e(p.authors_short)}, ${p.year} · ${e(p.level)} · ${p.minutes} minutes</p>${marks(p)}</div></li>`).join("");
   $("pager").innerHTML=pager(now,pages,n=>location.pathname+(n>1?`?page=${n}`:""));
 }
 
@@ -216,6 +224,15 @@ function contact(){
 }
 
 function paper(){
+  /* A page says in words which marks it has; this adds the icon to each. */
+  const badge=document.querySelector(".acts p");
+  if(badge)[...badge.childNodes].forEach(n=>{
+    const t=n.nodeType===3?n.data.trim():"";
+    if(Object.hasOwn(MARKS,t)){
+      const box=document.createElement("template");box.innerHTML=mark(t);
+      n.replaceWith(box.content);
+    }
+  });
   const parts=[...document.querySelectorAll(".part")],nav=[...document.querySelectorAll(".parts a")];
   const show=id=>{
     if(!parts.some(s=>s.id===id))return false;

@@ -27,6 +27,8 @@ An author's approval is final: the page does not wait for our team's check.
 1. In `data/papers.json`, set the paper's `review` to `"Reviewed by the author"` and add `approved` with the date of the author's reply, such as `"2026-12-31"`. The home page then shows the paper under "Recently approved by authors" (the latest three), and the Papers page can filter and sort by it.
 2. On the paper's page, replace the lines "Not yet checked by our team" and "Not yet approved by the author" with the one line "Reviewed by the author". Never write that our team checked a page if it did not.
 
+The icon beside the words comes from `assets/site.js`, so keep the words exactly as written, each on its own line.
+
 If the author takes the approval back, undo both steps.
 
 ## When our team approves a page
