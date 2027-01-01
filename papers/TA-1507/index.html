@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal dynamic contracting | The Analogist</title>
+<meta name="description" content="Usually not, if people meet often and change slowly. Then a big lie today can pay off later.">
+<meta property="og:title" content="Optimal dynamic contracting | The Analogist">
+<meta property="og:description" content="Usually not, if people meet often and change slowly. Then a big lie today can pay off later.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can you plan a long contract by checking small lies only?</p><h1>Optimal dynamic contracting: The first-order approach and beyond</h1><p>Marco Battaglini; Rohit Lamba. <i>Theoretical Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2019/12/02/Optimal-dynamic-contracting-the-first-order-approach-and-beyond" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1507</p></div></section>
+<section class="line1">In one line: usually not, if people meet often and change slowly. Then a big lie today can pay off later.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The dog walker’s clever list</h2>
+<p>Otto walks dogs. Tjark’s dog has calm weeks, normal weeks and wild weeks, and only Tjark can tell which one it is. In a wild week, a long walk is worth a lot.</p>
+<p>Otto wants to earn well, so the list sets minutes and prices for each answer. Since a dog often stays the same, it also looks at last week’s answer.</p>
+<p>Otto checks small lies. Would someone with a wild dog say “normal”? Would someone with a normal dog say “calm”? No. “Good,” says Otto. “The list is safe.”</p>
+<p>Tjark reads it at the kitchen table. “Normal this week and normal last week, 21 minutes. Normal this week but calm last week, 30 minutes. That’s odd. If I say calm once, I get better offers later.”</p>
+<p>The dog is wild that week. Tjark looks Otto in the eye and says, “Calm.”</p>
+<p>Otto never checked that one. In a list for a single week, it wouldn’t have mattered. But with every week that’s still to come, the trick is worth more.</p>
+<p>“Next time I’ll write a simpler list,” says Otto. “A wilder dog never gets a shorter walk, now or later.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Otto</td><td>The seller, who writes the contract</td></tr>
+<tr><td>Calm, normal and wild weeks</td><td>The buyer’s type, which changes over time</td></tr>
+<tr><td>Only checking one step</td><td>The first-order approach</td></tr>
+<tr><td>30 minutes after a calm week</td><td>The contract is not monotonic</td></tr>
+<tr><td>Saying calm with a wild dog</td><td>A global deviation</td></tr>
+<tr><td>The simpler list</td><td>A monotonic contract</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tjark picks the trick by reading the list. In the model everyone works out the value of every answer for all later weeks.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many contracts run for years, such as insurance, phone plans or pay for managers. People’s needs change during that time, and only they know how. A good contract must make honest answers worthwhile every time.</p>
+<h3>What they did</h3><p>There are far too many possible lies to check. So economists often check only the smallest ones and hope the rest is fine. Battaglini and Lamba ask when that hope is justified.</p>
+<h3>What they found</h3><p>Their answer is sobering. With at least three types of buyer, the shortcut almost always fails if people meet often enough or change slowly enough. The older examples where it worked were special cases.</p>
+<h3>Why it matters</h3><p>They offer a way out. A plan where a higher need now or earlier never leads to less is always safe. Its profit comes close to the best possible when people change slowly or are patient.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with some computer calculations. It uses no data.</p>
+<p>A seller and a buyer meet many times. The buyer’s type moves at random between a few levels, and high types are more likely to stay high. The seller fixes the whole plan at the start.</p>
+<p>The authors solve the problem with small lies only. Then they ask whether the result survives all other lies, and prove when it does not.</p>
+<p>They solve one small case with two periods and three types in full. And they compare the profit of the safe plan with the best one by computer.</p>
+<p>Key assumptions: the seller keeps every promise, the buyer can leave at any time, and the buyer’s joy is counted in money.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">amount now = this buyer’s need − a cut that depends on all earlier answers</p>
+<p style="max-width:66ch;margin-bottom:24px">q*(θ<sub>i</sub>|h) = θ<sub>i</sub> − R · D(h, θ<sub>i</sub>) · Δθ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>q*(θ<sub>i</sub>|h)</td><td>Amount for type i after the answers h</td><td>Minutes of walking</td></tr>
+<tr><td>θ<sub>i</sub></td><td>How much the buyer needs it now</td><td>Calm, normal or wild</td></tr>
+<tr><td>R</td><td>How many buyers were above the first answer, compared with those who gave it</td><td>How many dogs started out wilder</td></tr>
+<tr><td>D(h, θ<sub>i</sub>)</td><td>Cut built up from the earlier answers</td><td>Why last week matters</td></tr>
+<tr><td>Δθ</td><td>Gap between two neighboring types</td><td>One step from calm to normal</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We shortened the paper’s formula by writing R for its fraction. The number that matters is D. If it’s bigger after a high answer than after a low one, lying low pays later.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The odd gap that makes lying pay</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with the paper’s three-type formula: needs of 20, 30 and 40 minutes, equally common at first, and an 80 percent chance to stay the same.</p>
+<div class="dbar"><span style="flex:0 0 9em">Normal after normal</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:70%"></i><span>21 minutes</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Normal after calm</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>30 minutes</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with three or more types, checking small lies is almost never enough if meetings are frequent enough.</li>
+<li>The same is true if meetings are rarer but types change slowly and the contract runs for a long time.</li>
+<li>In one example with ten periods, the shortcut already fails when a type stays the same with a chance of a bit more than 64 percent.</li>
+<li>The shortcut works in known special cases: if types are new each time, if they never change, if there are only two of them, or if changes simply add up.</li>
+<li>Plans where higher needs never lead to less are always honest. Their profit gets close to the best as people grow more patient or types change more slowly.</li>
+<li>In the small case solved in full, the seller treats different types alike as late as possible.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs cover buyers whose joy is counted in money. Other tastes, common in tax studies, are left for later work.</li>
+<li>It’s not known if the patterns from the small solved case hold more widely.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper says the safe plan’s profit loss is never above 0.06, as a percentage of the best profit. We can’t tell if this means 0.06 percent or 6 percent.</li>
+<li>Many real sellers can’t promise prices for years ahead.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Dynamic contract</dt><dd style="margin:0 0 18px">An agreement over many periods that can react to what happened before.</dd>
+<dt style="font-weight:600">First-order approach</dt><dd style="margin:0 0 18px">Checking only the smallest lies.</dd>
+<dt style="font-weight:600">Incentive compatible</dt><dd style="margin:0 0 18px">Telling the truth is the best choice.</dd>
+<dt style="font-weight:600">Type</dt><dd style="margin:0 0 18px">What a person privately knows about themselves.</dd>
+<dt style="font-weight:600">Markov process</dt><dd style="margin:0 0 18px">A random path where the next step depends only on where you are now.</dd>
+<dt style="font-weight:600">Persistence</dt><dd style="margin:0 0 18px">How long things tend to stay the same.</dd>
+<dt style="font-weight:600">Monotonic</dt><dd style="margin:0 0 18px">Higher types never get less.</dd>
+<dt style="font-weight:600">Distortion</dt><dd style="margin:0 0 18px">Giving less than would be ideal, to keep others honest.</dd>
+<dt style="font-weight:600">Generic</dt><dd style="margin:0 0 18px">True in almost every case, apart from rare exceptions.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Battaglini, M., &amp; Lamba, R. (2019). Optimal dynamic contracting: The first-order approach and beyond. Theoretical Economics, 14(4), 1435–1482. https://doi.org/10.3982/te2355</div>
+<div class="cite" data-cite="bib">@article{battaglini2019optimal,
+  author  = {Battaglini, Marco and Lamba, Rohit},
+  title   = {Optimal Dynamic Contracting: The First-Order Approach and Beyond},
+  journal = {Theoretical Economics},
+  year    = {2019},
+  volume  = {14},
+  number  = {4},
+  pages   = {1435--1482},
+  doi     = {10.3982/te2355}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2355" style="overflow-wrap:anywhere">10.3982/te2355</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When is it enough to check small changes only?</p><a href="../TA-1505/"><b>A unifying approach to incentive compatibility in moral hazard problems</b></a><p style="font-size:17px;margin-top:4px">The same shortcut, for hidden effort instead of hidden needs. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people earn from what they learn later?</p><a href="../TA-1474/"><b>Dynamic contracting: An irrelevance theorem</b></a><p style="font-size:17px;margin-top:4px">Another paper on long contracts. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
