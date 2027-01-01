@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stability and strategy-proofness for matching with constraints | The Analogist</title>
+<meta name="description" content="Limits on places are fine if they fit inside each other like boxes. If two limits overlap only in part, no fair system can stop people from gaining by lying.">
+<meta property="og:title" content="Stability and strategy-proofness for matching with constraints | The Analogist">
+<meta property="og:description" content="Limits on places are fine if they fit inside each other like boxes. If two limits overlap only in part, no fair system can stop people from gaining by lying.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Health</a>, When places are limited by region and by subject at once, can they still be given out fairly?</p><h1>Stability and strategy-proofness for matching with constraints: A necessary and sufficient condition</h1><p>Yuichiro Kamada; Fuhito Kojima. <i>Theoretical Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2018/05/29/Stability-and-strategy-proofness-for-matching-with-constraints-a-necessary-and-sufficient-condition" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1462</p></div></section>
+<section class="line1">In one line: limits on places are fine if they fit inside each other like boxes. If two limits overlap only in part, no fair system can stop people from gaining by lying.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three jobs at the school disco</h2>
+<p>Merle hands out jobs for the school disco. There’s a spotlight, a record player and a popcorn machine.</p>
+<p>Two things get in the way. The spotlight and the record player share one socket, so only one can run. The record player and the popcorn machine share one table, so only one fits.</p>
+<p>Veit wants popcorn or nothing. Oona wants the records most, and the spotlight if that’s not possible.</p>
+<p>Merle sees two sensible plans. Either Oona plays records and Veit goes home, or Oona takes the spotlight and Veit makes popcorn.</p>
+<p>“I’ll take the first,” says Merle. Veit thinks for a moment. “Actually, I’d love the spotlight most. Then records. Then popcorn.” Now only the second plan makes sense, and he gets his popcorn.</p>
+<p>“Then I’ll always take the second,” says Merle. So Oona tells a fib of her own, and gets the records.</p>
+<p>Tjark looks at the cables. “It’s the record player. It’s in both rules. If it were only in one, nobody would need to fib.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Veit and Oona</td><td>Doctors looking for a place</td></tr>
+<tr><td>The three jobs</td><td>Hospitals</td></tr>
+<tr><td>One socket, one table</td><td>Limits on groups of hospitals</td></tr>
+<tr><td>The record player is in both</td><td>Overlapping limits</td></tr>
+<tr><td>A sensible plan</td><td>A stable matching</td></tr>
+<tr><td>A fib that pays off</td><td>A system that isn’t strategy-proof</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, hospitals also rank the doctors, and each region has its own wishes about who gets a place first. We left these out of the story.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Many places are given out under limits. Japan limits how many young doctors can train in each prefecture. Schools may want a balance between groups. When do such limits allow a good system?</p>
+<h3>What they did</h3><p>Kamada and Kojima ask for two things. The result should be stable: no doctor and hospital should have a fair reason to break it and team up. And no doctor should gain by lying about what they want.</p>
+<h3>What they found</h3><p>They find the exact line. Such a system exists if the limits form a hierarchy. Any two limited groups must be fully separate, or one must lie fully inside the other.</p>
+<h3>Why it matters</h3><p>Limits by region, with smaller areas inside, are fine. Add a national limit for each medical field, and the good system is gone. A field limit inside each region would be fine again. So the shape of the rules matters, and it can be checked before they’re made.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with examples and no data.</p>
+<p>Each doctor ranks hospitals, each hospital ranks doctors, and groups of hospitals have upper limits.</p>
+<p>For limits that fit inside each other, the authors build a working system. They treat all hospitals as one big employer that picks pairs of doctor and hospital.</p>
+<p>For overlapping limits, they show a case in which any stable result tempts somebody to lie.</p>
+<p>Key assumption: regions fill as many places as they can. If more doctors apply in one place, no other place takes more because of it.</p>
+<p>The result also holds for a stricter idea of stability.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">any two limited groups: one inside the other, or nothing in common</p>
+<p style="max-width:66ch;margin-bottom:24px">r ⊆ r′  or  r′ ⊆ r  or  r ∩ r′ = ∅</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>r, r′</td><td>Two groups of hospitals, each with a limit</td><td>The socket pair and the table pair</td></tr>
+<tr><td>⊆</td><td>Lies fully inside</td><td>No match in the story</td></tr>
+<tr><td>∩</td><td>What both groups share</td><td>The record player</td></tr>
+<tr><td>∅</td><td>Nothing</td><td>What they should share</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story the groups are {spotlight, records} and {records, popcorn}. They share the records, but neither lies inside the other. So the rule fails. This is the paper’s own example with three hospitals and two doctors, in other clothes.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a system that is stable and safe from lying by doctors exists exactly when the limits form a hierarchy.</li>
+<li>For limits that fit inside each other, the paper gives the system itself. It is called flexible deferred acceptance.</li>
+<li>In that system even groups of doctors can’t gain by lying together.</li>
+<li>In the example with overlapping limits there are two stable results. Whichever is chosen, one of the two doctors gains from a false list.</li>
+<li>University entry in Hungary had limits that fitted inside each other until 2007. Then the rules changed, and no such system is possible anymore.</li>
+<li>Schools can balance for family background alone. Balancing for background and gender together breaks the rule.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If limits overlap, one of the two goals has to give way. The paper leaves open which one, and how.</li>
+<li>It covers upper limits only. Minimum numbers usually don’t fit into a hierarchy.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“No such system” means none that works for every possible list of wishes. In a given year, lying might not pay for anyone.</li>
+<li>Only doctors are safe from lying here. Hospitals may still gain from it.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Who gets which place.</dd>
+<dt style="font-weight:600">Distributional constraint</dt><dd style="margin:0 0 18px">A limit on how many people a group of places may take.</dd>
+<dt style="font-weight:600">Regional cap</dt><dd style="margin:0 0 18px">The largest number allowed in a region.</dd>
+<dt style="font-weight:600">Hierarchy</dt><dd style="margin:0 0 18px">Groups that are separate or nested, never partly shared.</dd>
+<dt style="font-weight:600">Stable</dt><dd style="margin:0 0 18px">No pair has a fair reason to break the result.</dd>
+<dt style="font-weight:600">Blocking pair</dt><dd style="margin:0 0 18px">A doctor and a hospital who would both rather have each other.</dd>
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Nobody gains by lying about their wishes.</dd>
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A fixed rule that turns wishes into places.</dd>
+<dt style="font-weight:600">Deferred acceptance</dt><dd style="margin:0 0 18px">Places are held for now and become final only at the end.</dd>
+<dt style="font-weight:600">Necessary and sufficient</dt><dd style="margin:0 0 18px">It works with this condition, and never without it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kamada, Y., &amp; Kojima, F. (2018). Stability and strategy-proofness for matching with constraints: A necessary and sufficient condition. Theoretical Economics, 13(2), 761–793. https://doi.org/10.3982/te2717</div>
+<div class="cite" data-cite="bib">@article{kamada2018stability,
+  author  = {Kamada, Yuichiro and Kojima, Fuhito},
+  title   = {Stability and Strategy-Proofness for Matching with Constraints: A Necessary and Sufficient Condition},
+  journal = {Theoretical Economics},
+  year    = {2018},
+  volume  = {13},
+  number  = {2},
+  pages   = {761--793},
+  doi     = {10.3982/te2717}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2717" style="overflow-wrap:anywhere">10.3982/te2717</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if places need a minimum number of people?</p><a href="../TA-1438/"><b>Improving matching under hard distributional constraints</b></a><p style="font-size:17px;margin-top:4px">The opposite kind of limit. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if every seat has its own rule?</p><a href="../TA-1424/"><b>Matching with slot-specific priorities: Theory</b></a><p style="font-size:17px;margin-top:4px">Planes, schools and the army. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
