@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network structure and naive sequential learning | The Analogist</title>
+<meta name="description" content="When early voices count too much. And the more people look at each other, the more often that happens.">
+<meta property="og:title" content="Network structure and naive sequential learning | The Analogist">
+<meta property="og:description" content="When early voices count too much. And the more people look at each other, the more often that happens.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, When does a group that learns from each other end up believing something false?</p><h1>Network structure and naive sequential learning</h1><p>Krishna Dasaratha; Kevin He. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/05/01/Network-structure-and-naive-sequential-learning" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1582</p></div></section>
+<section class="line1">In one line: when early voices count too much. And the more people look at each other, the more often that happens.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The horns above the door</h2>
+<p>Above the door of a mountain hut hangs a pair of horns. Next to it lies a guestbook with one question on the cover: goat or chamois?</p>
+<p>Mina sits down with a cup of tea and reads. The first guest wrote: “Goat, I think. Not sure.” The second: “Looks a bit like chamois to me, but the guest before me says goat. So goat.” The third: “Two people say goat. Goat.”</p>
+<p>By the tenth entry, nobody is in doubt anymore. “Goat, of course.” “Certainly goat.” “How can anyone ask?”</p>
+<p>Mina looks up. “Looks like chamois to me.” But forty guests can’t all be wrong. Mina picks up the pen.</p>
+<p>“It’s a chamois,” says Jorge, who looks after the hut and is drying plates.</p>
+<p>“But forty people…”</p>
+<p>“One person,” says Jorge. “The first. The others read what was there.”</p>
+<p>Mina turns the pages back. Nobody had written what they saw before they read.</p>
+<p>“If some of the pages had stuck together,” says Mina, “people would have had to look at the horns.”</p>
+<p>“I’ve thought about glue,” says Jorge.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Goat or chamois</td><td>Two possible states of the world</td></tr>
+<tr><td>What a guest sees in the horns</td><td>A private signal</td></tr>
+<tr><td>The entries in the book</td><td>Actions of those who came before</td></tr>
+<tr><td>Reading all the pages</td><td>A dense network</td></tr>
+<tr><td>Pages that stick together</td><td>A sparse network</td></tr>
+<tr><td>“Forty people can’t be wrong”</td><td>Naive learning: counting copies as news</td></tr>
+<tr><td>The first guest</td><td>Someone with too much influence</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the book, everybody sees the same pages. In the paper, each person may see different people, and some count more than others. Nobody there can ask Jorge.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>We often look at what others did before us: which phone they bought, which treatment they chose. That’s useful. But many of those people also looked at others. If we forget this, we count the same information many times.</p>
+<h3>What they did</h3><p>Dasaratha and He study people who make exactly this mistake. They act one after another. Each has a hint of their own and sees some of those who came before. The question is how the pattern of who sees whom affects the end.</p>
+<h3>What they found</h3><p>They find a simple way to work out how much each early hint counts for later people. The group learns the truth for sure only if nobody’s hint keeps too much weight. When nearly everyone sees more than one person, this fails. Early mistakes can then last forever.</p>
+<h3>Why it matters</h3><p>The authors can even compute how likely that is. More links make it more likely. So do more links between two separate groups. And if people only show what they chose, but not how sure they are, two groups can disagree forever.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs. There are no data of its own, but the authors point to their lab experiment in another paper.</p>
+<p>There are two possible truths, equally likely. Each person gets a hint that’s right on average but noisy.</p>
+<p>People believe that all others acted only on their own hint. Experiments by other researchers support this kind of mistake.</p>
+<p>They may also trust some people more than others. This is shown by weights between 0 and 1.</p>
+<p>The influence of an early person depends on the number of paths in the network that lead from later people back to them.</p>
+<p>As a check, the authors simulate networks with chance links in place of weights. The comparisons come out the same.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">chance that the group ends up wrong = Φ(−(1/noise) × square root of ((weight + 2)/weight))</p>
+<p style="max-width:66ch;margin-bottom:24px">Φ(−(1/σ) · √((q + 2)/q))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>q</td><td>The weight each person gives to everyone before them, above 0 and at most 1</td><td>How much of the book one reads and believes</td></tr>
+<tr><td>σ</td><td>How noisy the private hints are</td><td>How hard it is to tell the horns</td></tr>
+<tr><td>Φ</td><td>The bell curve: it turns a number into a chance</td><td>No match in the story</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is for a network where everyone sees all earlier people with the same weight. Our calculation with σ = 2: for q = 0.1 the group ends up wrong in about 1% of cases, for q = 1 in about 19%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How often the whole group ends up wrong</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our calculation from the paper’s formula, with noise σ = 2.</p>
+<div class="dbar"><span style="flex:0 0 9em">Weight 0.1</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:6%"></i><span>1.1%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Weight 0.5</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:68%"></i><span>13.2%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Weight 1</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>19.3%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: these people learn the truth for sure only if the influence of every single early person fades to zero.</li>
+<li>If all but a few people see more than one other person, this fails, and the group may never learn the truth for sure.</li>
+<li>The more weight people give to others, the more often the whole group ends up wrong.</li>
+<li>There’s a price for fewer links: the early people learn less. Only later ones do better.</li>
+<li>With two groups, links between the groups raise the risk of a shared mistake more than links inside a group.</li>
+<li>If people see only the choices of others and not how sure they are, two groups can stay with opposite beliefs forever.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs are for networks with weights. For networks with chance links, most results come from simulations.</li>
+<li>There are only two possible truths, and hints follow a bell curve.</li>
+<li>Everyone makes the same kind of mistake.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Nobody finds out later whether they were right. In real life, a bad phone breaks and people hear of it.</li>
+<li>That separate groups learn better holds for this kind of mistake. It need not hold for people who reason perfectly.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Social learning</dt><dd style="margin:0 0 18px">Learning from what others do.</dd>
+<dt style="font-weight:600">Naive inference</dt><dd style="margin:0 0 18px">Forgetting that others also copied.</dd>
+<dt style="font-weight:600">Herding</dt><dd style="margin:0 0 18px">Everyone follows the others.</dd>
+<dt style="font-weight:600">Network</dt><dd style="margin:0 0 18px">Who sees whom.</dd>
+<dt style="font-weight:600">Density</dt><dd style="margin:0 0 18px">How many links a network has, or how strong they are.</dd>
+<dt style="font-weight:600">Private signal</dt><dd style="margin:0 0 18px">A hint only you have.</dd>
+<dt style="font-weight:600">Homophily</dt><dd style="margin:0 0 18px">People mostly have links to people like them.</dd>
+<dt style="font-weight:600">Influence</dt><dd style="margin:0 0 18px">How much one person’s hint counts for later people.</dd>
+<dt style="font-weight:600">Mislearning</dt><dd style="margin:0 0 18px">The whole group becomes sure of something false.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dasaratha, K., &amp; He, K. (2020). Network structure and naive sequential learning. Theoretical Economics, 15(2), 415–444. https://doi.org/10.3982/te3388</div>
+<div class="cite" data-cite="bib">@article{dasaratha2020network,
+  author  = {Dasaratha, Krishna and He, Kevin},
+  title   = {Network Structure and Naive Sequential Learning},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {2},
+  pages   = {415--444},
+  doi     = {10.3982/te3388}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3388" style="overflow-wrap:anywhere">10.3982/te3388</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if we misjudge whom the others copied?</p><a href="../TA-1436/"><b>Information diffusion in networks through social learning</b></a><p style="font-size:17px;margin-top:4px">The same danger with a different mistake. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a large group find the right answer?</p><a href="../TA-0361/"><b>Strategic Learning and the Topology of Social Networks</b></a><p style="font-size:17px;margin-top:4px">What happens when people reason perfectly. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
