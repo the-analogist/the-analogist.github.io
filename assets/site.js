@@ -193,6 +193,16 @@ function topics(P,T){
   const list=(names,key,k)=>byCount(P,names,key).map(t=>`<a class="trow" href="${filter(k,t.name)}"><b>${e(t.name)}</b><span class="mute">${e(t.note)}</span><span class="n">${t.n}</span></a>`).join("");
   $("tfields").innerHTML=list(T.fields,"fields","field");
   $("tmethods").innerHTML=list(T.methods,"methods","method");
+  $("ttotal").innerHTML=`<b>${P.length}</b> papers explained`;
+  /* All topics: two-character JEL codes under their letter. "General" codes are left to the letter's own link. */
+  const n={};
+  P.forEach(p=>new Set((p.jel||[]).map(c=>c.slice(0,2))).forEach(c=>n[c]=(n[c]||0)+1));
+  const codes=Object.keys(n).filter(c=>T.jel[c]&&c[1]!=="0"),letters=[...new Set(codes.map(c=>c[0]))].sort();
+  $("tall").innerHTML=letters.map(l=>`<section><h3><a href="${filter("jel",l)}">${e(T.jel[l])}</a></h3>${codes.filter(c=>c[0]===l).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(c=>`<a class="sub" href="${filter("jel",c)}"><span>${e(T.jel[c])}</span><span>${n[c]}</span></a>`).join("")}</section>`).join("");
+  /* The home page links to #all, which opens the full list. */
+  const box=$("talls");
+  box.open=location.hash==="#all";
+  box.addEventListener("toggle",()=>history.replaceState(null,"",location.pathname+location.search+(box.open?"#all":"")));
 }
 
 function contact(){

@@ -10,7 +10,7 @@ Research papers explained in plain language. Static files served by GitHub Pages
 
 A new field or method also needs a line in `data/topics.json`.
 
-The home page shows the 15 fields with the most papers, and the Topics page shows every field. Both count the `fields` list, so a paper can count in more than one field, and each number matches the list that its link opens. Use only names from `data/topics.json` in `fields`. A paper whose `field` says "Research methods" counts in that field too.
+The home page shows the 15 fields with the most papers, and the Topics page shows every field. "Show all topics" on that page lists the two-character JEL codes from each record's `jel`; the address `/topics/#all` opens it. Both count the `fields` list, so a paper can count in more than one field, and each number matches the list that its link opens. Use only names from `data/topics.json` in `fields`. A paper whose `field` says "Research methods" counts in that field too.
 
 The Papers page shows 20 papers at a time, highest TA number first, and builds its filters from each record:
 
