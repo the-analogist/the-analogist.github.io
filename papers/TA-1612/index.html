@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rationalizable partition-confirmed equilibrium | The Analogist</title>
+<meta name="description" content="Quite a lot, if you know that they keep playing and see each other’s moves. If they never get to play, you can’t rule out that they’re wrong about each other.">
+<meta property="og:title" content="Rationalizable partition-confirmed equilibrium | The Analogist">
+<meta property="og:description" content="Quite a lot, if you know that they keep playing and see each other’s moves. If they never get to play, you can’t rule out that they’re wrong about each other.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What can you work out about a game that others play while you aren’t watching?</p><h1>Rationalizable partition-confirmed equilibrium</h1><p>Drew Fudenberg; Yuichiro Kamada. <i>Theoretical Economics</i>, 2015.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2015/10/11/Rationalizable-partition-confirmed-equilibrium" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1612</p></div></section>
+<section class="line1">In one line: quite a lot, if you know that they keep playing and see each other’s moves. If they never get to play, you can’t rule out that they’re wrong about each other.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The penalty kick bet</h2>
+<p>Nuno stands in goal, and Oona takes the penalty kicks. There are only two corners. If both pick the same one, Nuno saves the ball.</p>
+<p>Merle can join in. If Nuno saves it, Merle gets a dollar from Tilo. If not, Merle pays a dollar. And for joining, there’s always an extra 10 cents.</p>
+<p>“No, thanks,” says Merle. “I think Oona always goes left and Nuno always jumps right.”</p>
+<p>“Have you ever watched them?” asks Tilo.</p>
+<p>“No. I’ve never joined in.”</p>
+<p>“But they’ve been out here every evening for a year. With or without you.”</p>
+<p>Merle shrugs. “So?”</p>
+<p>“So would Nuno still jump right, after a year of watching Oona go left?”</p>
+<p>Merle thinks about it. “No. Nuno would have started jumping left.”</p>
+<p>“And then Oona?”</p>
+<p>“Would have switched too.” Merle sighs. “In the end, nobody can guess the other’s corner. Then it’s half and half.”</p>
+<p>“Plus 10 cents,” says Tilo.</p>
+<p>“And if they only played when I joined?”</p>
+<p>“Then they’d never have learned a thing about each other. I couldn’t promise you anything.”</p>
+<p>Merle puts a dollar on the grass.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Merle</td><td>A player who can stay out</td></tr>
+<tr><td>“I’ve never joined in”</td><td>A player who can’t see what the others do</td></tr>
+<tr><td>Out here every evening for a year</td><td>The others play anyway, and see each other’s moves</td></tr>
+<tr><td>“Nuno would have started jumping left”</td><td>Working out unseen play from what the others know</td></tr>
+<tr><td>Half and half</td><td>The Nash equilibrium of the kicks</td></tr>
+<tr><td>“If they only played when I joined?”</td><td>The version where staying out stops the others from learning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle only asks what two people have learned. In the paper, players also think about what others think about others. The paper doesn’t follow the learning itself, only where it ends.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many games you don’t see everything. In an auction, you may only hear the winning price. Your wrong ideas about the rest can then last forever, because nothing ever proves them wrong.</p>
+<h3>What they did</h3><p>Fudenberg and Kamada describe where such games can settle down. Each player has beliefs that fit everything they see. Each player also knows what the others want and what the others can see. So they can rule out some ideas about things they never see.</p>
+<h3>What they found</h3><p>The main lesson comes from two games that look the same to one player. In both, this player stays out and sees nothing. In the first game, staying out also stops the other two. Then they may be wrong about each other, and staying out can make sense.</p>
+<h3>Why it matters</h3><p>In the second game, the other two play anyway and watch each other. Then they must be in balance, and the first player can work that out. Joining is the only sensible choice. So it matters what others can see, even if you see the same.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with definitions, proofs and eleven worked examples. It has no data.</p>
+<p>For each player, there’s a list of results they can’t tell apart at the end of a round. This is called a partition.</p>
+<p>The paper asks for four things: beliefs that fit together, best choices given those beliefs, beliefs that fit what a player sees, and respect for what others see.</p>
+<p>The authors test their definition by changing it. They show which sensible outcomes would be lost.</p>
+<p>The main text only covers games where each player moves at most once and where pure chance has no move.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">what a player expects to see must be the same as what the player really sees</p>
+<p style="max-width:66ch;margin-bottom:24px">D<sub>i</sub>(own move, moves i expects) = D<sub>i</sub>(own move, moves really made)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>i</td><td>A player</td><td>Merle</td></tr>
+<tr><td>D<sub>i</sub></td><td>How often player i sees each result they can tell apart</td><td>Merle sees nothing from outside</td></tr>
+<tr><td>Moves i expects</td><td>What player i thinks the others do</td><td>Left and right, every time</td></tr>
+<tr><td>Moves really made</td><td>What the others do</td><td>Half and half</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is a short version in our words. The same must hold for the beliefs that one player thinks another has. In the first example of the paper, joining pays 1.1 if the second player wins and −0.9 if not. With equal chances that’s 0.1 on average, and staying out pays 0.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does joining pay on average?</h2>
+<p style="max-width:66ch;margin-bottom:18px">First example of the paper, if the other two are in balance.</p>
+<div class="dbar"><span style="flex:0 0 9em">Joining</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>0.1</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Staying out</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:0%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: what you can work out about unseen play depends on what the others see of each other.</li>
+<li>If two others play every time and see it all, you should expect a Nash equilibrium between them. “They could have a reason for it” isn’t enough.</li>
+<li>If the others don’t see each other’s moves, they can be wrong about each other for good. Then staying out can be sensible.</li>
+<li>The less the players see, the more outcomes are possible. Every outcome that works with more information also works with less.</li>
+<li>Such a resting point exists in every game of this kind.</li>
+<li>If all players see everything and beliefs about others are independent, the idea is the same as one known before.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Each role in the game has one shared belief. A companion paper allows people in the same role to believe different things.</li>
+<li>The learning itself isn’t modeled. The authors only describe where it could end.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Players must know what the others want and what they see. In real life you often don’t know that either.</li>
+<li>The paper tells you which beliefs can last, but not which are likely. Several outcomes often remain possible.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Everyone’s plan is the best answer to the plans of the others.</dd>
+<dt style="font-weight:600">Self-confirming equilibrium</dt><dd style="margin:0 0 18px">Nobody sees anything that proves them wrong, even if they are.</dd>
+<dt style="font-weight:600">Terminal node</dt><dd style="margin:0 0 18px">One way a game can end.</dd>
+<dt style="font-weight:600">Partition</dt><dd style="margin:0 0 18px">Groups of endings that a player can’t tell apart.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">There’s a sensible belief that would explain the move.</dd>
+<dt style="font-weight:600">Matching pennies</dt><dd style="margin:0 0 18px">A game in which one player wants the same side and the other wants different sides.</dd>
+<dt style="font-weight:600">Version</dt><dd style="margin:0 0 18px">A way a player could think and act, in someone else’s mind.</dd>
+<dt style="font-weight:600">Correlated beliefs</dt><dd style="margin:0 0 18px">You don’t know what two others do, but you think it goes together.</dd>
+<dt style="font-weight:600">Common knowledge</dt><dd style="margin:0 0 18px">Everyone knows it, and everyone knows that everyone knows it.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Fudenberg, D., &amp; Kamada, Y. (2015). Rationalizable partition-confirmed equilibrium. Theoretical Economics, 10(3), 775–806. https://doi.org/10.3982/te1362</div>
+<div class="cite" data-cite="bib">@article{fudenberg2015rationalizable,
+  author  = {Fudenberg, Drew and Kamada, Yuichiro},
+  title   = {Rationalizable Partition-Confirmed Equilibrium},
+  journal = {Theoretical Economics},
+  year    = {2015},
+  volume  = {10},
+  number  = {3},
+  pages   = {775--806},
+  doi     = {10.3982/te1362}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1362" style="overflow-wrap:anywhere">10.3982/te1362</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can people stay wrong about each other forever?</p><a href="../TA-1593/"><b>Rationalizable conjectural equilibrium: A framework for robust predictions</b></a><p style="font-size:17px;margin-top:4px">A related idea, for what people see along the way. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does a surprising move tell you?</p><a href="../TA-1484/"><b>Forward induction reasoning revisited</b></a><p style="font-size:17px;margin-top:4px">How players read each other’s plans. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
