@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rationalizable voting | The Analogist</title>
+<meta name="description" content="A good deal, if we know what the choices stood for. If we only know yes or no, the votes alone say nothing about what people want most.">
+<meta property="og:title" content="Rationalizable voting | The Analogist">
+<meta property="og:description" content="A good deal, if we know what the choices stood for. If we only know yes or no, the votes alone say nothing about what people want most.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What can we learn about someone from how they vote?</p><h1>Rationalizable voting</h1><p>Tasos Kalandrakis. <i>Theoretical Economics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2010/01/26/Rationalizable-voting" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1546</p></div></section>
+<section class="line1">In one line: a good deal, if we know what the choices stood for. If we only know yes or no, the votes alone say nothing about what people want most.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Soft, medium or hard</h2>
+<p>Elin needs a new mattress. In Jorge’s shop you always lie down on two and say which one is better. Jorge writes it down and thinks about it.</p>
+<p>“This one or that one?” It’s a soft one against a medium one. “The soft one,” says Elin.</p>
+<p>So it’ll be something soft, Jorge thinks, and brings a hard one to be on the safe side. Medium against hard. “The hard one,” says Elin.</p>
+<p>Jorge looks at the note. “That can’t be. If you have a favorite, then it’s worse the further away you get from it. Medium lies between soft and hard. It can’t be worse than both.”</p>
+<p>Elin lies down again on all three. “Oh,” says Elin. “There’s a button in the medium one that pokes me in the back.”</p>
+<p>In the afternoon Jorge’s shelf of labels falls down. Now nobody knows which mattress is soft and which is hard. Nuno has been trying them out since two o’clock. Left one. Right one. Right one again.</p>
+<p>Jorge looks at Nuno’s list. Perhaps Nuno likes it as hard as a board. Perhaps as soft as a cloud. Everything fits.</p>
+<p>“And?” asks Nuno. “What do I like?”</p>
+<p>“You like the one on the left,” says Jorge.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Two mattresses at a time</td><td>A vote between two options</td></tr>
+<tr><td>From soft to hard</td><td>The line on which options lie</td></tr>
+<tr><td>Worse the further away you get</td><td>Convex preferences with an ideal point</td></tr>
+<tr><td>Medium can’t be worse than both</td><td>The test that votes can fail</td></tr>
+<tr><td>The labels have fallen down</td><td>Options whose place isn’t known</td></tr>
+<tr><td>“Everything fits”</td><td>No limits on where the favorites lie</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The mattresses lie on one line only. In the paper options can also differ in several ways at once, and then the test is harder to see but still works.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Researchers like to place politicians on a line, for example from left to right. They do this by looking at how they voted. How much of this comes from the votes, and how much from the assumptions?</p>
+<h3>What they did</h3><p>Kalandrakis first takes the case in which we know where each option lies. People have a favorite spot, and things get worse the further they are from it. Then some voting records are impossible. The others show where the favorite can’t be.</p>
+<h3>What they found</h3><p>There’s a simple way to check this by computer. It needs at most as many steps as there were votes.</p>
+<h3>Why it matters</h3><p>But often we only know who said yes or no. Then the votes alone tell us nothing. Every record fits with every favorite spot, even on a single line. Whoever still gets an answer has put something extra in.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own.</p>
+<p>A voter chooses between two options again and again. Each option is a point in a space, for example on a line or a map.</p>
+<p>The author asks when there’s at least one set of well-behaved wishes that explains all the votes.</p>
+<p>The idea of the test: of all options on the table, the worst must lie at the edge and never in the middle.</p>
+<p>Key assumption: people vote for what they really like better.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">anything between two options is better than the worse of the two</p>
+<p style="max-width:66ch;margin-bottom:24px">u(λx + (1 − λ)x′) &gt; min{u(x), u(x′)}</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x, x′</td><td>Two options</td><td>Soft and hard</td></tr>
+<tr><td>λ</td><td>How far along the way, between 0 and 1</td><td>How near to the soft one</td></tr>
+<tr><td>λx + (1 − λ)x′</td><td>An option in between</td><td>Medium</td></tr>
+<tr><td>u(·)</td><td>How much the voter likes it</td><td>How well Elin sleeps on it</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story Elin liked both ends better than the middle. Then the left side would be smaller than the right, and no such wishes exist. So the record fails the test. It’s the button that breaks the rule.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if it’s known where the options lie, there’s an exact test of whether a voting record fits with one favorite spot.</li>
+<li>Such a record also limits where the favorite can be. Some areas are ruled out without any further assumptions.</li>
+<li>Two common ideas about the shape of wishes, a weaker and a stronger one, can’t be told apart by votes.</li>
+<li>If it isn’t known where the options lie, votes rule out nothing. This is true for any number of voters, even on a line.</li>
+<li>It helps to know that the same option came up twice, but only on a line. With two dimensions every record fits again.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The test needs to know where each option lies. This is often hard, except when it’s about sums of money, for example.</li>
+<li>If people vote with an eye to later votes, their choices may not show what they like.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper doesn’t apply the test to real votes, so we don’t see how much it rules out.</li>
+<li>Real people make mistakes. One slip can make a whole record fail, and the test doesn’t say how bad the failure is.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ideal point</dt><dd style="margin:0 0 18px">The option that someone would like best of all.</dd>
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">Learning what people want from what they choose.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">There are wishes that explain all the choices.</dd>
+<dt style="font-weight:600">Concave</dt><dd style="margin:0 0 18px">Each step toward your favorite helps, but less and less.</dd>
+<dt style="font-weight:600">Quasiconcave</dt><dd style="margin:0 0 18px">What lies between two options is never worse than both.</dd>
+<dt style="font-weight:600">Roll-call vote</dt><dd style="margin:0 0 18px">A vote in which it’s written down how each one voted.</dd>
+<dt style="font-weight:600">Nonparametric</dt><dd style="margin:0 0 18px">Without fixing a formula in advance.</dd>
+<dt style="font-weight:600">Testable restriction</dt><dd style="margin:0 0 18px">Something in the data that could prove the theory wrong.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kalandrakis, T. (2010). Rationalizable voting. Theoretical Economics, 5(1), 93–125. https://doi.org/10.3982/te425</div>
+<div class="cite" data-cite="bib">@article{kalandrakis2010rationalizable,
+  author  = {Kalandrakis, Tasos},
+  title   = {Rationalizable Voting},
+  journal = {Theoretical Economics},
+  year    = {2010},
+  volume  = {5},
+  number  = {1},
+  pages   = {93--125},
+  doi     = {10.3982/te425}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te425" style="overflow-wrap:anywhere">10.3982/te425</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a crowd’s shopping make sense?</p><a href="../TA-0398/"><b>Nonparametric Analysis of Random Utility Models</b></a><p style="font-size:17px;margin-top:4px">A similar test, for what people buy. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do choices show if people stop looking too early?</p><a href="../TA-1451/"><b>Search, choice, and revealed preference</b></a><p style="font-size:17px;margin-top:4px">Reading wishes from how a choice changes. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
