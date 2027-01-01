@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-price auctions with budget constraints | The Analogist</title>
+<meta name="description" content="Some bid less because their money runs out. Others suddenly bid much more, just to beat those who have little.">
+<meta property="og:title" content="First-price auctions with budget constraints | The Analogist">
+<meta property="og:description" content="Some bid less because their money runs out. Others suddenly bid much more, just to beat those who have little.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do people bid when they don’t know how much money the others have?</p><h1>First-price auctions with budget constraints</h1><p>Maciej H. Kotowski. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/02/03/First-price-auctions-with-budget-constraints" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1607</p></div></section>
+<section class="line1">In one line: some bid less because their money runs out. Others suddenly bid much more, just to beat those who have little.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The rocking chair in the barn</h2>
+<p>There’s an old rocking chair in the barn, and it’s for sale. Two people may each put one bid in an envelope. The higher bid wins and is paid.</p>
+<p>The chair is worth 36 dollars to Elin. “I’ll write 18,” says Elin. “That’s how it’s usually done. You offer about half.”</p>
+<p>“Who’s bidding against you?” asks Birk.</p>
+<p>“Mina. Who knows how much Mina likes it. But there are always either 25 dollars in that wallet or 75. Mina never says which.”</p>
+<p>Birk thinks. “With only 25, Mina can’t write more than that.”</p>
+<p>“So?”</p>
+<p>“So with a few cents more than 25, you’ve beaten that Mina for sure. However much that Mina loves the chair.”</p>
+<p>Elin crosses out the 18 and writes 25.20.</p>
+<p>“And if the chair were worth 90 to you?” asks Birk.</p>
+<p>Elin works it out on the envelope. “Then I’d write about 36 and not 45. Above 25, there’s only the Mina with 75 left. I don’t have to try as hard.”</p>
+<p>In the other corner, Mina counts 25 dollars. The chair is worth far more to Mina, but that’s all there is. All of it goes in.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The bid in the envelope</td><td>A first-price auction: the highest bid wins and is paid</td></tr>
+<tr><td>What the chair is worth to Elin</td><td>The private value</td></tr>
+<tr><td>25 or 75 dollars</td><td>The private budget</td></tr>
+<tr><td>From 18 to 25.20</td><td>A sudden jump in the bid</td></tr>
+<tr><td>36 instead of 45</td><td>Less competition above the jump</td></tr>
+<tr><td>Mina puts all of it in</td><td>A bid stopped by the budget</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Elin finds the numbers on an envelope. In the paper, both sides work out their best bids at the same time, and each has to fit the other.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In many auctions, people have a limit on what they can spend, and the others don’t know it. You might think this only makes bids lower. Each person bids as usual and stops when the money is gone.</p>
+<h3>What they did</h3><p>Kotowski shows that this isn’t the whole story. Someone with enough money can gain by going just above the others’ limit. That beats everyone who can’t follow. So bids can jump: as the item gets slightly more valuable to someone, the bid suddenly becomes much higher.</p>
+<h3>What they found</h3><p>After the jump, two separate contests exist. Those with money compete among themselves, and so do those without. With fewer rivals in each group, bids rise more slowly than they otherwise would.</p>
+<h3>Why it matters</h3><p>The paper finds conditions under which bids rise without jumps, and others under which they jump. It also works when the item’s value depends on what the other bidder knows. There can even be two different ways of bidding that both fit. For people who study real auctions, this is a warning. A bid far from the others need not be a mistake.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>There are two bidders. Each knows their own clue about the item’s value and their own budget, but only the chances for the other’s.</p>
+<p>Nobody can bid more than their budget. Loans and resale are left out.</p>
+<p>The author first solves a small example with two possible budgets. Then budgets can take any value in a range.</p>
+<p>The equations for the bids can’t be solved by a simple formula. The author uses a drawing method from the study of moving systems.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">in the small example, a person with the large budget bids half the value if the value is low, and follows a second formula if it’s above one third</p>
+<p style="max-width:66ch;margin-bottom:24px">b = s/2 if s ≤ 1/3; b = (5 + 9s<sup>2</sup>) / (18 + 18s) if s &gt; 1/3</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b</td><td>The bid</td><td>What Elin writes on the paper</td></tr>
+<tr><td>s</td><td>What the item is worth to the bidder, from 0 to 1</td><td>36 dollars is 0.36</td></tr>
+<tr><td>1/4 and 3/4</td><td>The two possible budgets</td><td>25 and 75 dollars</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">At a value of 1/3, the first formula gives 1/6. Just above it, the second gives (5 + 1) / (18 + 6) = 1/4. So the bid jumps by half. At the top value of 1, it’s 14/36, or about 0.39. Without budgets it would be 0.5.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>The jump in the small example</h2>
+<p style="max-width:66ch;margin-bottom:18px">Bid of a person with the large budget, in percent of the highest possible value. Worked out from the formula in Example 1.</p>
+<div class="dbar"><span style="flex:0 0 9em">Value one third</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>16.7</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Just above one third</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>25</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: unknown budgets can make bids both lower and higher, and a tiny difference in value can lead to a big jump in the bid.</li>
+<li>In a second example, where budgets lie anywhere between 0.2 and 2, the bid jumps from 0.181 to 0.286. That’s 58 percent more.</li>
+<li>If budgets are spread widely and can be as low as zero, bids can rise smoothly, without a jump.</li>
+<li>With budgets, more than one way of bidding can fit together. Without them, such an auction has only one.</li>
+<li>In two worked examples, this kind of auction earns more than one where the winner pays the second-highest bid: about 0.57 against 0.48, and 0.64 against 0.58.</li>
+<li>If money gets tighter, those who still have enough may bid less or more. Both can happen.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The author only suspects that this kind of auction always earns more when the clues are independent. There’s no proof yet.</li>
+<li>Loans, resale and secret agreements between bidders are left out.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The detailed results are for two bidders. In auctions with many bidders, the jumps may look different.</li>
+<li>Bidders must know how likely each budget is. In a real auction, that’s often only a guess.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">First-price auction</dt><dd style="margin:0 0 18px">Everyone makes one secret bid. The highest wins and is paid.</dd>
+<dt style="font-weight:600">Budget constraint</dt><dd style="margin:0 0 18px">A limit on how much someone can spend.</dd>
+<dt style="font-weight:600">Private value</dt><dd style="margin:0 0 18px">What something is worth to one person, unknown to others.</dd>
+<dt style="font-weight:600">Interdependent values</dt><dd style="margin:0 0 18px">The item’s worth to you also depends on what others know.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">Each person’s plan is the best answer to the plans of the others.</dd>
+<dt style="font-weight:600">Discontinuity</dt><dd style="margin:0 0 18px">A sudden jump where you’d expect a smooth line.</dd>
+<dt style="font-weight:600">Second-price auction</dt><dd style="margin:0 0 18px">The highest bid wins, but the winner pays the second-highest bid.</dd>
+<dt style="font-weight:600">Reserve price</dt><dd style="margin:0 0 18px">The lowest bid the seller accepts.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kotowski, M. H. (2020). First-price auctions with budget constraints. Theoretical Economics, 15(1), 199–237. https://doi.org/10.3982/te2982</div>
+<div class="cite" data-cite="bib">@article{kotowski2020first,
+  author  = {Kotowski, Maciej H.},
+  title   = {First-Price Auctions with Budget Constraints},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {1},
+  pages   = {199--237},
+  doi     = {10.3982/te2982}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2982" style="overflow-wrap:anywhere">10.3982/te2982</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is there a fair auction when paying hurts?</p><a href="../TA-1467/"><b>Strategy-proofness and efficiency with non-quasi-linear preferences: A characterization of minimum price Walrasian rule</b></a><p style="font-size:17px;margin-top:4px">A rule in which all prices rise side by side. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What changes if a purchase leaves you with less for the next one?</p><a href="../TA-1536/"><b>Efficient multiunit auctions for normal goods</b></a><p style="font-size:17px;margin-top:4px">Bidders can gain by making others poorer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

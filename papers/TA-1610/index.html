@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ex ante aggregation of opinions under uncertainty | The Analogist</title>
+<meta name="description" content="There’s a middle way between taking the average and only hearing the worst opinion. Weigh all the experts, but lean toward the gloomy ones.">
+<meta property="og:title" content="The ex ante aggregation of opinions under uncertainty | The Analogist">
+<meta property="og:description" content="There’s a middle way between taking the average and only hearing the worst opinion. Weigh all the experts, but lean toward the gloomy ones.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How should you decide when your experts disagree?</p><h1>The ex ante aggregation of opinions under uncertainty</h1><p>Leandro Nascimento. <i>Theoretical Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2012/10/01/The-ex-ante-aggregation-of-opinions-under-uncertainty" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1610</p></div></section>
+<section class="line1">In one line: there’s a middle way between taking the average and only hearing the worst opinion. Weigh all the experts, but lean toward the gloomy ones.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Coconut ice cream or pea soup</h2>
+<p>Tomorrow Anke has a stand at the lake. She can sell coconut ice cream or pea soup, but not both. So she asks two people who know about weather.</p>
+<p>“Sun,” says Nuno. “Ice cream will bring you 100 dollars, and soup nothing.”</p>
+<p>“Rain,” says Oona. “Soup will bring you 100 dollars, and ice cream nothing.”</p>
+<p>Both have been right before. Both look very sure.</p>
+<p>“On average, that’s 50 dollars for each,” says Anke. “So it doesn’t matter.”</p>
+<p>“Is ice cream worth the same to you as a safe 50, then?” asks Tilo.</p>
+<p>Anke looks at the sky. “No. If Oona’s right, I’ll get nothing. I’d take a safe 40.”</p>
+<p>“And a safe 10?”</p>
+<p>“I’m not that scared either.”</p>
+<p>Tilo takes a coin out of his pocket. “Then flip it. Heads for ice cream, tails for soup.”</p>
+<p>“How does that help? I still don’t know who’s right.”</p>
+<p>“Ask them what they think of the coin.”</p>
+<p>Anke asks. Nuno says it’s worth 50 dollars. Oona says it’s worth 50 dollars.</p>
+<p>For the first time today, they agree. Anke flips the coin.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Nuno and Oona</td><td>Experts with different opinions</td></tr>
+<tr><td>Ice cream or soup</td><td>Choices whose result is unknown</td></tr>
+<tr><td>50 dollars on average</td><td>The average rule</td></tr>
+<tr><td>“If Oona’s right, I’ll get nothing”</td><td>Looking only at the worst opinion</td></tr>
+<tr><td>A safe 40, but not a safe 10</td><td>The middle way</td></tr>
+<tr><td>Flipping the coin</td><td>Mixing choices so that opinions agree more</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Anke has two experts with one clear opinion each. In the paper there can be endlessly many opinions, and an expert may also be unsure, careful or hopeful.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>You often have to decide with the help of experts, for example about a new business or the climate. When they all agree, that’s easy. When they don’t, there are two classic ways. You take a weighted average, or you go by the worst opinion.</p>
+<h3>What they did</h3><p>Nascimento asks what kind of rule follows if a person has just a few reasonable habits. One is that they do what all experts agree on. Another is that they don’t mind, and may even like, mixing two options if this makes opinions less far apart.</p>
+<h3>What they found</h3><p>The answer is a rule in between. The person considers many ways to weigh the experts. Each has a penalty, which is higher if the weights seem less believable. Then they look at the worst case. Without any doubt about the weights, this becomes the average. With extreme caution, it becomes the worst opinion.</p>
+<h3>Why it matters</h3><p>Earlier studies assumed a limited number of experts who were all cautious or certain. Here they can also be hopeful, and there can be endlessly many opinions. That helps when you don’t know exactly what an expert thinks.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>The author starts from simple rules for how someone chooses, called axioms, and works out which formula they lead to. The formula also leads back to the rules.</p>
+<p>All experts and the decider agree on how good sure results and known chances are. They only differ on things with unknown odds.</p>
+<p>The opinions are given. The paper doesn’t ask where they come from.</p>
+<p>Options may be mixed by chance, like with a coin. The proofs need this.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the value of an option is the lowest result you get if you try all ways to weigh the experts and add a penalty for each</p>
+<p style="max-width:66ch;margin-bottom:24px">W(f) = min<sub>m</sub> [ average of W(f, i) with weights m + c(m) ]</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>W(f)</td><td>What option f is worth to the decider</td><td>What ice cream is worth to Anke</td></tr>
+<tr><td>W(f, i)</td><td>What expert i thinks of it</td><td>100 from Nuno, 0 from Oona</td></tr>
+<tr><td>m</td><td>A way to weigh the experts</td><td>How much Anke listens to each</td></tr>
+<tr><td>c(m)</td><td>The penalty for unbelievable weights</td><td>How odd it would be to listen only to Oona</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We leave out a further step that can bend the values. In our own example, equal weights have no penalty, and the penalty grows as 200 × (m − ½)<sup>2</sup>, with m for Nuno. The lowest value is at m = ¼: 25 + 12.5 = 37.5. The coin is worth 50 under all weights, so it stays at 50.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What is ice cream worth?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example, in dollars. One expert says 100, the other 0.</p>
+<div class="dbar"><span style="flex:0 0 9em">Average</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>50</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Middle way</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>37.5</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Worst opinion only</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:0%"></i><span>0</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a few simple habits lead to one rule, a weighted average with the worst case over all believable weights.</li>
+<li>If the person never cares about mixing options, the rule is a plain weighted average, possibly with bent values.</li>
+<li>If the person always takes the sure thing unless every expert prefers the other option, only the worst opinion counts.</li>
+<li>Several rules known from earlier studies are special cases of this one.</li>
+<li>A well-known way to explain the fear of unknown odds turns out to be the same kind of problem. It’s as if several inner voices were asked for their opinion.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs need options that are mixed by chance. It’s unclear whether they’d work without that.</li>
+<li>The set of opinions is given from outside. It would be nicer to read it from the person’s choices.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The rule says how someone weighs opinions, but not how they find out which expert is better. There’s no learning from past mistakes.</li>
+<li>Experts and decider must agree on what’s good. Often people argue about exactly that.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Aggregation</dt><dd style="margin:0 0 18px">Turning several opinions into one.</dd>
+<dt style="font-weight:600">Uncertainty</dt><dd style="margin:0 0 18px">You don’t know how likely something is.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple rule taken as the starting point of a proof.</dd>
+<dt style="font-weight:600">Utilitarian rule</dt><dd style="margin:0 0 18px">Take the weighted average.</dd>
+<dt style="font-weight:600">Rawlsian rule</dt><dd style="margin:0 0 18px">Go by the worst case, named after the philosopher John Rawls.</dd>
+<dt style="font-weight:600">Unanimity</dt><dd style="margin:0 0 18px">Everyone agrees.</dd>
+<dt style="font-weight:600">Ex ante</dt><dd style="margin:0 0 18px">Before you know who was right.</dd>
+<dt style="font-weight:600">Hedging</dt><dd style="margin:0 0 18px">Mixing things so that you don’t depend on one being right.</dd>
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">Another word for unknown odds.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Nascimento, L. (2012). The ex ante aggregation of opinions under uncertainty. Theoretical Economics, 7(3), 535–570. https://doi.org/10.3982/te896</div>
+<div class="cite" data-cite="bib">@article{nascimento2012ex,
+  author  = {Nascimento, Leandro},
+  title   = {The Ex Ante Aggregation of Opinions under Uncertainty},
+  journal = {Theoretical Economics},
+  year    = {2012},
+  volume  = {7},
+  number  = {3},
+  pages   = {535--570},
+  doi     = {10.3982/te896}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te896" style="overflow-wrap:anywhere">10.3982/te896</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do people spread their bets when odds are unknown?</p><a href="../TA-0695/"><b>Eliciting Ambiguity with Mixing Bets</b></a><p style="font-size:17px;margin-top:4px">More on mixing, for a single person. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is the fear of unknown odds really about risk?</p><a href="../TA-1206/"><b>Testing ambiguity theories with a mean-preserving design</b></a><p style="font-size:17px;margin-top:4px">An experiment that says something else. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
