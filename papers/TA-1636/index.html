@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who’s afraid of aggregating money metrics? | The Analogist</title>
+<meta name="description" content="Yes. An old objection says it can speak against giving to the poor. But it does so only if something gets lost when things change hands.">
+<meta property="og:title" content="Who’s afraid of aggregating money metrics? | The Analogist">
+<meta property="og:description" content="Yes. An old objection says it can speak against giving to the poor. But it does so only if something gets lost when things change hands.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Public" style="color:var(--mute)">Public; Microeconomics</a>, Can you measure how well people are doing in dollars and add it up?</p><h1>Who’s afraid of aggregating money metrics?</h1><p>Kristof Bosmans; Koen Decancq; Erwin Ooghe. <i>Theoretical Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2018/05/29/Whos-afraid-of-aggregating-money-metrics" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1636</p></div></section>
+<section class="line1">In one line: yes. An old objection says it can speak against giving to the poor. But it does so only if something gets lost when things change hands.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Sausages without buns</h2>
+<p>Two groups are having a cookout by the lake. Jorge’s group has 10 sausages and 10 buns. Mina’s has 2 of each.</p>
+<p>“That’s not fair,” says Jorge. “We’ll give you something.”</p>
+<p>Jorge takes a plate and puts 3 sausages and 1 bun on it. “There you go.”</p>
+<p>Mina counts. “Now we’ve got 5 sausages and 3 buns. That makes 3 hot dogs.”</p>
+<p>“One more than before,” says Jorge happily.</p>
+<p>“And how many do you have now?”</p>
+<p>“7 sausages and 9 buns.” Jorge stops. “7 hot dogs. We had 10.”</p>
+<p>“So you’re down 3, and we’re up 1,” says Mina. “Where did the other 2 go?”</p>
+<p>They look at the grill. There are sausages without buns on one side and buns without sausages on the other.</p>
+<p>Jorge puts down the tongs. “So I shouldn’t have given you anything?”</p>
+<p>“No, you should. Just not like that.” Mina gives back 1 sausage and takes 1 bun. “There. Now we’ve got 4 hot dogs and you’ve got 8.”</p>
+<p>“And together it’s 12 again,” says Jorge. “Like before.”</p>
+<p>“Only fairer,” says Mina, and takes a bite.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Sausages and buns</td><td>Goods</td></tr>
+<tr><td>Number of hot dogs</td><td>How well off someone is</td></tr>
+<tr><td>What the hot dogs would cost</td><td>Money metric</td></tr>
+<tr><td>3 sausages and 1 bun</td><td>A transfer with a loss</td></tr>
+<tr><td>2 sausages and 2 buns</td><td>A transfer without a loss</td></tr>
+<tr><td>“Together it’s 12 again”</td><td>Efficiency is preserved</td></tr>
+<tr><td>“Only fairer”</td><td>The gain in equality</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Hot dogs are easy to count. In the paper, people may like very different things, and then you have to compare them using prices.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>How do you find out if a reform makes people better off? One usual way: ask how much money each person would need, at fixed prices, to live as well as they do now. This number is called a money metric. Then you add up the numbers, and the poor may count for more.</p>
+<h3>What they did</h3><p>There’s a famous objection to this. In 1988, Blackorby and Donaldson showed that the method sometimes rejects a gift from rich to poor. Some concluded that it’s useless. Others said that then only the worst off may count.</p>
+<h3>What they found</h3><p>Bosmans, Decancq and Ooghe disagree with both. They show that in such cases something gets lost. The poor gain less than the rich lose, because the goods no longer fit together well. So it’s not wrong to hesitate.</p>
+<h3>Why it matters</h3><p>They ask only that gifts without such a loss are welcomed. Together with four simple rules, this leads straight to money metrics. So you may use them. And if you accept the rules, you even have to.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with a mathematical proof, without data.</p>
+<p>Each person has a bundle of goods and their own tastes. A ranking says which way of sharing is better.</p>
+<p>The key assumption is that how well someone is doing is measured against fixed sets of goods, the same for everyone.</p>
+<p>A transfer counts as free of loss if all known measures of efficiency stay the same.</p>
+<p>The authors show with an example why another well-known measure, based on amounts instead of money, doesn’t pass.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">one way of sharing is better than another if the combined score of all money metrics is higher</p>
+<p style="max-width:66ch;margin-bottom:24px">X ≽ Y exactly when W(u<sub>p</sub>(X)) ≥ W(u<sub>p</sub>(Y))</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>X, Y</td><td>Two ways of sharing</td><td>8 and 4 hot dogs, or 10 and 2</td></tr>
+<tr><td>u<sub>p</sub></td><td>For each person, the money they’d need at prices p</td><td>The cost of the hot dogs they can make</td></tr>
+<tr><td>W</td><td>How the numbers are combined; the poor may count for more</td><td>How much fairness matters to you</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In our example, let a sausage with a bun cost 1 dollar. With the first gift, the numbers go from 10 and 2 to 7 and 3, so 2 dollars get lost. With the second one, they go to 8 and 4, and the total stays at 12. We left the tastes out of the formula to keep it short.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many hot dogs are there together?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with 12 sausages and 12 buns in all.</p>
+<div class="dbar"><span style="flex:0 0 9em">Before: 10 + 2</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>12</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">First gift: 7 + 3</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:83%"></i><span>10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Second gift: 8 + 4</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>12</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: five simple rules together lead to adding up money metrics, and to nothing else.</li>
+<li>If a gift causes no loss, the sum of the money metrics stays exactly the same.</li>
+<li>How much the poor should count stays open. Anything is possible, from the plain sum to a score that looks almost only at the worst off.</li>
+<li>If you demand that every gift from rich to poor is good, no matter how much gets lost, all five rules can’t hold together.</li>
+<li>Measures based on amounts of goods instead of money don’t fit the rules.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result doesn’t say which prices to use. That can change who counts as better off.</li>
+<li>Whether you can also measure poverty and inequality this way is left for later.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper compares bundles of goods. Things like health, friends or safety are hard to put a price on.</li>
+<li>In practice, you’d need to know people’s tastes very well to work out the money they need.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Money metric</dt><dd style="margin:0 0 18px">The money you’d need, at fixed prices, to live as well as you do now.</dd>
+<dt style="font-weight:600">Social welfare function</dt><dd style="margin:0 0 18px">A rule that turns everyone’s well-being into one score.</dd>
+<dt style="font-weight:600">Transfer principle</dt><dd style="margin:0 0 18px">Giving from rich to poor makes things better.</dd>
+<dt style="font-weight:600">Efficiency</dt><dd style="margin:0 0 18px">Nobody can be made better off without making someone else worse off.</dd>
+<dt style="font-weight:600">Scitovsky boundary</dt><dd style="margin:0 0 18px">The smallest amounts of goods with which everyone could live as well as now.</dd>
+<dt style="font-weight:600">Reference prices</dt><dd style="margin:0 0 18px">The fixed prices used for comparing.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A simple rule taken as a starting point.</dd>
+<dt style="font-weight:600">Maximin</dt><dd style="margin:0 0 18px">Only the worst off count.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Bosmans, K., Decancq, K., &amp; Ooghe, E. (2018). Who’s afraid of aggregating money metrics? Theoretical Economics, 13(2), 467–484. https://doi.org/10.3982/te2825</div>
+<div class="cite" data-cite="bib">@article{bosmans2018afraid,
+  author  = {Bosmans, Kristof and Decancq, Koen and Ooghe, Erwin},
+  title   = {Who's Afraid of Aggregating Money Metrics?},
+  journal = {Theoretical Economics},
+  year    = {2018},
+  volume  = {13},
+  number  = {2},
+  pages   = {467--484},
+  doi     = {10.3982/te2825}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2825" style="overflow-wrap:anywhere">10.3982/te2825</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it enough if everyone has enough?</p><a href="../TA-1629/"><b>Sufficientarianism</b></a><p style="font-size:17px;margin-top:4px">Another way to judge how things are shared. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is a world with more people always better?</p><a href="../TA-1469/"><b>Escaping the repugnant conclusion: Rank-discounted utilitarianism with variable population</b></a><p style="font-size:17px;margin-top:4px">What happens if you add up well-being. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
