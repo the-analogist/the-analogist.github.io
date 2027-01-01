@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supermodular mechanism design | The Analogist</title>
+<meta name="description" content="Yes, in many cases. Add a small reward for going up when the others go up. Too much of it, though, and everyone runs off to one end.">
+<meta property="og:title" content="Supermodular mechanism design | The Analogist">
+<meta property="og:description" content="Yes, in many cases. Add a small reward for going up when the others go up. Too much of it, though, and everyone runs off to one end.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can we write rules that people can learn to follow honestly?</p><h1>Supermodular mechanism design</h1><p>Laurent Mathevet. <i>Theoretical Economics</i>, 2010.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2010/09/22/Supermodular-mechanism-design" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1547</p></div></section>
+<section class="line1">In one line: yes, in many cases. Add a small reward for going up when the others go up. Too much of it, though, and everyone runs off to one end.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The heater and the two slips of paper</h2>
+<p>Anke and Otto share a cold workshop. Every Monday each of them puts a slip of paper on Jorge’s desk: so many hours of heating, please. Jorge adds up the two numbers and turns on the heater.</p>
+<p>Jorge has worked out a bill for it. If Otto is honest, then it’s best for Anke to be honest too. And the other way round. “Nothing can go wrong,” says Jorge.</p>
+<p>In the first week Otto writes a bit too much. So Anke writes too little. Otto sees that and writes too little as well. Now Anke writes too much. So does Otto. So Anke writes too little.</p>
+<p>By March they’ve both been everywhere, but never stayed at the truth.</p>
+<p>Jorge adds a line to the bill. Whoever writes a high number gets a little money back if the other one’s number is high too, and pays a little more if it’s low. On average it comes to nothing.</p>
+<p>Now they both move in the same direction. And each time a little less far. After a few weeks they write what they really want.</p>
+<p>“It works,” says Jorge. “Then I’ll make the reward bigger.”</p>
+<p>On Monday there are two slips on the desk. Both say the highest number there is. Otto is sitting in the workshop in shorts.</p>
+<p>Jorge crosses out the new line and writes the old one again.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two slips of paper</td><td>Reports in a mechanism</td></tr>
+<tr><td>Jorge’s bill</td><td>Money transfers that make honesty pay</td></tr>
+<tr><td>Round and round until March</td><td>Learning that never settles</td></tr>
+<tr><td>Money back if both are high</td><td>Added complementarity between reports</td></tr>
+<tr><td>“On average it comes to nothing”</td><td>Expected payments stay the same</td></tr>
+<tr><td>Both write the highest number</td><td>A second, unwanted equilibrium</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper what each person wants is drawn by chance, and a plan says what to report in every case. In the story there’s only one number a week. With the small reward, they end at the truth. With a bigger one, the truth is still one possible ending, but others appear.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A government or a boss often asks people what they want and then decides. Good rules make honesty pay, as long as everyone else is honest. But how do people get there? They may never find this ending, or land in another one.</p>
+<h3>What they did</h3><p>Mathevet builds rules that people can learn. The trick is to make reports pull each other along. If you go higher, I want to go higher too. Games like this are called supermodular. In them, many simple ways of learning lead into one known range of outcomes.</p>
+<h3>What they found</h3><p>Nearly every set of rules that works on paper can be rebuilt in this way. An extra payment is added that is zero on average, so honesty still pays. With three or more people, the payments can often be made to add up to zero too.</p>
+<h3>Why it matters</h3><p>More pull isn’t better. The stronger it is, the further apart the possible endings lie. So the best rule uses just enough. Under further conditions, honesty is then the only ending left.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own. It points to earlier lab experiments in which people learned such games better.</p>
+<p>People have private wishes and care about money in a simple way: one more dollar is always worth the same.</p>
+<p>The author first shows an example with two people where honest rules lead many learners in circles.</p>
+<p>Then an extra payment links the reports, and the author proves when this gives a supermodular game.</p>
+<p>Key assumption: the pull in the other direction must have a limit. This holds if there are finitely many types, or if everything is smooth. In a plain auction it fails.</p>
+<p>Another assumption: the designer knows how likely each wish is, and wishes are independent of each other.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">new payment = the old one on average + strength × my report × how far the other’s report is above its average</p>
+<p style="max-width:66ch;margin-bottom:24px">t<sub>i</sub><sup>SM</sup> = E[t<sub>i</sub>] + ρ<sub>i</sub> θ̂<sub>i</sub> (θ̂<sub>j</sub> − E[θ<sub>j</sub>])</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>t<sub>i</sub><sup>SM</sup></td><td>What person i is paid under the new rule</td><td>Anke’s new bill</td></tr>
+<tr><td>E[t<sub>i</sub>]</td><td>What the old rule pays, on average over the other person</td><td>The old bill</td></tr>
+<tr><td>ρ<sub>i</sub></td><td>How strongly the reports pull each other</td><td>How big the reward is</td></tr>
+<tr><td>θ̂<sub>i</sub>, θ̂<sub>j</sub></td><td>What the two report</td><td>The numbers on the slips</td></tr>
+<tr><td>E[θ<sub>j</sub>]</td><td>The average true wish of the other</td><td>What Otto usually wants</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">If the other is honest, the last bracket is zero on average. So the extra part changes nothing about being honest. In the paper’s example honesty is the only ending with strengths 2.5 and −0.5. With 4 and 1, both always reporting the lowest or both always reporting the highest are endings too. (The minus sign means that the second person’s pull was already stronger than needed.)</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the pull in the other direction has a limit, every rule that works can be turned into a supermodular one. People expect to get the same as before.</li>
+<li>With at least three people and an efficient decision, this can be done with payments that add up to zero.</li>
+<li>With two people this can fail. In the paper’s example someone from outside has to put in or take out money.</li>
+<li>The stronger the pull, the wider the range of endings. The author shows how to find the rule with the smallest range.</li>
+<li>In an example with three people several endings may remain. But the loss in total benefit is at most 0.03.</li>
+<li>In one example honesty can’t be made best whatever others do. Yet the new kind of rule makes it the only ending.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The added payments make bills riskier, because what you pay now depends on what others say.</li>
+<li>Sometimes you have to choose: payments that add up to zero, or rules that are easy to learn.</li>
+<li>Auctions have a sudden jump between winning and losing. There the method only works approximately.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper itself has no experiment. We don’t see how fast real people would learn these rules.</li>
+<li>The designer must know a lot about people’s wishes in advance. Outside of a model that’s rarely the case.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mechanism design</dt><dd style="margin:0 0 18px">Writing rules so that people who follow their own interest bring about a good result.</dd>
+<dt style="font-weight:600">Supermodular game</dt><dd style="margin:0 0 18px">A game in which everyone wants to go higher when others go higher.</dd>
+<dt style="font-weight:600">Strategic complements</dt><dd style="margin:0 0 18px">Choices that pull each other in the same direction.</dd>
+<dt style="font-weight:600">Strategic substitutes</dt><dd style="margin:0 0 18px">Choices that push each other in opposite directions.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">A situation in which nobody gains by changing alone.</dd>
+<dt style="font-weight:600">Multiple equilibrium problem</dt><dd style="margin:0 0 18px">The same rules can have several endings, some of them bad.</dd>
+<dt style="font-weight:600">Transfer</dt><dd style="margin:0 0 18px">Money that someone gets or pays under the rules.</dd>
+<dt style="font-weight:600">Budget balance</dt><dd style="margin:0 0 18px">All payments add up to zero.</dd>
+<dt style="font-weight:600">Bounded rationality</dt><dd style="margin:0 0 18px">People don’t work everything out. They try, look and learn.</dd>
+<dt style="font-weight:600">Bayesian equilibrium</dt><dd style="margin:0 0 18px">An equilibrium in which each knows only their own wishes and how likely those of others are.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mathevet, L. (2010). Supermodular mechanism design. Theoretical Economics, 5(3), 403–443. https://doi.org/10.3982/te604</div>
+<div class="cite" data-cite="bib">@article{mathevet2010supermodular,
+  author  = {Mathevet, Laurent},
+  title   = {Supermodular Mechanism Design},
+  journal = {Theoretical Economics},
+  year    = {2010},
+  volume  = {5},
+  number  = {3},
+  pages   = {403--443},
+  doi     = {10.3982/te604}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te604" style="overflow-wrap:anywhere">10.3982/te604</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which rules for sharing costs can people learn?</p><a href="../TA-1532/"><b>Designing stable mechanisms for economic environments</b></a><p style="font-size:17px;margin-top:4px">The same worry, for a shared project. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can equal players drift apart?</p><a href="../TA-1482/"><b>Equilibria in symmetric games: Theory and applications</b></a><p style="font-size:17px;margin-top:4px">When reactions are too strong. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
