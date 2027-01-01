@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation with evidence | The Analogist</title>
+<meta name="description" content="Talk is free, so a judge can’t trust it. Proof is different, because some things can only be shown if they’re true. This paper works out how much that helps. One person who slightly dislikes lying can be enough.">
+<meta property="og:title" content="Implementation with evidence | The Analogist">
+<meta property="og:description" content="Talk is free, so a judge can’t trust it. Proof is different, because some things can only be shown if they’re true. This paper works out how much that helps. One person who slightly dislikes lying can be enough.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can a judge who knows nothing get to a fair decision, if people can say anything but can’t prove anything?</p><h1>Implementation with evidence</h1><p>Navin Kartik; Olivier Tercieux. <i>Theoretical Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2012/05/18/Implementation-with-evidence" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1448</p></div></section>
+<section class="line1">In one line: talk is free, so a judge can’t trust it. Proof is different, because some things can only be shown if they’re true. This paper works out how much that helps. One person who slightly dislikes lying can be enough.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The crossword weekend</h2>
+<p>It rained all weekend, and Oona, Veit and Jorge did crosswords. Grandma had put up a bag of chocolate coins. They were to be shared by the number of puzzles each one finished. But she was out, and now she’s back.</p>
+<p>“So how many?” she asks.</p>
+<p>The three know exactly. They sat at the same table. But telling her is another matter. “Thirty,” says Veit at once, and grins. Words cost nothing.</p>
+<p>“Show me,” says Grandma.</p>
+<p>Now it’s easy. Each one lays down the finished pages. Someone could hide a page, but why would they? It would only cost them coins. And nobody can lay down a page they haven’t done. Veit has eleven.</p>
+<p>The next weekend the pages have gone into the recycling. Grandma isn’t worried. She asks all three to tell her everybody’s numbers. She knows that Jorge’s ears turn red when he fibs, and he can’t stand it. He’d do it for a big heap of coins, but not for nothing.</p>
+<p>“That’s enough for me,” says Grandma. “With one like him at the table, I can set up the questions so that the truth comes out.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Grandma</td><td>The planner, who doesn’t know the facts</td></tr>
+<tr><td>The three who sat together</td><td>Agents who all know the facts</td></tr>
+<tr><td>Sharing by finished puzzles</td><td>The social choice function</td></tr>
+<tr><td>“Thirty,” says Veit</td><td>Cheap talk</td></tr>
+<tr><td>The finished pages</td><td>Hard evidence</td></tr>
+<tr><td>Jorge’s red ears</td><td>A small cost of lying</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Grandma just asks nicely. The paper’s mechanism is a formal game that sets what everyone gets for every set of answers. It can look odd in practice. It also rewards people who speak up against a false story.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Courts, bosses and clubs must often decide on facts that only the people involved know. Economists ask which decisions a set of rules can bring about, whatever the facts are. They call this implementation.</p>
+<h3>What they did</h3><p>In the classic theory of Eric Maskin, people can claim anything for free. Then many sensible goals are out of reach. Kartik and Tercieux add evidence. Some things can only be shown, or are cheaper to show, when they’re true.</p>
+<h3>What they found</h3><p>They find a condition called evidence monotonicity. Every goal that can be reached must meet it. And with three or more people, and some way to reward them, meeting it is nearly enough. Without evidence it turns into Maskin’s old condition.</p>
+<h3>Why it matters</h3><p>The new condition is often easy to meet. If in each situation at least one person dislikes lying even a tiny bit, any goal can be reached. But evidence has limits too. Say schooling is cheaper for more able workers. A boss who wants nobody to waste effort on it can’t use it to find the best one.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper, built on proofs and small examples.</p>
+<p>A planner wants a certain outcome for each possible state of the world. The people involved know the state.</p>
+<p>They send messages and can add evidence. What evidence costs depends on the true state.</p>
+<p>The planner can’t force anyone to show anything, only reward it.</p>
+<p>The authors ask when every stable outcome of the game is the one the planner wants.</p>
+<p>Key assumption: everyone involved knows the full truth, and only the planner doesn’t. Also, no costly evidence should be used in the end.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">if nobody finds the planned outcome less attractive, compared with the other options, when the facts change, then the plan must be the same for both sets of facts</p>
+<p style="max-width:66ch;margin-bottom:24px">[ U<sub>i</sub>(f(θ), e*<sub>i</sub>(θ), θ) ≥ U<sub>i</sub>(a, e′, θ) ⇒ U<sub>i</sub>(f(θ), e*<sub>i</sub>(θ), θ′) ≥ U<sub>i</sub>(a, e′, θ′) for all i, a, e′ ] ⇒ f(θ) = f(θ′)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>θ, θ′</td><td>Two possible states of the world</td><td>Veit did eleven, or thirty</td></tr>
+<tr><td>f(θ)</td><td>The outcome the planner wants in state θ</td><td>The right way to share the coins</td></tr>
+<tr><td>e*<sub>i</sub>(θ)</td><td>Evidence that costs person i nothing in state θ</td><td>The pages really done</td></tr>
+<tr><td>a, e′</td><td>Any other outcome and evidence</td><td>More coins, fewer pages</td></tr>
+<tr><td>U<sub>i</sub></td><td>How well person i does</td><td>Coins, minus the trouble of lying</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">We write e′ for the paper’s e′ᵢ. Say honesty is the evidence, and a lie costs a tiny ε. When the facts change from θ to θ′, the old report becomes a lie. Someone now prefers the same outcome with the new report. So the first part fails, and the planner is free to choose different outcomes.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: only goals that meet evidence monotonicity can be reached.</li>
+<li>With three or more people who can’t all be pleased at once, every such goal can be reached.</li>
+<li>If someone in each state has even a tiny dislike of lying, all goals can be reached in such settings.</li>
+<li>If schooling is only cheaper for the more able, hiring the ablest at a fair wage can’t be reached without wasted schooling.</li>
+<li>Being able to command evidence gives the planner nothing extra in these settings. Asking for it is as good.</li>
+<li>With hard proof, it may not be enough to tell each pair of states apart. Experts who can prove only one of two true claims show why.</li>
+<li>Some way to reward people for proof is needed. Someone who already has the best outcome won’t bother.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>People know the whole truth here. The authors leave the case of private knowledge to later work.</li>
+<li>They rule out costly proof in the end. If a planner accepts such costs, more goals may be reached.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The games in the proofs are made to settle what’s possible. They aren’t a plan for a real court or office.</li>
+<li>The paper doesn’t measure how many people dislike lying, or how much.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Implementation</dt><dd style="margin:0 0 18px">Setting up rules so that every stable outcome is the one you want.</dd>
+<dt style="font-weight:600">Planner</dt><dd style="margin:0 0 18px">The person who sets the rules but doesn’t know the facts.</dd>
+<dt style="font-weight:600">Cheap talk</dt><dd style="margin:0 0 18px">Messages that cost nothing and prove nothing.</dd>
+<dt style="font-weight:600">Hard evidence</dt><dd style="margin:0 0 18px">Proof that can’t be made up.</dd>
+<dt style="font-weight:600">Social choice function</dt><dd style="margin:0 0 18px">The list of wanted outcomes, one for each state.</dd>
+<dt style="font-weight:600">Nash equilibrium</dt><dd style="margin:0 0 18px">Nobody gains by changing only their own action.</dd>
+<dt style="font-weight:600">Maskin monotonicity</dt><dd style="margin:0 0 18px">The classic condition for goals that can be reached by talk alone.</dd>
+<dt style="font-weight:600">Evidence monotonicity</dt><dd style="margin:0 0 18px">The same kind of condition, with evidence added.</dd>
+<dt style="font-weight:600">Economic environment</dt><dd style="margin:0 0 18px">A setting where at least two people always want something else.</dd>
+<dt style="font-weight:600">Normality</dt><dd style="margin:0 0 18px">Each person can hand in everything they could prove at once.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kartik, N., &amp; Tercieux, O. (2012). Implementation with evidence. Theoretical Economics, 7(2), 323–355. https://doi.org/10.3982/te723</div>
+<div class="cite" data-cite="bib">@article{kartik2012implementation,
+  author  = {Kartik, Navin and Tercieux, Olivier},
+  title   = {Implementation with Evidence},
+  journal = {Theoretical Economics},
+  year    = {2012},
+  volume  = {7},
+  number  = {2},
+  pages   = {323--355},
+  doi     = {10.3982/te723}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te723" style="overflow-wrap:anywhere">10.3982/te723</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should you show a seller the facts about yourself?</p><a href="../TA-0573/"><b>From Design to Disclosure</b></a><p style="font-size:17px;margin-top:4px">There, buyers choose which facts to prove. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can careful people trade when values are secret?</p><a href="../TA-1442/"><b>Mechanism design with maxmin agents: Theory and an application to bilateral trade</b></a><p style="font-size:17px;margin-top:4px">Another question about what rules can achieve. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
