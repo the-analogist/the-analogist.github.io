@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic project selection | The Analogist</title>
+<meta name="description" content="Often the weaker one. If it turns out well, you take it. If not, the other is still there.">
+<meta property="og:title" content="Dynamic project selection | The Analogist">
+<meta property="og:description" content="Often the weaker one. If it turns out well, you take it. If not, the other is still there.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Two projects, money for one. Which should you check first?</p><h1>Dynamic project selection</h1><p>Arina Nikandrova; Romans Pancs. <i>Theoretical Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2018/01/31/Dynamic-project-selection" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1572</p></div></section>
+<section class="line1">In one line: often the weaker one. If it turns out well, you take it. If not, the other is still there.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two frozen lakes</h2>
+<p>On Sunday the fishing club holds its ice fishing contest. Elin has to choose between two lakes by tonight.</p>
+<p>At the forest lake Elin guesses six in ten that there are fish. At the mill lake it’s five in ten. There’s one drill, and every hour with it costs fuel.</p>
+<p>“To the forest lake, of course,” says Otto and is already carrying the drill to the car.</p>
+<p>“And if you catch something there?” asks Elin.</p>
+<p>“Then we take the forest lake.”</p>
+<p>“And if you don’t catch anything for an hour?”</p>
+<p>Otto thinks. “Then probably the forest lake anyway.”</p>
+<p>“So why are we driving there?”</p>
+<p>They drive to the mill lake. One fish there is enough, because then it’s certain. As long as nothing bites, the hope sinks a little every half hour. At two and a half in ten they’ll stop and take the forest lake.</p>
+<p>Otto sits on the crate and holds the line. “What if we had cheap fuel?”</p>
+<p>“Then we might try the forest lake too,” says Elin. “For longer. Long enough to change our minds.”</p>
+<p>The line twitches. Otto stands up so fast that the crate tips over.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two lakes</td><td>Two projects</td></tr>
+<tr><td>Elin</td><td>The company’s headquarters</td></tr>
+<tr><td>Six in ten, five in ten</td><td>The expected value of each project</td></tr>
+<tr><td>An hour with the drill</td><td>Learning, which costs money</td></tr>
+<tr><td>A fish bites</td><td>Good news: the project is worth it</td></tr>
+<tr><td>Nothing bites</td><td>No news: the estimate falls</td></tr>
+<tr><td>Two and a half in ten</td><td>The threshold at which one stops</td></tr>
+<tr><td>Cheap fuel</td><td>Low cost of learning</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there is a deadline tonight. In the paper there’s no deadline, and waiting costs only what the checking costs. A lake is also never simply good or bad, but in the paper a project is worth either 0 or 1.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A company has money for one of two projects. It can have each checked before it decides, but that costs something. Whom should it send off, and for how long?</p>
+<h3>What they did</h3><p>Nikandrova and Pancs look at a case in which checking can bring good news. If good news comes, the project is surely worth it. As long as none comes, hope fades. They work out the best plan for every pair of starting guesses.</p>
+<h3>What they found</h3><p>If checking is very dear, the company picks the better project at once. At a middling cost it has the weaker one checked, as long as the two are close. The better project is the safety net. Checking the better one briefly would be a waste, because the choice would stay the same.</p>
+<h3>Why it matters</h3><p>If checking is cheap, it can pay to check the better project first, or both at once. This happens when both look rather good and about equally good. In textbook advice, each project is judged by itself. Here the choice depends on both.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs. There are no data.</p>
+<p>Two projects are each worth 0 or 1. Nobody knows which, and the two have nothing to do with each other.</p>
+<p>At each moment the company splits one unit of checking between the two and pays for it.</p>
+<p>The authors guess the best plan and prove that no other plan can do better. They don’t claim that it’s the only best one.</p>
+<p>They also look at checks that can only bring bad news. The result carries over, as a mirror image.</p>
+<p>With impatience (money later counts less) they work only with computer examples. It acts much like dearer checking.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the guess at which you stop checking the weaker project = cost of checking ÷ (1 − guess for the better project)</p>
+<p style="max-width:66ch;margin-bottom:24px">b(x<sub>2</sub>) = c / (1 − x<sub>2</sub>)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x<sub>2</sub></td><td>The chance that the better project is worth it</td><td>Six in ten</td></tr>
+<tr><td>c</td><td>What checking costs per unit of time</td><td>Fuel for the drill</td></tr>
+<tr><td>b</td><td>If the weaker project’s chance falls this low, stop and take the better one</td><td>Two and a half in ten</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example of our own: with a chance of 0.6 and a cost of 0.1, you stop at 0.25. This holds when checking has a middling cost.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: which project to check depends on both guesses and on the cost. Often it is the weaker one.</li>
+<li>If the cost is 0.25 or more (the prize is 1), checking never pays. The better project wins at once.</li>
+<li>Between about 0.047 and 0.25 only the weaker project is ever checked, and only if the two are close enough.</li>
+<li>Below about 0.047 the better one is also checked in some cases. If both look equally good and rather promising, both are checked together.</li>
+<li>Always working on the project that looks best, as in many similar problems, is not the best plan here.</li>
+<li>Universal Music’s choice between EMI and Warner in 2011 fits the picture, going by rumors from the industry. The authors offer it only as an illustration.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs leave out impatience. With it there are only computer examples.</li>
+<li>Companies keep such decisions secret, so the plan is hard to test, the authors say.</li>
+<li>The company must choose exactly one project, even if both look bad.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Each project is worth either everything or nothing. Real projects lie in between.</li>
+<li>News comes at the same speed for both projects.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Internal capital market</dt><dd style="margin:0 0 18px">How a company shares out its own money among its parts.</dd>
+<dt style="font-weight:600">Due diligence</dt><dd style="margin:0 0 18px">A careful check before buying something.</dd>
+<dt style="font-weight:600">Good news</dt><dd style="margin:0 0 18px">A sign that can come only if the project is worth it.</dd>
+<dt style="font-weight:600">Belief</dt><dd style="margin:0 0 18px">How likely you think something is, given what you know.</dd>
+<dt style="font-weight:600">Threshold</dt><dd style="margin:0 0 18px">A limit at which you change what you do.</dd>
+<dt style="font-weight:600">Optimal stopping</dt><dd style="margin:0 0 18px">Finding the best moment to stop.</dd>
+<dt style="font-weight:600">Bandit problem</dt><dd style="margin:0 0 18px">A problem in which you try several options again and again to find the best.</dd>
+<dt style="font-weight:600">Irreversible</dt><dd style="margin:0 0 18px">It can’t be undone.</dd>
+<dt style="font-weight:600">Discounting</dt><dd style="margin:0 0 18px">Counting later money for less.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Nikandrova, A., &amp; Pancs, R. (2018). Dynamic project selection. Theoretical Economics, 13(1), 115–143. https://doi.org/10.3982/te2379</div>
+<div class="cite" data-cite="bib">@article{nikandrova2018dynamic,
+  author  = {Nikandrova, Arina and Pancs, Romans},
+  title   = {Dynamic Project Selection},
+  journal = {Theoretical Economics},
+  year    = {2018},
+  volume  = {13},
+  number  = {1},
+  pages   = {115--143},
+  doi     = {10.3982/te2379}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2379" style="overflow-wrap:anywhere">10.3982/te2379</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if others can watch you trying things out?</p><a href="../TA-1432/"><b>Strategic experimentation with Poisson bandits</b></a><p style="font-size:17px;margin-top:4px">Also about good news that comes or doesn’t. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when several experts search together?</p><a href="../TA-1487/"><b>Specialization and partisanship in committee search</b></a><p style="font-size:17px;margin-top:4px">When to stop looking, with more than one person deciding. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
