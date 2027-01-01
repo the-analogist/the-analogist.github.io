@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The persuasion duality | The Analogist</title>
+<meta name="description" content="Put a price on each possible truth. If the prices add up to just what your plan earns, no other plan can do better.">
+<meta property="og:title" content="The persuasion duality | The Analogist">
+<meta property="og:description" content="Put a price on each possible truth. If the prices add up to just what your plan earns, no other plan can do better.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can you be sure that you’ve found the best way to persuade someone?</p><h1>The persuasion duality</h1><p>Piotr Dworczak; Anton Kolotilin. <i>Theoretical Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2024/11/14/The-persuasion-duality" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1559</p></div></section>
+<section class="line1">In one line: put a price on each possible truth. If the prices add up to just what your plan earns, no other plan can do better.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>What is a bouquet worth?</h2>
+<p>Merle has picked ten roses and twenty daisies and is going to make bouquets for the market. Three roses together sell for 9 euros. Three daisies for 3. One rose with two daisies also brings 9.</p>
+<p>So Merle makes ten mixed bouquets. That’s 90 euros.</p>
+<p>“Could it be more?” Merle wonders, and starts shuffling stems. Seven mixed, one of roses, two of daisies. Then eight and something. It gets dark.</p>
+<p>Jorge looks in. “I’ll buy the lot. Loose. Five euros a rose, two a daisy.”</p>
+<p>Merle does the sums. A mixed bouquet has one rose and two daisies. That’s 9 euros for the stems, and the bouquet is worth 9. Three roses would be 15 euros loose, but only 9 tied together. Three daisies, 6 against 3.</p>
+<p>“There’s no bouquet I’d make more on than on the loose stems,” says Merle.</p>
+<p>“No,” says Jorge. “And for all of it I’d pay 90.”</p>
+<p>Merle stops shuffling. If no bouquet is worth more than its stems, then all of them together can’t be worth more than 90. And 90 is what the ten bring.</p>
+<p>“So I can’t do better.”</p>
+<p>“That’s right,” says Jorge. “Do you still want to sell?”</p>
+<p>Merle has already begun tying.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Roses and daisies</td><td>Possible truths, called states</td></tr>
+<tr><td>How many of each there are</td><td>What people believe at the start</td></tr>
+<tr><td>A bouquet</td><td>What people believe after a message</td></tr>
+<tr><td>What a bouquet sells for</td><td>How much that belief is worth to the sender</td></tr>
+<tr><td>Ten mixed bouquets</td><td>A plan for what to tell when</td></tr>
+<tr><td>Jorge’s prices for loose stems</td><td>The price function of the dual problem</td></tr>
+<tr><td>90 and 90</td><td>Strong duality: both problems have the same answer</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">With flowers, anyone can count. In the paper there can be endlessly many possible truths, such as any point on a map. Then good prices don’t always exist, and it takes work to show when they do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Someone wants to persuade you, but may not lie. They can only decide which facts to reveal and how clearly. Which way is best for them? This is called Bayesian persuasion. Such problems are often hard to solve.</p>
+<h3>What they did</h3><p>Dworczak and Kolotilin look at the problem from the other side. They give each possible truth a price. The prices must be high enough that no belief is worth more to the sender than the truths it’s made of. The cheapest such prices give an upper limit. If a plan reaches it, the plan is the best.</p>
+<h3>What they found</h3><p>They show when such prices always exist. It’s enough that a tiny change in belief never causes a big jump in what the sender gets.</p>
+<h3>Why it matters</h3><p>This brings several earlier methods under one roof. It also works when people care about two or more averages at once. In one well-known case, the best plan tells a weighted sum of two facts and nothing more about each of them.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It has no data of its own.</p>
+<p>The sender picks a plan for what to reveal. On average, beliefs after the message must equal the beliefs at the start.</p>
+<p>This is a problem in which everything adds up in a simple way. For such problems mathematics knows a mirror image, the dual.</p>
+<p>The authors prove when both have a solution and the same value. Then they use this to describe what the best plans look like.</p>
+<p>Key assumption: small changes in belief lead to small changes in what the sender gets.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">find the cheapest prices so that no belief is worth more than the truths it’s made of</p>
+<p style="max-width:66ch;margin-bottom:24px">min<sub>p</sub> ∫ p(ω) dμ<sub>0</sub>(ω) &nbsp; so that &nbsp; V(μ) ≤ ∫ p(ω) dμ(ω) for every μ</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ω</td><td>One possible truth</td><td>A rose or a daisy</td></tr>
+<tr><td>p(ω)</td><td>The price of that truth</td><td>5 or 2 euros</td></tr>
+<tr><td>μ<sub>0</sub></td><td>Beliefs at the start</td><td>Ten roses, twenty daisies</td></tr>
+<tr><td>μ</td><td>A belief after a message</td><td>What is in a bouquet</td></tr>
+<tr><td>V(μ)</td><td>What this belief is worth to the sender</td><td>What the bouquet sells for</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The ∫ sign means adding up over all possible truths. In our story the left side is 10 × 5 + 20 × 2 = 90. Each bouquet satisfies the condition on the right: 9 ≤ 9, 9 ≤ 15 and 3 ≤ 6. So 90 is an upper limit, and ten mixed bouquets reach it.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the sender’s gain never jumps, there’s always a best plan and a set of prices that proves it’s the best.</li>
+<li>Even without that condition, the upper limit from prices and the best plan’s value are the same. But prices that reach the limit may not exist.</li>
+<li>If only averages matter, for example the expected quality, then prices for truths can be turned into prices for averages. The curve of these prices bends upward.</li>
+<li>The authors give a simple condition under which there’s one best plan. It cuts the possible truths into pieces without dents and says only which piece it is.</li>
+<li>If that condition fails, there’s still a best plan with a fairly simple form inside each piece.</li>
+<li>In the case of two facts that multiply, and if results vary smoothly, the best plan lumps truths together along lines that slope down.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Good prices may not exist if the sender’s gain can jump.</li>
+<li>Some results need truths that are spread out without clumps.</li>
+<li>With two or more averages, one piece of the best plan may need very many messages. The authors leave open how to sharpen this.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The sender must keep to the plan even if the truth turns out badly. Few real senders can promise that.</li>
+<li>The paper shows how to check a plan. Guessing a good one is still up to you.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Bayesian persuasion</dt><dd style="margin:0 0 18px">Steering someone by choosing which true facts they get to see.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">One possible truth.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What someone believes after a message.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A plan for which message comes with which truth.</dd>
+<dt style="font-weight:600">Duality</dt><dd style="margin:0 0 18px">Each problem of getting the most has a mirror problem of paying the least.</dd>
+<dt style="font-weight:600">Price function</dt><dd style="margin:0 0 18px">A price for each possible truth.</dd>
+<dt style="font-weight:600">Concave closure</dt><dd style="margin:0 0 18px">The best value one can reach by mixing beliefs.</dd>
+<dt style="font-weight:600">Lipschitz continuous</dt><dd style="margin:0 0 18px">No sudden jumps: small changes have small effects.</dd>
+<dt style="font-weight:600">Moment</dt><dd style="margin:0 0 18px">An average or a similar summary number.</dd>
+<dt style="font-weight:600">Convex partition</dt><dd style="margin:0 0 18px">Cutting an area into pieces without dents.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Dworczak, P., &amp; Kolotilin, A. (2024). The persuasion duality. Theoretical Economics, 19(4), 1701–1755. https://doi.org/10.3982/te5900</div>
+<div class="cite" data-cite="bib">@article{dworczak2024persuasion,
+  author  = {Dworczak, Piotr and Kolotilin, Anton},
+  title   = {The Persuasion Duality},
+  journal = {Theoretical Economics},
+  year    = {2024},
+  volume  = {19},
+  number  = {4},
+  pages   = {1701--1755},
+  doi     = {10.3982/te5900}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5900" style="overflow-wrap:anywhere">10.3982/te5900</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How finely should you tell the truth?</p><a href="../TA-1479/"><b>Optimal persuasion via bi-pooling</b></a><p style="font-size:17px;margin-top:4px">Two messages for each piece are enough with one average. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it better to hide bad news or good news?</p><a href="../TA-1454/"><b>Censorship as optimal persuasion</b></a><p style="font-size:17px;margin-top:4px">A case in which the best plan is simple. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
