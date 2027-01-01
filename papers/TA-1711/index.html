@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy-proof voting for multiple public goods | The Analogist</title>
+<meta name="description" content="Sort out which questions really hang together. Two-way choices can go to a vote. A package with three or more options needs one person to decide.">
+<meta property="og:title" content="Strategy-proof voting for multiple public goods | The Analogist">
+<meta property="og:description" content="Sort out which questions really hang together. Two-way choices can go to a vote. A package with three or more options needs one person to decide.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can a group vote on several things at once without anyone gaining by lying?</p><h1>Strategy-proof voting for multiple public goods</h1><p>Alexander Reffgen; Lars-Gunnar Svensson. <i>Theoretical Economics</i>, 2012.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2012/10/01/Strategy-proof-voting-for-multiple-public-goods" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1711</p></div></section>
+<section class="line1">In one line: sort out which questions really hang together. Two-way choices can go to a vote. A package with three or more options needs one person to decide.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Board game night with one small table</h2>
+<p>“Three questions for Saturday,” says Merle. “Long game or short game? Raclette or chips? Music or no music?”</p>
+<p>“Let’s vote on each,” says Birk.</p>
+<p>“We can’t. The long game and the raclette don’t fit on the table together.”</p>
+<p>“So long with chips, short with raclette, or short with chips,” says Mina. “That’s one question with three answers. Then we vote on that.”</p>
+<p>“I’d cheat,” says Birk.</p>
+<p>“What?”</p>
+<p>“I want the long game. If I see that nobody else does, I’ll say I want the raclette, so at least it isn’t chips and a short game.”</p>
+<p>Merle thinks about it. “And the music?”</p>
+<p>“There are only two answers there. If I want music, I say music. Saying anything else can only hurt me.”</p>
+<p>“Fine. We vote on the music. And for the table, one of us decides.”</p>
+<p>“Who?”</p>
+<p>“Mina. It’s Mina’s table.”</p>
+<p>Mina hesitates. “It depends on the music, though. With music I’d give up the long game. Without it, I’d give up the raclette.”</p>
+<p>“Oh no,” says Birk. “Then I’d have to think about what my vote on the music does to your table.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Game, food, music</td><td>The categories to decide on</td></tr>
+<tr><td>Long game and raclette don’t fit</td><td>A combination that isn’t allowed</td></tr>
+<tr><td>One question with three answers</td><td>A component: things that must be decided together</td></tr>
+<tr><td>“I’d cheat”</td><td>With three or more options, voting invites lies</td></tr>
+<tr><td>Vote on the music</td><td>Two options: voting is safe</td></tr>
+<tr><td>Mina decides about the table</td><td>A dictator for this component</td></tr>
+<tr><td>“It depends on the music”</td><td>Only weakly separable wishes: now one person must decide everything</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, “dictator” only means that one fixed person’s wish counts. Mina could be picked in any way, as long as it doesn’t depend on what people say they want.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Groups often decide several things at once: a budget, new staff, projects. And often some combinations aren’t possible. Is there a way to decide in which nobody ever gains by lying about their wishes?</p>
+<h3>What they did</h3><p>Alexander Reffgen and Lars-Gunnar Svensson first show how to sort such a problem. Every list of possible outcomes splits in exactly one finest way into parts that don’t limit each other. It’s a bit like splitting a number into prime factors.</p>
+<h3>What they found</h3><p>If people’s wishes about one part don’t depend on the others, the answer is clear. Each part is decided on its own. With two options, a vote is safe. With three or more, one person must decide. Different parts can have different deciders.</p>
+<h3>Why it matters</h3><p>If the wishes are only loosely independent, it gets tougher. As soon as some combinations are ruled out, one single person has to decide everything.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>The authors describe the outcome of a vote as one choice from each of several categories. Any combinations may be ruled out.</p>
+<p>They ask for rules under which telling the truth is always best, whatever the others say.</p>
+<p>They go through three assumptions about wishes, from strict to loose: points that simply add up, full independence, and loose independence.</p>
+<p>The key assumption is that people can have every wish of the given kind. If wishes are limited more, for example if everyone has one favorite point on a line, there are more safe rules.</p>
+<p>The result brings together two earlier papers. One had only two options per category, the other at least three.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">safe rule = a vote on every part with two options + one fixed person for every part with three or more</p>
+<p style="max-width:66ch;margin-bottom:24px">a part is a group of categories that must be decided together because some combinations aren’t possible</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Part with two options</td><td>Yes or no, this or that</td><td>Music or no music</td></tr>
+<tr><td>Vote</td><td>A majority, or another fixed rule on which groups of supporters are enough</td><td>Everyone says yes or no</td></tr>
+<tr><td>Part with three or more options</td><td>Here every vote can be tricked</td><td>Game and food together</td></tr>
+<tr><td>One fixed person</td><td>Only this person’s wish counts here</td><td>Mina</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, there would be eight combinations without limits. Two of them are ruled out, which leaves six. They split into three packages for the table times two answers on music.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How the story’s choice splits up</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example. Long game with raclette isn’t possible, with or without music.</p>
+<div class="dbar"><span style="flex:0 0 9em">All combinations</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>8</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Possible ones</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>6</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Packages for the table</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:37%"></i><span>3</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Answers on music</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>2</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: a rule is safe from lies exactly if it decides each part on its own. Parts with two options go to a vote, and parts with three or more have one decider.</li>
+<li>This holds both for wishes that add up like points and for full independence. The second confirms a guess from an earlier paper.</li>
+<li>Every list of possible outcomes can be split into such parts in only one finest way.</li>
+<li>If wishes are only loosely independent and some combinations are ruled out, one person must decide everything.</li>
+<li>The reason: what the decider wants in one part may then depend on another part. Whoever decides there could use that.</li>
+<li>An example from hiring: a department must take at least one number of people and at most another. Then the whole thing is a single part, and only one decider is safe.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results cover three common kinds of independent wishes. The authors name other kinds as an open question.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>“Safe” is a strict demand here: lying must never pay, in no situation at all. Many groups live well with rules that can sometimes be tricked.</li>
+<li>The paper doesn’t ask whether a rule is fair, only whether it’s safe from lies.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Strategy-proof</dt><dd style="margin:0 0 18px">Nobody can ever gain by lying about their wishes.</dd>
+<dt style="font-weight:600">Public good</dt><dd style="margin:0 0 18px">Something all in the group get together, such as a shared budget.</dd>
+<dt style="font-weight:600">Category</dt><dd style="margin:0 0 18px">One of the questions to be decided.</dd>
+<dt style="font-weight:600">Range restriction</dt><dd style="margin:0 0 18px">Some combinations of answers aren’t possible.</dd>
+<dt style="font-weight:600">Component</dt><dd style="margin:0 0 18px">A part that must be decided as one package.</dd>
+<dt style="font-weight:600">Voting by committees</dt><dd style="margin:0 0 18px">A yes needs the support of a group that counts as strong enough.</dd>
+<dt style="font-weight:600">Dictator</dt><dd style="margin:0 0 18px">One fixed person whose wish alone counts.</dd>
+<dt style="font-weight:600">Additive preferences</dt><dd style="margin:0 0 18px">Each answer gives points, and the points are added up.</dd>
+<dt style="font-weight:600">Weakly separable</dt><dd style="margin:0 0 18px">What you like best on one question doesn’t depend on the rest, if everything else stays the same.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Reffgen, A., &amp; Svensson, L.-G. (2012). Strategy-proof voting for multiple public goods. Theoretical Economics, 7(3), 663–688. https://doi.org/10.3982/te909</div>
+<div class="cite" data-cite="bib">@article{reffgen2012strategy,
+  author  = {Reffgen, Alexander and Svensson, Lars-Gunnar},
+  title   = {Strategy-Proof Voting for Multiple Public Goods},
+  journal = {Theoretical Economics},
+  year    = {2012},
+  volume  = {7},
+  number  = {3},
+  pages   = {663--688},
+  doi     = {10.3982/te909}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te909" style="overflow-wrap:anywhere">10.3982/te909</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it enough to check the small lies?</p><a href="../TA-1703/"><b>Local-global equivalence in voting models: A characterization and applications</b></a><p style="font-size:17px;margin-top:4px">It’s about a shortcut for testing voting rules. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which voting rules are hard to trick, and what do they cost?</p><a href="../TA-1527/"><b>Comparing generalized median voter schemes according to their manipulability</b></a><p style="font-size:17px;margin-top:4px">There, people have a favorite point on a line. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
