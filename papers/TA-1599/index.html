@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable matching under forward-induction reasoning | The Analogist</title>
+<meta name="description" content="More than you’d think. Ask which kind of person could have surprised everyone with this offer. Pairs that hold even when all think like this are the same ones that an older, more cautious theory calls stable.">
+<meta property="og:title" content="Stable matching under forward-induction reasoning | The Analogist">
+<meta property="og:description" content="More than you’d think. Ask which kind of person could have surprised everyone with this offer. Pairs that hold even when all think like this are the same ones that an older, more cautious theory calls stable.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Someone you hardly know wants to team up with you. What does the offer itself tell you?</p><h1>Stable matching under forward-induction reasoning</h1><p>Luciano Pomatto. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/11/23/Stable-matching-under-forward-induction-reasoning" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1599</p></div></section>
+<section class="line1">In one line: more than you’d think. Ask which kind of person could have surprised everyone with this offer. Pairs that hold even when all think like this are the same ones that an older, more cautious theory calls stable.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The tandem kayak</h2>
+<p>“Elin wants to paddle with me,” says Tilo, holding up the phone. “In a tandem kayak, all summer. I’d have to wash the boat.”</p>
+<p>“Is Elin strong?” asks Linde.</p>
+<p>“No idea. Veit must know. They’ve shared a boat since May.”</p>
+<p>Linde thinks for a while. “Suppose Elin were weak. What could Elin have asked?”</p>
+<p>“To paddle with me, and Elin washes the boat.” Tilo stops. “I’d have said yes at once. Even to a weak paddler. I hate washing the boat.”</p>
+<p>“Right. And Elin would have known that. And Veit, who knows how weak Elin is, would have seen it coming. Did Veit see it coming?”</p>
+<p>Tilo looks over at the jetty. Veit is standing there with two paddles and an open mouth.</p>
+<p>“So Elin isn’t weak,” says Linde.</p>
+<p>“Or Elin just hopes that I think so.”</p>
+<p>“Then Veit would have expected a different message weeks ago.”</p>
+<p>Tilo types “yes”. Then Tilo looks at the sponge.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Elin</td><td>A worker who knows their own skill</td></tr>
+<tr><td>Tilo</td><td>A firm that gets an offer and doesn’t know the skill</td></tr>
+<tr><td>Veit</td><td>The current partner, who knows the skill</td></tr>
+<tr><td>“I’ll wash the boat”</td><td>An offer so good that every firm would accept it</td></tr>
+<tr><td>Veit’s open mouth</td><td>Nobody expected an offer</td></tr>
+<tr><td>“So Elin isn’t weak”</td><td>Forward induction: explain the offer with the most sensible story that fits</td></tr>
+<tr><td>“Yes”</td><td>The old pairs were not stable</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Veit’s face is a real clue in the story. In the paper, nobody sees such a face. The firm must assume by itself that the offer came as a surprise, because the old pairs were meant to last.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Workers and firms are paired up. When does nobody want to leave? If everyone knows everything, that’s an old and solved question. It gets harder if workers know their own skill and other firms don’t.</p>
+<h3>What they did</h3><p>Then an offer is also a message. A firm must ask what kind of worker would make it. Pomatto models this as a game. Workers can make one offer to a firm, and if nobody does, all stays as it is.</p>
+<h3>What they found</h3><p>The firm looks for the most sensible explanation. It assumes, as long as it can, that the worker acts wisely, that nobody saw the offer coming, and that the others think the same way. This is called forward induction.</p>
+<h3>Why it matters</h3><p>The main result is that pairs which last under this thinking are exactly those that last under a rule by Liu and coauthors from 2014. That rule looks very different. It says a firm should move only if it gains in the worst case still possible. So two roads lead to the same place, and under common conditions the pairs create the most value.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs, without data.</p>
+<p>Workers know their own skill. Each firm knows only the skill of its current worker. Pay can be set freely.</p>
+<p>In the game, workers may each make a binding offer, all at once. Then firms accept or refuse.</p>
+<p>Beliefs about others may differ. Workers only need to think that the truth is possible.</p>
+<p>The author rules out plans step by step: first unwise ones, then those that only make sense if others are unwise, and so on.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">in the paper’s example, each side of a pair gets skill times firm quality, and pay moves from firm to worker</p>
+<p style="max-width:66ch;margin-bottom:24px">worker: w · f + p  firm: w · f − p</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w</td><td>The worker’s skill</td><td>How strong Elin is</td></tr>
+<tr><td>f</td><td>The firm’s quality</td><td>How good the boat and the partner are</td></tr>
+<tr><td>p</td><td>Pay; below 0 if the worker pays</td><td>Who washes the boat</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the example, worker b has skill 1 or 2 and now gets 0 or 4. Firm A, of quality 2, now gets 2. If b has skill 1 and asks A for −1/2, b gets 3/2 and A gets 5/2, so both gain. If b has skill 2 and asks for 1, b gets 5 and A gets 3.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: pairs last under forward induction exactly when they last under the 2014 rule, which looks at the worst case.</li>
+<li>So at least one lasting set of pairs always exists. If skill and quality strengthen each other, every lasting set of pairs creates the most total value.</li>
+<li>The two ways of thinking also stay close at every single step, not merely at the end.</li>
+<li>Pairs last exactly when firms could sensibly refuse every offer that would help the worker.</li>
+<li>If you demand more, namely that making no offer is the only sensible plan, then some markets have no lasting pairs at all.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Only one side has secrets. Firms’ qualities are known to all.</li>
+<li>The game is about single pairs. What larger groups would do remains open.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>People must think through many steps about what others think. In real life, few may go that far.</li>
+<li>How the first pairs came about isn’t explained.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Matching</dt><dd style="margin:0 0 18px">Who is paired with whom.</dd>
+<dt style="font-weight:600">Stable</dt><dd style="margin:0 0 18px">No worker and firm want to leave their partners for each other.</dd>
+<dt style="font-weight:600">Blocking pair</dt><dd style="margin:0 0 18px">A worker and a firm who’d both gain by teaming up.</dd>
+<dt style="font-weight:600">Incomplete information</dt><dd style="margin:0 0 18px">Some people don’t know something that matters.</dd>
+<dt style="font-weight:600">Forward induction</dt><dd style="margin:0 0 18px">Reading a surprising move as if it came from someone with good reasons.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">A plan that makes sense for some sensible belief about the others.</dd>
+<dt style="font-weight:600">Transferable utility</dt><dd style="margin:0 0 18px">Gains can be shared freely, for example through pay.</dd>
+<dt style="font-weight:600">Supermodular</dt><dd style="margin:0 0 18px">Two things strengthen each other, such as skill and good tools.</dd>
+<dt style="font-weight:600">Core</dt><dd style="margin:0 0 18px">Outcomes that no group wants to leave.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Pomatto, L. (2022). Stable matching under forward-induction reasoning. Theoretical Economics, 17(4), 1619–1649. https://doi.org/10.3982/te3867</div>
+<div class="cite" data-cite="bib">@article{pomatto2022stable,
+  author  = {Pomatto, Luciano},
+  title   = {Stable Matching under Forward-Induction Reasoning},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {4},
+  pages   = {1619--1649},
+  doi     = {10.3982/te3867}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3867" style="overflow-wrap:anywhere">10.3982/te3867</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much can you read from a surprising move?</p><a href="../TA-1484/"><b>Forward induction reasoning revisited</b></a><p style="font-size:17px;margin-top:4px">More on forward induction. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Do people invest enough before they find a partner?</p><a href="../TA-1466/"><b>Pricing and investments in matching markets</b></a><p style="font-size:17px;margin-top:4px">Another look at pairs and prices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
