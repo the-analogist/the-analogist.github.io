@@ -199,9 +199,9 @@ function topics(P,T){
   P.forEach(p=>new Set((p.jel||[]).map(c=>c.slice(0,2))).forEach(c=>n[c]=(n[c]||0)+1));
   const codes=Object.keys(n).filter(c=>T.jel[c]&&c[1]!=="0"),letters=[...new Set(codes.map(c=>c[0]))].sort();
   $("tall").innerHTML=letters.map(l=>`<section><h3><a href="${filter("jel",l)}">${e(T.jel[l])}</a></h3>${codes.filter(c=>c[0]===l).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(c=>`<a class="sub" href="${filter("jel",c)}"><span>${e(T.jel[c])}</span><span>${n[c]}</span></a>`).join("")}</section>`).join("");
-  /* The home page links to #all, which opens the full list. */
+  /* The home page links to #all, which opens the full list and goes to it. */
   const box=$("talls");
-  box.open=location.hash==="#all";
+  if(location.hash==="#all"){box.open=true;box.scrollIntoView()}
   box.addEventListener("toggle",()=>history.replaceState(null,"",location.pathname+location.search+(box.open?"#all":"")));
 }
 
