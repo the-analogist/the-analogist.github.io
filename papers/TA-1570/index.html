@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An algorithm for two-player repeated games with perfect monitoring | The Analogist</title>
+<meta name="description" content="You don’t have to check them all. It’s enough to look at the few where someone is just about to walk away.">
+<meta property="og:title" content="An algorithm for two-player repeated games with perfect monitoring | The Analogist">
+<meta property="og:description" content="You don’t have to check them all. It’s enough to look at the few where someone is just about to walk away.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you find every deal that two people would keep?</p><h1>An algorithm for two-player repeated games with perfect monitoring</h1><p>Dilip Abreu; Yuliy Sannikov. <i>Theoretical Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2014/05/16/An-algorithm-for-two-player-repeated-games-with-perfect-monitoring" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1570</p></div></section>
+<section class="line1">In one line: you don’t have to check them all. It’s enough to look at the few where someone is just about to walk away.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>One snowmobile, two winters</h2>
+<p>Taavi and Merle share a snowmobile. There’s no contract. If one of them gets annoyed, each goes their own way and the thing is sold.</p>
+<p>Before the winter Merle wants to work out which deals would hold. Taavi gets it on weekends, Merle on weekdays. Or every other week. Or Taavi now and Merle more often in February.</p>
+<p>After two hours the notebook is full. “There are endless ways,” says Merle.</p>
+<p>Taavi takes the notebook and draws a meadow. “If you want to put a fence around that, do you need a post at every blade of grass?”</p>
+<p>“No. At the corners.”</p>
+<p>“So where are our corners?”</p>
+<p>Merle thinks. “Where one of us is just about to say: that’s it, I’m out. A bit less and I’d go.”</p>
+<p>There aren’t many of these. They find seven. For each one they note what has to come next, so that nobody leaves.</p>
+<p>Everything in between will hold too, if they toss a coin now and then.</p>
+<p>It’s dark by the time they’re done. “And which one do we take?” asks Taavi.</p>
+<p>Merle looks at the meadow. “That isn’t what we worked out.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Taavi and Merle</td><td>The two players</td></tr>
+<tr><td>They meet again every week</td><td>A repeated game</td></tr>
+<tr><td>Each goes their own way</td><td>The worst punishment that is still believable</td></tr>
+<tr><td>All the deals that would hold</td><td>The set of equilibrium payoffs</td></tr>
+<tr><td>The corners of the meadow</td><td>Its extreme points</td></tr>
+<tr><td>“A bit less and I’d go”</td><td>A binding incentive constraint</td></tr>
+<tr><td>Tossing a coin</td><td>Public randomization</td></tr>
+<tr><td>Which one do we take?</td><td>The method doesn’t choose among them</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story there’s a friendship and a notebook. In the paper there’s a computer that gets closer to the answer step by step. And “corner” is meant exactly: the possible results form a flat shape with corners, one direction for each person’s gain.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When two people or firms deal with each other again and again, many arrangements can hold. Whoever breaks one today can be treated worse tomorrow. But which arrangements exactly? That’s hard to work out by hand.</p>
+<h3>What they did</h3><p>There has been a method since 1990. It starts with everything that’s possible and removes bit by bit what wouldn’t hold. But it can get slow, because the shape it works with may have more and more corners.</p>
+<h3>What they found</h3><p>Abreu and Sannikov show that the final shape is simple. Each pair of actions gives at most four corners. At each of these corners someone is just about to break the deal, or else the same pair of actions is repeated forever.</p>
+<h3>Why it matters</h3><p>So their method keeps only these few points at every step. It still arrives at the right answer. In one example it took 0.34 seconds, where an older program needed almost seven minutes.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with a computer program. The program can be used free of charge.</p>
+<p>Two players each have a limited number of actions. They see everything the other does and meet again without end.</p>
+<p>The authors prove what the corners of the set of results look like.</p>
+<p>From this they build a method that keeps at most four points for each pair of actions, and prove that it leads to the right set.</p>
+<p>They compare its speed with an older program by Judd, Yeltekin and Conklin from 2003.</p>
+<p>Key assumption: both players can see the result of a shared coin toss, and everyone sees all actions.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how much the future counts × what you’d lose later = how much today counts × what you’d gain by cheating today</p>
+<p style="max-width:66ch;margin-bottom:24px">δ (w<sub>i</sub> − v<sub>i</sub>) = (1 − δ) h<sub>i</sub>(a)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>δ</td><td>How much the future counts, between 0 and 1</td><td>How important next week is</td></tr>
+<tr><td>w<sub>i</sub></td><td>What player i gets later if they keep the deal</td><td>Merle’s turn in February</td></tr>
+<tr><td>v<sub>i</sub></td><td>What player i gets later after breaking it</td><td>Without a snowmobile</td></tr>
+<tr><td>h<sub>i</sub>(a)</td><td>The most that player i can gain today by breaking it</td><td>Taking it for the whole weekend</td></tr>
+<tr><td>a</td><td>The pair of actions planned for today</td><td>Who gets it today</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">At a corner the two sides are equal for at least one player. An example of our own: with δ = 0.8, a gain of 2 today is held back by a loss of 0.5 per round later. With δ = 0.3 the loss must be about 4.7.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Time to solve the same example</h2>
+<p style="max-width:66ch;margin-bottom:18px">From the paper, with the same accuracy. The two programs were written in different languages, so this is only a rough comparison.</p>
+<div class="dbar"><span style="flex:0 0 9em">Older program</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>411 seconds</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">New method</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:1%"></i><span>0.34 seconds</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the set of payoffs that can hold has a limited number of corners, at most four for each pair of actions. An appendix brings this down to three.</li>
+<li>Before, it wasn’t even known that the number is limited.</li>
+<li>The new method always leads to the right set, although it drops points along the way.</li>
+<li>In an example with 225 pairs of actions it needed 8 steps and 0.34 seconds. The older program needed 48 steps and 6 minutes 51 seconds.</li>
+<li>The result also shows who does what in which order. In some cases one can even get exact formulas.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The limit on the number of corners is shown only for two players.</li>
+<li>Everyone must be able to see all actions.</li>
+<li>The comparison of running times is rough, as the authors say themselves.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Plans in which players choose their action by chance and in secret are left out.</li>
+<li>The method finds everything that can hold. It doesn’t say what people will actually do.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Repeated game</dt><dd style="margin:0 0 18px">The same people deal with each other again and again.</dd>
+<dt style="font-weight:600">Subgame-perfect equilibrium</dt><dd style="margin:0 0 18px">A plan that nobody wants to leave at any point, not even after someone has broken it.</dd>
+<dt style="font-weight:600">Payoff</dt><dd style="margin:0 0 18px">What someone gets out of it.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">A number that says how much the future counts.</dd>
+<dt style="font-weight:600">Extreme point</dt><dd style="margin:0 0 18px">A corner of a shape.</dd>
+<dt style="font-weight:600">Incentive constraint</dt><dd style="margin:0 0 18px">The condition that keeping the deal pays at least as much as breaking it.</dd>
+<dt style="font-weight:600">Binding</dt><dd style="margin:0 0 18px">It holds exactly, with nothing to spare.</dd>
+<dt style="font-weight:600">Algorithm</dt><dd style="margin:0 0 18px">A fixed series of steps that leads to an answer.</dd>
+<dt style="font-weight:600">Perfect monitoring</dt><dd style="margin:0 0 18px">Everyone sees what everyone does.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Abreu, D., &amp; Sannikov, Y. (2014). An algorithm for two-player repeated games with perfect monitoring. Theoretical Economics, 9(2), 313–338. https://doi.org/10.3982/te1302</div>
+<div class="cite" data-cite="bib">@article{abreu2014algorithm,
+  author  = {Abreu, Dilip and Sannikov, Yuliy},
+  title   = {An Algorithm for Two-Player Repeated Games with Perfect Monitoring},
+  journal = {Theoretical Economics},
+  year    = {2014},
+  volume  = {9},
+  number  = {2},
+  pages   = {313--338},
+  doi     = {10.3982/te1302}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1302" style="overflow-wrap:anywhere">10.3982/te1302</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a computer find every way that a market may end up?</p><a href="../TA-1147/"><b>Finding all pure-strategy equilibria in games with continuous strategies</b></a><p style="font-size:17px;margin-top:4px">The same wish for a different kind of model. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does talking help people to cooperate?</p><a href="../TA-1555/"><b>Communication and cooperation in repeated games</b></a><p style="font-size:17px;margin-top:4px">What holds when people can’t see everything. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
