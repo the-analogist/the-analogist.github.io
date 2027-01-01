@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal disclosure of information to privately informed agents | The Analogist</title>
+<meta name="description" content="Sort the truth into a few groups and only name the group. And ask people first who they are, since each kind may need to hear something different.">
+<meta property="og:title" content="Optimal disclosure of information to privately informed agents | The Analogist">
+<meta property="og:description" content="Sort the truth into a few groups and only name the group. And ask people first who they are, since each kind may need to hear something different.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How much should you tell customers who know something you don’t?</p><h1>Optimal disclosure of information to privately informed agents</h1><p>Ozan Candogan; Philipp Strack. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/07/20/Optimal-disclosure-of-information-to-privately-informed-agents" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1617</p></div></section>
+<section class="line1">In one line: sort the truth into a few groups and only name the group. And ask people first who they are, since each kind may need to hear something different.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Mangoes, none, one or two</h2>
+<p>Merle sells mangoes. Every morning there’s a new crate, and only Merle tastes one. Some days they’re sweet, and some days they aren’t.</p>
+<p>There’s a sign on the stand. “Tell me how much you like mangoes, and I’ll tell you how many to buy. I always follow my list.”</p>
+<p>Nuno likes mangoes a bit. “None today,” says Merle.</p>
+<p>Linde loves them. “Two,” says Merle.</p>
+<p>In the evening Nuno comes back. “I tried one of Linde’s. That was the best mango of my life. Why did you tell me to buy none?”</p>
+<p>Merle turns the list around. For people who like mangoes a bit, it says “none” in two places. Once at the bottom, where the mangoes are bad. And once at the very top.</p>
+<p>“That makes no sense,” says Nuno.</p>
+<p>“What does ‘none’ tell you?”</p>
+<p>“That they’re bad. Or great. So on average, not worth it.”</p>
+<p>“Right. And if Linde came and said, ‘I only like them a bit’?”</p>
+<p>Nuno thinks. “Then ‘none’ wouldn’t help Linde much. It could be the best day of all.”</p>
+<p>“So Linde tells me the truth,” says Merle.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>How sweet the mangoes are</td><td>The state, which only the designer learns</td></tr>
+<tr><td>Nuno and Linde</td><td>Types, people with different private tastes</td></tr>
+<tr><td>None, one or two</td><td>The recommended actions</td></tr>
+<tr><td>The list on the stand</td><td>A fixed plan for what to tell whom</td></tr>
+<tr><td>“None” at the bottom and at the top</td><td>One message for two separate ranges</td></tr>
+<tr><td>“So Linde tells me the truth”</td><td>Incentive compatibility</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The list follows a computed example in the paper, in which a seller has three kinds of buyers. The numbers of mangoes and the sweetness in the story are ours. In the paper, there can also be many people who affect each other.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A seller, a ministry or a platform often knows something others want to know. They can decide how exactly to tell it. But the others have secrets too, for example how much they like a product or what their costs are.</p>
+<h3>What they did</h3><p>Candogan and Strack ask what the best plan looks like. The number of possible plans is endless. They show that a simple kind is always enough. For each kind of person, sort the truth into groups and say only which group it is. No dice are needed.</p>
+<h3>What they found</h3><p>The groups have a tidy form. For any two of them, the ranges they stretch over are either apart, or one lies inside the other. This turns an endless search into a problem a computer can solve.</p>
+<h3>Why it matters</h3><p>Is it worth asking people who they are? For choices between yes and no, earlier studies found that in many cases it isn’t. With more choices it can matter a lot. With three kinds of people, telling everyone the same can bring as little as a third of the best result.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and two examples solved by computer. It has no real data.</p>
+<p>The designer fixes a plan before learning the truth, and everyone believes that it’ll be followed.</p>
+<p>People first say who they are. Then each gets a private recommendation. The plan must make it best for them to be honest and to follow the advice.</p>
+<p>The key assumption is that only the average of what people believe about the truth matters for their choices.</p>
+<p>The main result covers one person with any number of choices, or many people with a limited number of choices.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">telling everyone the same brings at least the best possible result divided by the number of kinds of people</p>
+<p style="max-width:66ch;margin-bottom:24px">V<sub>same</sub> ≥ V<sub>best</sub> / n</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>V<sub>same</sub></td><td>The result if all hear the same message</td><td>One sign for all customers</td></tr>
+<tr><td>V<sub>best</sub></td><td>The result with a separate plan for each kind</td><td>Merle asks first</td></tr>
+<tr><td>n</td><td>The number of kinds of people</td><td>Those who like mangoes a bit, more or a lot</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This holds if the designer’s result is never negative. In some cases the same message for all really brings no more than that. With three kinds of people, it’s a third.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does the same message for all bring at least?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Share of the best possible result, by the number of kinds of people.</p>
+<div class="dbar"><span style="flex:0 0 9em">1 kind</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>100%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">2 kinds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>50%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">3 kinds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>33%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">4 kinds</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:25%"></i><span>25%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: there’s always a best plan that only names the group the truth belongs to, without any chance involved.</li>
+<li>The groups never cross. Their ranges are apart or inside each other.</li>
+<li>For one person, the plan stays simple, no matter how many choices there are. What counts is the number of kinds of people.</li>
+<li>With several people who affect each other, the plan can get more complicated as the number of choices grows.</li>
+<li>In the seller example, some buyers are told to buy nothing when quality is at its best. This keeps keener buyers from pretending.</li>
+<li>In an example with two firms, the plan can change customer gains and profits by more than a factor of two.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With several people, the computer problem is harder, since it may have several peaks.</li>
+<li>Everything depends on people only caring about the average. For other tastes the result may not hold.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The plan only works if the designer never breaks it. After a great morning, Merle would like to tell everyone to buy.</li>
+<li>Telling different people different things is hard if they talk to each other. In the paper, that doesn’t happen.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Information design</dt><dd style="margin:0 0 18px">Choosing what others get to know.</dd>
+<dt style="font-weight:600">Bayesian persuasion</dt><dd style="margin:0 0 18px">Influencing people by a fixed plan for what you’ll reveal.</dd>
+<dt style="font-weight:600">State</dt><dd style="margin:0 0 18px">The truth that the designer learns.</dd>
+<dt style="font-weight:600">Type</dt><dd style="margin:0 0 18px">What only the person knows about themselves.</dd>
+<dt style="font-weight:600">Screening</dt><dd style="margin:0 0 18px">Offering different things so that people show who they are.</dd>
+<dt style="font-weight:600">Partition</dt><dd style="margin:0 0 18px">A sorting of all possible truths into groups.</dd>
+<dt style="font-weight:600">Laminar</dt><dd style="margin:0 0 18px">Any two groups are apart or one lies inside the range of the other.</dd>
+<dt style="font-weight:600">Incentive compatible</dt><dd style="margin:0 0 18px">Being honest pays off.</dd>
+<dt style="font-weight:600">Public signal</dt><dd style="margin:0 0 18px">A message that everyone hears.</dd>
+<dt style="font-weight:600">Posterior mean</dt><dd style="margin:0 0 18px">What you think on average after hearing the message.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Candogan, O., &amp; Strack, P. (2023). Optimal disclosure of information to privately informed agents. Theoretical Economics, 18(3), 1225–1269. https://doi.org/10.3982/te5173</div>
+<div class="cite" data-cite="bib">@article{candogan2023optimal,
+  author  = {Candogan, Ozan and Strack, Philipp},
+  title   = {Optimal Disclosure of Information to Privately Informed Agents},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {3},
+  pages   = {1225--1269},
+  doi     = {10.3982/te5173}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5173" style="overflow-wrap:anywhere">10.3982/te5173</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How finely should you tell the truth?</p><a href="../TA-1479/"><b>Optimal persuasion via bi-pooling</b></a><p style="font-size:17px;margin-top:4px">The case where the others have no secrets. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When is it best to say bad news exactly?</p><a href="../TA-1454/"><b>Censorship as optimal persuasion</b></a><p style="font-size:17px;margin-top:4px">Another surprise about what to blur. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
