@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ranking method based on handicaps | The Analogist</title>
+<meta name="description" content="Work out how much handicap each one would need for all to be level. That gives the ranking, and it shows how much each judge’s voice counts.">
+<meta property="og:title" content="A ranking method based on handicaps | The Analogist">
+<meta property="og:description" content="Work out how much handicap each one would need for all to be level. That gives the ranking, and it shows how much each judge’s voice counts.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you make one fair ranking out of many opinions?</p><h1>A ranking method based on handicaps</h1><p>Gabrielle Demange. <i>Theoretical Economics</i>, 2014.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2014/10/06/A-ranking-method-based-on-handicaps" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1575</p></div></section>
+<section class="line1">In one line: work out how much handicap each one would need for all to be level. That gives the ranking, and it shows how much each judge’s voice counts.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Shells in the cups</h2>
+<p>At the sand castle contest there’s a paper cup in front of each castle. The judges walk along the beach and put in shells. The more they like a castle, the more shells it gets.</p>
+<p>Mina has a whole hat full. Otto has found five.</p>
+<p>“Count them up,” says Elin. “Most shells wins.”</p>
+<p>“Then Mina decides alone,” says Otto.</p>
+<p>So they turn the shells into shares. Mina gave four out of five to the fortress with the moat and one to the sea turtle. Otto divided evenly. Now both judges weigh about the same.</p>
+<p>Elin doesn’t like that yet. “How much better is the fortress, then?”</p>
+<p>Otto thinks of the horse races at the county fair. The strong horse carries extra lead there, so that all have the same chance. “How much lead does the fortress need until the two are level?”</p>
+<p>They work it out on the back of a flyer, for the castles and for the judges at once. The fortress needs twice as much. So it’s twice as good.</p>
+<p>“And Mina’s voice counts a little more than mine,” says Otto. “Five to four.”</p>
+<p>“Is that bad?”</p>
+<p>Otto pours the five shells back into a pocket. “At least it’s written down.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The castles</td><td>The items to be ranked</td></tr>
+<tr><td>The judges</td><td>The experts</td></tr>
+<tr><td>Shells in the cups</td><td>Their statements</td></tr>
+<tr><td>Turning shells into shares</td><td>Intensity invariance: how many you give out doesn’t matter</td></tr>
+<tr><td>Lead for the strong horse</td><td>The handicap, the inverse of the score</td></tr>
+<tr><td>Until the two are level</td><td>The balance that defines the method</td></tr>
+<tr><td>Five to four</td><td>The experts’ weights</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story the judges stand beside the castles. In the paper’s main example the judges are judged themselves: journals rate each other through their citations. The numbers in the story are our own example.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Search engines rank web pages, and scientists rank journals by who cites whom. Simply counting is easy, but it rewards those who give out a lot of points. Other methods correct for this. Google’s, for instance, gives more weight to voices that are rated highly themselves.</p>
+<h3>What they did</h3><p>Demange proposes another way. Each item gets a handicap so that all items end up equally strong. At the same time each expert gets a weight so that all give out the same number of handicap points. Together these two conditions lead to exactly one ranking.</p>
+<h3>What they found</h3><p>The paper shows that this is the only method with three sensible traits. It doesn’t matter how many points someone gives out in total. If everyone rates an item 20% higher, its score also rises by 20% compared with the others. And if all items get equal totals, they’re ranked equal.</p>
+<h3>Why it matters</h3><p>For 37 economics journals the new ranking looks much like the old ones. But some places change, even the first.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper. It describes the traits a good ranking should have and asks which method has them all.</p>
+<p>Each expert gives each item a number. The result is a table with one row per item and one column per expert.</p>
+<p>The ranking and the weights are found together, by adjusting rows and columns in turn until both fit.</p>
+<p>The author proves that this always works if all numbers are above zero, and when it works with zeros.</p>
+<p>As an illustration the method is used on citations among 37 economics journals, with data from an earlier study.</p>
+<p>Key assumption: the numbers mean something exact. “Twice as many” must really mean twice as good.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">score of an item = sum over all experts of (the share they give it × their weight)</p>
+<p style="max-width:66ch;margin-bottom:24px">r<sub>i</sub> = Σ<sub>j</sub> π<sub>ij</sub> q<sub>j</sub>, with Σ<sub>i</sub> (π<sub>ij</sub> / r<sub>i</sub>) q<sub>j</sub> = n/m</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>r<sub>i</sub></td><td>The score of item i. Its handicap is 1 divided by it</td><td>How good the fortress is</td></tr>
+<tr><td>π<sub>ij</sub></td><td>What expert j gives item i</td><td>Shells from Mina for the fortress</td></tr>
+<tr><td>q<sub>j</sub></td><td>The weight of expert j</td><td>How much Mina’s voice counts</td></tr>
+<tr><td>n, m</td><td>The number of items and of experts</td><td>Two castles, two judges</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">An example of our own: one expert gives shares of 0.8 and 0.2, the other 0.5 and 0.5. Then the scores are 2/3 and 1/3 and the weights 5/9 and 4/9. A plain average of the shares would give 0.65 and 0.35.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who is first? Scores per article</h2>
+<p style="max-width:66ch;margin-bottom:18px">The two top journals under the new method and under the older “invariant” method, which Google’s PageRank is based on.</p>
+<div class="dbar"><span style="flex:0 0 9em">Quarterly Journal of Economics, new</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:85%"></i><span>10.02</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Econometrica, new</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>9.65</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Quarterly Journal of Economics, older</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:97%"></i><span>11.44</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Econometrica, older</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>11.74</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: the handicap method is the only one that ignores how many points someone gives out, keeps percentages intact and treats equal totals equally.</li>
+<li>Simple counting has the last two traits in its own way, but not the first. So the new method is its partner for cases where only shares should count.</li>
+<li>In one made-up example the older method goes wrong. An item is rated better compared with a rival by all, and still falls behind it.</li>
+<li>Among the 37 journals the same six are on top under each method. The order changes, and the gaps between the first two are small.</li>
+<li>The weights tell something of their own. The Journal of Economic Literature, which reviews the field, has by far the largest weight.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With many zeros in the table, the method may have no clear answer.</li>
+<li>It doesn’t fit if the experts only say yes or no, as with links on the web.</li>
+<li>The author advises against reading too much into small differences between the rankings.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The journal data are old. The list shows how the method works, not which journals are best today.</li>
+<li>The paper doesn’t ask whether experts would cheat to help their favorites.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ranking</dt><dd style="margin:0 0 18px">An order with scores, from best to worst.</dd>
+<dt style="font-weight:600">Handicap</dt><dd style="margin:0 0 18px">An extra load that makes a strong one equal to the others.</dd>
+<dt style="font-weight:600">Statement</dt><dd style="margin:0 0 18px">The numbers an expert gives to the items.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">How much an expert’s voice counts.</dd>
+<dt style="font-weight:600">Intensity invariance</dt><dd style="margin:0 0 18px">Giving out more points in total changes nothing.</dd>
+<dt style="font-weight:600">Homogeneity</dt><dd style="margin:0 0 18px">If everyone rates an item higher by the same percentage, so does the result.</dd>
+<dt style="font-weight:600">Uniformity</dt><dd style="margin:0 0 18px">Equal totals lead to equal scores.</dd>
+<dt style="font-weight:600">Axiom</dt><dd style="margin:0 0 18px">A trait that one demands from the start.</dd>
+<dt style="font-weight:600">Citation</dt><dd style="margin:0 0 18px">When one article refers to another.</dd>
+<dt style="font-weight:600">PageRank</dt><dd style="margin:0 0 18px">Google’s method for ranking web pages by their links.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Demange, G. (2014). A ranking method based on handicaps. Theoretical Economics, 9(3), 915–942. https://doi.org/10.3982/te1217</div>
+<div class="cite" data-cite="bib">@article{demange2014ranking,
+  author  = {Demange, Gabrielle},
+  title   = {A Ranking Method Based on Handicaps},
+  journal = {Theoretical Economics},
+  year    = {2014},
+  volume  = {9},
+  number  = {3},
+  pages   = {915--942},
+  doi     = {10.3982/te1217}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1217" style="overflow-wrap:anywhere">10.3982/te1217</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much of a top list is luck?</p><a href="../TA-0309/"><b>Invidious Comparisons: Ranking and Selection as Compound Decisions</b></a><p style="font-size:17px;margin-top:4px">What a ranking can’t tell you. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should you trust the people everyone knows?</p><a href="../TA-0697/"><b>Degree-Weighted Social Learning</b></a><p style="font-size:17px;margin-top:4px">Another case of voices that count for more. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
