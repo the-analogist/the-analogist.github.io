@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deterministic equations for stochastic spatial evolutionary games | The Analogist</title>
+<meta name="description" content="Like a wave. A small group can win over everyone if its members live close together, even though the same group would vanish in a well-mixed crowd.">
+<meta property="og:title" content="Deterministic equations for stochastic spatial evolutionary games | The Analogist">
+<meta property="og:description" content="Like a wave. A small group can win over everyone if its members live close together, even though the same group would vanish in a well-mixed crowd.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How does a new habit spread if people deal mostly with their neighbors?</p><h1>Deterministic equations for stochastic spatial evolutionary games</h1><p>Sung-Ha Hwang; Markos Katsoulakis; Luc Rey-Bellet. <i>Theoretical Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2013/09/18/Deterministic-equations-for-stochastic-spatial-evolutionary-games" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1651</p></div></section>
+<section class="line1">In one line: like a wave. A small group can win over everyone if its members live close together, even though the same group would vanish in a well-mixed crowd.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Dragons on River Street</h2>
+<p>On River Street, the kids collect trading cards. Nearly everyone has ships. You can only trade with someone who collects the same kind.</p>
+<p>But at the bend in the street, in four houses in a row, they have dragons. Dragons are twice as much fun to trade, the kids at the bend say.</p>
+<p>Nuno lives in the fifth house. To the left, two kids have dragons. To the right, two have ships.</p>
+<p>“Half and half,” says Nuno. “And dragons are more fun.” A week later, Nuno has dragons, too.</p>
+<p>Then it’s the same for the kid in the sixth house.</p>
+<p>Nuno’s cousin Elin goes to the big school in the city. There, everyone trades with everyone in the yard.</p>
+<p>“One in six had dragons at our school,” Elin says on the phone. “But I hardly ever ran into one. So I stuck with ships. In the end, the dragon kids gave up.”</p>
+<p>“Not here,” says Nuno, and looks out the window. “They’ve reached the post office.”</p>
+<p>“How many were you at first?”</p>
+<p>“Also about one in six. But all in a row.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Ships and dragons</td><td>Two strategies</td></tr>
+<tr><td>You need someone with the same kind</td><td>A coordination game</td></tr>
+<tr><td>Trading with the kids next door</td><td>Spatial interaction</td></tr>
+<tr><td>The school yard in the city</td><td>Uniform interaction</td></tr>
+<tr><td>“Half and half”</td><td>The edge of the group</td></tr>
+<tr><td>“They’ve reached the post office”</td><td>A traveling front</td></tr>
+<tr><td>“In the end, the dragon kids gave up”</td><td>The better choice dies out</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">On River Street, each kid has just a few neighbors. The math in the paper needs each person to deal with very many others, only more with those nearby.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Habits, languages and standards spread from person to person. If you want to follow that exactly, you have to work with chance and many thousands of people. That soon becomes too hard. Hwang, Katsoulakis and Rey-Bellet show when it can be replaced by a smooth equation without chance.</p>
+<h3>What they did</h3><p>It works if the crowd is large and everyone deals with many others, but more with those nearby. The authors prove this for a wide class of rules by which people may change their behavior.</p>
+<h3>What they found</h3><p>With such equations, you can see things that are lost in an average. In an example, one in six people starts with the better habit. If everyone meets everyone, it dies out. If those people sit together and deal mostly with neighbors, it spreads like a wave until nearly everyone has it.</p>
+<h3>Why it matters</h3><p>How people decide matters, too. If they look for what works best, the wave is fast. If they only copy others, it’s much slower. Then areas with different habits can exist side by side for a long time.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs and computer simulations, without real data.</p>
+<p>People sit at fixed places. Now and then, one of them gets to rethink, and the chance of each choice depends on what those around do.</p>
+<p>The key assumption is that each person deals with many others, and that the crowd is very large.</p>
+<p>The authors prove that the smooth equation is then close to the version with chance, for a limited time.</p>
+<p>They compare it with the older equations in which place plays no role.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">how many people around you need the new habit before it pays for you</p>
+<p style="max-width:66ch;margin-bottom:24px">ζ = s / (d + s)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>ζ</td><td>The share around you above which you switch</td><td>One in three</td></tr>
+<tr><td>d</td><td>What two people gain if both have the new habit</td><td>Trading dragons</td></tr>
+<tr><td>s</td><td>What two people gain if both have the old habit</td><td>Trading ships</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is for the case in which you get nothing when the two don’t match. The paper uses d = 20/3 and s = 10/3. Then ζ is 1/3. In a mixed crowd, 1/6 is too few. But at the edge of a group, about half of the people around you have the new habit, and that’s enough.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many have the new habit in the end?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulation in the paper, rough values read from Figure 2. At the start, it’s about 17% in both cases.</p>
+<div class="dbar"><span style="flex:0 0 9em">Everyone meets everyone</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:9%"></i><span>under 10%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mostly neighbors</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:98%"></i><span>nearly all</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in a large crowd where each person deals with many others, a smooth equation follows the random process closely for a limited time.</li>
+<li>If place plays no role, the equation turns into the ones that are already well known.</li>
+<li>With two habits, the one that is safer to bet on spreads as a wave with a fixed shape.</li>
+<li>In the simulations, the wave is much slower if people copy others than if they look for the best answer.</li>
+<li>If people copy, lasting patterns of different habits can form. With best answers, no such patterns appeared.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The equation is valid only for a limited time. Over very long times, chance can still overturn everything.</li>
+<li>The comparison of speeds and the part on patterns rest on simulations and rough arguments. The authors say that proofs are still missing.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Nobody moves away in this model. In real life, people also choose who their neighbors are.</li>
+<li>Today, many people are close to each other online. Then “nearby” is hard to put on a map.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Evolutionary game theory</dt><dd style="margin:0 0 18px">Habits that work well spread over time.</dd>
+<dt style="font-weight:600">Coordination game</dt><dd style="margin:0 0 18px">It’s best to do what the others do.</dd>
+<dt style="font-weight:600">Equilibrium selection</dt><dd style="margin:0 0 18px">Which of several stable outcomes comes about.</dd>
+<dt style="font-weight:600">Risk-dominant</dt><dd style="margin:0 0 18px">The safer choice if you don’t know what the others will do.</dd>
+<dt style="font-weight:600">Traveling front</dt><dd style="margin:0 0 18px">The border between two habits moves on at a steady speed.</dd>
+<dt style="font-weight:600">Logit rule</dt><dd style="margin:0 0 18px">People usually choose what works best, but sometimes make mistakes.</dd>
+<dt style="font-weight:600">Replicator dynamics</dt><dd style="margin:0 0 18px">People copy those who do better.</dd>
+<dt style="font-weight:600">Deterministic</dt><dd style="margin:0 0 18px">Without chance.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hwang, S.-H., Katsoulakis, M., &amp; Rey-Bellet, L. (2013). Deterministic equations for stochastic spatial evolutionary games. Theoretical Economics, 8(3), 829–874. https://doi.org/10.3982/te829</div>
+<div class="cite" data-cite="bib">@article{hwang2013deterministic,
+  author  = {Hwang, Sung-Ha and Katsoulakis, Markos and Rey-Bellet, Luc},
+  title   = {Deterministic Equations for Stochastic Spatial Evolutionary Games},
+  journal = {Theoretical Economics},
+  year    = {2013},
+  volume  = {8},
+  number  = {3},
+  pages   = {829--874},
+  doi     = {10.3982/te829}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te829" style="overflow-wrap:anywhere">10.3982/te829</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a bad habit always die out?</p><a href="../TA-1481/"><b>Survival of dominated strategies under evolutionary dynamics</b></a><p style="font-size:17px;margin-top:4px">Not if everything keeps going in circles. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a whole neighborhood get something wrong?</p><a href="../TA-1648/"><b>A general analysis of boundedly rational learning in social networks</b></a><p style="font-size:17px;margin-top:4px">What happens if everyone follows the people next door. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimally constraining a bidder using a simple budget | The Analogist</title>
+<meta name="description" content="Just give them a limit and let them decide freely below it. Under common conditions, no cleverer contract does better.">
+<meta property="og:title" content="Optimally constraining a bidder using a simple budget | The Analogist">
+<meta property="og:description" content="Just give them a limit and let them decide freely below it. Under common conditions, no cleverer contract does better.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you stop someone from paying too much at an auction on your behalf?</p><h1>Optimally constraining a bidder using a simple budget</h1><p>Justin Burkett. <i>Theoretical Economics</i>, 2016.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2016/01/30/Optimally-constraining-a-bidder-using-a-simple-budget" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1654</p></div></section>
+<section class="line1">In one line: just give them a limit and let them decide freely below it. Under common conditions, no cleverer contract does better.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The pizza oven for the block party</h2>
+<p>The neighborhood club wants to buy a used pizza oven. Taavi is going to the auction because Taavi knows about ovens. Merle keeps the club’s money.</p>
+<p>“You always fall in love with these things,” says Merle. “You’ll tell me it’s worth a thousand, and it’ll be worth eight hundred to the rest of us.”</p>
+<p>“Then pay me a bonus if I come home with a cheap one.”</p>
+<p>Merle thinks about it. “Then you’ll leave the good one there.”</p>
+<p>“Or I’ll write you a report for every hundred dollars over five hundred. Three pages.”</p>
+<p>“You’d have to write it, and I’d have to read it. Neither of us gets anything out of that.”</p>
+<p>“So what do you want?”</p>
+<p>Merle writes a number on a piece of paper: seven hundred. “Up to that, it’s your decision. I won’t ask. Above that, you come home.”</p>
+<p>“And what if it’s a really great one?”</p>
+<p>“Then it’s a pity,” says Merle. “But if it goes above seven hundred, it’s usually because you’re in love.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Merle</td><td>The principal</td></tr>
+<tr><td>Taavi</td><td>The agent, who knows more</td></tr>
+<tr><td>“You’ll tell me it’s worth a thousand”</td><td>Bias</td></tr>
+<tr><td>A bonus for a cheap one</td><td>Transfers depending on the report</td></tr>
+<tr><td>Three pages for every hundred dollars</td><td>A costly hurdle, or “money burning”</td></tr>
+<tr><td>Seven hundred, no questions asked</td><td>A budget constraint</td></tr>
+<tr><td>“Then it’s a pity”</td><td>Good deals are sometimes lost</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Merle guesses the limit. In the paper, it’s worked out. It equals what the thing is worth on average to the club in all the cases in which the limit stops the bidder.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Companies often send a manager to an auction because that person can judge the item best. But the manager may want it more than the company does. How can the company rein them in?</p>
+<h3>What they did</h3><p>In practice, it’s often a simple limit: up to this sum, decide for yourself. That looks crude. You could think of something cleverer, such as bonuses for holding back, or paperwork for high bids. Justin Burkett asks when the simple limit is the best of all these contracts.</p>
+<h3>What they found</h3><p>The answer: whenever the manager’s exaggeration, weighted by how often each case occurs, doesn’t change too suddenly from one value to the next. Many common distributions meet this condition. If it’s broken, a better contract can be built.</p>
+<h3>Why it matters</h3><p>The best limit doesn’t depend on the kind of auction. That has a nice consequence. If all bidders have limits that were chosen this way, the well-known rules for auctions still hold. Earlier work took the limits as simply given, and found very different and complicated rules.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with mathematical proofs and an example, without data.</p>
+<p>A principal sets the rules for an agent. The agent then learns the value of the item and bids.</p>
+<p>The key assumption is that the agent always values the item more than the principal, and that the gap is small for cheap items.</p>
+<p>The author allows two kinds of cleverer contract: one with costly hurdles for both, and one with payments to the agent.</p>
+<p>The paper proves both directions: when the limit is best, and that it isn’t if the conditions fail.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">the best limit, if the agent overrates the item by a fixed percentage</p>
+<p style="max-width:66ch;margin-bottom:24px">L = (1 − α) / (1 + α)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L</td><td>The highest value up to which the agent may bid as they like, on a scale from 0 to 1</td><td>Seven hundred</td></tr>
+<tr><td>α</td><td>By how much the agent overrates the item</td><td>Taavi’s love of ovens</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">This is the paper’s example, when all values from 0 to 1 are equally likely. Say α is 20%. Then L = 0.8 / 1.2 = 0.67. We checked it: above 0.67, the agent’s value is 0.83 on average. For the principal, that’s 0.8 × 0.83 = 0.67, which is exactly the limit.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How tight should the limit be?</h2>
+<p style="max-width:66ch;margin-bottom:18px">The paper’s formula with our own numbers. 1 means no limit.</p>
+<div class="dbar"><span style="flex:0 0 9em">Agent overrates by 10%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:82%"></i><span>0.82</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Agent overrates by 20%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:67%"></i><span>0.67</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Agent overrates by 50%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:33%"></i><span>0.33</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: under simple conditions, a plain limit is the best contract. Neither paperwork nor bonuses would help the principal.</li>
+<li>The stronger the bias, the tighter the limit should be.</li>
+<li>The best limit is the same for all kinds of auction that reward honest bidding. Only the sum it stands for can differ.</li>
+<li>If limits are chosen this way, auctions that hand out the item in the same way bring the seller the same revenue.</li>
+<li>With bidders who are all alike, the best auction is again a usual one with a minimum price.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The conditions are about how the bias and the values are spread. If they fail, the limit isn’t the best contract.</li>
+<li>The result needs the bias to shrink when the item is worth little. In a related model where it stays large, payments can help.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The principal must know how strong the bias is. In real life, that’s often the hardest part.</li>
+<li>There’s only one purchase here. If the manager bids often, trust and a good name could do some of the work.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Principal and agent</dt><dd style="margin:0 0 18px">One person acts for another and knows more.</dd>
+<dt style="font-weight:600">Budget constraint</dt><dd style="margin:0 0 18px">A limit on how much may be spent.</dd>
+<dt style="font-weight:600">Bias</dt><dd style="margin:0 0 18px">The agent wants the item more than the principal does.</dd>
+<dt style="font-weight:600">Delegation</dt><dd style="margin:0 0 18px">You leave the decision to someone else.</dd>
+<dt style="font-weight:600">Money burning</dt><dd style="margin:0 0 18px">A hurdle that costs both sides and helps nobody directly.</dd>
+<dt style="font-weight:600">Limited liability</dt><dd style="margin:0 0 18px">The agent can’t be made to pay.</dd>
+<dt style="font-weight:600">Revenue equivalence</dt><dd style="margin:0 0 18px">Different auctions bring in the same amount on average.</dd>
+<dt style="font-weight:600">Endogenous</dt><dd style="margin:0 0 18px">Chosen within the model instead of simply given.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Burkett, J. (2016). Optimally constraining a bidder using a simple budget. Theoretical Economics, 11(1), 133–155. https://doi.org/10.3982/te1745</div>
+<div class="cite" data-cite="bib">@article{burkett2016optimally,
+  author  = {Burkett, Justin},
+  title   = {Optimally Constraining a Bidder Using a Simple Budget},
+  journal = {Theoretical Economics},
+  year    = {2016},
+  volume  = {11},
+  number  = {1},
+  pages   = {133--155},
+  doi     = {10.3982/te1745}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te1745" style="overflow-wrap:anywhere">10.3982/te1745</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens if nobody knows the others’ limits?</p><a href="../TA-1607/"><b>First-price auctions with budget constraints</b></a><p style="font-size:17px;margin-top:4px">Auctions in which money can run out. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Does a falling price get more out of bidders?</p><a href="../TA-1653/"><b>First-price auctions, Dutch auctions, and buy-it-now prices with Allais paradox bidders</b></a><p style="font-size:17px;margin-top:4px">Yes, if they love certainty. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
