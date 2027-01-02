@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the revealed preference analysis of stable aggregate matchings | The Analogist</title>
+<meta name="description" content="Draw a line between every two kinds of people who pair up. Then count. If any connected group has more lines than kinds of people, the pairs can’t all be stable.">
+<meta property="og:title" content="On the revealed preference analysis of stable aggregate matchings | The Analogist">
+<meta property="og:description" content="Draw a line between every two kinds of people who pair up. Then count. If any connected group has more lines than kinds of people, the pairs can’t all be stable.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can you tell from who ended up with whom whether everyone got the best partner they could?</p><h1>On the revealed preference analysis of stable aggregate matchings</h1><p>Thomas Demuynck; Umutcan Salman. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/11/23/On-the-revealed-preference-analysis-of-stable-aggregate-matchings" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1823</p></div></section>
+<section class="line1">In one line: draw a line between every two kinds of people who pair up. Then count. If any connected group has more lines than kinds of people, the pairs can’t all be stable.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Strings on the pinboard</h2>
+<p>Forty couples rode through the hills on tandems. Now Otto is standing in front of a pinboard, holding a ball of string.</p>
+<p>On the left are the people who rode in front, by kind: the cautious and the fast. On the right are those from the back seat: the chatty, the quiet and the singers.</p>
+<p>For every pairing that happened, Otto stretches a string. Cautious to chatty. Fast to quiet. Soon every pin on the left is tied to every pin on the right.</p>
+<p>“Lovely,” says Elin. “What’s it for?”</p>
+<p>“I want to know if they were happy with whom they got. Or if some would’ve rather swapped.”</p>
+<p>“Ask them.”</p>
+<p>“They’ve all gone home.”</p>
+<p>Otto counts. Five pins. Six strings. “Too many,” says Otto.</p>
+<p>“Too many for what?”</p>
+<p>“One loop is fine. But there are two in here, and they hang together. Then somewhere there are two people who’d both rather have ridden with each other.”</p>
+<p>Elin leans closer. “This string’s awfully thin.”</p>
+<p>“That’s only one couple. A fast one with a singer.”</p>
+<p>Elin takes it off. Five pins, five strings. “And now?”</p>
+<p>Otto looks. “Now it all fits. But for one couple.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The pins</td><td>Types of people</td></tr>
+<tr><td>A string</td><td>A kind of pairing that occurs</td></tr>
+<tr><td>Two loops that hang together</td><td>A pattern that can’t be stable</td></tr>
+<tr><td>Five pins, six strings</td><td>More lines than types</td></tr>
+<tr><td>The thin string</td><td>The rarest pairing</td></tr>
+<tr><td>“But for one couple”</td><td>How far the pattern is from being stable</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Otto assumes that all fast riders want the same. The paper does too, for each type. Real people of one kind can differ.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A set of couples is called stable if no two people would both rather be with each other than with the partner they have. We often see who’s with whom, but never what people wish for. Can we still test it?</p>
+<h3>What they did</h3><p>Earlier work showed that we can, but the test was clumsy. Thomas Demuynck and Umutcan Salman make it easy. Each type of person is a point, and each kind of pairing that occurs is a line. Then you only have to count points and lines in each connected part.</p>
+<h3>What they found</h3><p>If the pattern fails, they ask how many couples you’d have to take out until it fits. A simple step-by-step method gives the exact answer. Taking out as few types as possible instead is very hard to compute.</p>
+<h3>Why it matters</h3><p>As an illustration, they look at 1158 Dutch couples. Depending on how types are defined, at most 38% to 47% of them fit the idea of stable pairs.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is mostly a theory paper with proofs, plus a short look at data.</p>
+<p>There are two settings. In one, partners can’t share their gain with money. In the other, they can.</p>
+<p>To find the share of couples that fit, pairings are sorted by how common they are. They’re added one by one and skipped if they’d break the rule.</p>
+<p>The data come from a Dutch household survey, 1993 to 2002. Types are built from education, height, body mass index and age.</p>
+<p>The key assumption is that all people of one type want the same.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">CMI = 1 − (fewest couples to remove) / (all couples)</p>
+<p style="max-width:66ch;margin-bottom:24px">the share of couples that can stay so that the rest could be stable. CMI is short for critical matching index</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>CMI</td><td>A number from 0 to 1. At 1, everything fits</td><td>How well the strings fit</td></tr>
+<tr><td>Fewest couples to remove</td><td>The distance to a pattern that could be stable</td><td>The thin string</td></tr>
+<tr><td>All couples</td><td>How many pairs there are</td><td>Everyone who rode along</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, 1 of 40 couples has to go, so the CMI is 0.975. In the Dutch data, with types from education, height and body mass index, it’s 0.394. About 61% of the couples would have to go.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Share of couples that could be stable</h2>
+<p style="max-width:66ch;margin-bottom:18px">1158 Dutch couples. Each line uses other features to define types. Longer is a better fit.</p>
+<div class="dbar"><span style="flex:0 0 9em">Education, height, body mass index</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39.4%"></i><span>0.394</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Education, height, age</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:39.1%"></i><span>0.391</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Education, body mass index, age</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47.2%"></i><span>0.472</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Height, body mass index, age</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38.4%"></i><span>0.384</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">All four</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:47.2%"></i><span>0.472</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: without payments between partners, a pattern can be stable exactly when no connected part has more lines than points.</li>
+<li>With payments between partners, each connected part must have fewer lines than points.</li>
+<li>The fewest couples to remove can be found quickly and exactly with a simple step-by-step method.</li>
+<li>Finding the fewest types to remove is much harder. Most likely, no fast method exists for it.</li>
+<li>For the Dutch couples, between 38.4% and 47.2% can stay, depending on the types.</li>
+<li>Random pairings hardly ever fit as well. The share of random draws that did was 0.0004 in one case and 0.0 in the other four, out of 17,000 draws.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The data part is only a short illustration.</li>
+<li>Singles are left out. They could be added as an extra type.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>A poor fit can also mean that the types are too rough, so that people in one type want different things.</li>
+<li>That a pattern could be stable doesn’t prove that it is. We still don’t know what anyone wished for.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Stable matching</dt><dd style="margin:0 0 18px">No two people would both rather be with each other.</dd>
+<dt style="font-weight:600">Aggregate matching</dt><dd style="margin:0 0 18px">A table of how many couples there are for each pair of types.</dd>
+<dt style="font-weight:600">Revealed preference</dt><dd style="margin:0 0 18px">Working out wishes from what people do.</dd>
+<dt style="font-weight:600">Rationalizable</dt><dd style="margin:0 0 18px">There are wishes that would explain the pattern.</dd>
+<dt style="font-weight:600">Transferable utility</dt><dd style="margin:0 0 18px">Partners can share their gain freely, as with money.</dd>
+<dt style="font-weight:600">Nontransferable utility</dt><dd style="margin:0 0 18px">They can’t.</dd>
+<dt style="font-weight:600">Bipartite graph</dt><dd style="margin:0 0 18px">Points in two groups, with lines only between the groups.</dd>
+<dt style="font-weight:600">Greedy algorithm</dt><dd style="margin:0 0 18px">A method that always takes the largest piece that still fits.</dd>
+<dt style="font-weight:600">Critical matching index</dt><dd style="margin:0 0 18px">The share of couples that can stay.</dd>
+<dt style="font-weight:600">NP-complete</dt><dd style="margin:0 0 18px">So hard that no fast method is known.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Demuynck, T., &amp; Salman, U. (2022). On the revealed preference analysis of stable aggregate matchings. Theoretical Economics, 17(4), 1651–1682. https://doi.org/10.3982/te4723</div>
+<div class="cite" data-cite="bib">@article{demuynck2022revealed,
+  author  = {Demuynck, Thomas and Salman, Umutcan},
+  title   = {On the Revealed Preference Analysis of Stable Aggregate Matchings},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {4},
+  pages   = {1651--1682},
+  doi     = {10.3982/te4723}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4723" style="overflow-wrap:anywhere">10.3982/te4723</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What can data on couples really tell us?</p><a href="../TA-0489/"><b>Partial Identification in Matching Models for the Marriage Market</b></a><p style="font-size:17px;margin-top:4px">It asks how much of it is just assumed. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can theories with hidden parts be tested at all?</p><a href="../TA-1586/"><b>General revealed preference theory</b></a><p style="font-size:17px;margin-top:4px">It gives a general answer. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
