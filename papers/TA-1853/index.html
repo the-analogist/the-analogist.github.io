@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characterizing the top cycle via strategyproofness | The Analogist</title>
+<meta name="description" content="Yes, if the vote may end with several winners. Compare the options in pairs and keep the smallest group that no outsider beats. Among rules that only count such pairs, it’s the only one that passes a few simple tests.">
+<meta property="og:title" content="Characterizing the top cycle via strategyproofness | The Analogist">
+<meta property="og:description" content="Yes, if the vote may end with several winners. Compare the options in pairs and keep the smallest group that no outsider beats. Among rules that only count such pairs, it’s the only one that passes a few simple tests.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Is there a way to vote in which lying never clearly pays?</p><h1>Characterizing the top cycle via strategyproofness</h1><p>Felix Brandt; Patrick Lederer. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/05/11/Characterizing-the-top-cycle-via-strategyproofness" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1853</p></div></section>
+<section class="line1">In one line: yes, if the vote may end with several winners. Compare the options in pairs and keep the smallest group that no outsider beats. Among rules that only count such pairs, it’s the only one that passes a few simple tests.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Wet Socks or Left Feet</h2>
+<p>Five friends need a name for their soccer team. Three are on the list: Late Goals, Left Feet and Wet Socks.</p>
+<p>Two of them like Late Goals best, then Left Feet, then Wet Socks. Two like Wet Socks best, then Late Goals, then Left Feet. Oona likes Left Feet best, then Wet Socks. Oona can’t stand Late Goals.</p>
+<p>“The name with the most first places wins,” says Birk. “If there’s a tie, we’ll draw.”</p>
+<p>Oona counts on their fingers. Late Goals would have two, Wet Socks two, Left Feet one. “Then I’ll just say Wet Socks is my favorite,” Oona thinks. “That way, at least it won’t be Late Goals.” It’s a lie, and it pays.</p>
+<p>“Let’s do it differently,” says Mina. “We compare the names in pairs.”</p>
+<p>Late Goals beats Left Feet. Left Feet beats Wet Socks. Wet Socks beats Late Goals.</p>
+<p>“It goes around in a circle,” says Birk.</p>
+<p>“Then all three stay in, and we draw.”</p>
+<p>Oona does the math again. If Oona lies now, only Wet Socks is left. Late Goals is gone, but so is Left Feet, Oona’s favorite.</p>
+<p>“Well?” asks Mina.</p>
+<p>“No idea if that’s better,” says Oona, and tells the truth.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The three names</td><td>The options on the ballot</td></tr>
+<tr><td>Most first places</td><td>Plurality rule</td></tr>
+<tr><td>Oona’s lie</td><td>Manipulation</td></tr>
+<tr><td>Comparing in pairs</td><td>Pairwise majority</td></tr>
+<tr><td>Around in a circle</td><td>A majority cycle</td></tr>
+<tr><td>All three stay in</td><td>The top cycle</td></tr>
+<tr><td>The draw</td><td>How a tie is broken later</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The story shows one case. The paper proves it for every number of voters and options. And Oona could still lie if they only cared about getting rid of Late Goals.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A famous result says something sad. If a vote always has to end with one winner and there are three or more options, lying can sometimes pay. Only a rule in which one person decides escapes that.</p>
+<h3>What they did</h3><p>Felix Brandt and Patrick Lederer loosen one point. The vote may end with several winners, and the final choice is made later, for example by drawing lots. A lie only counts as a success if the new result is better no matter how the tie is broken.</p>
+<h3>What they found</h3><p>They look at rules that only count how many more people prefer one option to another. Then they ask which of these rules are safe against such lies.</p>
+<h3>Why it matters</h3><p>The answer is a small family. The best known member is the top cycle. It’s the smallest group of options in which each one at least ties with every option outside. If every group of options should be able to win, it’s the only rule left.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>The authors list a few demands, such as that doubling the whole crowd of voters changes nothing.</p>
+<p>They first show what safety against lies means for the pairwise counts. Then they work out step by step which rules are left.</p>
+<p>The key assumption is that a lie counts only if it’s better for sure. People who like to gamble might still lie.</p>
+<p>For each demand in the second theorem, they give a rule that fails only this one. So none of them is superfluous.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">g(x, y) = (voters who prefer x to y) − (voters who prefer y to x)</p>
+<p style="max-width:66ch;margin-bottom:24px">the lead of x over y is how many more people like x better</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>g(x, y)</td><td>The lead of x over y</td><td>How clearly one name beats the other</td></tr>
+<tr><td>x, y</td><td>Two options</td><td>Two team names</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">The top cycle is the smallest group in which every member has g of zero or more against every outsider. In the story, Late Goals leads Left Feet by 4 − 1 = 3. Left Feet leads Wet Socks by 3 − 2 = 1, and Wet Socks leads Late Goals by 3 − 2 = 1. Each name is beaten by one other, so all three stay in. The votes are those of an example in the paper.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: among rules that only count pairs, the top cycle is the only one that’s safe against lies, lets every group win, and doesn’t change when the crowd is copied.</li>
+<li>If you only ask that each option can win alone and all options are treated alike, a small family of related rules is left.</li>
+<li>These rules ignore how large a lead is. It only matters who’s ahead.</li>
+<li>They’re also safe against groups of voters who lie together.</li>
+<li>Most well-known rules fail. Plurality and Borda’s point rule are among them.</li>
+<li>If one option beats all others in pairs, the top cycle picks exactly that one.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The top cycle can keep an option in that everybody likes less than another one. The authors think this is rare in practice, because real elections mostly have one option that beats all others.</li>
+<li>The result needs a crowd whose size can change. For a fixed number of voters, the authors only sketch a version.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>If many options go around in a circle, the top cycle can keep nearly all of them. Then the draw decides, and the vote has said little.</li>
+<li>Safety here is a modest demand. Someone who’s willing to take a risk may still gain from a lie.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Top cycle</dt><dd style="margin:0 0 18px">The smallest group of options that no outsider beats in a pair.</dd>
+<dt style="font-weight:600">Strategyproof</dt><dd style="margin:0 0 18px">Nobody gains by lying about their wishes.</dd>
+<dt style="font-weight:600">Gibbard–Satterthwaite theorem</dt><dd style="margin:0 0 18px">With one winner and three or more options, only a dictatorship is safe against lies.</dd>
+<dt style="font-weight:600">Social choice correspondence</dt><dd style="margin:0 0 18px">A voting rule that may name several winners.</dd>
+<dt style="font-weight:600">Condorcet winner</dt><dd style="margin:0 0 18px">An option that beats every other one in a pair.</dd>
+<dt style="font-weight:600">Dominant set</dt><dd style="margin:0 0 18px">A group whose members all beat or tie every outsider.</dd>
+<dt style="font-weight:600">Fishburn’s extension</dt><dd style="margin:0 0 18px">A careful way to say when one group of winners is better than another.</dd>
+<dt style="font-weight:600">Pairwise rule</dt><dd style="margin:0 0 18px">A rule that only looks at the leads between two options.</dd>
+<dt style="font-weight:600">Neutrality</dt><dd style="margin:0 0 18px">All options are treated alike.</dd>
+<dt style="font-weight:600">Homogeneity</dt><dd style="margin:0 0 18px">Copying all voters changes nothing.</dd>
+<dt style="font-weight:600">Pareto-dominated</dt><dd style="margin:0 0 18px">Everybody likes another option better.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Brandt, F., &amp; Lederer, P. (2023). Characterizing the top cycle via strategyproofness. Theoretical Economics, 18(2), 837–883. https://doi.org/10.3982/te5120</div>
+<div class="cite" data-cite="bib">@article{brandt2023characterizing,
+  author  = {Brandt, Felix and Lederer, Patrick},
+  title   = {Characterizing the Top Cycle via Strategyproofness},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {2},
+  pages   = {837--883},
+  doi     = {10.3982/te5120}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5120" style="overflow-wrap:anywhere">10.3982/te5120</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if you want just one winner in the end?</p><a href="../TA-1822/"><b>Two-stage majoritarian choice</b></a><p style="font-size:17px;margin-top:4px">There, the options are first put in an order. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How much room for tricks should a voting rule leave?</p><a href="../TA-1527/"><b>Comparing generalized median voter schemes according to their manipulability</b></a><p style="font-size:17px;margin-top:4px">There, a rule that listens less is harder to trick. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
