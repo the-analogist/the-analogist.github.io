@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expressible inspections | The Analogist</title>
+<meta name="description" content="Yes, if the pretender makes forecasts with a computer. There’s a written test that real experts pass and that no computer program can trick. But a pretender who could do more than any computer would get past every such test.">
+<meta property="og:title" content="Expressible inspections | The Analogist">
+<meta property="og:description" content="Yes, if the pretender makes forecasts with a computer. There’s a written test that real experts pass and that no computer program can trick. But a pretender who could do more than any computer would get past every such test.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can you tell a real expert from someone who’s just good at pretending?</p><h1>Expressible inspections</h1><p>Tai Wei Hu; Eran Shmaya. <i>Theoretical Economics</i>, 2013.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2013/05/17/Expressible-inspections" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1779</p></div></section>
+<section class="line1">In one line: yes, if the pretender makes forecasts with a computer. There’s a written test that real experts pass and that no computer program can trick. But a pretender who could do more than any computer would get past every such test.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Will the twelve be late?</h2>
+<p>Every evening, Tilo texts the whole building how likely it is that the number twelve bus will be late the next morning. It costs two a month.</p>
+<p>“Today it’s 75 percent again,” says Nuno on the stairs. “Tilo’s usually right.”</p>
+<p>Anke has written everything down for half a year. “Have you noticed? It’s always 75 or 25. If the 75s were wrong too often lately, there’s suddenly a 25.”</p>
+<p>“So?”</p>
+<p>“So Tilo isn’t looking at the road. Tilo’s looking at the last mistakes.”</p>
+<p>They go down to the basement, where Linde repairs computers. Linde reads the list and laughs.</p>
+<p>“That’s a small program,” says Linde. “It doesn’t know a thing about buses. It evens itself out.”</p>
+<p>“But it’s right,” says Nuno.</p>
+<p>“By your way of counting, yes. Anyone can fool that.” Linde takes a pen. “You need a different sheet. I know how to go through all programs one after another. For each, I can write down a run of days on which it would trip up.”</p>
+<p>“There are infinitely many programs,” says Anke.</p>
+<p>“That’s why each one gets only a tiny bit of suspicion,” says Linde. “So that somebody who really knows the buses almost never gets caught by mistake.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tilo</td><td>A false expert, who makes forecasts strategically</td></tr>
+<tr><td>Always 75 or 25</td><td>A simple strategy that fools a common test</td></tr>
+<tr><td>“By your way of counting”</td><td>A calibration test</td></tr>
+<tr><td>A sheet with rules</td><td>A test that’s written down and can be carried out</td></tr>
+<tr><td>“Go through all programs”</td><td>All computable strategies can be listed</td></tr>
+<tr><td>A run of days on which it trips up</td><td>Outcomes that catch this program</td></tr>
+<tr><td>“Almost never gets caught by mistake”</td><td>A real expert passes with high probability</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, the test catches each false expert on at least one possible course of events. If the buses behave differently, a pretender can still get through.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>“The chance of rain is 70%.” If it stays dry, was that wrong? Forecasts with probabilities are hard to check. A false expert can take advantage of this. Earlier research said that such a person can trick any reasonable test.</p>
+<h3>What they did</h3><p>Tai Wei Hu and Eran Shmaya add a simple thought. A test is like a contract. It has to be written down and carried out step by step, as a computer would. And whoever cheats can’t do more than calculate either.</p>
+<h3>What they found</h3><p>That changes the result. There’s a test that real experts almost always pass and that no computer program can trick. For every program, there’s a course of events in which it almost certainly fails.</p>
+<h3>Why it matters</h3><p>There’s a limit to this. Anyone who could solve a problem that no computer can solve, such as whether any given program will ever stop, could trick every written test. So the line is drawn exactly where computers reach their limit.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>Each day, something happens. Before that, the expert names probabilities for what will happen. A test looks only at what was forecast and what happened.</p>
+<p>It must be able to say at some point: failed. It may not ask “What would you have said if ...?”</p>
+<p>The authors demand that the test can be carried out by a computer, however long it takes.</p>
+<p>They use a well-known fact: all computer programs can be put into one list, one after another.</p>
+<p>The key assumption is that a false expert can use only what a computer can calculate. The authors then drop it and show what happens.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">(wrong days − right days) ÷ all days &gt; limit</p>
+<p style="max-width:66ch;margin-bottom:24px">a simple test that can be fooled: whoever goes above the limit has failed</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>wrong days</td><td>The forecast was on the wrong side of one half</td><td>75 percent, and the bus was on time</td></tr>
+<tr><td>right days</td><td>The forecast was on the right side</td><td>75 percent, and the bus was late</td></tr>
+<tr><td>all days</td><td>How long the test has been running</td><td>Half a year of Anke’s list</td></tr>
+<tr><td>limit</td><td>How strict the test is</td><td>How much Nuno puts up with</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own example: 200 days, a limit of 0.1. With 120 wrong days and 80 right ones, it’s 40 ÷ 200 = 0.2, so failed. In the paper, a trickster switches between 1/4 and 3/4. Whichever side has had more mistakes lately gets used less. In the long run, this trickster almost always passes this test, whatever happens, without knowing anything.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: there’s a test that can be written down, that real experts pass with a high probability, and that no computer program can trick.</li>
+<li>The test doesn’t need to know what the expert would have said in other cases. Many thought that tests like this could always be tricked.</li>
+<li>It can even be made so that each step is quick to calculate.</li>
+<li>Every written test can be tricked by someone with abilities one level above those of computers.</li>
+<li>So knowing what a computer can do tells you exactly when such tests work.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Forecasts may contain only numbers that can be written as fractions. The authors say that this could be relaxed.</li>
+<li>The test rejects each false expert for at least one course of events, and not for every one.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper proves that such a test exists. It would hardly be usable in practice as it stands.</li>
+<li>Real forecasters are rarely all good or all bad. Comparing several of them is often more useful.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Expert testing</dt><dd style="margin:0 0 18px">Checking whether someone really knows something.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">When you say 70%, it should happen about 70% of the time.</dd>
+<dt style="font-weight:600">Manipulable</dt><dd style="margin:0 0 18px">Someone without knowledge can almost always pass the test.</dd>
+<dt style="font-weight:600">Computable</dt><dd style="margin:0 0 18px">A computer could work it out, given enough time.</dd>
+<dt style="font-weight:600">Turing machine</dt><dd style="margin:0 0 18px">A simple, imagined computer that can do everything computers can.</dd>
+<dt style="font-weight:600">Halting problem</dt><dd style="margin:0 0 18px">Will a program ever stop? No computer can answer this for all programs.</dd>
+<dt style="font-weight:600">Oracle</dt><dd style="margin:0 0 18px">An imagined helper that answers questions no computer can.</dd>
+<dt style="font-weight:600">Prequential</dt><dd style="margin:0 0 18px">Judging only the forecasts that were really made.</dd>
+<dt style="font-weight:600">Stochastic process</dt><dd style="margin:0 0 18px">Something that unfolds by chance, step by step.</dd>
+<dt style="font-weight:600">Expressible</dt><dd style="margin:0 0 18px">It can be written down and carried out step by step.</dd>
+<dt style="font-weight:600">Enumeration theorem</dt><dd style="margin:0 0 18px">All programs can be listed by a program.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Hu, T. W., &amp; Shmaya, E. (2013). Expressible inspections. Theoretical Economics, 8(2), 263–280. https://doi.org/10.3982/te992</div>
+<div class="cite" data-cite="bib">@article{hu2013expressible,
+  author  = {Hu, Tai Wei and Shmaya, Eran},
+  title   = {Expressible Inspections},
+  journal = {Theoretical Economics},
+  year    = {2013},
+  volume  = {8},
+  number  = {2},
+  pages   = {263--280},
+  doi     = {10.3982/te992}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te992" style="overflow-wrap:anywhere">10.3982/te992</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How can you have a good record without knowing anything?</p><a href="../TA-0480/"><b>Forecast Hedging and Calibration</b></a><p style="font-size:17px;margin-top:4px">There, each new forecast evens out old mistakes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does a forecaster stay honest?</p><a href="../TA-1488/"><b>Costly miscalibration</b></a><p style="font-size:17px;margin-top:4px">It’s about wrong forecasts that cost something. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
