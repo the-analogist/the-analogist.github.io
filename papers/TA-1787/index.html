@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic games with hidden states | The Analogist</title>
+<meta name="description" content="Yes, if they’re patient and if what’s possible in the long run doesn’t depend on what they believe at the start. That’s often so when chance keeps stirring things up.">
+<meta property="og:title" content="Stochastic games with hidden states | The Analogist">
+<meta property="og:description" content="Yes, if they’re patient and if what’s possible in the long run doesn’t depend on what they believe at the start. That’s often so when chance keeps stirring things up.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Can people keep working together when they can’t see how things really stand?</p><h1>Stochastic games with hidden states</h1><p>Yuichi Yamamoto. <i>Theoretical Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2019/08/02/Stochastic-games-with-hidden-states" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1787</p></div></section>
+<section class="line1">In one line: yes, if they’re patient and if what’s possible in the long run doesn’t depend on what they believe at the start. That’s often so when chance keeps stirring things up.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>How many beavers are left?</h2>
+<p>Nuno and Elin both lead evening walks to the beaver pond. If too many people come, some of the animals move away.</p>
+<p>Nobody knows how many there are. On some evenings you see three, on others none.</p>
+<p>“We’ll take turns,” says Elin in spring. “One evening you, one evening me.”</p>
+<p>It goes well until June. Then Nuno brings a second group on Elin’s evening.</p>
+<p>“I thought there were plenty of them,” says Nuno.</p>
+<p>“You thought,” says Elin. “All right. From now on, I’ll come every evening too. And each evening we’ll draw a card. When the ace comes, it’s over, and we’ll go back to taking turns.”</p>
+<p>“Why don’t we say two weeks?”</p>
+<p>“Because you’d count the days. This way, it’s the same every evening. It could be over tomorrow.”</p>
+<p>Nuno grumbles. “And if there aren’t any beavers left by then?”</p>
+<p>“Some die, some come up the river. In a year, it won’t matter what we believed today,” says Elin. “That’s why there’ll always be something to gain from getting along.”</p>
+<p>The next evening they draw a seven. On the fifth evening, the ace comes. In July, each of them stands at the pond alone again, and nobody asks who was right.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The number of beavers</td><td>The hidden state</td></tr>
+<tr><td>Seeing three or none</td><td>A public signal that reveals only part</td></tr>
+<tr><td>Taking turns</td><td>Working together</td></tr>
+<tr><td>The second group</td><td>Breaking the agreement</td></tr>
+<tr><td>Elin comes every evening too</td><td>Punishment</td></tr>
+<tr><td>Drawing a card until the ace comes</td><td>A punishment of random length</td></tr>
+<tr><td>“It won’t matter what we believed today”</td><td>Long-run results don’t depend on the first belief</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The paper needs people who are very patient. It shows that working together is possible, and not that it will happen.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>People who meet again and again can work together, because anyone who cheats can be punished later. But often the situation changes, and nobody can see exactly how it stands. Firms don’t know demand. Fishing crews don’t know how many fish there are.</p>
+<h3>What they did</h3><p>Yuichi Yamamoto studies such cases. Everyone sees what the others do and gets the same rough hints. So they share one belief about the hidden situation, and it keeps changing.</p>
+<h3>What they found</h3><p>The main finding concerns patient people for whom the long-run possibilities are the same under every first belief. They can reach almost any outcome that gives each of them more than the others could force on them at worst.</p>
+<h3>Why it matters</h3><p>When is that so? It’s enough that every hint and every situation can always occur. Weaker conditions also do. Roughly, the belief must be able to get moving again. It fails if a situation changes like clockwork and nobody ever gets a useful hint.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>A game is repeated without end. In each round, there’s a hidden situation. It affects what people earn and can change because of what they do.</p>
+<p>The author treats the shared belief as if it were the situation. There are endlessly many beliefs, so older proofs don’t carry over.</p>
+<p>In the proof, cheating is punished for a random length of time. That keeps each step the same.</p>
+<p>The key assumption is that the long-run possibilities don’t depend on the first belief. The author gives conditions that can be checked and tests them on a fishing example.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">stock<sup>next</sup> = stock − catch<sub>1</sub> − catch<sub>2</sub> + chance</p>
+<p style="max-width:66ch;margin-bottom:24px">the fishing example: how the hidden number of fish changes</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>stock<sup>next</sup></td><td>Fish in the bay in the next round</td><td>Beavers at the pond tomorrow</td></tr>
+<tr><td>stock</td><td>Fish now; nobody can see the number</td><td>Beavers today</td></tr>
+<tr><td>catch<sub>1</sub>, catch<sub>2</sub></td><td>What each of the two catches: 0, 1 or 2</td><td>Animals scared away by each group</td></tr>
+<tr><td>chance</td><td>One more, one fewer or no change</td><td>“Some die, some come up the river”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own numbers: there are 5 fish. Each of the two catches 1, and by chance one is added. Then there are 5 − 1 − 1 + 1 = 4. If they both catch nothing for a long time, any number becomes possible again, from none to the most the bay can hold. So the belief opens up again, whatever it was at the start.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the long-run possibilities don’t depend on the first belief, patient people can reach nearly every outcome that’s better for each of them than their worst case.</li>
+<li>This holds whenever every hint and every new situation has some chance of occurring.</li>
+<li>It also holds under two weaker conditions on how beliefs move. One is for what the group can reach. The other is for what one person can secure.</li>
+<li>In the fishing example, the strong condition fails, but the weaker ones hold.</li>
+<li>It can fail. Suppose two situations swap every round and no hint ever comes. If you know the start, you’re always right. If you don’t, you’re right only half the time, forever.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Everyone sees what the others do. If actions were hidden, each person would have their own belief. The author leaves this to other work.</li>
+<li>The proof assumes that the group can use a shared draw of chance.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The result is about what’s possible. It includes very many outcomes, good and bad ones.</li>
+<li>People must be very patient. If a bad situation lasts long, waiting may cost more than working together brings in.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Stochastic game</dt><dd style="margin:0 0 18px">A repeated game in which the situation can change.</dd>
+<dt style="font-weight:600">Hidden state</dt><dd style="margin:0 0 18px">The true situation, which nobody sees directly.</dd>
+<dt style="font-weight:600">Public signal</dt><dd style="margin:0 0 18px">A hint that everyone sees.</dd>
+<dt style="font-weight:600">Folk theorem</dt><dd style="margin:0 0 18px">With enough patience, very many outcomes are possible in repeated games.</dd>
+<dt style="font-weight:600">Minimax payoff</dt><dd style="margin:0 0 18px">What you can secure even if everyone is against you.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What you believe after a new hint.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What you believe at the start.</dd>
+<dt style="font-weight:600">Full support</dt><dd style="margin:0 0 18px">Everything has at least some chance of happening.</dd>
+<dt style="font-weight:600">Discount factor</dt><dd style="margin:0 0 18px">How much the next round counts compared with this one.</dd>
+<dt style="font-weight:600">Random block</dt><dd style="margin:0 0 18px">A stretch of time whose end is decided by chance.</dd>
+<dt style="font-weight:600">Tragedy of the commons</dt><dd style="margin:0 0 18px">Everyone takes too much of something shared.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Yamamoto, Y. (2019). Stochastic games with hidden states. Theoretical Economics, 14(3), 1115–1167. https://doi.org/10.3982/te3068</div>
+<div class="cite" data-cite="bib">@article{yamamoto2019stochastic,
+  author  = {Yamamoto, Yuichi},
+  title   = {Stochastic Games with Hidden States},
+  journal = {Theoretical Economics},
+  year    = {2019},
+  volume  = {14},
+  number  = {3},
+  pages   = {1115--1167},
+  doi     = {10.3982/te3068}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3068" style="overflow-wrap:anywhere">10.3982/te3068</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if you can learn what the situation is?</p><a href="../TA-1600/"><b>A partial folk theorem for games with private learning</b></a><p style="font-size:17px;margin-top:4px">There, it’s unknown but doesn’t change. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the situation hardly ever changes?</p><a href="../TA-1652/"><b>A folk theorem for stochastic games with infrequent state changes</b></a><p style="font-size:17px;margin-top:4px">Then it matters a lot how things stand right now. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
