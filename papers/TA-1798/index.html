@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The limits of ex post implementation without transfers | The Analogist</title>
+<meta name="description" content="Hardly ever. Suppose people need each other’s knowledge but don’t want quite the same thing. Then only one kind of rule is safe from all regret: one whose result is fixed before anyone speaks.">
+<meta property="og:title" content="The limits of ex post implementation without transfers | The Analogist">
+<meta property="og:description" content="Hardly ever. Suppose people need each other’s knowledge but don’t want quite the same thing. Then only one kind of rule is safe from all regret: one whose result is fixed before anyone speaks.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Is there a voting rule under which nobody ever regrets having told the truth?</p><h1>The limits of ex post implementation without transfers</h1><p>Tangren Feng; Axel Niemeyer; Qinggong Wu. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/05/11/The-limits-of-ex-post-implementation-without-transfers" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1798</p></div></section>
+<section class="line1">In one line: hardly ever. Suppose people need each other’s knowledge but don’t want quite the same thing. Then only one kind of rule is safe from all regret: one whose result is fixed before anyone speaks.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two friends and an old camper</h2>
+<p>Otto and Linde want to buy a camper together. Otto has checked the engine, and Linde has checked the inside. Each gives a grade from minus 10 to plus 10.</p>
+<p>“We’ll add them up,” says Otto. “Above zero, we buy. The engine gets a 4.”</p>
+<p>Linde thinks of the damp mattress. That’s a minus 3, really. Together it would make 1, so they’d buy.</p>
+<p>But Linde cares twice as much about the inside as about the engine. For Linde, the camper isn’t worth it.</p>
+<p>“Minus 6,” says Linde.</p>
+<p>Otto frowns. “That bad? Honestly?”</p>
+<p>“No,” says Linde after a while. “Minus 3. But with your rule, I had to say minus 6.”</p>
+<p>“Then you decide alone.”</p>
+<p>“And if I like the inside, and then hear that the engine’s dead? I’d wish I had said no.”</p>
+<p>“So we each decide only for ourselves?”</p>
+<p>“We can’t buy half a camper.”</p>
+<p>Otto walks around it once more. “Is there any rule that works?”</p>
+<p>“Yes,” says Linde. “We never buy one. Then nobody needs to lie.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Otto and Linde</td><td>The agents</td></tr>
+<tr><td>Engine and inside</td><td>Private information</td></tr>
+<tr><td>Linde also cares about the engine</td><td>Interdependent preferences</td></tr>
+<tr><td>Linde cares more about the inside</td><td>Different preferences</td></tr>
+<tr><td>“I’d wish I had said no”</td><td>Regret after learning the truth</td></tr>
+<tr><td>“I had to say minus 6”</td><td>The rule rewards a lie</td></tr>
+<tr><td>“We never buy one”</td><td>A rule with a fixed result</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Otto and Linde could pay each other to make up for a bad deal. The paper leaves out money, because committees and elections can’t use it.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Groups must decide together: a committee, a parliament, a country. Each person knows something that matters to all. A good rule should work whatever people believe about each other. That means honesty must be best even if you later learn what everyone else knew.</p>
+<h3>What they did</h3><p>Tangren Feng, Axel Niemeyer and Qinggong Wu ask when such rules exist if no money may change hands. The answer is sobering. Under mild conditions, the only ones are those that always pick the same option.</p>
+<h3>What they found</h3><p>Two things cause this. Your view depends on what others know. And people’s wishes differ, even by very little. If one of the two is missing, good rules can exist.</p>
+<h3>Why it matters</h3><p>So real voting rules must depend on what people believe about each other. The authors see this as a warning: how well a decision rule works can change with the mood and the rumors in the room.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and a small example. It contains no data.</p>
+<p>Each person’s information is one number or several. Together they make up the true state.</p>
+<p>A rule takes all reports and picks one option. It’s safe if honest reports are best in every state, given that the others are honest.</p>
+<p>The proof looks at states in which someone is just undecided. Around them, a tiny lie can change the result.</p>
+<p>The key assumption is that information can take any value in a range. If there are only a few possible values, safe rules can exist.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">v<sub>1</sub> = θ<sub>1</sub> + β × θ<sub>2</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">what the risky option is worth to person 1, in the paper’s example</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>v<sub>1</sub></td><td>The value for person 1; the safe option is worth 0</td><td>What the camper is worth to Linde</td></tr>
+<tr><td>θ<sub>1</sub></td><td>What person 1 knows</td><td>The inside: −3</td></tr>
+<tr><td>θ<sub>2</sub></td><td>What person 2 knows</td><td>The engine: 4</td></tr>
+<tr><td>β</td><td>How much the other’s knowledge counts, from 0 to 1</td><td>One half</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">With β = ½, the camper is worth −3 + ½ × 4 = −1 to Linde. To Otto, it’s worth 4 − ½ × 3 = 2.5. If β is 0 or 1, rules without regret exist. For every value in between, however close to either end, only fixed rules are left.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if people depend on each other’s knowledge and want slightly different things, no useful rule is safe from regret without money.</li>
+<li>Two such people are enough to spoil it, even in a large group.</li>
+<li>Letting one person decide alone doesn’t help. They’d sometimes want to change their mind after hearing the others.</li>
+<li>With two options, even a rule that uses chance can’t escape. With three or more, some such rules can work.</li>
+<li>If payments are allowed, they can solve the problem in the paper’s example.</li>
+<li>When things are handed out and each person cares only about their own, useful safe rules exist.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The result doesn’t cover information with only a few possible values.</li>
+<li>It covers chance rules only for two options.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The standard is very strict. A rule that’s only almost free of regret may be good enough in practice.</li>
+<li>Friends and colleagues often tell the truth anyway. In this paper, people lie whenever it helps them.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Ex post</dt><dd style="margin:0 0 18px">After everything is known.</dd>
+<dt style="font-weight:600">Implementation</dt><dd style="margin:0 0 18px">Getting a result through a rule that people follow willingly.</dd>
+<dt style="font-weight:600">Ex post incentive compatible</dt><dd style="margin:0 0 18px">Honesty is best even if you knew what the others know.</dd>
+<dt style="font-weight:600">Transfer</dt><dd style="margin:0 0 18px">A payment.</dd>
+<dt style="font-weight:600">Private values</dt><dd style="margin:0 0 18px">Your view doesn’t depend on what others know.</dd>
+<dt style="font-weight:600">Common values</dt><dd style="margin:0 0 18px">Everyone wants the same once all is known.</dd>
+<dt style="font-weight:600">Interdependent values</dt><dd style="margin:0 0 18px">What others know changes your view.</dd>
+<dt style="font-weight:600">Social choice function</dt><dd style="margin:0 0 18px">A rule that turns reports into a decision.</dd>
+<dt style="font-weight:600">Dictatorship</dt><dd style="margin:0 0 18px">Here: one person decides alone.</dd>
+<dt style="font-weight:600">Deterministic</dt><dd style="margin:0 0 18px">Without chance.</dd>
+<dt style="font-weight:600">Robust</dt><dd style="margin:0 0 18px">Works whatever people believe about each other.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Feng, T., Niemeyer, A., &amp; Wu, Q. (2023). The limits of ex post implementation without transfers. Theoretical Economics, 18(2), 463–479. https://doi.org/10.3982/te4915</div>
+<div class="cite" data-cite="bib">@article{feng2023limits,
+  author  = {Feng, Tangren and Niemeyer, Axel and Wu, Qinggong},
+  title   = {The Limits of Ex Post Implementation without Transfers},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {2},
+  pages   = {463--479},
+  doi     = {10.3982/te4915}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4915" style="overflow-wrap:anywhere">10.3982/te4915</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When does honest voting work?</p><a href="../TA-1677/"><b>A characterization of single-peaked preferences via random social choice functions</b></a><p style="font-size:17px;margin-top:4px">There, each person knows their own wishes. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can sharing be honest and without waste?</p><a href="../TA-1603/"><b>Strategy proofness and Pareto efficiency in quasilinear exchange economies</b></a><p style="font-size:17px;margin-top:4px">It’s another result on what rules can’t do. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

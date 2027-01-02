@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal organ allocation policy under blood-type barriers with the donor-priority rule | The Analogist</title>
+<meta name="description" content="If registered donors get priority, yes, at least for getting more donors. When one group’s organs go to other groups, its members have less reason to sign up, and that loss is bigger than the gain elsewhere.">
+<meta property="og:title" content="Optimal organ allocation policy under blood-type barriers with the donor-priority rule | The Analogist">
+<meta property="og:description" content="If registered donors get priority, yes, at least for getting more donors. When one group’s organs go to other groups, its members have less reason to sign up, and that loss is bigger than the gain elsewhere.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Health" style="color:var(--mute)">Health; Microeconomics</a>, Should a donated organ go only to patients with the same blood type?</p><h1>Optimal organ allocation policy under blood-type barriers with the donor-priority rule</h1><p>Jaehong Kim; Mengling Li. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/01/20/Optimal-organ-allocation-policy-under-blood-type-barriers-with-the-donor-priority-rule" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1796</p></div></section>
+<section class="line1">In one line: if registered donors get priority, yes, at least for getting more donors. When one group’s organs go to other groups, its members have less reason to sign up, and that loss is bigger than the gain elsewhere.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The motor that fits everything</h2>
+<p>At the repair cafe, people fix old record players. There are never enough motors.</p>
+<p>So there’s a rule. If you promise your own player to the parts shelf, in case you ever stop using it, you’re first in line for a motor.</p>
+<p>Tilo has an early model. Its motor fits every player. But an early model takes only an early motor. Merle has a late model, which takes both.</p>
+<p>“Is there one for me?” asks Tilo.</p>
+<p>Nuno looks at the shelf. “The last early motor went to Merle yesterday.”</p>
+<p>“But Merle could have used a late one.”</p>
+<p>“There wasn’t any. And it fitted.”</p>
+<p>Tilo is quiet for a while. “So I promise my player and others get the motors. And I can’t use theirs. Then why should I promise anything?”</p>
+<p>“Others with early models say the same,” says Nuno. “Three took their names off the list.”</p>
+<p>“And how many with late models signed up because of it?”</p>
+<p>Nuno checks. “One.”</p>
+<p>Merle has been listening. “Then keep early motors for early models,” says Merle. “I’d have to wait longer. But there’d be more motors in all.”</p>
+<p>Nuno takes two boxes and writes on them.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Motors</td><td>Organs</td></tr>
+<tr><td>Promising your player</td><td>Registering as a donor</td></tr>
+<tr><td>First in line</td><td>The donor-priority rule</td></tr>
+<tr><td>The early model</td><td>Blood type O: gives to all, takes only O</td></tr>
+<tr><td>The late model</td><td>A type that can take from others</td></tr>
+<tr><td>Three leave, one joins</td><td>Unequal access lowers the total</td></tr>
+<tr><td>Two boxes</td><td>Each type keeps its own organs</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">A motor is a small matter, an organ is not. And many people register to help others, whatever the rule says. The model includes them, but the story leaves them out.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Far too few organs are donated. Some countries, such as Singapore, Israel, Chile and China, put registered donors first if they ever need an organ themselves. But blood types limit who can give to whom. Organs from type O suit everyone, while patients with type O can take only O.</p>
+<h3>What they did</h3><p>Jaehong Kim and Mengling Li ask which sharing rule brings the most donors under this priority. Should an organ stay within its blood type? Or may it go to anyone it suits?</p>
+<h3>What they found</h3><p>They prove that staying within the type is best, for any way of sorting blood and any medical technology. All groups then have the same chance of an organ. If some had less, they would sign up less, and others wouldn’t make up for it.</p>
+<h3>Why it matters</h3><p>With U.S. numbers for hearts, the authors simulate the effect. In the middle case, donor priority raises the share of donors from 38% to 49.6% under today’s sharing. Keeping hearts within each type makes it 51%.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and a computer simulation based on U.S. heart transplants.</p>
+<p>People decide whether to register. Each feels a different inner cost. For some, it’s negative: they like to help.</p>
+<p>Later, a few may die in a way that allows donation, and others may need an organ. Registered people come first within their blood type.</p>
+<p>The authors search for the sharing rule with the highest share of donors. They also check weaker priority, more and less urgent patients, and different risks by blood type.</p>
+<p>The key assumption is a mild rule on how inner costs are spread. Many common distributions fit it. Without it, the result can fail.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">register if c ≤ θ × p</p>
+<p style="max-width:66ch;margin-bottom:24px">the decision to become a donor</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>c</td><td>The inner cost of registering; negative for those who like to help</td><td>What the promise costs Tilo</td></tr>
+<tr><td>θ</td><td>The chance of ever needing an organ</td><td>The chance that the motor breaks</td></tr>
+<tr><td>p</td><td>The chance of getting one if you’re registered</td><td>Whether there’s a motor on the shelf</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the paper’s small example, p is β/θ when each type keeps its own organs. β is the chance of becoming an actual donor. So everyone with a cost up to β registers. If some O organs go to type A, p falls for O and rises for A. But it falls by more than it rises.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many would be donors?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Simulated share of donors in the U.S., middle case for costs</p>
+<div class="dbar"><span style="flex:0 0 9em">No priority</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:38%"></i><span>38%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Priority, shared as today</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:49.6%"></i><span>49.6%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Priority, within each type</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:51%"></i><span>51%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: under donor priority, keeping organs within each blood type gives the highest share of donors, and it gives every type the same chance.</li>
+<li>With the usual blood types O, A, B and AB, no other rule does as well.</li>
+<li>Other rules can be equally good only if types can give to each other in a circle and the exchange is balanced.</li>
+<li>In the simulation, the gain from keeping hearts within types adds 11% to 15% to the gain from donor priority itself.</li>
+<li>Under today’s sharing of hearts, the groups would differ. In the middle case, 51.8% of type A would register but only 44.6% of type AB.</li>
+<li>Putting the most urgent patients first also raises the share of donors.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>If inner costs are spread in an unusual way, sharing across types can be better.</li>
+<li>There are no reliable data on these costs, so the authors tried several cases.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The goal here is the number of donors. Doctors also care about waiting times, distance and how well an organ fits.</li>
+<li>In the model, people know their blood type and work out their own chances. Few do this when they sign up.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Donor-priority rule</dt><dd style="margin:0 0 18px">Registered donors come first if they need an organ.</dd>
+<dt style="font-weight:600">Deceased donor</dt><dd style="margin:0 0 18px">Someone whose organs are donated after death.</dd>
+<dt style="font-weight:600">Blood type</dt><dd style="margin:0 0 18px">A group such as O, A, B or AB that decides who can give to whom.</dd>
+<dt style="font-weight:600">Compatible</dt><dd style="margin:0 0 18px">Medically suited to each other.</dd>
+<dt style="font-weight:600">ABO-identical</dt><dd style="margin:0 0 18px">An organ goes only to a patient of the same blood type.</dd>
+<dt style="font-weight:600">ABO-compatible</dt><dd style="margin:0 0 18px">An organ may go to any patient it suits.</dd>
+<dt style="font-weight:600">Incentive</dt><dd style="margin:0 0 18px">A reason to do something.</dd>
+<dt style="font-weight:600">Calibration</dt><dd style="margin:0 0 18px">Setting a model’s numbers so that they fit real data.</dd>
+<dt style="font-weight:600">Simulation</dt><dd style="margin:0 0 18px">Running a model on a computer.</dd>
+<dt style="font-weight:600">Acyclic</dt><dd style="margin:0 0 18px">Without a circle: no path leads back to the start.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kim, J., &amp; Li, M. (2022). Optimal organ allocation policy under blood-type barriers with the donor-priority rule. Theoretical Economics, 17(1), 331–369. https://doi.org/10.3982/te3969</div>
+<div class="cite" data-cite="bib">@article{kim2022optimal,
+  author  = {Kim, Jaehong and Li, Mengling},
+  title   = {Optimal Organ Allocation Policy under Blood-Type Barriers with the Donor-Priority Rule},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {1},
+  pages   = {331--369},
+  doi     = {10.3982/te3969}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3969" style="overflow-wrap:anywhere">10.3982/te3969</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Why do hospitals keep easy swaps to themselves?</p><a href="../TA-1418/"><b>Free riding and participation in large scale, multi-hospital kidney exchange</b></a><p style="font-size:17px;margin-top:4px">It’s about kidneys from living donors. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Should a kidney exchange wait before matching?</p><a href="../TA-0533/"><b>Matching in Dynamic Imbalanced Markets</b></a><p style="font-size:17px;margin-top:4px">There, time is the problem. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
