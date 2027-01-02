@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discriminatory price auctions with resale and optimal quantity caps | The Analogist</title>
+<meta name="description" content="A cap can make sure that goods go to those who want them most. But in many cases it also costs the seller money. The two goals often pull in opposite directions.">
+<meta property="og:title" content="Discriminatory price auctions with resale and optimal quantity caps | The Analogist">
+<meta property="og:description" content="A cap can make sure that goods go to those who want them most. But in many cases it also costs the seller money. The two goals often pull in opposite directions.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Should one big buyer be stopped from taking almost everything at an auction?</p><h1>Discriminatory price auctions with resale and optimal quantity caps</h1><p>Brian Baisa; Justin Burkett. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/02/03/Discriminatory-price-auctions-with-resale-and-optimal-quantity-caps" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1789</p></div></section>
+<section class="line1">In one line: a cap can make sure that goods go to those who want them most. But in many cases it also costs the seller money. The two goals often pull in opposite directions.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Half the tickets for the hotel</h2>
+<p>There are a hundred tickets for the concert in the old mill. This year, Anke is auctioning them. People put a price in a sealed envelope, and whoever wins pays what they wrote.</p>
+<p>Almost everyone wants one ticket. Veit from the hotel wants a lot of them, for the guests.</p>
+<p>“How many do you need?” asks Anke.</p>
+<p>“I’ll see,” says Veit. “Whatever’s left over, I’ll sell on.”</p>
+<p>In the end, Veit has 50 tickets. That’s far too many. The next day there’s a sign on the hotel door: tickets for sale, one fixed price.</p>
+<p>Oona stands in front of it. “That’s expensive.”</p>
+<p>“If it were cheaper, I’d have to sell all of them cheaper,” says Veit.</p>
+<p>So Veit sells only some and keeps 35. On the evening of the concert, several seats stay empty, and Oona’s at home.</p>
+<p>“Next year, nobody gets more than half of what’s on offer,” says Anke. “Then Veit will win fewer.”</p>
+<p>Birk, who does the accounts, looks up. “Good for Oona. But Veit’s high offers are what brought in the money.”</p>
+<p>“I know,” says Anke. “Do we want full rows or a full cash box?”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Anke</td><td>The seller, such as a government selling its debt</td></tr>
+<tr><td>A sealed offer, and you pay what you wrote</td><td>A pay-as-bid auction</td></tr>
+<tr><td>Veit</td><td>The one large buyer</td></tr>
+<tr><td>Oona and the others</td><td>Many small buyers who want one unit each</td></tr>
+<tr><td>The sign on the hotel door</td><td>Resale after the auction</td></tr>
+<tr><td>“I’d have to sell all of them cheaper”</td><td>Market power in resale</td></tr>
+<tr><td>“Nobody gets more than half”</td><td>The cap</td></tr>
+<tr><td>Full rows or a full cash box</td><td>Benefit for all or revenue</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, there are so many small buyers that no single one matters. Seats don’t stay empty there. The large buyer just keeps units that others would value more.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Governments often sell their debt by auction. In 1991, the firm Salomon Brothers got hold of almost 94% of one issue of US notes and then used its power when selling on. Today, no bidder may win more than 35% there.</p>
+<h3>What they did</h3><p>Brian Baisa and Justin Burkett ask what such a cap does. In their model, one large buyer faces very many small ones. Afterwards, the large buyer can sell some units on or buy more.</p>
+<h3>What they found</h3><p>If the large buyer tends to want the goods less than its rivals, it still bids boldly and wins too much. Selling on repairs only part of this, because it keeps the price high. A tighter cap then leads to a better outcome for everyone together.</p>
+<h3>Why it matters</h3><p>But under one further condition, every cap lowers what the seller earns in just these cases. If the large buyer is strong, a cap can also raise revenue. So you have to know what the cap is for.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and a worked example. It contains no new data.</p>
+<p>Each buyer knows only what the goods are worth to them. The large buyer wants many units, each small one only one.</p>
+<p>Everyone thinks ahead to the resale. There, the large buyer names one price for all.</p>
+<p>The authors first work out how everyone bids. They find that a unit is worth the expected resale price to both sides when they bid.</p>
+<p>The key assumption is that there’s only one large buyer. Small buyers could also try to buy more and sell on. The authors show that they can’t gain from it.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">cap = θ<sub>max</sub> ÷ (1 + α)</p>
+<p style="max-width:66ch;margin-bottom:24px">the paper’s example: the cap that gives the best outcome for everyone together</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>cap</td><td>Largest share the large buyer may win</td><td>Anke’s “half”</td></tr>
+<tr><td>θ<sub>max</sub></td><td>The most the first unit can be worth to the large buyer; for small ones it’s 1</td><td>How full the hotel can be</td></tr>
+<tr><td>α</td><td>How fast each further unit loses value for the large buyer</td><td>Each extra ticket helps Veit less</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own numbers for this example: θ<sub>max</sub> = 0.8 and α = 0.6. Then the best cap is 0.8 ÷ 1.6 = 0.5. Say the first unit is worth 0.4 to the large buyer this time. Without a cap, it wins 50% of the goods and keeps about 35% after resale. Best would be 25%. With the cap of one half, it wins exactly 25%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the large buyer tends to value the goods less than its rivals, tightening the cap improves the outcome for everyone together.</li>
+<li>Under one more condition, any cap lowers the seller’s revenue in just these cases.</li>
+<li>If the large buyer is strong, a tighter cap can raise revenue, because small buyers then bid more.</li>
+<li>How much the large buyer wins doesn’t depend on how fast its units lose value. All bids fall alike.</li>
+<li>The large buyer offers the same price for all its units.</li>
+<li>Selling on afterwards doesn’t undo a bad result of the auction.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The large buyer alone names the resale price. The results are worked out for this case.</li>
+<li>If the large buyer is sometimes too strong and sometimes too weak, there’s no simple rule. Then both effects have to be weighed.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Real debt auctions have several large banks. With more than one, the result could look different.</li>
+<li>What the goods are worth is personal in the model. For debt, people mostly care about the same future price.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Discriminatory price auction</dt><dd style="margin:0 0 18px">Everyone who wins pays their own bid.</dd>
+<dt style="font-weight:600">Quantity cap</dt><dd style="margin:0 0 18px">A limit on how much one bidder may win.</dd>
+<dt style="font-weight:600">Resale</dt><dd style="margin:0 0 18px">Selling on after the auction.</dd>
+<dt style="font-weight:600">Market power</dt><dd style="margin:0 0 18px">Being able to move the price.</dd>
+<dt style="font-weight:600">Welfare</dt><dd style="margin:0 0 18px">Here: how well the goods end up with those who value them most.</dd>
+<dt style="font-weight:600">Revenue</dt><dd style="margin:0 0 18px">What the seller takes in.</dd>
+<dt style="font-weight:600">Short squeeze</dt><dd style="margin:0 0 18px">Someone holds almost everything, and others have to pay a lot for it.</dd>
+<dt style="font-weight:600">First-price auction</dt><dd style="margin:0 0 18px">The highest bid wins and is paid.</dd>
+<dt style="font-weight:600">Virtual valuation</dt><dd style="margin:0 0 18px">What a buyer is worth to the seller after allowing for hidden information.</dd>
+<dt style="font-weight:600">Residual supply</dt><dd style="margin:0 0 18px">What’s left for one buyer after the others.</dd>
+<dt style="font-weight:600">Flat bid</dt><dd style="margin:0 0 18px">The same price for every unit.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Baisa, B., &amp; Burkett, J. (2020). Discriminatory price auctions with resale and optimal quantity caps. Theoretical Economics, 15(1), 1–28. https://doi.org/10.3982/te2939</div>
+<div class="cite" data-cite="bib">@article{baisa2020discriminatory,
+  author  = {Baisa, Brian and Burkett, Justin},
+  title   = {Discriminatory Price Auctions with Resale and Optimal Quantity Caps},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {1},
+  pages   = {1--28},
+  doi     = {10.3982/te2939}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2939" style="overflow-wrap:anywhere">10.3982/te2939</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What do big bidders do when everyone watches the price?</p><a href="../TA-1670/"><b>Market power and welfare in asymmetric divisible good auctions</b></a><p style="font-size:17px;margin-top:4px">It’s also about auctions of government debt. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What price is best if customers can wait?</p><a href="../TA-1753/"><b>Progressive participation</b></a><p style="font-size:17px;margin-top:4px">It’s about a seller facing patient buyers. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
