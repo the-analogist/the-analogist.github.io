@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight-ranked divide-and-conquer contracts | The Analogist</title>
+<meta name="description" content="Start with those who gain little from the others but bring them a lot. Make it so cheap that they’ll join on their own. This plan is the best one for many kinds of careful sellers, so you needn’t know exactly how careful they are.">
+<meta property="og:title" content="Weight-ranked divide-and-conquer contracts | The Analogist">
+<meta property="og:description" content="Start with those who gain little from the others but bring them a lot. Make it so cheap that they’ll join on their own. This plan is the best one for many kinds of careful sellers, so you needn’t know exactly how careful they are.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, Who should get the best offer when everyone waits for the others?</p><h1>Weight-ranked divide-and-conquer contracts</h1><p>Lester T. Chan. <i>Theoretical Economics</i>, 2025.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2025/07/22/Weight-ranked-divide-and-conquer-contracts" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1861</p></div></section>
+<section class="line1">In one line: start with those who gain little from the others but bring them a lot. Make it so cheap that they’ll join on their own. This plan is the best one for many kinds of careful sellers, so you needn’t know exactly how careful they are.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The salad bar opens first</h2>
+<p>Tjark owns a small arcade with two shops. One is a salad bar. The other sells yoga mats. Both are closed on Sundays, and Tjark wants to change that.</p>
+<p>If both are open, they bring each other customers. If only one is, hardly anyone comes.</p>
+<p>“I’ll ask both for the same extra rent,” says Tjark.</p>
+<p>“And if each of them thinks the other will stay closed?” asks Mina.</p>
+<p>“Then nobody opens.” Tjark frowns. “So one of them gets Sunday for free. Then they’ll open no matter what. But which one?”</p>
+<p>“Who brings in the crowds?”</p>
+<p>“The salad bar. Everyone gets hungry.”</p>
+<p>“And who gains more from the other?”</p>
+<p>“The yoga shop. People come for lunch and leave with a mat. The other way around is rare.”</p>
+<p>“So the salad bar pays nothing,” says Mina. “And the yoga shop can pay well. It knows the salad bar will be open.”</p>
+<p>Tjark tries it the other way in their head. Yoga shop free, and rent from the salad bar. “That would hardly bring me anything.”</p>
+<p>“But what if they’d both open for full rent anyway?”</p>
+<p>“Would you bet your Sunday on it?”</p>
+<p>Tjark wouldn’t.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Tjark</td><td>The one who makes the offers (the principal)</td></tr>
+<tr><td>The two shops</td><td>The agents, whose gains depend on each other</td></tr>
+<tr><td>“Who brings in the crowds?”</td><td>Importance: how much one helps the others</td></tr>
+<tr><td>“Who gains more from the other?”</td><td>Valuation: how much one gains from the others</td></tr>
+<tr><td>Sunday for free</td><td>The first offer, good enough on its own</td></tr>
+<tr><td>“Would you bet your Sunday on it?”</td><td>Being careful when there are several possible outcomes</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Tjark has only two shops, and both help each other. In the paper, there can be many people with many choices, and some may also get in each other’s way.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>A seller wants many people to say yes. But each person’s gain depends on who else says yes. So the same offers can end well or badly. All may join, or none.</p>
+<h3>What they did</h3><p>What should the seller offer? Most papers first decide how lucky or unlucky the seller expects to be. Lester T. Chan asks for a plan that’s best for many kinds of expectations.</p>
+<h3>What they found</h3><p>Chan finds one. Put people in a fixed order. The first gets an offer they’d take in any case. The next gets one they’d take if the first does, and so on. The order depends on a single number for each person.</p>
+<h3>Why it matters</h3><p>In a network, this number is how much someone gains from the others, divided by how much they bring. How many friends someone has doesn’t matter for it.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>First, a principal makes offers that everyone can see. Then all say yes or no at the same time.</p>
+<p>The key assumption is that all gains can be summed up in one common score. If someone changes their mind, their own gain moves in step with the score.</p>
+<p>The author proves that the plan is the best if people always settle where this score is highest.</p>
+<p>The plan works no matter what people expect. So it’s also the best for anyone who is more careful than that.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">w<sub>i</sub> = v<sub>i</sub> / θ<sub>i</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">a person’s place in line is what they gain from others, divided by what they bring to others. The smallest number goes first</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>w<sub>i</sub></td><td>The number that sets the order</td><td>Small for the salad bar</td></tr>
+<tr><td>v<sub>i</sub></td><td>How much person i values the others</td><td>The yoga shop gains a lot</td></tr>
+<tr><td>θ<sub>i</sub></td><td>How much person i matters to the others</td><td>The salad bar brings crowds</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: the salad bar has v = 1 and θ = 3. The yoga shop has v = 3 and θ = 1. Each shop gains its own v times the other’s θ if both are open. If the salad bar goes first, it pays 0 and the yoga shop pays 3 × 3 = 9. The other way around, it’s 0 and 1 × 1 = 1.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What Tjark takes in, by who goes first</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with made-up numbers, using the paper’s formula.</p>
+<div class="dbar"><span style="flex:0 0 9em">Salad bar first</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>9</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Yoga shop first</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:11.1%"></i><span>1</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: this plan is the best for everyone who is at least as careful as someone who expects the highest common score.</li>
+<li>For more hopeful sellers, that can’t be promised. There’s an example in which the plan is too cautious for all of them.</li>
+<li>One offer for each person is enough. Long lists of offers bring nothing more.</li>
+<li>In a network, the number of friends doesn’t set the order. A person in the middle gives a lot, but also gets a lot, and the two cancel out.</li>
+<li>It’s different with something everyone can use, such as clean air. Then only how much people care counts, and those who care least go first.</li>
+<li>For buying votes, this means: the first to get an offer are voters who care little about the result, or who are poor.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The proofs need two more conditions on how people help or hinder each other. Without them, the plan may not be the best.</li>
+<li>If everybody wants the same as the seller, the result covers little more than the most careful seller of all.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The seller knows exactly what each person gains and brings. In real life, that’s often a guess.</li>
+<li>People who get a worse offer can see it, but nobody in the model is annoyed by that.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Principal</dt><dd style="margin:0 0 18px">The one who makes the offers.</dd>
+<dt style="font-weight:600">Agent</dt><dd style="margin:0 0 18px">Someone who can accept or refuse.</dd>
+<dt style="font-weight:600">Divide and conquer</dt><dd style="margin:0 0 18px">Win people over one by one, each relying on those before.</dd>
+<dt style="font-weight:600">Multiple equilibria</dt><dd style="margin:0 0 18px">The same rules can lead to different stable outcomes.</dd>
+<dt style="font-weight:600">Potential game</dt><dd style="margin:0 0 18px">A game in which one common score sums up everyone’s reasons to change.</dd>
+<dt style="font-weight:600">Weight</dt><dd style="margin:0 0 18px">How strongly someone’s own gain moves with that score.</dd>
+<dt style="font-weight:600">Externality</dt><dd style="margin:0 0 18px">What one person does helps or harms others.</dd>
+<dt style="font-weight:600">Public good</dt><dd style="margin:0 0 18px">Something everyone can use, even those who don’t help.</dd>
+<dt style="font-weight:600">Dominance-solvable</dt><dd style="margin:0 0 18px">You can find the outcome by crossing out bad choices, step by step.</dd>
+<dt style="font-weight:600">Centrality</dt><dd style="margin:0 0 18px">How well connected someone is in a network.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Chan, L. T. (2025). Weight-ranked divide-and-conquer contracts. Theoretical Economics, 20(3), 857–882. https://doi.org/10.3982/te5602</div>
+<div class="cite" data-cite="bib">@article{chan2025weight,
+  author  = {Chan, Lester T.},
+  title   = {Weight-Ranked Divide-and-Conquer Contracts},
+  journal = {Theoretical Economics},
+  year    = {2025},
+  volume  = {20},
+  number  = {3},
+  pages   = {857--882},
+  doi     = {10.3982/te5602}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te5602" style="overflow-wrap:anywhere">10.3982/te5602</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should you win over first if everyone watches their friends?</p><a href="../TA-1857/"><b>Exploiting social influence in networks</b></a><p style="font-size:17px;margin-top:4px">There, a friend counts less if you have many of them. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Whom should you encourage if effort is catching?</p><a href="../TA-0304/"><b>Targeting Interventions in Networks</b></a><p style="font-size:17px;margin-top:4px">There, it depends on how neighbors react. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
