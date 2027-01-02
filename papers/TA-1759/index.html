@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pareto optimal budgeted combinatorial auctions | The Analogist</title>
+<meta name="description" content="Cut each bid down to what the bidder can really pay, then let the highest win at the second-highest price. This works well, until people want several things at once.">
+<meta property="og:title" content="Pareto optimal budgeted combinatorial auctions | The Analogist">
+<meta property="og:description" content="Cut each bid down to what the bidder can really pay, then let the highest win at the second-highest price. This works well, until people want several things at once.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can an auction be fair when some bidders want something badly but can’t pay for it?</p><h1>Pareto optimal budgeted combinatorial auctions</h1><p>Phuong Le. <i>Theoretical Economics</i>, 2018.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2018/05/29/Pareto-optimal-budgeted-combinatorial-auctions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1759</p></div></section>
+<section class="line1">In one line: cut each bid down to what the bidder can really pay, then let the highest win at the second-highest price. This works well, until people want several things at once.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>The old lifeboat</h2>
+<p>The harbor is selling an old lifeboat. Taavi has thought up a system.</p>
+<p>“Everyone writes down two numbers,” says Taavi. “What it’s worth to you. And what you can pay.”</p>
+<p>Tjark hands in a slip: 9,000 and 3,000. Mina: 4,000 and 10,000. Linde: 2,000 and 2,500.</p>
+<p>“I take the smaller number on each,” says Taavi. “Three, four, two. Mina wins and pays 3,000.”</p>
+<p>“But it’s worth more to me than to anyone,” says Tjark.</p>
+<p>“I believe you. But you can’t show it.”</p>
+<p>“And if I’d written that I have 5,000?”</p>
+<p>“Then you’d have won. For 4,000. Which you don’t have.”</p>
+<p>Tjark does the sums and nods slowly.</p>
+<p>“And me?” asks Mina. “What if I’d written less?”</p>
+<p>“Above 3,000, it makes no difference. Below that, it’s gone.”</p>
+<p>“Clever,” says Linde. “And the motor? Are you selling that separately? I’d take just the motor. Or both.”</p>
+<p>“Me too,” says Mina.</p>
+<p>Taavi looks at the slips and then at the motor. “With that,” says Taavi, “my system doesn’t work anymore.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“What it’s worth to you”</td><td>The valuation</td></tr>
+<tr><td>“What you can pay”</td><td>The budget</td></tr>
+<tr><td>“I take the smaller number”</td><td>Cutting valuations down to budgets</td></tr>
+<tr><td>Mina pays 3,000</td><td>The second-highest bid sets the price</td></tr>
+<tr><td>“Which you don’t have”</td><td>Why lying about the budget doesn’t help</td></tr>
+<tr><td>“Just the motor. Or both.”</td><td>Bidders who want several different bundles</td></tr>
+<tr><td>“My system doesn’t work anymore”</td><td>The proof that no such system exists</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, it also takes a bidder with a tight budget among those who want several things. If everyone has enough money, a well-known method works even for boat and motor.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Governments auction radio licenses, and companies bid for them. Some need several at once, and some can’t pay as much as they’d be worth to them. Most theories assume that money isn’t a problem.</p>
+<h3>What they did</h3><p>Phuong Le looks for an auction with three properties. No one loses by taking part. It pays to tell the truth. And in the end, no one could be made better off without someone else losing out.</p>
+<h3>What they found</h3><p>There’s exactly one for a single item: everyone’s bid is cut to their budget, the highest bid wins, and the winner pays the second-highest. The same idea works when there are many items but each bidder wants only one particular bundle.</p>
+<h3>Why it matters</h3><p>But once two bidders are interested in several different bundles and one of them is short of money, there’s no such auction at all. Le draws the line exactly. So anyone planning an auction can check beforehand what’s possible.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>Bidders know two things that no one else knows: their values and their budget.</p>
+<p>The author builds on a well-known method in which everyone pays for the loss they cause to others.</p>
+<p>The proof that it’s the only way adds tight budgets one by one. It starts with bidders who all have enough money.</p>
+<p>The key relaxation is that the properties may fail in rare special cases, such as an exact tie.</p>
+<p>For the limit, the author gives an example with two items and three bidders in which every possible rule contradicts itself.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">bid = the smaller of value and budget</p>
+<p style="max-width:66ch;margin-bottom:24px">the highest bid wins, and the winner pays the second-highest</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>value</td><td>What the thing is worth to someone</td><td>9,000 for Tjark</td></tr>
+<tr><td>budget</td><td>The most they can pay</td><td>3,000 for Tjark</td></tr>
+<tr><td>bid</td><td>What counts in the auction</td><td>3,000 for Tjark</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own example: the bids are 3,000, 4,000 and 2,000. Mina wins and pays 3,000, so the gain is 4,000 − 3,000 = 1,000. If Tjark claimed a budget of 5,000, the boat would cost 4,000, more than Tjark has. If Mina bid lower, it would either change nothing or cost Mina the boat. So both do best by telling the truth.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Who can show how much they want it?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example: bids after cutting them to the budget</p>
+<div class="dbar"><span style="flex:0 0 9em">Tjark</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:75%"></i><span>3,000</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Mina</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>4,000</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Linde</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:50%"></i><span>2,000</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: for a single item, there’s essentially just one auction with all three good properties, even with tight and secret budgets.</li>
+<li>The same auction also works with many items, as long as each bidder wants just one particular bundle.</li>
+<li>It even works if some bidders want several bundles, as long as those with a tight budget want only one.</li>
+<li>If exactly one bidder wants several bundles, a slightly changed version does the job.</li>
+<li>With two such bidders, one of them short of money, no auction can have all three properties.</li>
+<li>The best result under tight budgets isn’t always the one with the highest total value. People can only bid what they have.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>As with the well-known model for it, bids are sealed, more bidders can bring in less money, and groups could make secret deals.</li>
+<li>The properties may fail in exact ties. The author explains why that can’t be avoided.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Winners who couldn’t pay but would have needed it most still lose out. The paper doesn’t judge whether that’s fair.</li>
+<li>In reality, companies can borrow money or team up. Budgets aren’t as fixed as they are here.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Combinatorial auction</dt><dd style="margin:0 0 18px">You can bid on bundles, not on single items alone.</dd>
+<dt style="font-weight:600">Budget constraint</dt><dd style="margin:0 0 18px">You can’t pay more than you have.</dd>
+<dt style="font-weight:600">Pareto optimal</dt><dd style="margin:0 0 18px">No one can be made better off without someone else losing.</dd>
+<dt style="font-weight:600">Incentive compatible</dt><dd style="margin:0 0 18px">Telling the truth is the best thing to do.</dd>
+<dt style="font-weight:600">Individually rational</dt><dd style="margin:0 0 18px">No one loses by taking part.</dd>
+<dt style="font-weight:600">Vickrey–Clarke–Groves</dt><dd style="margin:0 0 18px">Everyone pays for the loss they cause to others.</dd>
+<dt style="font-weight:600">Truncation</dt><dd style="margin:0 0 18px">Cutting off everything above a limit.</dd>
+<dt style="font-weight:600">Single-minded</dt><dd style="margin:0 0 18px">Wanting only one particular bundle.</dd>
+<dt style="font-weight:600">Multi-minded</dt><dd style="margin:0 0 18px">Being interested in several different bundles.</dd>
+<dt style="font-weight:600">Threshold price</dt><dd style="margin:0 0 18px">The least you’d have to bid to win.</dd>
+<dt style="font-weight:600">Spectrum auction</dt><dd style="margin:0 0 18px">A sale of rights to use radio frequencies.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Le, P. (2018). Pareto optimal budgeted combinatorial auctions. Theoretical Economics, 13(2), 831–868. https://doi.org/10.3982/te2489</div>
+<div class="cite" data-cite="bib">@article{le2018pareto,
+  author  = {Le, Phuong},
+  title   = {Pareto Optimal Budgeted Combinatorial Auctions},
+  journal = {Theoretical Economics},
+  year    = {2018},
+  volume  = {13},
+  number  = {2},
+  pages   = {831--868},
+  doi     = {10.3982/te2489}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te2489" style="overflow-wrap:anywhere">10.3982/te2489</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do people bid when no one knows who’s short of money?</p><a href="../TA-1607/"><b>First-price auctions with budget constraints</b></a><p style="font-size:17px;margin-top:4px">Some suddenly bid much more. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you auction several things when paying makes you poorer?</p><a href="../TA-1536/"><b>Efficient multiunit auctions for normal goods</b></a><p style="font-size:17px;margin-top:4px">There too, a good rule soon reaches its limits. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
