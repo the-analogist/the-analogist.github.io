@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributions of posterior quantiles via matching | The Analogist</title>
+<meta name="description" content="If a hint leaves you with two possible places, far apart, any place between them is a fair middle guess. One simple way of giving hints, in pairs, is enough to create every pattern of middle guesses that honest hints allow.">
+<meta property="og:title" content="Distributions of posterior quantiles via matching | The Analogist">
+<meta property="og:description" content="If a hint leaves you with two possible places, far apart, any place between them is a fair middle guess. One simple way of giving hints, in pairs, is enough to create every pattern of middle guesses that honest hints allow.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How can almost everyone honestly think they are in the better half?</p><h1>Distributions of posterior quantiles via matching</h1><p>Anton Kolotilin; Alexander Wolitzky. <i>Theoretical Economics</i>, 2024.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2024/11/14/Distributions-of-posterior-quantiles-via-matching" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1803</p></div></section>
+<section class="line1">In one line: if a hint leaves you with two possible places, far apart, any place between them is a fair middle guess. One simple way of giving hints, in pairs, is enough to create every pattern of middle guesses that honest hints allow.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Twenty tap dancers</h2>
+<p>There are twenty people in Linde’s tap dance class. Linde has ranked them, from place one to place twenty.</p>
+<p>“I want to know where I am,” says Jorge.</p>
+<p>“I won’t tell you exactly. But you’ll each get a slip of paper, and it won’t lie.”</p>
+<p>Jorge’s slip says: “You’re in place four or in place fourteen.” Mina’s says: “One or eleven.” On each slip, the two places are ten apart. Each is equally likely.</p>
+<p>“So where are you?” asks Mina.</p>
+<p>“Four, probably.”</p>
+<p>“Why not fourteen?”</p>
+<p>“It could be. But if I have to name a place in the middle of what I know, four’s as good as fourteen. Or nine. I like four.”</p>
+<p>Mina asks around. Everyone names the better of their two places. So all twenty think they’re in the top ten.</p>
+<p>“That can’t be right,” Mina says to Linde.</p>
+<p>“Not for all of them. But nobody’s made a mistake. With the same slips, they could all have thought they were in the bottom ten.”</p>
+<p>“Could you make a slip so that everyone thinks they’re first?”</p>
+<p>“No,” says Linde. “Not without lying.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Places in the class</td><td>The unknown truth</td></tr>
+<tr><td>Slips of paper</td><td>An experiment that gives honest hints</td></tr>
+<tr><td>Two places ten apart</td><td>Pairing a low value with one half a range higher</td></tr>
+<tr><td>Naming a place in the middle</td><td>The median of what you believe</td></tr>
+<tr><td>Everyone names the better one</td><td>The most hopeful pattern possible</td></tr>
+<tr><td>Not everyone can think they’re first</td><td>The outer limits of what hints can do</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">Usually, people don’t get to pick their middle guess. But if one of the two places is made just a little more likely, there’s only one middle guess, and the result stays almost the same.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Suppose you don’t know something, and someone gives you an honest hint. Your middle guess, the median, then shifts. Which patterns of middle guesses can honest hints create among many people?</p>
+<h3>What they did</h3><p>Anton Kolotilin and Alexander Wolitzky give a simple answer. Everything between two outer limits is possible, and nothing else. All of it can be done with one kind of hint.</p>
+<h3>What they found</h3><p>This hint pairs values. It tells you only that the truth is one of two values: one from the lower half and its partner from the upper half. Any value in between is then a fair median.</p>
+<h3>Why it matters</h3><p>The result also makes it easy to find the best hint for a given goal. You look at each pair alone and choose the best point between the two. The authors use this for overconfidence, for persuasion and for the drawing of voting districts.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a short theory paper with proofs. It contains no data.</p>
+<p>The truth is a number. A hint changes what people believe about it, but on average beliefs must fit the facts.</p>
+<p>The authors look at the median, or at any other fixed point such as the top 10%.</p>
+<p>They show that their pairing hint reaches all possible patterns. Simple limits show that no other hint can do more.</p>
+<p>The key assumption is that only the median matters to the person who acts, and not the average.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">max(0, 2x − 1) ≤ H(x) ≤ min(2x, 1)</p>
+<p style="max-width:66ch;margin-bottom:24px">the limits for the share of people whose middle guess is x or less (truth evenly spread from 0 to 1)</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>x</td><td>A value between 0 and 1</td><td>A place, from worst to best</td></tr>
+<tr><td>H(x)</td><td>The share with a middle guess of at most x</td><td>How many name that place or a worse one</td></tr>
+<tr><td>max(0, 2x − 1)</td><td>The smallest possible share</td><td>Everyone names the better place</td></tr>
+<tr><td>min(2x, 1)</td><td>The largest possible share</td><td>Everyone names the worse place</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: take x = 0.5, the middle. The share with a guess of at most 0.5 can be anything from 0 to 1. So all can think they’re in the better half. For x = 0.9, at least 0.8 must be below or at it. So at most 20% can think they’re in the top 10%.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: a pattern of middle guesses is possible exactly if it lies between two simple limits. One pairing hint produces all of them.</li>
+<li>With that hint, everyone can think they’re in the better half without making a mistake.</li>
+<li>If each person must have just one possible median, almost the same patterns remain.</li>
+<li>The pairing hint is the only one that can do all this at once. Pairing best with worst isn’t enough.</li>
+<li>The best hint for a goal can be found pair by pair.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It works for the median and similar points. For averages, other rules hold.</li>
+<li>Two earlier papers have results close to the first one. New here are the pairing hint and the simple proof.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Few teachers or firms could give hints in such neat pairs.</li>
+<li>That overconfidence can come from honest hints doesn’t mean that it does.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Median</dt><dd style="margin:0 0 18px">The middle value: half lies below, half above.</dd>
+<dt style="font-weight:600">Quantile</dt><dd style="margin:0 0 18px">A point with a fixed share below it, such as 90%.</dd>
+<dt style="font-weight:600">Posterior</dt><dd style="margin:0 0 18px">What you believe after a hint.</dd>
+<dt style="font-weight:600">Prior</dt><dd style="margin:0 0 18px">What you believe before it.</dd>
+<dt style="font-weight:600">Experiment</dt><dd style="margin:0 0 18px">Here, a rule for which hint to give when.</dd>
+<dt style="font-weight:600">Implementable</dt><dd style="margin:0 0 18px">It can be done with some honest hint.</dd>
+<dt style="font-weight:600">Assortative matching</dt><dd style="margin:0 0 18px">Low goes with low and high with high within each half.</dd>
+<dt style="font-weight:600">Persuasion</dt><dd style="margin:0 0 18px">Choosing what others learn in order to steer them.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kolotilin, A., &amp; Wolitzky, A. (2024). Distributions of posterior quantiles via matching. Theoretical Economics, 19(4), 1399–1413. https://doi.org/10.3982/te6057</div>
+<div class="cite" data-cite="bib">@article{kolotilin2024distributions,
+  author  = {Kolotilin, Anton and Wolitzky, Alexander},
+  title   = {Distributions of Posterior Quantiles via Matching},
+  journal = {Theoretical Economics},
+  year    = {2024},
+  volume  = {19},
+  number  = {4},
+  pages   = {1399--1413},
+  doi     = {10.3982/te6057}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te6057" style="overflow-wrap:anywhere">10.3982/te6057</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if the listener goes by the average?</p><a href="../TA-1479/"><b>Optimal persuasion via bi-pooling</b></a><p style="font-size:17px;margin-top:4px">It asks how finely a hint should be cut. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How many possibilities should a hint mix?</p><a href="../TA-0488/"><b>Persuasion and Matching: Optimal Productive Transport</b></a><p style="font-size:17px;margin-top:4px">There too, pairs are enough. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
