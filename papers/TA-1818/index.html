@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dominant strategy double clock auction with estimation-based tâtonnement | The Analogist</title>
+<meta name="description" content="Let one price rise for buyers and another fall for sellers, until they meet. Use only what those who have already dropped out have shown you. Then nobody left in the game can sway the price.">
+<meta property="og:title" content="A dominant strategy double clock auction with estimation-based tâtonnement | The Analogist">
+<meta property="og:description" content="Let one price rise for buyers and another fall for sellers, until they meet. Use only what those who have already dropped out have shown you. Then nobody left in the game can sway the price.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, How do you find the right price if everyone could gain by exaggerating?</p><h1>A dominant strategy double clock auction with estimation-based tâtonnement</h1><p>Simon Loertscher; Claudio Mezzetti. <i>Theoretical Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2021/07/22/A-dominant-strategy-double-clock-auction-with-estimation-based-tatonnement" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1818</p></div></section>
+<section class="line1">In one line: let one price rise for buyers and another fall for sellers, until they meet. Use only what those who have already dropped out have shown you. Then nobody left in the game can sway the price.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Two boards at the tulip swap</h2>
+<p>In the garden club, some people have too many tulip bulbs and others too few. Veit is to find a price that suits all.</p>
+<p>“Just tell me how many you want and what you’d pay,” Veit said last year. Everyone fibbed. The buyers made themselves out to be poor, and the sellers talked up their bulbs.</p>
+<p>This year, there are two boards. On the left, the price for buyers starts at zero and goes up. On the right, the price for sellers starts high and comes down.</p>
+<p>“Hold up as many fingers as you want bulbs,” says Veit. “If it gets too expensive, take fingers down. If all are down, you’re out.”</p>
+<p>Linde is out early. Veit writes down at what prices Linde’s fingers went down, and works something out.</p>
+<p>“What are you calculating?” asks Oona, still holding up four fingers.</p>
+<p>“Where the two prices should meet. But I only go by people who are out.”</p>
+<p>“Why not by me?”</p>
+<p>“Because otherwise you’d start fibbing again.”</p>
+<p>Oona looks at the four fingers. “True,” says Oona, and takes one down. Three bulbs are really enough at that price.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The two boards</td><td>Two clocks, one for each side</td></tr>
+<tr><td>Fingers</td><td>How many units someone still wants to trade</td></tr>
+<tr><td>Linde, who’s out</td><td>Traders whose values are now known</td></tr>
+<tr><td>Veit’s sums</td><td>Estimating supply and demand</td></tr>
+<tr><td>“I only go by people who are out”</td><td>The rule that makes honesty safe</td></tr>
+<tr><td>The place where the prices meet</td><td>The reserve price</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">The swap ends when the two prices meet. In the paper, a second step follows: if one side still wants more than the other, that side goes on bidding against itself.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>In textbooks, a price adjusts until supply and demand match. But who adjusts it? If you ask people, they have a reason to lie, because their answer moves the price. In 1961, William Vickrey showed a way to get honest answers. But it costs the organizer money.</p>
+<h3>What they did</h3><p>Simon Loertscher and Claudio Mezzetti offer a new auction. One price rises for buyers, the other falls for sellers. Everyone says how much they still want. The organizer estimates from those who have left where the prices should meet.</p>
+<h3>What they found</h3><p>Honesty is then always best, whatever the others do. The organizer never loses money. And the goods go from those who can best spare them to those who value them most.</p>
+<h3>Why it matters</h3><p>Some good trades may be missed, because the estimate isn’t perfect. But the larger the market, the smaller the share that’s lost.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and a few computer simulations.</p>
+<p>There’s one kind of good. Each buyer and seller may trade several units, and only they know what each unit is worth to them.</p>
+<p>The auction never uses what people still in the game have shown. Only those who have left count.</p>
+<p>The authors compare it with a method that splits traders into groups at random and uses one group to set the price for another.</p>
+<p>The key assumption for large markets is that those who leave tell you something about those who stay.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">share lost = 1 − W / W<sub>best</sub></p>
+<p style="max-width:66ch;margin-bottom:24px">how far the auction is from the best possible trade</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>W</td><td>The gain from all trades made</td><td>How much better off the club is after the swap</td></tr>
+<tr><td>W<sub>best</sub></td><td>The gain if every good trade took place</td><td>What would have been possible</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our example: three buyers value a bulb at 10, 8 and 6. Three sellers could part with one at 3, 5 and 7. Best would be two trades, with a gain of (10 − 3) + (8 − 5) = 10. If the prices meet at 9, only one trade takes place, with a gain of 7. Then 30% is lost.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: in this auction, honesty is the best plan for each person, no matter what the others do.</li>
+<li>The organizer never has to add money, and nobody ends up worse off than if they’d stayed at home.</li>
+<li>For the number of units traded, it’s always the best buyers and the cheapest sellers who trade.</li>
+<li>The share of the possible gain that’s lost shrinks at least in step with the size of the market. With ten times as many traders, its upper limit is a tenth.</li>
+<li>In simulations with few traders who each want few units, it does better than splitting people at random. If each wants many units, this turns around.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Someone could sign up under several names, drop out early with the false ones and so sway the price.</li>
+<li>It works less well in markets that differ from those studied here.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>There’s only one kind of good. Most real markets have many that depend on each other.</li>
+<li>What people would really do in such an auction hasn’t been tested here.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Double auction</dt><dd style="margin:0 0 18px">An auction in which both buyers and sellers bid.</dd>
+<dt style="font-weight:600">Clock auction</dt><dd style="margin:0 0 18px">A price moves step by step, and people say how much they still want.</dd>
+<dt style="font-weight:600">Dominant strategy</dt><dd style="margin:0 0 18px">A plan that’s best whatever the others do.</dd>
+<dt style="font-weight:600">Reserve price</dt><dd style="margin:0 0 18px">Here, the price at which the two clocks meet.</dd>
+<dt style="font-weight:600">Tâtonnement</dt><dd style="margin:0 0 18px">Feeling your way to the right price.</dd>
+<dt style="font-weight:600">Deficit-free</dt><dd style="margin:0 0 18px">The organizer never has to pay extra.</dd>
+<dt style="font-weight:600">Constrained efficient</dt><dd style="margin:0 0 18px">For the number of trades made, the right people trade.</dd>
+<dt style="font-weight:600">Asymptotically efficient</dt><dd style="margin:0 0 18px">In ever larger markets, the share lost goes to zero.</dd>
+<dt style="font-weight:600">Ausubel auction</dt><dd style="margin:0 0 18px">A rising-price auction for several units in which honesty pays.</dd>
+<dt style="font-weight:600">Marginal value</dt><dd style="margin:0 0 18px">What one more unit is worth to you.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Loertscher, S., &amp; Mezzetti, C. (2021). A dominant strategy double clock auction with estimation-based tâtonnement. Theoretical Economics, 16(3), 943–978. https://doi.org/10.3982/te3311</div>
+<div class="cite" data-cite="bib">@article{loertscher2021dominant,
+  author  = {Loertscher, Simon and Mezzetti, Claudio},
+  title   = {A Dominant Strategy Double Clock Auction with Estimation-Based T{\^a}tonnement},
+  journal = {Theoretical Economics},
+  year    = {2021},
+  volume  = {16},
+  number  = {3},
+  pages   = {943--978},
+  doi     = {10.3982/te3311}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3311" style="overflow-wrap:anywhere">10.3982/te3311</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Could you use one group to set the price for another?</p><a href="../TA-1606/"><b>Double auction with interdependent values: Incentives and efficiency</b></a><p style="font-size:17px;margin-top:4px">It’s the rival method, in another setting. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Which auction is fair if people have budgets and debts to think of?</p><a href="../TA-1467/"><b>Strategy-proofness and efficiency with non-quasi-linear preferences: A characterization of minimum price Walrasian rule</b></a><p style="font-size:17px;margin-top:4px">All prices rise side by side there. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
