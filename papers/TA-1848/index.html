@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian comparative statics | The Analogist</title>
+<meta name="description" content="They react more strongly. Sometimes they do a lot, sometimes very little. Whether they do more on average depends on how quickly the effort pays off when things look good.">
+<meta property="og:title" content="Bayesian comparative statics | The Analogist">
+<meta property="og:description" content="They react more strongly. Sometimes they do a lot, sometimes very little. Whether they do more on average depends on how quickly the effort pays off when things look good.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What do people do differently when they get better information?</p><h1>Bayesian comparative statics</h1><p>Teddy Mekonnen; René Leal Vizcaíno. <i>Theoretical Economics</i>, 2022.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2022/01/20/Bayesian-comparative-statics" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1848</p></div></section>
+<section class="line1">In one line: they react more strongly. Sometimes they do a lot, sometimes very little. Whether they do more on average depends on how quickly the effort pays off when things look good.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Parsnip soup and the snow report</h2>
+<p>Taavi cooks up at the mountain hut. Mina drives the guests up in the snow cat. Every morning, both have to guess: will it be a good day or a bad one?</p>
+<p>There’s a snow report, but it’s always the same. “Possibly some snow.” So Taavi makes a medium pot of parsnip soup, every day. Mina drives a medium number of times.</p>
+<p>In January, Mina gets a new report. It’s much better. On some mornings, Mina calls up, “Nobody’s coming today. I’ll drive once.” Then Taavi makes one small bowl. On others, Mina says, “I’ll be driving all day.” Then Taavi takes down the big pot.</p>
+<p>“I still have the old report,” says Taavi. “But now I look at you.”</p>
+<p>At the end of the month, Taavi adds it all up. On bad days, there was less soup than before. On good days, there was much more. And in total?</p>
+<p>“More,” says Taavi, surprised. “I thought that would even out.”</p>
+<p>“When it’s full, everything goes faster,” says Mina. “You’ve got the knife in your hand anyway. I’ve got the engine running anyway.”</p>
+<p>Taavi peels another parsnip. “And if it tired us out instead?”</p>
+<p>“Then it’d be less.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>The snow report</td><td>A signal about the state of the world</td></tr>
+<tr><td>The new report</td><td>Better information</td></tr>
+<tr><td>Medium pot or big pot</td><td>The action someone chooses</td></tr>
+<tr><td>“Now I look at you”</td><td>Actions that reinforce each other</td></tr>
+<tr><td>More soup in total</td><td>A higher average</td></tr>
+<tr><td>“If it tired us out”</td><td>The case with a lower average</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story, Mina tells Taavi what the day will bring. In the paper, people don’t talk to each other. Each can only guess what the other will do.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If a firm knows its costs better, or an investor the risks, how does that change what they do? For very simple models, the answer was known. Beyond those, it was hard.</p>
+<h3>What they did</h3><p>Teddy Mekonnen and René Leal Vizcaíno look at situations in which a good outlook makes everyone want to do more, and in which one person’s effort encourages the others.</p>
+<h3>What they found</h3><p>Better information for even one person then makes the actions of all more varied. Between a bad and a good day, there’s a larger gap. If effort becomes more and more worthwhile the more you do, the average rises too. If it becomes less and less so, the average falls.</p>
+<h3>Why it matters</h3><p>That helps those who decide what others get to know. In some cases, it’s best for them to tell everything. In others, it’s best to say nothing. The authors show how to read this straight from what people want.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data, but it gives several examples, such as shared projects and buying stocks.</p>
+<p>The authors compare two situations in which people know more or less. “More” means that the hint and the truth are more closely linked.</p>
+<p>They then compare what people do in the stable outcomes of both.</p>
+<p>The key assumption is that higher actions go together: with a better state and with higher actions by others.</p>
+<p>They show that their order of information fits exactly. If it’s violated, there’s always an example in which the result fails.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">average of a(b) ≥ a(average of b)</p>
+<p style="max-width:66ch;margin-bottom:24px">if your action rises faster and faster with your outlook, knowing more raises what you do on average</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>b</td><td>What you expect after the hint</td><td>Many guests or few</td></tr>
+<tr><td>a(b)</td><td>What you do then</td><td>How much soup Taavi makes</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own example: 30 or 90 guests will come, each equally likely. Say someone’s effort is the expected number squared, divided by 60. Without a report, they expect 60 guests, which gives an effort of 60. With a perfect report, it’s 15 or 135. That’s 75 on average.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Average effort with and without a report</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example. The paper’s result is more general.</p>
+<div class="dbar"><span style="flex:0 0 9em">No report</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>60</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Perfect report</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>75</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: with better information, everyone’s actions vary more, and the average moves in one clear direction.</li>
+<li>It rises if the gain from doing more keeps growing with the action. It falls in the opposite case.</li>
+<li>In many well-known simple models, both hold at once. Then the average stays the same.</li>
+<li>It’s enough if only one person knows more. The others react to that person.</li>
+<li>If someone decides what others learn, and likes what this does to their actions, it’s best to tell everything.</li>
+<li>If the two sides want opposite things, it’s best to say nothing.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>With several stable outcomes, the comparison holds for the highest and the lowest ones, not for every one.</li>
+<li>For several people, the result holds only for hints in which a higher hint always means a better outlook, and which are given to each person separately.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>In many real situations, more effort by others makes you do less. Those aren’t covered here.</li>
+<li>It’s hard to measure whether the gain from more effort grows or shrinks.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Comparative statics</dt><dd style="margin:0 0 18px">How an outcome changes when one thing changes.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A hint about something you don’t know.</dd>
+<dt style="font-weight:600">Bayesian game</dt><dd style="margin:0 0 18px">A game in which people don’t know everything.</dd>
+<dt style="font-weight:600">Supermodular</dt><dd style="margin:0 0 18px">Things reinforce each other.</dd>
+<dt style="font-weight:600">Mean-preserving spread</dt><dd style="margin:0 0 18px">More ups and downs with the same average.</dd>
+<dt style="font-weight:600">Marginal utility</dt><dd style="margin:0 0 18px">What a little more brings you.</dd>
+<dt style="font-weight:600">Posterior belief</dt><dd style="margin:0 0 18px">What you expect after the hint.</dd>
+<dt style="font-weight:600">Persuasion</dt><dd style="margin:0 0 18px">Here: choosing what others get to know.</dd>
+<dt style="font-weight:600">Equilibrium</dt><dd style="margin:0 0 18px">Nobody wants to change only their own action.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Mekonnen, T., &amp; Leal Vizcaíno, R. (2022). Bayesian comparative statics. Theoretical Economics, 17(1), 219–251. https://doi.org/10.3982/te4345</div>
+<div class="cite" data-cite="bib">@article{mekonnen2022bayesian,
+  author  = {Mekonnen, Teddy and {Leal Vizca{\'i}no}, Ren{\'e}},
+  title   = {Bayesian Comparative Statics},
+  journal = {Theoretical Economics},
+  year    = {2022},
+  volume  = {17},
+  number  = {1},
+  pages   = {219--251},
+  doi     = {10.3982/te4345}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4345" style="overflow-wrap:anywhere">10.3982/te4345</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">When is it better to hide bad news?</p><a href="../TA-1454/"><b>Censorship as optimal persuasion</b></a><p style="font-size:17px;margin-top:4px">There, you say the bad exactly and blur the good. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How exact should ratings be?</p><a href="../TA-1799/"><b>Optimal information disclosure and market outcomes</b></a><p style="font-size:17px;margin-top:4px">There, all gain together, but buyers alone can lose. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
