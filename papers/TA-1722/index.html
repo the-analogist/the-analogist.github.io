@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss aversion in sequential auctions | The Analogist</title>
+<meta name="description" content="Because losing hurts. Every round you don’t win is a small disappointment. So people pay extra to win early, and the last ones get a bargain.">
+<meta property="og:title" content="Loss aversion in sequential auctions | The Analogist">
+<meta property="og:description" content="Because losing hurts. Every round you don’t win is a small disappointment. So people pay extra to win early, and the last ones get a bargain.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Behavioral" style="color:var(--mute)">Behavioral; Microeconomics</a>, Why do prices often fall when the same thing is auctioned several times in a row?</p><h1>Loss aversion in sequential auctions</h1><p>Antonio Rosato. <i>Theoretical Economics</i>, 2023.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2023/05/11/Loss-aversion-in-sequential-auctions" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1722</p></div></section>
+<section class="line1">In one line: because losing hurts. Every round you don’t win is a small disappointment. So people pay extra to win early, and the last ones get a bargain.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three bunk beds from the old hostel</h2>
+<p>The youth hostel’s closing. Three bunk beds are being sold off, all the same, one after the other.</p>
+<p>Taavi gets the first one, for ninety euros. Nuno gets the second, for eighty. Elin gets the last one, for sixty-five.</p>
+<p>They carry them out to the parking lot together.</p>
+<p>“Sixty-five,” says Taavi. “For exactly the same bed. I could’ve waited.”</p>
+<p>“Why didn’t you?” asks Elin.</p>
+<p>“I did think about it. But I’d already told the kids. I saw them lying in it.” Taavi puts down one end. “If I’d lost the first one, I’d have been upset. And then again with the second.”</p>
+<p>“I was,” says Nuno. “When you got yours, I felt really bad.”</p>
+<p>“So you paid twenty-five euros for not being upset,” says Elin to Taavi.</p>
+<p>“Looks like it.”</p>
+<p>“And you?” asks Nuno. “Weren’t you upset?”</p>
+<p>“Twice,” says Elin. “But when I saw how much you two wanted one, I’d more or less given up. I only put my hand up because nobody else did.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Three beds, one after the other</td><td>A sequential auction of identical goods</td></tr>
+<tr><td>“I saw them lying in it”</td><td>The reference point: what you expect to get</td></tr>
+<tr><td>“I’d have been upset”</td><td>Loss aversion</td></tr>
+<tr><td>Ninety, eighty, sixty-five</td><td>The afternoon effect: falling prices</td></tr>
+<tr><td>“Twenty-five euros for not being upset”</td><td>The premium for winning early</td></tr>
+<tr><td>“I’d more or less given up”</td><td>The discouragement effect</td></tr>
+<tr><td>Everyone sees who won and how</td><td>The winning bid is made public</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, everyone writes down their bid in secret. And all of them know in advance that prices will tend to fall.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Auction houses often sell several equal things one after the other. Later ones tend to go for less, although they’re just as good. This has been seen with many goods. In the usual theory, it shouldn’t happen, because people would simply wait.</p>
+<h3>What they did</h3><p>Antonio Rosato offers an explanation. People hate to lose something they’d been counting on. The more they expected to win, the more it hurts. So in every round, they pay a bit extra to avoid that feeling.</p>
+<h3>What they found</h3><p>There’s a second effect. If someone wins with a very high bid, the others lose hope. They expect less, so losing would hurt less, and they bid lower in the next round.</p>
+<h3>Why it matters</h3><p>For sellers, it’s better to sell one by one than all at once, because they earn more. People who badly want the thing would rather have it all done in one go.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no new data.</p>
+<p>The model has several equal things and more bidders than things. Each bidder wants one, and knows only how much it’s worth to them.</p>
+<p>Before each round, bidders work out how likely they are to win. If they lose, they feel a loss. It’s larger if they want the thing more and if they expected more to win it.</p>
+<p>The author then looks for bids from which nobody would want to move away.</p>
+<p>The key assumption is that only missing the thing hurts, and paying doesn’t. The author defends this for people whose income goes up and down anyway.</p>
+<p>The paper compares selling one by one with selling all at once. It also asks what changes if the winning bid is kept secret.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">bid in the last round = value × (1 + fear of losing × chance of winning)</p>
+<p style="max-width:66ch;margin-bottom:24px">in earlier rounds, people bid what they expect the next price to be, plus the same kind of extra</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Value</td><td>What the thing is worth to the bidder</td><td>What a bunk bed is worth to Elin</td></tr>
+<tr><td>Fear of losing</td><td>How much a loss hurts. 0 means not at all</td><td>How upset Taavi would’ve been</td></tr>
+<tr><td>Chance of winning</td><td>How likely the bidder thinks it is, after all that’s happened</td><td>“I’d more or less given up”</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In our own example, a bed is worth 100 euros to someone, and the fear of losing is 0.5. With a good chance of 80%, this person bids 140 euros. If the chance falls to 20%, they bid only 110.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>Less hope, lower bid</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example with the paper’s formula: a value of 100 euros and a fear of losing of 0.5.</p>
+<div class="dbar"><span style="flex:0 0 9em">Chance of 80%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>140 euros</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Chance of 20%</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:79%"></i><span>110 euros</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">No fear of losing</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:71%"></i><span>100 euros</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: if people fear losses, prices fall on average from round to round.</li>
+<li>Waiting doesn’t pay all the same. What you’d save is less than what losing now would cost you in feelings.</li>
+<li>The higher the last winning bid, the lower the others bid in the next round. In other theories, this either makes no difference or works the other way round.</li>
+<li>So it can be tested which explanation is right.</li>
+<li>Selling one by one brings the seller more than selling all at once. Experiments by others found this too.</li>
+<li>People with a high value prefer a single round. Those with a low value may prefer several, because their hopes can sink slowly.</li>
+<li>Prices still fall if the winning bid stays secret. But the bids are different, and in some cases the seller earns more.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>Paying doesn’t hurt in this model. If it did, only people who badly want the thing would bid too much.</li>
+<li>If the price is made public but the winning bid isn’t, a simple solution may not exist.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper doesn’t test its idea with data. There are other explanations for falling prices, and the author names several.</li>
+<li>Each bidder wants only one piece. Dealers who buy several aren’t covered.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Sequential auction</dt><dd style="margin:0 0 18px">Equal things are sold one after the other.</dd>
+<dt style="font-weight:600">Simultaneous auction</dt><dd style="margin:0 0 18px">All are sold in one round.</dd>
+<dt style="font-weight:600">Loss aversion</dt><dd style="margin:0 0 18px">Losing hurts more than winning feels good.</dd>
+<dt style="font-weight:600">Reference point</dt><dd style="margin:0 0 18px">What you compare the result with. Here, it’s what you expected.</dd>
+<dt style="font-weight:600">Afternoon effect</dt><dd style="margin:0 0 18px">Later rounds bring lower prices.</dd>
+<dt style="font-weight:600">Discouragement effect</dt><dd style="margin:0 0 18px">A high winning bid takes away the others’ hope.</dd>
+<dt style="font-weight:600">Second-price auction</dt><dd style="margin:0 0 18px">The highest bidder wins and pays the second-highest bid.</dd>
+<dt style="font-weight:600">Private value</dt><dd style="margin:0 0 18px">What it’s worth to you doesn’t depend on others.</dd>
+<dt style="font-weight:600">Revenue equivalence</dt><dd style="margin:0 0 18px">The usual result that the kind of auction makes no difference to the seller.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Rosato, A. (2023). Loss aversion in sequential auctions. Theoretical Economics, 18(2), 561–596. https://doi.org/10.3982/te4096</div>
+<div class="cite" data-cite="bib">@article{rosato2023loss,
+  author  = {Rosato, Antonio},
+  title   = {Loss Aversion in Sequential Auctions},
+  journal = {Theoretical Economics},
+  year    = {2023},
+  volume  = {18},
+  number  = {2},
+  pages   = {561--596},
+  doi     = {10.3982/te4096}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4096" style="overflow-wrap:anywhere">10.3982/te4096</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What happens when the price falls until someone says stop?</p><a href="../TA-1653/"><b>First-price auctions, Dutch auctions, and buy-it-now prices with Allais paradox bidders</b></a><p style="font-size:17px;margin-top:4px">Another auction in which feelings change what people pay. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you measure disappointment?</p><a href="../TA-1615/"><b>An explicit representation for disappointment aversion and other betweenness preferences</b></a><p style="font-size:17px;margin-top:4px">It’s about a close relative of the fear of losing. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

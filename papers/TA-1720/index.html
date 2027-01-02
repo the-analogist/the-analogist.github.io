@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is a monotone function cyclically monotone? | The Analogist</title>
+<meta name="description" content="When there are no gaps in what people can want. Then, if no two would gain by swapping, no bigger circle would either. That makes honest rules much easier to check.">
+<meta property="og:title" content="When is a monotone function cyclically monotone? | The Analogist">
+<meta property="og:description" content="When there are no gaps in what people can want. Then, if no two would gain by swapping, no bigger circle would either. That makes honest rules much easier to check.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, When is it enough to compare people two at a time?</p><h1>When is a monotone function cyclically monotone?</h1><p>Alexey I. Kushnir; Lev V. Lokutsievskiy. <i>Theoretical Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2021/07/22/When-is-a-monotone-function-cyclically-monotone" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1720</p></div></section>
+<section class="line1">In one line: when there are no gaps in what people can want. Then, if no two would gain by swapping, no bigger circle would either. That makes honest rules much easier to check.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Three ski jackets, all wrong</h2>
+<p>There are three ski jackets in the box at the ski school, and three people to wear them.</p>
+<p>Mina gets the red one. “It’s fine,” says Mina. “I’d rather have blue. But please, not white.”</p>
+<p>Birk gets the blue one. “Fine. I’d rather have white. Anything but red.”</p>
+<p>Linde gets the white one. “All right. I’d rather have red. Just not blue.”</p>
+<p>“Does anyone want to swap?” asks the teacher.</p>
+<p>Mina looks at Birk. “I’d love yours. But you’d hate mine.”</p>
+<p>Birk looks at Linde. It’s the same there. And so is Linde with Mina. They go through every pair. There’s no swap that’s worth it.</p>
+<p>“So it’s as good as it gets,” says the teacher.</p>
+<p>Then Tilo comes in, late, in a red jacket. “I don’t mind what I wear,” says Tilo.</p>
+<p>Linde’s eyes light up. “Really? Swap with me?” So Linde’s got red, and Tilo’s got white.</p>
+<p>“White?” says Birk. They swap. Now Tilo’s got blue.</p>
+<p>“Blue?” says Mina.</p>
+<p>A minute later, everyone’s got the jacket they wanted. Tilo’s back in red.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Three people, three jackets</td><td>Types and outcomes</td></tr>
+<tr><td>“There’s no swap that’s worth it”</td><td>The rule is monotone: all pairs are fine</td></tr>
+<tr><td>Handing the jackets around in a circle would help</td><td>It isn’t cyclically monotone</td></tr>
+<tr><td>“As good as it gets,” says the teacher</td><td>Checking only pairs can mislead</td></tr>
+<tr><td>Nobody has tastes in between</td><td>The set of possible wishes has a hole</td></tr>
+<tr><td>Tilo, who doesn’t mind</td><td>Someone in the middle fills the hole</td></tr>
+<tr><td>Now a simple swap shows the problem</td><td>Without holes, checking pairs is enough</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, nobody swaps anything. It’s about a rule that gives each possible wish a result, and whether there are prices that make honest answers pay.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>When a rule gives things to people based on what they say they want, they may be tempted to lie. Good prices can prevent that. But for some rules, no such prices exist. How can you tell?</p>
+<h3>What they did</h3><p>There’s an exact test, but it’s a lot of work. You have to check every circle of people: would they gain in total by passing their things around? An easier test looks only at pairs. But it isn’t always enough.</p>
+<h3>What they found</h3><p>Alexey Kushnir and Lev Lokutsievskiy show when it is. The main condition is that the set of all possible wishes has no holes. It was already known for simple sets. The new result covers many more, including some with odd shapes.</p>
+<h3>Why it matters</h3><p>One of them matters a lot in practice. It’s the set of wishes in which things can stand in for each other, as in many auctions. There, checking pairs is always enough.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs and small examples. It contains no data.</p>
+<p>The authors treat each possible wish as a point, and a rule as a way to split up all these points.</p>
+<p>Then they use a tool from topology, the part of mathematics that studies shapes and holes. It turns the big shape into a simple net of points and lines.</p>
+<p>If the shape has no hole, every circle in the net can be filled with small triangles. In each of them, gains and losses cancel out.</p>
+<p>The key assumption is that there’s a limited number of results. With endlessly many, the tool doesn’t work.</p>
+<p>There are two more conditions, which are about the rule itself. Examples show that none of the three can be dropped.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">for every circle: total value now ≥ total value if everyone passes their thing on</p>
+<p style="max-width:66ch;margin-bottom:24px">this is the full test. The easy test asks the same, but only for circles of two</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>Total value now</td><td>What everyone’s own thing is worth to them, added up</td><td>Each has a jacket that’s “fine”: 0 + 0 + 0</td></tr>
+<tr><td>Total value if passed on</td><td>The same after going once around the circle</td><td>Each has the one they’d rather have: 1 + 1 + 1</td></tr>
+<tr><td>Circle of two</td><td>A simple swap</td><td>Mina and Birk: 1 − 1 = 0</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">These are the numbers of the authors’ first example. No swap brings more than 0. But the whole circle brings 3. So the rule passes the easy test and fails the full one.</p>
+</section>
+
+<section class="part" id="findings">
+<h2></h2>
+<p style="max-width:66ch;margin-bottom:18px"></p>
+
+<ul style="margin-top:24px">
+<li>Main result: if the possible wishes have no hole, and two more conditions hold, a rule that passes the test for pairs passes it for all circles.</li>
+<li>Then there are prices that make honest answers best for everyone.</li>
+<li>A simpler version is easy to check. It’s enough if each result has one wish from which a straight line leads to every other possible wish.</li>
+<li>This covers wishes in which goods can stand in for each other (gross substitutes). That answers an open question.</li>
+<li>It also covers two groups of goods that go together, such as left and right shoes, and several pieces of each kind.</li>
+<li>Without these conditions, it can go wrong. The authors show an example in which all pairs are fine, but a circle of three isn’t.</li>
+<li>The idea is useful elsewhere too, for example to check whether someone’s purchases fit together.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>It works only if there’s a limited number of results.</li>
+<li>Rules that use a draw aren’t covered. For them, it’s known that checking pairs isn’t enough once the shape is too odd.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The paper says when suitable prices exist. It doesn’t say which rule is best, for example for earning the most.</li>
+<li>Whether real people’s wishes have no holes is taken as given.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A rule that turns what people say into results and payments.</dd>
+<dt style="font-weight:600">Implementable</dt><dd style="margin:0 0 18px">There are prices that make honest answers best.</dd>
+<dt style="font-weight:600">Monotone</dt><dd style="margin:0 0 18px">No two people would gain in total by swapping.</dd>
+<dt style="font-weight:600">Cyclically monotone</dt><dd style="margin:0 0 18px">No circle of any size would gain by passing things on.</dd>
+<dt style="font-weight:600">Domain</dt><dd style="margin:0 0 18px">All the wishes people might have.</dd>
+<dt style="font-weight:600">Convex</dt><dd style="margin:0 0 18px">A shape without dents: the straight line between two points stays inside.</dd>
+<dt style="font-weight:600">Simply connected</dt><dd style="margin:0 0 18px">A shape in one piece in which every loop can be pulled together to a point.</dd>
+<dt style="font-weight:600">Gross substitutes</dt><dd style="margin:0 0 18px">If one thing gets dearer, you don’t want less of the others.</dd>
+<dt style="font-weight:600">Complements</dt><dd style="margin:0 0 18px">Things you want together, such as a left and a right shoe.</dd>
+<dt style="font-weight:600">Topology</dt><dd style="margin:0 0 18px">Mathematics about shapes, holes and connections.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Kushnir, A. I., &amp; Lokutsievskiy, L. V. (2021). When is a monotone function cyclically monotone? Theoretical Economics, 16(3), 853–879. https://doi.org/10.3982/te4305</div>
+<div class="cite" data-cite="bib">@article{kushnir2021monotone,
+  author  = {Kushnir, Alexey I. and Lokutsievskiy, Lev V.},
+  title   = {When Is a Monotone Function Cyclically Monotone?},
+  journal = {Theoretical Economics},
+  year    = {2021},
+  volume  = {16},
+  number  = {3},
+  pages   = {853--879},
+  doi     = {10.3982/te4305}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te4305" style="overflow-wrap:anywhere">10.3982/te4305</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Is it enough to check small lies?</p><a href="../TA-1505/"><b>A unifying approach to incentive compatibility in moral hazard problems</b></a><p style="font-size:17px;margin-top:4px">A close relative of the question here. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What does it mean that things can stand in for each other?</p><a href="../TA-1571/"><b>Gross substitutes and endowed assignment valuations</b></a><p style="font-size:17px;margin-top:4px">It’s about the same kind of wishes, seen from inside. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
