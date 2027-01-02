@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renegotiation-proof mechanism design with imperfect type verification | The Analogist</title>
+<meta name="description" content="Then you have to plan for it. A threat you’d take back scares nobody. It works better if the strictest offer also draws some people who don’t deserve it. Then you stay firm, because you’re never quite sure.">
+<meta property="og:title" content="Renegotiation-proof mechanism design with imperfect type verification | The Analogist">
+<meta property="og:description" content="Then you have to plan for it. A threat you’d take back scares nobody. It works better if the strictest offer also draws some people who don’t deserve it. Then you stay firm, because you’re never quite sure.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What if you know already that you’ll go soft later?</p><h1>Renegotiation-proof mechanism design with imperfect type verification</h1><p>Francisco Silva. <i>Theoretical Economics</i>, 2019.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2019/08/02/Renegotiation-proof-mechanism-design-with-imperfect-type-verification" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1835</p></div></section>
+<section class="line1">In one line: then you have to plan for it. A threat you’d take back scares nobody. It works better if the strictest offer also draws some people who don’t deserve it. Then you stay firm, because you’re never quite sure.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Hail over the allotments</h2>
+<p>Hail has come down on the allotments. The club has a fund for damage, and Linde is in charge of it.</p>
+<p>“There are two forms,” says Linde. “Blue: a little damage. You get a fixed amount, and nobody checks. Red: a lot of damage. Then Veit takes a look. If Veit says yes, you get a lot. If not, nothing.”</p>
+<p>Veit, though, doesn’t always see everything. Sometimes a smashed cold frame is long since swept up.</p>
+<p>Everyone with little damage takes blue. Oona takes red. Veit comes, looks around and shrugs. “Can’t see much.”</p>
+<p>“But only people with real damage take red,” says Linde. “So Oona’s telling the truth.” Linde pays anyway.</p>
+<p>The news gets around over the hedge. After the next hail, everyone takes red.</p>
+<p>So Linde makes blue more generous and red less harsh. Now most people with little damage take blue again. A few still try their luck with red.</p>
+<p>Oona takes red again. Veit shrugs again.</p>
+<p>This time Linde isn’t sure. “It could be you, or one of the chancers. You’ll get the smaller amount.”</p>
+<p>“That’s annoying,” says Oona.</p>
+<p>“Yes,” says Linde. “But this time I’ll stick to it.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Linde</td><td>The principal, who wants to pay what’s right</td></tr>
+<tr><td>The damage only the owner knows</td><td>The type</td></tr>
+<tr><td>Veit’s quick look</td><td>An uncertain public signal</td></tr>
+<tr><td>Blue and red</td><td>A safe and a risky contract</td></tr>
+<tr><td>Paying anyway</td><td>Renegotiation</td></tr>
+<tr><td>The chancers with red</td><td>Pooling at the top</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story, Linde learns from a mistake. In the paper, everyone sees through it from the start.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Sometimes everyone wants the same thing, such as as much money as possible. Then you can only sort people with a check. Those who are honest fear it less and dare to take a riskier offer.</p>
+<h3>What they did</h3><p>Francisco Silva starts with a problem in this. If the riskier offer draws only honest people, the one who pays knows for sure that they’re honest, even when the check goes wrong. So the payer would want to pay more after all, and nobody would object. But then everyone would take the risk.</p>
+<h3>What they found</h3><p>The paper looks for the best plan that leaves no such wish to go soft. It still offers several choices. But at the top, they’re mixed: everyone above a certain level takes the same offer, and some just below it do too.</p>
+<h3>Why it matters</h3><p>So the payer never knows exactly who’s behind the riskiest offer. Those who admit to being at the bottom get more than the payer would like, as a reward for their honesty.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>One side offers a menu. The other knows its own type and picks. Then a check gives one of two results, and the payment follows.</p>
+<p>A plan counts as safe if, after every choice and result, the payer doesn’t want to pay more than agreed.</p>
+<p>The key assumption is that those who should get the most are also the ones most likely to pass the check. Both sides dislike risk.</p>
+<p>An appendix covers the case with a smooth range of types.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">d ≥ γ</p>
+<p style="max-width:66ch;margin-bottom:24px">what was agreed = at least what the payer would want to pay afterwards</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>d</td><td>The agreed payment for this offer and this check result</td><td>What the form says</td></tr>
+<tr><td>γ</td><td>What the payer would find right, knowing the choice and the result</td><td>What Linde would want to pay after Veit’s look</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">Our own example: half have damage of 200, half of 600. Veit says yes to 30% and 80% of them. If only people with 600 take red, 600 is always right, even after a no. If half of the others take red too, about 537 is right after a yes and about 345 after a no. Linde can stick to that.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What Linde finds right for the red form</h2>
+<p style="max-width:66ch;margin-bottom:18px">Our own example. The share of chancers is our choice, not the best one.</p>
+<div class="dbar"><span style="flex:0 0 9em">Only honest people, any result</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>600</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With chancers, after a yes</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:89.5%"></i><span>537</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">With chancers, after a no</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:57.5%"></i><span>345</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: in the best plan without later changes, everyone above a certain level takes the same offer.</li>
+<li>People below that level still show exactly who they are. Some right at the edge do sometimes this and sometimes that.</li>
+<li>If the payer could promise never to give in, every type would get its own offer.</li>
+<li>In the safe plan, the payer only ever regrets having paid too much, and only to people at the lower end.</li>
+<li>That could be one reason why investors often put too much money into weak projects.</li>
+<li>The more the other side dislikes risk, the better the payer does.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The check has only two possible results, and there’s only one person to deal with.</li>
+<li>The payer can’t use a second good, such as a separate fee, to sort people. That’s often possible in other models.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The plan depends on some people lying. In public, that would be hard to explain.</li>
+<li>Going soft can also be right. If someone really suffered damage, a firm rule hits them too.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Mechanism</dt><dd style="margin:0 0 18px">A menu of offers with clear rules.</dd>
+<dt style="font-weight:600">Principal</dt><dd style="margin:0 0 18px">The one who makes the offers.</dd>
+<dt style="font-weight:600">Agent</dt><dd style="margin:0 0 18px">The one who chooses.</dd>
+<dt style="font-weight:600">Commitment</dt><dd style="margin:0 0 18px">Being able to stick to what was said.</dd>
+<dt style="font-weight:600">Renegotiation</dt><dd style="margin:0 0 18px">Changing a deal later because both want to.</dd>
+<dt style="font-weight:600">Renegotiation-proof</dt><dd style="margin:0 0 18px">Nobody would want to change it together later.</dd>
+<dt style="font-weight:600">Signal</dt><dd style="margin:0 0 18px">A result that fits the truth only roughly.</dd>
+<dt style="font-weight:600">Pooling</dt><dd style="margin:0 0 18px">Different people make the same choice.</dd>
+<dt style="font-weight:600">Risk averse</dt><dd style="margin:0 0 18px">Preferring a sure amount to a bet with the same average.</dd>
+<dt style="font-weight:600">Plea bargaining</dt><dd style="margin:0 0 18px">A lighter sentence for those who confess.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Silva, F. (2019). Renegotiation-proof mechanism design with imperfect type verification. Theoretical Economics, 14(3), 971–1014. https://doi.org/10.3982/te3190</div>
+<div class="cite" data-cite="bib">@article{silva2019renegotiation,
+  author  = {Silva, Francisco},
+  title   = {Renegotiation-Proof Mechanism Design with Imperfect Type Verification},
+  journal = {Theoretical Economics},
+  year    = {2019},
+  volume  = {14},
+  number  = {3},
+  pages   = {971--1014},
+  doi     = {10.3982/te3190}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3190" style="overflow-wrap:anywhere">10.3982/te3190</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you give the best things to those who value them most?</p><a href="../TA-1826/"><b>Optimal assignment mechanisms with imperfect verification</b></a><p style="font-size:17px;margin-top:4px">There, a rough test helps too. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if a check sometimes fails?</p><a href="../TA-1743/"><b>Probabilistic verification in mechanism design</b></a><p style="font-size:17px;margin-top:4px">There, a seller sets different prices. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
