@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A maximum likelihood approach to combining forecasts | The Analogist</title>
+<meta name="description" content="If you look for the most likely explanation, you end up with only the most extreme views. The moderate ones look like weaker echoes of them, so they no longer count.">
+<meta property="og:title" content="A maximum likelihood approach to combining forecasts | The Analogist">
+<meta property="og:description" content="If you look for the most likely explanation, you end up with only the most extreme views. The moderate ones look like weaker echoes of them, so they no longer count.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics</a>, What do you make of many forecasts if you don’t know how they’re connected?</p><h1>A maximum likelihood approach to combining forecasts</h1><p>Gilat Levy; Ronny Razin. <i>Theoretical Economics</i>, 2021.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2021/01/15/A-Maximum-Likelihood-Approach-to-Combining-Forecasts" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1770</p></div></section>
+<section class="line1">In one line: if you look for the most likely explanation, you end up with only the most extreme views. The moderate ones look like weaker echoes of them, so they no longer count.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>Will the balloon go up?</h2>
+<p>The balloon ride is booked for tomorrow morning. Half of all rides get canceled, it says on the ticket.</p>
+<p>Anke goes around the guesthouse, asking. “Sixty percent that it goes ahead,” says the cook. “Eighty,” says Birk, who’s carrying gas bottles past the door.</p>
+<p>“So seventy,” says Mina.</p>
+<p>“No, eighty.” Anke butters a roll. “Birk works for them. The cook heard it from Birk or from someone who did, and only half of it got through.”</p>
+<p>“Did the cook say so?”</p>
+<p>“No. But it’s the simplest explanation. Otherwise, two people would’ve had to find out something good by themselves.”</p>
+<p>The landlord puts down the coffee. “Sixty-five, I’d say.”</p>
+<p>“Eighty,” Anke says to Mina without looking up.</p>
+<p>Then a guest comes in from the terrace with wet hair. “Tomorrow? Thirty at most. Have you seen the clouds over there?”</p>
+<p>Anke puts down the roll. “That’s new.”</p>
+<p>“So what now?”</p>
+<p>“That can’t be an echo of Birk. So both count.” Anke scribbles on the napkin. “Sixty-three.”</p>
+<p>Mina looks at the ticket. “That’s close to what the cook said.”</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>“Half of all rides get canceled”</td><td>The prior belief</td></tr>
+<tr><td>The cook, Birk, the landlord, the guest</td><td>Forecasts with different sources</td></tr>
+<tr><td>“Heard it from Birk”</td><td>An explanation that links the forecasts</td></tr>
+<tr><td>“It’s the simplest explanation”</td><td>The explanation with the highest likelihood</td></tr>
+<tr><td>The landlord’s sixty-five</td><td>A moderate view that gets ignored</td></tr>
+<tr><td>The guest’s thirty</td><td>An extreme view on the other side</td></tr>
+<tr><td>“So both count”</td><td>Only the outermost views matter</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the paper, people don’t guess who talked to whom. They choose the connection that makes all the forecasts together most likely.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>Before a purchase or an election, we hear many opinions. Some people talked to each other, some read the same thing. How should you put the opinions together if you don’t know how they’re connected?</p>
+<h3>What they did</h3><p>Gilat Levy and Ronny Razin study people who ask: what’s the most likely way that exactly these opinions could have come about? They then believe that explanation.</p>
+<h3>What they found</h3><p>It turns out that such people prefer connected sources. Separate sources would need more coincidences. So the moderate opinions look like weak echoes of the strong ones and drop out. With a yes-or-no question, at most two views count, the outermost on each side.</p>
+<h3>Why it matters</h3><p>This has consequences. Further moderate opinions change nothing. Two people with different starting beliefs may still disagree after hearing the same things for a very long time. And they never have to drop their old explanation. It only needs adding to.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>A person has a starting belief and hears one forecast after another. Each comes from someone who has learned correctly from what they know.</p>
+<p>The person allows for every possible connection between the sources.</p>
+<p>The key assumption is that they choose the explanation under which the forecasts heard are most likely.</p>
+<p>The authors work out which forecasts count, first in general and then for yes-or-no questions.</p>
+<p>They also look at people who forget what they heard from others and remember only their own last view. The result is the same.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">view = (L × H) ÷ (L × H + (1 − L) × (1 − H))</p>
+<p style="max-width:66ch;margin-bottom:24px">only the lowest and the highest forecast count; this is for a starting belief of one half</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>L</td><td>The lowest forecast, if it’s below the starting belief</td><td>The guest’s 0.3</td></tr>
+<tr><td>H</td><td>The highest forecast, if it’s above it</td><td>Birk’s 0.8</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">In the story, L × H = 0.24 and (1 − L) × (1 − H) = 0.14. So the view is 0.24 ÷ 0.38, or about 63%. Before the guest came in, all forecasts were on the same side. Then simply the highest counts, which is 80%. The cook’s 60% and the landlord’s 65% never change anything. For other starting beliefs, the paper weights the second part differently.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>What does Anke believe?</h2>
+<p style="max-width:66ch;margin-bottom:18px">Chance that the balloon goes up, calculated with the paper’s formula</p>
+<div class="dbar"><span style="flex:0 0 9em">After the cook</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:60%"></i><span>60%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After Birk</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>80%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After the landlord</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:80%"></i><span>80%</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">After the guest</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:63%"></i><span>63%</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: there’s exactly one resulting view, and it depends on no more forecasts than there are possible answers.</li>
+<li>With a yes-or-no question, only the two outermost forecasts count, one on each side of the starting belief.</li>
+<li>If all forecasts are on the same side, only the one furthest away counts.</li>
+<li>The order in which you hear the forecasts makes no difference to the final view.</li>
+<li>You never have to throw out your old explanation. The new forecast can always be added to it.</li>
+<li>Even after endless forecasts, the starting belief can still matter. So two people can go on disagreeing for good.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The authors describe one way of thinking and don’t claim that everyone thinks like this. Experiments find both: people who overlook connections and people who see too many.</li>
+<li>It remains open when people suspect a connection. One possible reason is that they’ve heard the same thing very often.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>Anyone who thinks like this can be led astray by a single extreme voice. In the model, each forecaster is honest and capable.</li>
+<li>If sources really are separate, useful information gets lost.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Forecast</dt><dd style="margin:0 0 18px">A statement about how likely something is.</dd>
+<dt style="font-weight:600">Maximum likelihood</dt><dd style="margin:0 0 18px">Choosing the explanation that makes what you’ve seen most likely.</dd>
+<dt style="font-weight:600">Prior belief</dt><dd style="margin:0 0 18px">What you believe before hearing the forecasts.</dd>
+<dt style="font-weight:600">Correlation</dt><dd style="margin:0 0 18px">Things are connected and tend to occur together.</dd>
+<dt style="font-weight:600">Correlation neglect</dt><dd style="margin:0 0 18px">Overlooking that sources are connected.</dd>
+<dt style="font-weight:600">Information structure</dt><dd style="margin:0 0 18px">Who learns what, and how that depends on the truth.</dd>
+<dt style="font-weight:600">Misspecified model</dt><dd style="margin:0 0 18px">A picture of the world that’s wrong in some respect.</dd>
+<dt style="font-weight:600">Time-consistent</dt><dd style="margin:0 0 18px">Your new explanation still contains the old one.</dd>
+<dt style="font-weight:600">Source amnesia</dt><dd style="margin:0 0 18px">You remember your view, but not where it came from.</dd>
+<dt style="font-weight:600">Bayesian</dt><dd style="margin:0 0 18px">Learning from news by the rules of probability.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Levy, G., &amp; Razin, R. (2021). A maximum likelihood approach to combining forecasts. Theoretical Economics, 16(1), 49–71. https://doi.org/10.3982/te3876</div>
+<div class="cite" data-cite="bib">@article{levy2021maximum,
+  author  = {Levy, Gilat and Razin, Ronny},
+  title   = {A Maximum Likelihood Approach to Combining Forecasts},
+  journal = {Theoretical Economics},
+  year    = {2021},
+  volume  = {16},
+  number  = {1},
+  pages   = {49--71},
+  doi     = {10.3982/te3876}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3876" style="overflow-wrap:anywhere">10.3982/te3876</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">What if you’d rather be careful when experts disagree?</p><a href="../TA-1683/"><b>Dynamic objective and subjective rationality</b></a><p style="font-size:17px;margin-top:4px">There, the gloomiest view decides in the end. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you mix sure and unsure clues in statistics?</p><a href="../TA-1103/"><b>On uniform asymptotic risk of averaging GMM estimators</b></a><p style="font-size:17px;margin-top:4px">It’s the same question for researchers with data. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
