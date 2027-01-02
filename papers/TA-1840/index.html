@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the falsifiability and learnability of decision theories | The Analogist</title>
+<meta name="description" content="Only if the data could also have proved it wrong. A simple theory needs few tests for that. A very flexible one may fit almost anything, and then even a huge pile of data proves little.">
+<meta property="og:title" content="On the falsifiability and learnability of decision theories | The Analogist">
+<meta property="og:description" content="Only if the data could also have proved it wrong. A simple theory needs few tests for that. A very flexible one may fit almost anything, and then even a huge pile of data proves little.">
+<meta property="og:site_name" content="The Analogist">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="../../assets/seal.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.className="js"</script>
+</head>
+<body data-root="../../" data-page="paper">
+<header class="lite"><div class="w top"><a class="logo" href="../../"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21.5" stroke="#14284B" stroke-width="2"/><path d="M12 20c4-5 8-5 12-1s8 4 12-1" stroke="#14284B" stroke-width="3.4"/><path d="M12 30c4-5 8-5 12-1s8 4 12-1" stroke="#B8792B" stroke-width="3.4"/></svg><span>The Analogist</span></a><nav class="nav" aria-label="Main"><a href="../../topics/">Topics</a><a href="../../papers/" aria-current="page">Papers</a><a href="../../paths/">Reading paths</a><a href="../../about/">About</a></nav></div></header>
+
+<main class="w">
+<section class="ph"><div style="flex:999 1 560px"><p class="mute" style="font-size:17px;margin-bottom:12px"><a href="../?field=Microeconomics" style="color:var(--mute)">Microeconomics; Behavioral</a>, When does it mean something that a theory fits the data?</p><h1>On the falsifiability and learnability of decision theories</h1><p>Pathikrit Basu; Federico Echenique. <i>Theoretical Economics</i>, 2020.</p></div>
+<div class="acts"><a class="b1" href="https://www.econometricsociety.org/publications/theoretical-economics/browse/2020/11/19/On-the-falsifiability-and-learnability-of-decision-theories" rel="noopener">Read the original paper</a><a class="b2" id="tocite" href="#cite">Cite this paper</a><p class="mute" style="font-size:16px;line-height:1.45;margin-top:4px">Not yet checked by our team<br>Not yet approved by the author<br>Reference TA-1840</p></div></section>
+<section class="line1">In one line: only if the data could also have proved it wrong. A simple theory needs few tests for that. A very flexible one may fit almost anything, and then even a huge pile of data proves little.</section>
+<div class="pbody"><nav aria-label="Parts of this explainer" style="flex:1 1 230px;max-width:100%"><div class="parts"><a href="#story" aria-current="true">The story</a><a href="#summary">Five-minute summary</a><a href="#method">Data and method</a><a href="#equations">Equations</a><a href="#findings">Findings</a><a href="#limits">Limits</a><a href="#glossary">Terms</a><a href="#cite">Cite</a></div></nav>
+<article class="art">
+<section class="part on" id="story">
+<div class="txt"><h2>What the jackdaw likes</h2>
+<p>Nuno feeds a tame jackdaw and has a theory. “It adds things up,” says Nuno. “Each nut, each raisin and each worm is worth a fixed amount to it. It always goes to the bowl that’s worth more.”</p>
+<p>Linde would like to see that. Nuno puts out two bowls, three times, each time with something else in them. The jackdaw picks. Nuno does some sums. “There. It fits.”</p>
+<p>“Which bowl should it have picked to prove you wrong?” asks Linde.</p>
+<p>Nuno looks at the three pairs and tries it out. If it had gone left every time? That would fit too. Right every time? Also. “None,” Nuno has to admit. “With these three, I can always find amounts that fit.”</p>
+<p>“Then that was no test. Do a fourth.”</p>
+<p>With four pairs, there’s always at least one pattern that wouldn’t work. The jackdaw picks, and it still fits. This time, Linde nods.</p>
+<p>Birk has a theory as well. “It’s afraid of bad luck. It imagines lots of possible days and goes by the worst one.”</p>
+<p>“How many tests would it take?”</p>
+<p>Birk thinks for a long time. “I think I could explain anything with that.”</p>
+<p>The jackdaw flies off with Birk’s pen.</p></div>
+<h3 style="margin-top:14px">What stands for what</h3>
+<div class="tbl"><table><thead><tr><th style="width:42%">In the story</th><th>In the paper</th></tr></thead><tbody>
+<tr><td>Nuno and Birk</td><td>Researchers with a theory of choice</td></tr>
+<tr><td>Linde</td><td>A reader with doubts</td></tr>
+<tr><td>Two bowls</td><td>A choice between two options</td></tr>
+<tr><td>Three kinds of food</td><td>Three possible states of the world</td></tr>
+<tr><td>“None”</td><td>A test the theory can’t fail</td></tr>
+<tr><td>The fourth pair</td><td>The smallest sample that can convince</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Where the story stops matching</h3><p style="font-size:18px">In the story, a bowl holds food. In the paper, an option is a bet that pays different amounts depending on what happens.</p></div>
+</section>
+
+<section class="part" id="summary">
+<div class="txt"><h2>Five-minute summary</h2>
+<h3>Background</h3><p>If a theory fits the data, that sounds good. But perhaps the test was built so that the theory couldn’t fail. Someone who reads about it can’t always tell.</p>
+<h3>What they did</h3><p>Pathikrit Basu and Federico Echenique ask how large a sample must be to rule this out. They use a measure from machine learning: the largest number of questions for which a theory can explain every possible set of answers.</p>
+<h3>What they found</h3><p>They apply it to three theories of how people choose when the odds are unknown. The classic one, expected utility, is easy to test. With ten possible states of the world, eleven questions are enough.</p>
+<h3>Why it matters</h3><p>A more flexible one needs more than 250 for that, and the number explodes as states are added. For the third, in which people go by the worst of several odds, no number is ever enough once there are three states. The same measure also says if a computer could learn such a taste from choices.</p></div>
+</section>
+
+<section class="part" id="method">
+<div class="txt"><h2>Data and method</h2>
+<p>This is a theory paper with proofs. It contains no data.</p>
+<p>The authors imagine a researcher who picks the questions and a reader who doesn’t trust them. The researcher can’t touch the answers but can choose easy questions.</p>
+<p>For each theory, they work out how many questions can be explained whatever the answers are.</p>
+<p>The key assumption is that money counts one for one and that nothing else about people’s beliefs is fixed in advance.</p>
+<p>They also show that the message stays the same for choices from other small menus.</p></div>
+</section>
+
+<section class="part" id="equations">
+<h2>The main equation, decoded</h2>
+<p class="eq">needed questions = VC + 1</p>
+<p style="max-width:66ch;margin-bottom:24px">the smallest sample that can convince = the largest one the theory can always explain, plus one</p>
+<div class="tbl"><table><thead><tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>In this paper</th></tr></thead><tbody>
+<tr><td>VC</td><td>The largest number of questions for which every pattern of answers fits. It’s named after Vapnik and Chervonenkis</td><td>Three pairs of bowls for Nuno</td></tr>
+<tr><td>+ 1</td><td>One question more</td><td>The fourth pair</td></tr>
+</tbody></table></div>
+<p style="max-width:66ch;margin-top:24px">For expected utility, VC is exactly the number of states. With 10 states, that makes 10 + 1 = 11 questions. For the second theory, VC is at least the number of ways to pick half of the states. With 10 states, that’s 252. With 20 states, it’s 184,756.</p>
+</section>
+
+<section class="part" id="findings">
+<h2>How many questions a theory can always explain, with 10 states</h2>
+<p style="max-width:66ch;margin-bottom:18px">From Theorem 1. For the third theory, there’s no limit at all.</p>
+<div class="dbar"><span style="flex:0 0 9em">Expected utility</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:4%"></i><span>10</span></span></div>
+<div class="dbar"><span style="flex:0 0 9em">Choquet expected utility</span><span style="flex:1;display:flex;align-items:center;gap:12px"><i style="width:100%"></i><span>at least 252</span></span></div>
+<ul style="margin-top:24px">
+<li>Main result: expected utility can be tested with few questions. The number grows in step with the number of states.</li>
+<li>For Choquet expected utility, it grows explosively. With 20 states, more than 180,000 questions are needed.</li>
+<li>For the theory in which people go by the worst case, no sample is large enough if there are three or more states.</li>
+<li>With only two states, that theory can be tested too. Its measure is then 2.</li>
+<li>A theory’s taste can be learned from choices only if this measure is finite. Otherwise a fit may look good and still predict badly.</li>
+<li>Extra limits on what people may believe can make a flexible theory testable.</li>
+</ul>
+</section>
+
+<section class="part" id="limits">
+<div class="txt"><h2>Limits</h2><h3>Said by the authors</h3><ul style="margin:0 0 24px">
+<li>The results are for people who treat money one for one. If tastes for money could vary too, even more questions would be needed.</li>
+<li>If you know how the questions were chosen, smaller samples can be enough.</li>
+</ul><h3>Added by us</h3><ul style="margin:0">
+<li>The reader is very suspicious here. Many researchers choose their questions openly and in good faith.</li>
+<li>A theory that’s hard to test isn’t wrong because of that. It may still describe people well.</li>
+</ul></div>
+</section>
+
+<section class="part" id="glossary">
+<h2>Terms</h2><dl style="margin:0;max-width:70ch">
+<dt style="font-weight:600">Falsifiable</dt><dd style="margin:0 0 18px">Able to be proved wrong.</dd>
+<dt style="font-weight:600">VC dimension</dt><dd style="margin:0 0 18px">The largest number of questions for which a theory can explain every pattern of answers.</dd>
+<dt style="font-weight:600">State of the world</dt><dd style="margin:0 0 18px">One way things could turn out.</dd>
+<dt style="font-weight:600">Expected utility</dt><dd style="margin:0 0 18px">Weighing each outcome by how likely you think it is.</dd>
+<dt style="font-weight:600">Choquet expected utility</dt><dd style="margin:0 0 18px">A looser version in which the odds needn’t add up.</dd>
+<dt style="font-weight:600">Max–min expected utility</dt><dd style="margin:0 0 18px">Having several odds in mind and going by the worst.</dd>
+<dt style="font-weight:600">Overfitting</dt><dd style="margin:0 0 18px">Fitting old data too closely and predicting new data badly.</dd>
+<dt style="font-weight:600">PAC learning</dt><dd style="margin:0 0 18px">A way to ask if something can be learned well from enough examples.</dd>
+<dt style="font-weight:600">Ambiguity</dt><dd style="margin:0 0 18px">Not knowing the odds.</dd>
+<dt style="font-weight:600">Sample</dt><dd style="margin:0 0 18px">The set of observed choices.</dd>
+</dl>
+</section>
+
+<section class="part" id="cite">
+<h2>Cite the original paper</h2>
+<div class="jsonly" style="display:flex;gap:8px;margin-bottom:14px"><button type="button" class="sty" data-sty="apa" aria-pressed="true">APA</button><button type="button" class="sty" data-sty="bib" aria-pressed="false">BibTeX</button></div>
+<div class="cite on" data-cite="apa">Basu, P., &amp; Echenique, F. (2020). On the falsifiability and learnability of decision theories. Theoretical Economics, 15(4), 1279–1305. https://doi.org/10.3982/te3438</div>
+<div class="cite" data-cite="bib">@article{basu2020falsifiability,
+  author  = {Basu, Pathikrit and Echenique, Federico},
+  title   = {On the Falsifiability and Learnability of Decision Theories},
+  journal = {Theoretical Economics},
+  year    = {2020},
+  volume  = {15},
+  number  = {4},
+  pages   = {1279--1305},
+  doi     = {10.3982/te3438}
+}</div>
+<button type="button" class="b1 jsonly" id="cp" style="margin-top:14px;min-height:46px;padding:9px 26px">Copy citation</button>
+<p style="margin-top:22px">DOI: <a href="https://doi.org/10.3982/te3438" style="overflow-wrap:anywhere">10.3982/te3438</a></p>
+</section>
+</article></div>
+<section class="next"><h2 style="font-size:32px;margin-bottom:18px">Read next</h2><div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">Can a few observations prove a theory wrong?</p><a href="../TA-1558/"><b>Bounded rationality and limited data sets</b></a><p style="font-size:17px;margin-top:4px">There, it also needs an answer for what you didn’t see. Explained here.</p></div>
+<div><p class="mute" style="font-size:16px;margin-bottom:4px">How do you test a theory with hidden parts?</p><a href="../TA-1586/"><b>General revealed preference theory</b></a><p style="font-size:17px;margin-top:4px">There, a test with only the visible parts is enough. Explained here.</p></div>
+</div></section>
+</main>
+
+<footer class="dark"><div class="w" style="padding-top:34px;padding-bottom:34px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;align-items:center;font-size:17px">
+  <span>The Analogist</span>
+  <span style="display:flex;flex-wrap:wrap;gap:0 28px"><a href="../../topics/" style="padding:9px 0">Topics</a><a href="../../papers/" style="padding:9px 0">Papers</a><a href="../../paths/" style="padding:9px 0">Reading paths</a><a href="../../about/" style="padding:9px 0">About</a><a href="../../about/#check" style="padding:9px 0">How we check</a><a href="../../about/#contact" style="padding:9px 0">Contact</a></span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
